@@ -1,0 +1,16 @@
+checkpoint step: 918
+loaded /home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/weights/model_step000918.safetensors with 625.8M parameters
+[    48 s] lm_head: n = 38,633,472; 128 windows x 4096 tokens cached
+[   241 s] 1. structural bound L_inf <= sum d = 2.897387e+04 (rigorous); tr G = 4.415676e+02; |h|_1/|h|_2 per token: median 7.38, mean square 57.5 (Gaussian vector: 22.1)
+[   248 s] small: rows [13, 11], dims [47, 621, 319, 83, 141, 401, 207, 49, 235, 256]; exact max 3.456406e+01, sign power 3.456406e+01
+[   248 s]    Lanczos  10: theta = 1.097533e-01
+[   248 s]    Lanczos  20: theta = 1.097533e-01
+[   248 s]    structural: bound 3.534856e+01 (sum d 3.2207e+02, lambda 0.1098); Lanczos vs eigh 2.5e-16; rounding + ascent 3.456406e+01
+[   248 s]    Lanczos  10: theta = 6.293423e+00
+[   248 s]    Lanczos  20: theta = 6.293423e+00
+[   248 s]    diagonal  : bound 1.210885e+02 (sum d 1.9240e+01, lambda 6.2934); Lanczos vs eigh 5.6e-16; rounding + ascent 3.456406e+01
+[   248 s]    Lanczos  10: theta = 1.000000e+00
+[   248 s]    Lanczos  20: theta = 1.000000e+00
+[   248 s]    xstar     : bound 3.456406e+01 (sum d 3.4564e+01, lambda 1.0000); Lanczos vs eigh 2.2e-16; rounding + ascent 3.456406e+01
+[   248 s] small: PSD 1.3e-04, diag(d) - G min eig 1.6e-01, diag vs full pass 2.4e-10; all checks passed
+[   248 s] saved results/linf_bounds/step000918/linf_bounds_small.json

@@ -1,0 +1,41 @@
+checkpoint step: 918
+loaded /home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/weights/model_step000918.safetensors with 625.8M parameters
+[    48 s] lm_head: n = 38,633,472; 128 windows x 4096 tokens cached
+[   242 s] 1. structural bound L_inf <= sum d = 2.897387e+04 (rigorous); tr G = 4.415676e+02
+[   278 s] x*^T G x* = 4.963937e+03; x*_i (G x*)_i >= 0 on 100.0000% of coordinates
+[   278 s] Lanczos upper bounds: 80 steps, lambda_max <= theta / (1 - 0.0103) with probability >= 0.999
+[   278 s] 2. certificate structural: sum d = 2.897434e+04
+[   642 s]    Lanczos  10: theta = 8.983105e-01
+[  1005 s]    Lanczos  20: theta = 9.199113e-01
+[  1369 s]    Lanczos  30: theta = 9.199164e-01
+[  1733 s]    Lanczos  40: theta = 9.199164e-01
+[  2097 s]    Lanczos  50: theta = 9.199164e-01
+[  2460 s]    Lanczos  60: theta = 9.199165e-01
+[  2823 s]    Lanczos  70: theta = 9.199165e-01
+[  3185 s]    Lanczos  80: theta = 9.199165e-01
+[  3211 s]    structural: theta = 9.199165e-01, L_inf <= 2.693156e+04
+[  5404 s] 3. rounding of the structural Ritz vector + sign ascent: 4.626817e+03 after 60 steps
+[  5406 s] 2. certificate diagonal: sum d = 4.415883e+02
+[  5771 s]    Lanczos  10: theta = 7.565372e+02
+[  6134 s]    Lanczos  20: theta = 7.617096e+02
+[  6497 s]    Lanczos  30: theta = 7.617096e+02
+[  6860 s]    Lanczos  40: theta = 7.617096e+02
+[  7223 s]    Lanczos  50: theta = 7.617096e+02
+[  7586 s]    Lanczos  60: theta = 7.617096e+02
+[  7949 s]    Lanczos  70: theta = 7.617096e+02
+[  8313 s]    Lanczos  80: theta = 7.617096e+02
+[  8322 s]    diagonal: theta = 7.617096e+02, L_inf <= 3.398650e+05
+[ 10505 s] 3. rounding of the diagonal Ritz vector + sign ascent: 4.478782e+03 after 60 steps
+[ 10507 s] 2. certificate xstar: sum d = 4.964063e+03
+[ 10874 s]    Lanczos  10: theta = 1.231981e+02
+[ 11235 s]    Lanczos  20: theta = 1.231981e+02
+[ 11597 s]    Lanczos  30: theta = 1.231981e+02
+[ 11959 s]    Lanczos  40: theta = 1.231982e+02
+[ 12322 s]    Lanczos  50: theta = 1.231982e+02
+[ 12684 s]    Lanczos  60: theta = 1.231982e+02
+[ 13047 s]    Lanczos  70: theta = 1.231982e+02
+[ 13409 s]    Lanczos  80: theta = 1.231982e+02
+[ 13415 s]    xstar: theta = 1.231982e+02, L_inf <= 6.179326e+05
+[ 15601 s] 3. rounding of the xstar Ritz vector + sign ascent: 4.668922e+03 after 60 steps
+[ 15601 s] L_inf in [4.963937e+03, 2.693156e+04] (ratio 5.43); 424 products
+[ 15605 s] saved results/linf_bounds/step000918/linf_bounds.json

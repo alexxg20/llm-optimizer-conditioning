@@ -1,0 +1,8 @@
+checkpoint step: 918
+loaded /home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/weights/model_step000918.safetensors with 625.8M parameters
+tokens seen >= m    rows  min lmin(G_jj)     (row, count)   lmin(A_R)    mu_R <=  lmax(G_RR) >=  kappa_R >=
+               1   32416       6.689e-14        (5815, 2)   5.461e-09  6.689e-14        11.5065    1.72e+14
+              10    6207       3.017e-11      (37412, 13)   1.175e-07  3.017e-11        11.5065    3.81e+11
+             100     516       2.653e-09      (1378, 121)   1.764e-06  2.653e-09        11.5065    4.34e+09
+            1000      44       1.874e-08      (247, 3076)   1.715e-05  1.874e-08        11.5065    6.14e+08
+saved results/mu_structure/step000918/by_frequency.json (173 s)

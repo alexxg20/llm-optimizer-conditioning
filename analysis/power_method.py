@@ -54,6 +54,60 @@ def power_iteration(matvec, n, iters=100, tol=1e-3, seed=0, v0=None, min_iters=1
     return hist, v
 
 
+def sign_ascent(Gop, x, iters):
+    """Sign power iteration from the sign vector x: x <- sign(G x) until a fixed point, at most iters steps.
+
+    For PSD G the value x^T G x never decreases, so it ends at a local maximum over sign vectors.
+    Returns the value, the sign vector and the number of steps.
+    """
+    y = Gop(x)
+    val = float(x @ y)
+    steps = 0
+    for steps in range(1, iters + 1):
+        x_new = np.where(y >= 0, 1.0, -1.0)
+        if np.array_equal(x_new, x):
+            steps -= 1
+            break
+        y_new = Gop(x_new)
+        val_new = float(x_new @ y_new)
+        if val_new < val - 1e-9 * max(1.0, abs(val)):
+            print("   warning: value decreased; numerical precision?", flush=True)
+        x, y, val = x_new, y_new, val_new
+    return val, x, steps
+
+
+def sign_power(Gop, n, restarts, iters, rng):
+    """Maximise x^T G x over sign vectors by sign_ascent from random sign vectors.
+
+    Returns the best value, its sign vector and all restart values.
+    """
+    best_val, best_x = -np.inf, None
+    values = []
+    for r in range(restarts):
+        val, x, steps = sign_ascent(Gop, rng.choice(np.array([-1.0, 1.0]), size=n), iters)
+        values.append(val)
+        print(f"  restart {r + 1}/{restarts}: value {val:.6e}, steps {steps}", flush=True)
+        if val > best_val:
+            best_val, best_x = val, x.copy()
+    return best_val, best_x, values
+
+
+def exact_max(Gs):
+    """Brute force over all 2^n sign vectors (feasible for n up to about 22)."""
+    m = Gs.shape[0]
+    best, best_x = -np.inf, None
+    chunk = 1 << 16
+    for start in range(0, 1 << m, chunk):
+        idx = np.arange(start, min(start + chunk, 1 << m), dtype=np.int64)
+        bits = (idx[:, None] >> np.arange(m)) & 1
+        X = 2.0 * bits - 1.0                             # rows are sign vectors
+        vals = np.einsum("ij,ij->i", X @ Gs, X)          # x^T G x for every row
+        k = int(np.argmax(vals))
+        if vals[k] > best:
+            best, best_x = float(vals[k]), X[k].copy()
+    return best, best_x
+
+
 def plot_history(hist, out_png, title):
     import matplotlib
     matplotlib.use("Agg")                               # no display needed on the cluster

@@ -1,0 +1,14 @@
+checkpoint step: 918
+loaded /home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/weights/model_step000918.safetensors with 625.8M parameters
+[   177 s] row blocks of 85 rows
+[   185 s] mu_inf of 85 row blocks; largest |minimizer|_inf 1.000000000000
+[   219 s] G entry (36130, 189): product 1.314689e-13, closed form 1.314690e-13, relative difference 8.4e-07
+[   253 s] G entry (247, 288): product 8.181628e-07, closed form 8.181660e-07, relative difference 3.9e-06
+
+tokens seen >= m    rows   mu_inf <=    (row, count)    mu_2 row   L_inf >=  kappa_inf >=  kappa_2 >=
+               0   50304   7.048e-14      (36130, 0)   2.209e-14  4.964e+03     7.043e+16   5.299e+14
+               1   32416   2.016e-13       (5815, 2)   6.689e-14  4.784e+03     2.373e+16   1.720e+14
+              10    6207   8.576e-11     (37412, 13)   3.017e-11  3.801e+03     4.432e+13   3.813e+11
+             100     516   8.066e-09     (1378, 121)   2.653e-09  2.277e+03     2.823e+11   4.338e+09
+            1000      44   6.177e-08     (247, 3076)   1.874e-08  1.262e+03     2.042e+10   6.140e+08
+[   391 s] saved results/linf_bounds/step000918/muinf_rows.json

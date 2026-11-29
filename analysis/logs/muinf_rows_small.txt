@@ -1,0 +1,1 @@
+[     9 s] small: 20 random 8 x 8 PSD matrices, largest relative difference to enumeration where float64 resolves the value 6.4e-07; minimizer inside the cube: passed

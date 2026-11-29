@@ -1,0 +1,173 @@
+{
+  "config": {
+    "ckpt": "/home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/weights/model_step000918.safetensors",
+    "step": 918,
+    "shard": "/home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/fineweb10B/fineweb_val_000000.bin",
+    "mode": "full",
+    "signs": "results/linf/signs_lm_head_20261124-231159.npy",
+    "certs": "structural,diagonal,xstar",
+    "lanczos": 80,
+    "delta": 0.001,
+    "iters": 60,
+    "updates": 0,
+    "S": 4096,
+    "W": 128,
+    "chunk": 1024,
+    "seed": 0,
+    "out": "results/linf_bounds",
+    "n": 38633472,
+    "N": 524288
+  },
+  "structural_bound": 28973.868145759556,
+  "trace_G": 441.5676235066731,
+  "xstar_value": 4963.937293642895,
+  "lanczos": {
+    "steps": 80,
+    "delta": 0.001,
+    "eps": 0.010306888261137164
+  },
+  "certificates": [
+    {
+      "name": "structural",
+      "sum_d": 28974.34473445402,
+      "theta": 0.9199165065298598,
+      "bound": 26931.55855180248,
+      "track": [
+        {
+          "k": 10,
+          "theta": 0.8983104799362741
+        },
+        {
+          "k": 20,
+          "theta": 0.9199112746673069
+        },
+        {
+          "k": 30,
+          "theta": 0.9199164223675543
+        },
+        {
+          "k": 40,
+          "theta": 0.9199164224423265
+        },
+        {
+          "k": 50,
+          "theta": 0.9199164224593204
+        },
+        {
+          "k": 60,
+          "theta": 0.9199165061130217
+        },
+        {
+          "k": 70,
+          "theta": 0.9199165064570871
+        },
+        {
+          "k": 80,
+          "theta": 0.9199165065298598
+        }
+      ],
+      "minutes": 48.891133205095926,
+      "rounding": {
+        "value": 4626.8170044568815,
+        "steps": 60
+      }
+    },
+    {
+      "name": "diagonal",
+      "sum_d": 441.5883083365295,
+      "theta": 761.7096339730566,
+      "bound": 339865.0194895471,
+      "track": [
+        {
+          "k": 10,
+          "theta": 756.5371992507723
+        },
+        {
+          "k": 20,
+          "theta": 761.70962144881
+        },
+        {
+          "k": 30,
+          "theta": 761.7096286919867
+        },
+        {
+          "k": 40,
+          "theta": 761.7096324011449
+        },
+        {
+          "k": 50,
+          "theta": 761.7096331413842
+        },
+        {
+          "k": 60,
+          "theta": 761.7096337416882
+        },
+        {
+          "k": 70,
+          "theta": 761.7096337437741
+        },
+        {
+          "k": 80,
+          "theta": 761.7096339730566
+        }
+      ],
+      "minutes": 48.604182465871176,
+      "rounding": {
+        "value": 4478.781590035657,
+        "steps": 60
+      }
+    },
+    {
+      "name": "xstar",
+      "sum_d": 4964.062952791742,
+      "theta": 123.19821117496824,
+      "bound": 617932.6386028627,
+      "track": [
+        {
+          "k": 10,
+          "theta": 123.19807857379114
+        },
+        {
+          "k": 20,
+          "theta": 123.19808870667451
+        },
+        {
+          "k": 30,
+          "theta": 123.19813347875362
+        },
+        {
+          "k": 40,
+          "theta": 123.198173282421
+        },
+        {
+          "k": 50,
+          "theta": 123.1982010341472
+        },
+        {
+          "k": 60,
+          "theta": 123.19821082199398
+        },
+        {
+          "k": 70,
+          "theta": 123.19821115733276
+        },
+        {
+          "k": 80,
+          "theta": 123.19821117496824
+        }
+      ],
+      "minutes": 48.45878270069758,
+      "rounding": {
+        "value": 4668.921625098051,
+        "steps": 60
+      }
+    }
+  ],
+  "lower_bound": {
+    "value": 4963.937293642895,
+    "source": "x* (linf_smooth.py)"
+  },
+  "upper_bound": 26931.55855180248,
+  "products": 424,
+  "minutes": 260.0172002394994
+}
