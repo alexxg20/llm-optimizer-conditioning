@@ -1,0 +1,67 @@
+checkpoint step: 1530
+loaded /home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/weights/model_step001530.safetensors with 625.8M parameters
+[    48 s] block transformer.h.11.attn.c_v.weight: shape (768, 768), n = 589,824; 128 windows x 4096 tokens cached
+[    94 s] 1. cached vs full model 0.00e+00, symmetry 3.44e-07, float32 vs float64 6.97e-07; 43.0 s per product on all windows (Lanczos at most 600 products = 7.2 h)
+iter    1  lambda=4.21748e-07  rel_change=nan  rel_resid=4.08e+01
+iter    2  lambda=0.000912797  rel_change=1.00e+00  rel_resid=3.50e-01
+iter    3  lambda=0.00110277  rel_change=1.72e-01  rel_resid=2.37e-01
+iter    4  lambda=0.00121947  rel_change=9.57e-02  rel_resid=2.07e-01
+iter    5  lambda=0.00132442  rel_change=7.92e-02  rel_resid=2.02e-01
+iter    6  lambda=0.00143376  rel_change=7.63e-02  rel_resid=1.95e-01
+iter    7  lambda=0.00154079  rel_change=6.95e-02  rel_resid=1.76e-01
+iter    8  lambda=0.00163022  rel_change=5.49e-02  rel_resid=1.47e-01
+iter    9  lambda=0.00169381  rel_change=3.75e-02  rel_resid=1.15e-01
+iter   10  lambda=0.00173394  rel_change=2.31e-02  rel_resid=8.80e-02
+iter   11  lambda=0.00175753  rel_change=1.34e-02  rel_resid=6.60e-02
+iter   12  lambda=0.00177092  rel_change=7.56e-03  rel_resid=4.93e-02
+iter   13  lambda=0.00177844  rel_change=4.23e-03  rel_resid=3.68e-02
+iter   14  lambda=0.00178266  rel_change=2.37e-03  rel_resid=2.76e-02
+iter   15  lambda=0.00178504  rel_change=1.34e-03  rel_resid=2.08e-02
+iter   16  lambda=0.0017864  rel_change=7.61e-04  rel_resid=1.58e-02
+iter   17  lambda=0.00178719  rel_change=4.39e-04  rel_resid=1.20e-02
+iter   18  lambda=0.00178764  rel_change=2.56e-04  rel_resid=9.22e-03
+iter   19  lambda=0.00178791  rel_change=1.51e-04  rel_resid=7.11e-03
+iter   20  lambda=0.00178807  rel_change=8.95e-05  rel_resid=5.50e-03
+iter   21  lambda=0.00178817  rel_change=5.38e-05  rel_resid=4.28e-03
+iter   22  lambda=0.00178823  rel_change=3.26e-05  rel_resid=3.35e-03
+iter   23  lambda=0.00178826  rel_change=2.00e-05  rel_resid=2.63e-03
+iter   24  lambda=0.00178828  rel_change=1.24e-05  rel_resid=2.08e-03
+iter   25  lambda=0.0017883  rel_change=7.74e-06  rel_resid=1.65e-03
+iter   26  lambda=0.00178831  rel_change=4.88e-06  rel_resid=1.31e-03
+iter   27  lambda=0.00178831  rel_change=3.09e-06  rel_resid=1.05e-03
+iter   28  lambda=0.00178832  rel_change=1.99e-06  rel_resid=8.46e-04
+converged after 28 iterations
+[  1322 s] 2. L = 0.00178832 after 28 products; float32 noise floor ~ 1.25e-09
+   head 0: second moment of z in [1.083e-03, 6.996e+02], top axis 97.3% of the trace; G along a b^T: bottom axis 5.935e-10, top axis 3.464e-04
+   head 1: second moment of z in [7.576e-04, 7.031e+02], top axis 97.9% of the trace; G along a b^T: bottom axis 2.501e-10, top axis 2.324e-04
+   head 2: second moment of z in [1.437e-03, 6.982e+02], top axis 97.2% of the trace; G along a b^T: bottom axis 1.079e-09, top axis 4.845e-04
+   head 3: second moment of z in [1.534e-03, 6.984e+02], top axis 97.2% of the trace; G along a b^T: bottom axis 8.056e-10, top axis 3.414e-04
+   head 4: second moment of z in [8.195e-04, 7.017e+02], top axis 97.6% of the trace; G along a b^T: bottom axis 3.087e-10, top axis 2.704e-04
+   head 5: second moment of z in [6.344e-04, 6.997e+02], top axis 97.6% of the trace; G along a b^T: bottom axis 4.390e-10, top axis 5.267e-04
+[  1865 s] 3. helper check 0.0e+00; input second moment in [1.516e-02, 7.065e+02]; Rayleigh-Ritz on 12 directions: mu <= 2.4957e-10 (mu/L <= 1.40e-07)
+   Lanczos   25: theta_1 = 4.5674e-09 (residual 1.5e-07), theta_2 = 5.5295e-06  (18 min)
+   Lanczos   50: theta_1 = 3.2680e-09 (residual 1.1e-07), theta_2 = 9.5045e-07  (37 min)
+   Lanczos   75: theta_1 = 2.5997e-09 (residual 8.0e-08), theta_2 = 4.2950e-07  (55 min)
+   Lanczos  100: theta_1 = 2.1488e-09 (residual 7.0e-08), theta_2 = 2.3295e-07  (73 min)
+   Lanczos  125: theta_1 = 1.8537e-09 (residual 5.6e-08), theta_2 = 1.5208e-07  (92 min)
+   Lanczos  150: theta_1 = 1.6226e-09 (residual 5.0e-08), theta_2 = 1.0585e-07  (110 min)
+   Lanczos  175: theta_1 = 1.4461e-09 (residual 4.3e-08), theta_2 = 7.8458e-08  (128 min)
+   Lanczos  200: theta_1 = 1.3011e-09 (residual 4.0e-08), theta_2 = 6.0201e-08  (147 min)
+   Lanczos  225: theta_1 = 1.1801e-09 (residual 3.6e-08), theta_2 = 4.7527e-08  (165 min)
+   Lanczos  250: theta_1 = 1.0773e-09 (residual 3.0e-08), theta_2 = 3.8389e-08  (184 min)
+   Lanczos  275: theta_1 = 9.8798e-10 (residual 2.8e-08), theta_2 = 3.1572e-08  (202 min)
+   Lanczos  300: theta_1 = 9.1056e-10 (residual 2.6e-08), theta_2 = 2.6417e-08  (220 min)
+   Lanczos  325: theta_1 = 8.4334e-10 (residual 2.4e-08), theta_2 = 2.2450e-08  (239 min)
+   Lanczos  350: theta_1 = 7.8372e-10 (residual 2.2e-08), theta_2 = 1.9293e-08  (257 min)
+   Lanczos  375: theta_1 = 7.2880e-10 (residual 2.1e-08), theta_2 = 1.6664e-08  (275 min)
+   Lanczos  400: theta_1 = 6.7954e-10 (residual 1.9e-08), theta_2 = 1.4520e-08  (294 min)
+   Lanczos  425: theta_1 = 6.3450e-10 (residual 1.8e-08), theta_2 = 1.2725e-08  (312 min)
+   Lanczos  450: theta_1 = 5.9252e-10 (residual 1.7e-08), theta_2 = 1.1186e-08  (331 min)
+   Lanczos  475: theta_1 = 5.5497e-10 (residual 1.7e-08), theta_2 = 9.9135e-09  (349 min)
+   Lanczos  500: theta_1 = 5.1920e-10 (residual 1.3e-08), theta_2 = 8.7888e-09  (367 min)
+   Lanczos  525: theta_1 = 4.8580e-10 (residual 1.2e-08), theta_2 = 7.8103e-09  (386 min)
+   Lanczos  550: theta_1 = 4.5543e-10 (residual 1.0e-08), theta_2 = 6.9762e-09  (404 min)
+   Lanczos  575: theta_1 = 4.2563e-10 (residual 9.7e-09), theta_2 = 6.2056e-09  (423 min)
+   Lanczos  600: theta_1 = 3.9767e-10 (residual 8.7e-09), theta_2 = 5.5237e-09  (441 min)
+[ 28373 s] 4. Lanczos after 600 steps: smallest Ritz value 3.9774e-10, residual 8.7e-09, mu/L ~ 2.22e-07; within 10x of the float32 noise floor: needs float64 products (cluster)
+[ 28373 s] saved results/last_block/step001530_L11_attn-c-v/summary.json (642 products, 471 min in products)

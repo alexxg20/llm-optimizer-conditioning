@@ -1,0 +1,8 @@
+checkpoint step: 1530
+loaded /home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/weights/model_step001530.safetensors with 625.8M parameters
+[    48 s] cached 128 windows; n = 589,824
+[    95 s] float32 Rayleigh quotient of the rebuilt direction (head 1) on all 128 windows: 2.501083e-10 (summary.json: 2.501083e-10)
+[   110 s] flattest (head 1 bottom axis)  float32 2.739054e-10  float64 2.739055e-10  relative difference 2.1e-07  (windows [0, 32, 64, 96], first 1024 tokens)
+[   110 s] Lanczos Ritz vector            float32 4.603151e-10  float64 4.603153e-10  relative difference 3.5e-07  (windows [0, 32, 64, 96], first 1024 tokens)
+[   110 s] random                         float32 4.364897e-07  float64 4.364898e-07  relative difference 2.3e-07  (windows [0, 32, 64, 96], first 1024 tokens)
+[   110 s] saved results/last_block/step001530_L11_attn-c-v/float64_check.json

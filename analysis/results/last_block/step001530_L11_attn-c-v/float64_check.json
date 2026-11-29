@@ -1,0 +1,35 @@
+{
+  "head": 1,
+  "rq_all_windows_float32": 2.5010833733559777e-10,
+  "rq_summary": 2.5010833806179364e-10,
+  "sub": [
+    0,
+    32,
+    64,
+    96
+  ],
+  "tokens": 1024,
+  "directions": {
+    "flattest (head 1 bottom axis)": {
+      "float32": 2.7390540247304733e-10,
+      "seconds_float32": 0.294511079788208,
+      "float64": 2.7390545931689417e-10,
+      "seconds_float64": 4.5893919467926025,
+      "relative_difference": 2.0753090127054615e-07
+    },
+    "Lanczos Ritz vector": {
+      "float32": 4.6031513024526684e-10,
+      "seconds_float32": 0.29489636421203613,
+      "float64": 4.6031529219611213e-10,
+      "seconds_float64": 4.615983963012695,
+      "relative_difference": 3.5182590722466e-07
+    },
+    "random": {
+      "float32": 4.364897235342152e-07,
+      "seconds_float32": 0.32309484481811523,
+      "float64": 4.364898230370797e-07,
+      "seconds_float64": 4.610586166381836,
+      "relative_difference": 2.279614764088438e-07
+    }
+  }
+}

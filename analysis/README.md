@@ -77,6 +77,39 @@ the number of times a token is the target in the 524,288 evaluation tokens.
 Run `mu_structure.py` first (≈ 8 min on an RTX 5070 Ti); it writes `spectrum.npz`, which
 `mu_by_frequency.py` and `lanczos_feasibility.py` read.
 
+### L and μ of attention c_v, layer 11, at step 1530 (`results/last_block/step001530_L11_attn-c-v`)
+
+The value projection of the last attention layer (589,824 parameters), on the same 128 windows × 4,096
+tokens. Each product runs only the last block, the final norm and lm_head from cached inputs; on 2 windows
+× 1,024 tokens it equals the full-model product exactly.
+
+- **L = λ_max = 1.788 × 10⁻³** (power method, 28 products).
+- **Why the bottom is flat** (`cv_structure.py`): a change of head h's rows of W_v moves the attention
+  output through z_t = Σ_s A_ts x̂_s, the attention-averaged normalized input. In every head 97–98% of
+  the second moment of z lies on one axis; its smallest eigenvalues are 6.3 × 10⁻⁴ to 1.5 × 10⁻³, against
+  ≈ 700 on top. Directions a bᵀ in a head's rows with b on the bottom axis are flat.
+- **Upper bound**: Rayleigh–Ritz on the bottom and top axis of every head gives μ ≤ 2.50 × 10⁻¹⁰ (head 1's
+  bottom axis alone gives 2.501 × 10⁻¹⁰), so μ/L ≤ 1.4 × 10⁻⁷ and κ = L/μ ≥ 7.1 × 10⁶. The bound comes
+  from this structure step; Lanczos below does not reach it.
+- **A dense bottom**: the 6 smallest Rayleigh–Ritz values bound λ₁, …, λ₆ from above, so at least 6
+  eigenvalues lie below 1.08 × 10⁻⁹ and λ₂ − λ₁ ≤ 3.1 × 10⁻¹⁰ = 1.7 × 10⁻⁷ L. lm_head's evidence is
+  stronger (at least 272 eigenvalues proven below 3 × 10⁻¹⁴).
+- **The bounds are not float32 artefacts** (`cv_float64_check.py`, `float64_check.json`): on 4 windows ×
+  1,024 tokens, float32 and float64 Rayleigh quotients agree to 4 × 10⁻⁷ relative for the flattest
+  direction, the Lanczos vector and a random one, while their curvatures span 2.7 × 10⁻¹⁰ to 4.4 × 10⁻⁷.
+  This covers Rayleigh quotients of explicit vectors only, not whether float32 Lanczos could resolve the
+  bottom of the spectrum. The float64 evaluation also uses `rms_norm`'s float64 eps (2.2 × 10⁻¹⁶ instead of
+  1.2 × 10⁻⁷), which changes attention logits by about 10⁻⁷, so these differences overstate the rounding error.
+- **No lower bound**: Lanczos with full reorthogonalization, seeded with the flattest direction plus a
+  random vector, ends after 600 products at θ₁ = 3.98 × 10⁻¹⁰ with residual 8.7 × 10⁻⁹ and θ₂ = 5.5 × 10⁻⁹,
+  both still decreasing: it has not converged, so `cv_structure.py`'s float32-floor verdict is moot.
+- **Compared with lm_head**: κ ≥ 7.1 × 10⁶ here against κ ≥ 3.9 × 10¹⁴. In both, μ is far below the
+  horizon L/T of the run (L of the block, T = 1,530 steps; 1.2 × 10⁻⁶ here), the curvature below which
+  gradient descent with step 1/L barely moves in T steps.
+
+`cv_structure.py` takes ≈ 8 h on an RTX 5070 Ti, almost all of it Lanczos (`--skip_lanczos` stops after
+the structure step, ≈ 30 min); `cv_float64_check.py` then takes ≈ 2 min.
+
 ## How it works
 
 For each checkpoint θ_ref and token window, G·v = Jᵀ H_ℓ J v is computed without forming J:
@@ -95,7 +128,7 @@ lower bound on λ_max of the full G. For `lm_head`, hidden states are cached onc
 | `gpt_model.py` | model definition from the pinned `train_gpt2.py`; attention rewritten explicitly (needed for forward-mode autodiff), `forward(..., return_logits=True)` |
 | `load.py` | loads a `.safetensors` checkpoint (strict key match) |
 | `linearize.py` | linearized model and its checks (exactness, adjoint test, finite differences) |
-| `prox_hvp.py` | G·v for one window, average over windows, cached-hidden-state version for lm_head |
+| `prox_hvp.py` | G·v for one window, average over windows, cached-hidden-state version for lm_head, cached-input version for parameters of the last block |
 | `power_method.py` | power iteration with convergence history and warm start |
 | `run_power.py` | driver for one checkpoint: data windows, parameter block, results + `results/index.csv` |
 | `mu_block.py` | μ (smallest, or smallest nonzero, eigenvalue of G) of one block: `lm_head`, `wte` or one attention layer |
@@ -103,6 +136,8 @@ lower bound on λ_max of the full G. For `lm_head`, hidden states are cached onc
 | `mu_structure.py` | μ of lm_head from the structure of G: full-rank certificate, row-block and identical-row bounds, Rayleigh–Ritz, shift directions |
 | `mu_by_frequency.py` | upper bounds on μ of lm_head restricted to the rows of frequent tokens |
 | `lanczos_feasibility.py` | Lanczos and ARPACK on a matrix with the spectrum shape of lm_head's G and a known minimum |
+| `cv_structure.py` | L and μ of one matrix of the last block (default attention `c_v`, layer 11): operator checks, power method, per-head structure of `c_v`, Lanczos with full reorthogonalization |
+| `cv_float64_check.py` | float32 against float64 Rayleigh quotients of G along `cv_structure.py`'s flattest directions |
 | `jacobian_nullspace.py` | exact rank of the lm_head Jacobian (before the softmax) from the eigenvalues of its 768 × 768 row blocks, and its null vectors |
 | `linf_smooth.py` | L∞ smoothness of one block: max of xᵀGx over sign vectors, by sign power iteration (`--mode small` checks it against brute force) |
 | `direction_curvature.py` | one step of GD, sign descent and Adam on the quadratic model of lm_head: best step size, predicted and actual loss decrease (needs the full checkpoint with the optimizer state) |
@@ -110,11 +145,12 @@ lower bound on λ_max of the full G. For `lm_head`, hidden states are cached onc
 | `val_check.py` | sanity check: validation loss of a checkpoint |
 | `download_shards.py`, `cached_fineweb100B.py` | FineWeb shard download (10B sample used for final results) |
 | `scripts/` | `run_all.sh` (sweep), `run_resume.sh` (resume the sweep), `run_wstudy.sh` (window study), `run_check_now.sh` (random-start checks) |
-| `results/<experiment>/` | `checkpoints` (main sweep), `W_study_918` (number of windows), `warm_check` (random starts): one `.json` per run, `summary.csv`, overview plots; `linf`, `direction_curvature`: one `.json` per run; `mu_structure/step001530`: μ of lm_head |
+| `results/<experiment>/` | `checkpoints` (main sweep), `W_study_918` (number of windows), `warm_check` (random starts): one `.json` per run, `summary.csv`, overview plots; `linf`, `direction_curvature`: one `.json` per run; `mu_structure/step001530`: μ of lm_head; `last_block/step001530_L11_attn-c-v`: L and μ of attention c_v, layer 11 |
 | `results/index.csv` | one row per run, all experiments |
 | `logs/` | raw logs of the runs |
 
-Eigenvectors (`*_eigvec.npy`, 154 MB each), data shards and model weights are not in the repository.
+Eigenvectors (`*_eigvec.npy`, 154 MB each), `cv_structure.py`'s Ritz vector (`ritz_vector.npy`; without it
+`cv_float64_check.py` skips that direction), data shards and model weights are not in the repository.
 
 ## Running
 
@@ -152,8 +188,9 @@ setsid nohup bash scripts/run_all.sh > logs/run_all.txt 2>&1 < /dev/null &   # f
 ## Open points
 
 - Dependence of λ_max on the data (seen vs unseen text, other shards) at the late checkpoints: not yet measured.
-- Only the lm_head block so far (lower bound on the full L); next: one attention block, then MLP and
-  embedding blocks, Adam-preconditioned curvature, Muon.
-- μ of lm_head has only an upper bound. A lower bound needs a preconditioned eigensolver (diagonal row
-  blocks plus a correction for the shift directions).
+- λ_max over checkpoints for the lm_head block only (lower bound on the full L); attention c_v of layer 11
+  at step 1530 only. Next: other attention matrices, MLP and embedding blocks, Adam-preconditioned
+  curvature, Muon.
+- μ of lm_head and of c_v has only an upper bound. A lower bound needs a preconditioned eigensolver
+  (lm_head: diagonal row blocks plus a correction for the shift directions; c_v: per-head second moments of z).
 - The quadratic model is a weak predictor of the dynamics before ≈ 50–60% of training (paper, Table 1).

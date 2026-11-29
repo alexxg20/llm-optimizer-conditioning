@@ -1,3 +1,4 @@
+import copy
 import numpy as np
 import torch
 import torch.nn.functional as F
@@ -80,3 +81,71 @@ def make_matvec_lmhead(W_ref, hs):
         return (acc / len(hs)).reshape(-1).cpu().numpy()
 
     return matvec, n
+
+def block_mask(idx, attn_blocksize):
+    """Attention mask of GPT.forward for one window of token ids: causal, same document, sliding window."""
+    docs = (idx == 50256).cumsum(0)
+    pos = torch.arange(len(idx), device=idx.device)
+    return ((pos[:, None] >= pos[None, :]) & (docs[:, None] == docs[None, :])
+            & ((pos[:, None] - pos[None, :]) < attn_blocksize))
+
+
+def cache_last_block(model, windows, attn_blocksize):
+    """Inputs of the last block for each window: x (after the skip connection), vi, x0, on the CPU."""
+    store = {}
+    hook = model.transformer.h[-1].register_forward_pre_hook(lambda m, args: store.__setitem__("a", args[:3]))
+    cache = []
+    with torch.no_grad():
+        for w in windows:
+            model(w, None, attn_blocksize, True)
+            cache.append(tuple(t.detach().float().cpu() for t in store["a"]))
+    hook.remove()
+    return cache
+
+
+def make_matvec_last_block(model, names, windows, cache, attn_blocksize, dtype=torch.float32):
+    """G v for parameters of the last block (names relative to it, e.g. 'attn.c_v.weight'), from cached inputs.
+
+    Same operator as make_matvec_windows on those parameters, but each product runs only the last block,
+    the final norm and lm_head. dtype=torch.float64 evaluates the function in float64 (for checks); the
+    rotary angles stay the float32 ones, since they are part of the model as trained, but rms_norm takes the
+    float64 eps (2.2e-16 instead of 1.2e-7), so float32-float64 differences slightly overstate rounding.
+    """
+    from gpt_model import norm
+    assert len(windows) == len(cache), "one cache entry per window"
+    blk, head = model.transformer.h[-1], model.lm_head
+    if dtype != torch.float32:
+        # the rotary cos/sin cache may hold functorch wrappers from an earlier jvp, which deepcopy cannot copy
+        rot = blk.attn.rotary
+        rot.seq_len_cached = rot.cos_cached = rot.sin_cached = None
+        inv_freq = rot.inv_freq.clone()
+        blk, head = copy.deepcopy(blk).to(dtype), copy.deepcopy(head).to(dtype)
+        blk.attn.rotary.inv_freq = inv_freq
+    params = dict(blk.named_parameters())
+    theta = {k: params[k].detach() for k in names}
+    shapes = [theta[k].shape for k in names]
+    sizes = [theta[k].numel() for k in names]
+
+    def matvec(vec_np):
+        parts = np.split(np.asarray(vec_np), np.cumsum(sizes)[:-1])
+        v = {k: torch.from_numpy(np.ascontiguousarray(p)).to("cuda", dtype).view(s)
+             for k, p, s in zip(names, parts, shapes)}
+        acc = {k: torch.zeros(s, device="cuda", dtype=dtype) for k, s in zip(names, shapes)}
+        for w, (x, vi, x0) in zip(windows, cache):
+            x, vi, x0 = (t.to("cuda", dtype) for t in (x, vi, x0))
+            mask = block_mask(w, attn_blocksize)
+            S = x.shape[1]
+            f = lambda p: (30 * torch.tanh(head(norm(functional_call(blk, p, (x, vi, x0, mask)))) / 30))[0]
+            z, Jv = jvp(f, (theta,), (v,))
+            prob = torch.softmax(z, dim=-1)
+            u = (prob * Jv - prob * (prob * Jv).sum(-1, keepdim=True)) / S
+            del z, Jv, prob
+            _, vjp_fn = vjp(f, theta)
+            (Hv,) = vjp_fn(u)
+            for k in names:
+                acc[k] += Hv[k]
+            del u, vjp_fn, Hv
+        out = torch.cat([acc[k].reshape(-1) for k in names]) / len(cache)
+        return out.double().cpu().numpy()
+
+    return matvec, sum(sizes)
