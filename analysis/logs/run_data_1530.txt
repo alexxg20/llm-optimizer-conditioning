@@ -1,0 +1,321 @@
+===== step 1530  val  set 0  Sun Nov 29 14:04:34 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+analysing 1 tensors, 38.6M parameters:
+    lm_head.weight (50304, 768)
+using cached hidden states for lm_head
+warm start from /home/ML_project/analysis/results/checkpoints/step001530_lm-head_S4096_W128_seed0_set0_20261118-040803_eigvec.npy
+peak GPU memory after first product: 7.11 GiB
+iter    1  lambda=10.1562  rel_change=nan  rel_resid=1.03e-04
+iter    2  lambda=10.1562  rel_change=4.70e-07  rel_resid=9.17e-05
+iter    3  lambda=10.1562  rel_change=0.00e+00  rel_resid=8.21e-05
+iter    4  lambda=10.1562  rel_change=0.00e+00  rel_resid=7.34e-05
+iter    5  lambda=10.1562  rel_change=9.39e-08  rel_resid=6.57e-05
+iter    6  lambda=10.1563  rel_change=2.82e-07  rel_resid=5.88e-05
+iter    7  lambda=10.1562  rel_change=4.70e-07  rel_resid=5.26e-05
+iter    8  lambda=10.1562  rel_change=9.39e-08  rel_resid=4.71e-05
+iter    9  lambda=10.1562  rel_change=9.39e-08  rel_resid=4.22e-05
+iter   10  lambda=10.1562  rel_change=2.82e-07  rel_resid=3.77e-05
+iter   11  lambda=10.1562  rel_change=2.82e-07  rel_resid=3.38e-05
+iter   12  lambda=10.1562  rel_change=2.82e-07  rel_resid=3.02e-05
+iter   13  lambda=10.1562  rel_change=9.39e-08  rel_resid=2.71e-05
+iter   14  lambda=10.1562  rel_change=9.39e-08  rel_resid=2.43e-05
+iter   15  lambda=10.1562  rel_change=9.39e-08  rel_resid=2.17e-05
+converged after 15 iterations
+saved results/data_val/step001530_lm-head_S4096_W128_seed0_set0_20261129-141122.json results/data_val/step001530_lm-head_S4096_W128_seed0_set0_20261129-141122.png and results/data_val/step001530_lm-head_S4096_W128_seed0_set0_20261129-141122_eigvec.npy
+[W1129 14:11:26.520631105 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== step 1530  val  set 1  Sun Nov 29 14:11:26 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+analysing 1 tensors, 38.6M parameters:
+    lm_head.weight (50304, 768)
+using cached hidden states for lm_head
+warm start from results/data_val/step001530_lm-head_S4096_W128_seed0_set0_20261129-141122_eigvec.npy
+peak GPU memory after first product: 7.11 GiB
+iter    1  lambda=10.2606  rel_change=nan  rel_resid=6.88e-03
+iter    2  lambda=10.2611  rel_change=4.90e-05  rel_resid=1.11e-03
+iter    3  lambda=10.2612  rel_change=2.14e-06  rel_resid=6.43e-04
+iter    4  lambda=10.2612  rel_change=7.44e-07  rel_resid=4.29e-04
+iter    5  lambda=10.2612  rel_change=1.86e-07  rel_resid=3.29e-04
+iter    6  lambda=10.2612  rel_change=1.86e-07  rel_resid=2.75e-04
+iter    7  lambda=10.2612  rel_change=8.36e-07  rel_resid=2.39e-04
+iter    8  lambda=10.2612  rel_change=7.44e-07  rel_resid=2.11e-04
+iter    9  lambda=10.2612  rel_change=9.29e-08  rel_resid=1.88e-04
+iter   10  lambda=10.2612  rel_change=9.29e-08  rel_resid=1.67e-04
+iter   11  lambda=10.2612  rel_change=0.00e+00  rel_resid=1.49e-04
+iter   12  lambda=10.2612  rel_change=4.65e-07  rel_resid=1.33e-04
+iter   13  lambda=10.2612  rel_change=2.79e-07  rel_resid=1.18e-04
+iter   14  lambda=10.2612  rel_change=0.00e+00  rel_resid=1.05e-04
+iter   15  lambda=10.2612  rel_change=0.00e+00  rel_resid=9.37e-05
+converged after 15 iterations
+saved results/data_val/step001530_lm-head_S4096_W128_seed0_set1_20261129-141816.json results/data_val/step001530_lm-head_S4096_W128_seed0_set1_20261129-141816.png and results/data_val/step001530_lm-head_S4096_W128_seed0_set1_20261129-141816_eigvec.npy
+[W1129 14:18:20.661097798 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== step 1530  train01  set 0  Sun Nov 29 14:18:20 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+analysing 1 tensors, 38.6M parameters:
+    lm_head.weight (50304, 768)
+using cached hidden states for lm_head
+warm start from results/data_val/step001530_lm-head_S4096_W128_seed0_set1_20261129-141816_eigvec.npy
+peak GPU memory after first product: 7.11 GiB
+iter    1  lambda=10.231  rel_change=nan  rel_resid=1.42e-02
+iter    2  lambda=10.2332  rel_change=2.09e-04  rel_resid=1.88e-03
+iter    3  lambda=10.2332  rel_change=6.34e-06  rel_resid=1.42e-03
+iter    4  lambda=10.2333  rel_change=3.45e-06  rel_resid=1.22e-03
+iter    5  lambda=10.2333  rel_change=3.54e-06  rel_resid=1.10e-03
+iter    6  lambda=10.2333  rel_change=2.24e-06  rel_resid=1.01e-03
+iter    7  lambda=10.2333  rel_change=1.77e-06  rel_resid=9.22e-04
+iter    8  lambda=10.2333  rel_change=1.86e-06  rel_resid=8.47e-04
+iter    9  lambda=10.2334  rel_change=9.32e-07  rel_resid=7.78e-04
+iter   10  lambda=10.2334  rel_change=1.40e-06  rel_resid=7.15e-04
+iter   11  lambda=10.2334  rel_change=9.32e-08  rel_resid=6.57e-04
+iter   12  lambda=10.2334  rel_change=1.40e-06  rel_resid=6.04e-04
+iter   13  lambda=10.2334  rel_change=6.52e-07  rel_resid=5.55e-04
+iter   14  lambda=10.2334  rel_change=6.52e-07  rel_resid=5.10e-04
+iter   15  lambda=10.2334  rel_change=1.21e-06  rel_resid=4.69e-04
+converged after 15 iterations
+saved results/data_train01/step001530_lm-head_S4096_W128_seed0_set0_20261129-142513.json results/data_train01/step001530_lm-head_S4096_W128_seed0_set0_20261129-142513.png and results/data_train01/step001530_lm-head_S4096_W128_seed0_set0_20261129-142513_eigvec.npy
+[W1129 14:25:17.024729496 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== step 1530  train01  set 1  Sun Nov 29 14:25:17 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+analysing 1 tensors, 38.6M parameters:
+    lm_head.weight (50304, 768)
+using cached hidden states for lm_head
+warm start from results/data_train01/step001530_lm-head_S4096_W128_seed0_set0_20261129-142513_eigvec.npy
+peak GPU memory after first product: 7.11 GiB
+iter    1  lambda=10.1744  rel_change=nan  rel_resid=7.60e-03
+iter    2  lambda=10.175  rel_change=5.90e-05  rel_resid=7.98e-04
+iter    3  lambda=10.175  rel_change=1.50e-06  rel_resid=4.73e-04
+iter    4  lambda=10.175  rel_change=2.81e-07  rel_resid=3.55e-04
+iter    5  lambda=10.175  rel_change=6.56e-07  rel_resid=2.96e-04
+iter    6  lambda=10.175  rel_change=3.75e-07  rel_resid=2.59e-04
+iter    7  lambda=10.175  rel_change=3.75e-07  rel_resid=2.32e-04
+iter    8  lambda=10.175  rel_change=2.81e-07  rel_resid=2.09e-04
+iter    9  lambda=10.175  rel_change=3.75e-07  rel_resid=1.90e-04
+iter   10  lambda=10.175  rel_change=2.81e-07  rel_resid=1.72e-04
+iter   11  lambda=10.175  rel_change=0.00e+00  rel_resid=1.57e-04
+iter   12  lambda=10.175  rel_change=3.75e-07  rel_resid=1.42e-04
+iter   13  lambda=10.175  rel_change=4.69e-07  rel_resid=1.30e-04
+iter   14  lambda=10.175  rel_change=2.81e-07  rel_resid=1.18e-04
+iter   15  lambda=10.175  rel_change=5.62e-07  rel_resid=1.07e-04
+converged after 15 iterations
+saved results/data_train01/step001530_lm-head_S4096_W128_seed0_set1_20261129-143210.json results/data_train01/step001530_lm-head_S4096_W128_seed0_set1_20261129-143210.png and results/data_train01/step001530_lm-head_S4096_W128_seed0_set1_20261129-143210_eigvec.npy
+[W1129 14:32:13.282049670 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== step 1530  train06  set 0  Sun Nov 29 14:32:14 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+analysing 1 tensors, 38.6M parameters:
+    lm_head.weight (50304, 768)
+using cached hidden states for lm_head
+warm start from results/data_train01/step001530_lm-head_S4096_W128_seed0_set1_20261129-143210_eigvec.npy
+peak GPU memory after first product: 7.11 GiB
+iter    1  lambda=10.0095  rel_change=nan  rel_resid=1.21e-02
+iter    2  lambda=10.011  rel_change=1.48e-04  rel_resid=5.87e-04
+iter    3  lambda=10.011  rel_change=3.81e-07  rel_resid=2.81e-04
+iter    4  lambda=10.011  rel_change=9.53e-08  rel_resid=2.17e-04
+iter    5  lambda=10.011  rel_change=4.76e-07  rel_resid=1.90e-04
+iter    6  lambda=10.011  rel_change=2.86e-07  rel_resid=1.72e-04
+iter    7  lambda=10.011  rel_change=1.91e-07  rel_resid=1.57e-04
+iter    8  lambda=10.011  rel_change=3.81e-07  rel_resid=1.43e-04
+iter    9  lambda=10.011  rel_change=3.81e-07  rel_resid=1.31e-04
+iter   10  lambda=10.011  rel_change=2.86e-07  rel_resid=1.19e-04
+iter   11  lambda=10.011  rel_change=1.91e-07  rel_resid=1.09e-04
+iter   12  lambda=10.011  rel_change=3.81e-07  rel_resid=9.95e-05
+iter   13  lambda=10.011  rel_change=1.91e-07  rel_resid=9.09e-05
+iter   14  lambda=10.011  rel_change=4.76e-07  rel_resid=8.30e-05
+iter   15  lambda=10.011  rel_change=1.91e-07  rel_resid=7.58e-05
+converged after 15 iterations
+saved results/data_train06/step001530_lm-head_S4096_W128_seed0_set0_20261129-143906.json results/data_train06/step001530_lm-head_S4096_W128_seed0_set0_20261129-143906.png and results/data_train06/step001530_lm-head_S4096_W128_seed0_set0_20261129-143906_eigvec.npy
+[W1129 14:39:10.736107368 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== step 1530  train06  set 1  Sun Nov 29 14:39:10 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+analysing 1 tensors, 38.6M parameters:
+    lm_head.weight (50304, 768)
+using cached hidden states for lm_head
+warm start from results/data_train06/step001530_lm-head_S4096_W128_seed0_set0_20261129-143906_eigvec.npy
+peak GPU memory after first product: 7.11 GiB
+iter    1  lambda=10.0808  rel_change=nan  rel_resid=6.82e-03
+iter    2  lambda=10.0813  rel_change=4.69e-05  rel_resid=5.42e-04
+iter    3  lambda=10.0813  rel_change=1.89e-07  rel_resid=3.27e-04
+iter    4  lambda=10.0813  rel_change=0.00e+00  rel_resid=2.49e-04
+iter    5  lambda=10.0813  rel_change=9.46e-08  rel_resid=2.13e-04
+iter    6  lambda=10.0813  rel_change=6.62e-07  rel_resid=1.90e-04
+iter    7  lambda=10.0813  rel_change=1.89e-07  rel_resid=1.72e-04
+iter    8  lambda=10.0813  rel_change=2.84e-07  rel_resid=1.57e-04
+iter    9  lambda=10.0813  rel_change=1.89e-07  rel_resid=1.44e-04
+iter   10  lambda=10.0813  rel_change=1.89e-07  rel_resid=1.32e-04
+iter   11  lambda=10.0813  rel_change=9.46e-08  rel_resid=1.21e-04
+iter   12  lambda=10.0813  rel_change=6.62e-07  rel_resid=1.11e-04
+iter   13  lambda=10.0813  rel_change=1.89e-07  rel_resid=1.02e-04
+iter   14  lambda=10.0813  rel_change=1.89e-07  rel_resid=9.34e-05
+iter   15  lambda=10.0813  rel_change=4.73e-07  rel_resid=8.56e-05
+converged after 15 iterations
+saved results/data_train06/step001530_lm-head_S4096_W128_seed0_set1_20261129-144602.json results/data_train06/step001530_lm-head_S4096_W128_seed0_set1_20261129-144602.png and results/data_train06/step001530_lm-head_S4096_W128_seed0_set1_20261129-144602_eigvec.npy
+[W1129 14:46:05.331300342 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== step 1530  train08  set 0  Sun Nov 29 14:46:06 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+analysing 1 tensors, 38.6M parameters:
+    lm_head.weight (50304, 768)
+using cached hidden states for lm_head
+warm start from results/data_train06/step001530_lm-head_S4096_W128_seed0_set1_20261129-144602_eigvec.npy
+peak GPU memory after first product: 7.11 GiB
+iter    1  lambda=10.1951  rel_change=nan  rel_resid=1.22e-02
+iter    2  lambda=10.1967  rel_change=1.57e-04  rel_resid=1.68e-03
+iter    3  lambda=10.1967  rel_change=3.37e-06  rel_resid=8.81e-04
+iter    4  lambda=10.1968  rel_change=1.50e-06  rel_resid=4.81e-04
+iter    5  lambda=10.1968  rel_change=3.74e-07  rel_resid=2.78e-04
+iter    6  lambda=10.1968  rel_change=2.81e-07  rel_resid=1.78e-04
+iter    7  lambda=10.1968  rel_change=1.87e-07  rel_resid=1.31e-04
+iter    8  lambda=10.1968  rel_change=1.87e-07  rel_resid=1.08e-04
+iter    9  lambda=10.1968  rel_change=4.68e-07  rel_resid=9.47e-05
+iter   10  lambda=10.1968  rel_change=4.68e-07  rel_resid=8.50e-05
+iter   11  lambda=10.1968  rel_change=1.87e-07  rel_resid=7.69e-05
+iter   12  lambda=10.1968  rel_change=2.81e-07  rel_resid=6.99e-05
+iter   13  lambda=10.1968  rel_change=5.61e-07  rel_resid=6.35e-05
+iter   14  lambda=10.1968  rel_change=3.74e-07  rel_resid=5.78e-05
+iter   15  lambda=10.1968  rel_change=1.87e-07  rel_resid=5.26e-05
+converged after 15 iterations
+saved results/data_train08/step001530_lm-head_S4096_W128_seed0_set0_20261129-145257.json results/data_train08/step001530_lm-head_S4096_W128_seed0_set0_20261129-145257.png and results/data_train08/step001530_lm-head_S4096_W128_seed0_set0_20261129-145257_eigvec.npy
+[W1129 14:53:01.522162840 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== step 1530  train08  set 1  Sun Nov 29 14:53:01 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+analysing 1 tensors, 38.6M parameters:
+    lm_head.weight (50304, 768)
+using cached hidden states for lm_head
+warm start from results/data_train08/step001530_lm-head_S4096_W128_seed0_set0_20261129-145257_eigvec.npy
+peak GPU memory after first product: 7.11 GiB
+iter    1  lambda=10.2381  rel_change=nan  rel_resid=7.43e-03
+iter    2  lambda=10.2387  rel_change=5.74e-05  rel_resid=8.82e-04
+iter    3  lambda=10.2387  rel_change=8.38e-07  rel_resid=4.50e-04
+iter    4  lambda=10.2387  rel_change=6.52e-07  rel_resid=2.52e-04
+iter    5  lambda=10.2387  rel_change=9.31e-08  rel_resid=1.55e-04
+iter    6  lambda=10.2387  rel_change=4.66e-07  rel_resid=1.10e-04
+iter    7  lambda=10.2387  rel_change=1.86e-07  rel_resid=8.87e-05
+iter    8  lambda=10.2387  rel_change=1.86e-07  rel_resid=7.65e-05
+iter    9  lambda=10.2387  rel_change=4.66e-07  rel_resid=6.81e-05
+iter   10  lambda=10.2387  rel_change=1.86e-07  rel_resid=6.12e-05
+iter   11  lambda=10.2387  rel_change=1.86e-07  rel_resid=5.52e-05
+iter   12  lambda=10.2387  rel_change=0.00e+00  rel_resid=4.99e-05
+iter   13  lambda=10.2387  rel_change=2.79e-07  rel_resid=4.51e-05
+iter   14  lambda=10.2387  rel_change=0.00e+00  rel_resid=4.09e-05
+iter   15  lambda=10.2387  rel_change=2.79e-07  rel_resid=3.70e-05
+converged after 15 iterations
+saved results/data_train08/step001530_lm-head_S4096_W128_seed0_set1_20261129-145952.json results/data_train08/step001530_lm-head_S4096_W128_seed0_set1_20261129-145952.png and results/data_train08/step001530_lm-head_S4096_W128_seed0_set1_20261129-145952_eigvec.npy
+[W1129 14:59:55.140737069 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== step 1530  train10  set 0  Sun Nov 29 14:59:56 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+analysing 1 tensors, 38.6M parameters:
+    lm_head.weight (50304, 768)
+using cached hidden states for lm_head
+warm start from results/data_train08/step001530_lm-head_S4096_W128_seed0_set1_20261129-145952_eigvec.npy
+peak GPU memory after first product: 7.11 GiB
+iter    1  lambda=10.2874  rel_change=nan  rel_resid=1.27e-02
+iter    2  lambda=10.2891  rel_change=1.64e-04  rel_resid=1.13e-03
+iter    3  lambda=10.2891  rel_change=2.32e-06  rel_resid=8.10e-04
+iter    4  lambda=10.2891  rel_change=8.34e-07  rel_resid=6.69e-04
+iter    5  lambda=10.2892  rel_change=1.02e-06  rel_resid=5.77e-04
+iter    6  lambda=10.2892  rel_change=1.11e-06  rel_resid=5.07e-04
+iter    7  lambda=10.2892  rel_change=1.85e-07  rel_resid=4.49e-04
+iter    8  lambda=10.2892  rel_change=2.78e-07  rel_resid=4.00e-04
+iter    9  lambda=10.2892  rel_change=6.49e-07  rel_resid=3.56e-04
+iter   10  lambda=10.2892  rel_change=0.00e+00  rel_resid=3.18e-04
+iter   11  lambda=10.2892  rel_change=1.85e-07  rel_resid=2.84e-04
+iter   12  lambda=10.2892  rel_change=9.27e-08  rel_resid=2.53e-04
+iter   13  lambda=10.2892  rel_change=5.56e-07  rel_resid=2.26e-04
+iter   14  lambda=10.2892  rel_change=1.85e-07  rel_resid=2.02e-04
+iter   15  lambda=10.2892  rel_change=9.27e-08  rel_resid=1.80e-04
+converged after 15 iterations
+saved results/data_train10/step001530_lm-head_S4096_W128_seed0_set0_20261129-150648.json results/data_train10/step001530_lm-head_S4096_W128_seed0_set0_20261129-150648.png and results/data_train10/step001530_lm-head_S4096_W128_seed0_set0_20261129-150648_eigvec.npy
+[W1129 15:06:51.238374891 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== step 1530  train10  set 1  Sun Nov 29 15:06:52 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+analysing 1 tensors, 38.6M parameters:
+    lm_head.weight (50304, 768)
+using cached hidden states for lm_head
+warm start from results/data_train10/step001530_lm-head_S4096_W128_seed0_set0_20261129-150648_eigvec.npy
+peak GPU memory after first product: 7.11 GiB
+iter    1  lambda=10.498  rel_change=nan  rel_resid=7.42e-03
+iter    2  lambda=10.4986  rel_change=6.00e-05  rel_resid=8.15e-04
+iter    3  lambda=10.4986  rel_change=9.99e-07  rel_resid=6.62e-04
+iter    4  lambda=10.4986  rel_change=4.54e-07  rel_resid=5.70e-04
+iter    5  lambda=10.4986  rel_change=6.36e-07  rel_resid=4.98e-04
+iter    6  lambda=10.4986  rel_change=7.27e-07  rel_resid=4.37e-04
+iter    7  lambda=10.4986  rel_change=0.00e+00  rel_resid=3.85e-04
+iter    8  lambda=10.4986  rel_change=4.54e-07  rel_resid=3.38e-04
+iter    9  lambda=10.4986  rel_change=9.08e-08  rel_resid=2.98e-04
+iter   10  lambda=10.4986  rel_change=9.08e-08  rel_resid=2.62e-04
+iter   11  lambda=10.4986  rel_change=1.82e-07  rel_resid=2.31e-04
+iter   12  lambda=10.4986  rel_change=2.73e-07  rel_resid=2.03e-04
+iter   13  lambda=10.4986  rel_change=1.82e-07  rel_resid=1.79e-04
+iter   14  lambda=10.4986  rel_change=9.08e-08  rel_resid=1.57e-04
+iter   15  lambda=10.4986  rel_change=1.82e-07  rel_resid=1.38e-04
+converged after 15 iterations
+saved results/data_train10/step001530_lm-head_S4096_W128_seed0_set1_20261129-151343.json results/data_train10/step001530_lm-head_S4096_W128_seed0_set1_20261129-151343.png and results/data_train10/step001530_lm-head_S4096_W128_seed0_set1_20261129-151343_eigvec.npy
+[W1129 15:13:47.883462697 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== step 1530  train11  set 0  Sun Nov 29 15:13:47 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+analysing 1 tensors, 38.6M parameters:
+    lm_head.weight (50304, 768)
+using cached hidden states for lm_head
+warm start from results/data_train10/step001530_lm-head_S4096_W128_seed0_set1_20261129-151343_eigvec.npy
+peak GPU memory after first product: 7.11 GiB
+iter    1  lambda=10.2515  rel_change=nan  rel_resid=1.53e-02
+iter    2  lambda=10.2539  rel_change=2.42e-04  rel_resid=1.53e-03
+iter    3  lambda=10.254  rel_change=3.81e-06  rel_resid=1.22e-03
+iter    4  lambda=10.254  rel_change=2.79e-06  rel_resid=1.08e-03
+iter    5  lambda=10.254  rel_change=2.51e-06  rel_resid=9.71e-04
+iter    6  lambda=10.2541  rel_change=2.14e-06  rel_resid=8.80e-04
+iter    7  lambda=10.2541  rel_change=1.40e-06  rel_resid=8.00e-04
+iter    8  lambda=10.2541  rel_change=1.12e-06  rel_resid=7.28e-04
+iter    9  lambda=10.2541  rel_change=1.12e-06  rel_resid=6.63e-04
+iter   10  lambda=10.2541  rel_change=3.72e-07  rel_resid=6.03e-04
+iter   11  lambda=10.2541  rel_change=1.02e-06  rel_resid=5.50e-04
+iter   12  lambda=10.2541  rel_change=9.30e-07  rel_resid=5.01e-04
+iter   13  lambda=10.2541  rel_change=9.30e-08  rel_resid=4.56e-04
+iter   14  lambda=10.2541  rel_change=1.12e-06  rel_resid=4.16e-04
+iter   15  lambda=10.2541  rel_change=5.58e-07  rel_resid=3.79e-04
+converged after 15 iterations
+saved results/data_train11/step001530_lm-head_S4096_W128_seed0_set0_20261129-152038.json results/data_train11/step001530_lm-head_S4096_W128_seed0_set0_20261129-152038.png and results/data_train11/step001530_lm-head_S4096_W128_seed0_set0_20261129-152038_eigvec.npy
+[W1129 15:20:42.798996201 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== step 1530  train11  set 1  Sun Nov 29 15:20:42 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+analysing 1 tensors, 38.6M parameters:
+    lm_head.weight (50304, 768)
+using cached hidden states for lm_head
+warm start from results/data_train11/step001530_lm-head_S4096_W128_seed0_set0_20261129-152038_eigvec.npy
+peak GPU memory after first product: 7.11 GiB
+iter    1  lambda=10.4187  rel_change=nan  rel_resid=7.88e-03
+iter    2  lambda=10.4194  rel_change=6.52e-05  rel_resid=1.29e-03
+iter    3  lambda=10.4194  rel_change=2.75e-06  rel_resid=8.03e-04
+iter    4  lambda=10.4195  rel_change=2.11e-06  rel_resid=5.82e-04
+iter    5  lambda=10.4195  rel_change=1.83e-07  rel_resid=4.70e-04
+iter    6  lambda=10.4195  rel_change=1.10e-06  rel_resid=4.01e-04
+iter    7  lambda=10.4195  rel_change=3.66e-07  rel_resid=3.50e-04
+iter    8  lambda=10.4195  rel_change=7.32e-07  rel_resid=3.09e-04
+iter    9  lambda=10.4195  rel_change=2.75e-07  rel_resid=2.73e-04
+iter   10  lambda=10.4195  rel_change=3.66e-07  rel_resid=2.42e-04
+iter   11  lambda=10.4195  rel_change=3.66e-07  rel_resid=2.14e-04
+iter   12  lambda=10.4195  rel_change=1.83e-07  rel_resid=1.90e-04
+iter   13  lambda=10.4195  rel_change=2.75e-07  rel_resid=1.68e-04
+iter   14  lambda=10.4195  rel_change=9.15e-08  rel_resid=1.49e-04
+iter   15  lambda=10.4195  rel_change=2.75e-07  rel_resid=1.32e-04
+converged after 15 iterations
+saved results/data_train11/step001530_lm-head_S4096_W128_seed0_set1_20261129-152823.json results/data_train11/step001530_lm-head_S4096_W128_seed0_set1_20261129-152823.png and results/data_train11/step001530_lm-head_S4096_W128_seed0_set1_20261129-152823_eigvec.npy
+[W1129 15:28:27.909709821 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+ step source        set 0      set 1
+ 1530 train01     10.2334    10.1750
+ 1530 train06     10.0110    10.0813
+ 1530 train08     10.1968    10.2387
+ 1530 train10     10.2892    10.4986
+ 1530 train11     10.2541    10.4195
+ 1530 val         10.1562    10.2612
+* = not converged
+===== done Sun Nov 29 15:28:27 CET 2026 =====

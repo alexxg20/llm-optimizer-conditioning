@@ -34,6 +34,61 @@ How we know the numbers are reliable:
 Each run in `results/<experiment>/` has a `.json` with its settings, window positions and full convergence
 history; `summary.csv` and the overview plots summarise each experiment; `results/index.csv` lists all runs.
 
+### Data dependence at step 1530 (lm_head, `results/data_*`)
+
+λ_max on text the model has and has not trained on, same settings as the sweep (128 windows × 4,096 tokens,
+`scripts/run_data.sh`). Training read the shards in order, ≈ 190.7 steps per shard, so train01 was read at
+steps 0–191, train06 at ≈ 953–1144 and train08 at ≈ 1335–1526 (just before the checkpoint); train10,
+train11 and the validation shard were never read. Each shard has two window sets (`--set 0/1`).
+
+| data | seen | set 0 | set 1 | mean |
+|---|---|---|---|---|
+| train01 | steps 0–191 | 10.233 | 10.175 | 10.204 |
+| train06 | ≈ 953–1144 | 10.011 | 10.081 | 10.046 |
+| train08 | ≈ 1335–1526 | 10.197 | 10.239 | 10.218 |
+| train10 | no | 10.289 | 10.499 | 10.394 |
+| train11 | no | 10.254 | 10.420 | 10.337 |
+| val | no | 10.156 | 10.261 | 10.209 |
+
+- **L(1530) = 10.23 ± 0.13** over all 12 runs (range 10.01–10.50, ±2.4%), so 2/L moves by at most ≈ 5%
+  with the data. Over training λ_max falls 22% (13.07 at step 765 to 10.16), ≈ 15× more than any data
+  effect: the sweep's shape does not depend on the evaluation data. Val set 0 reproduces the sweep's
+  10.1562 exactly.
+- **Seen vs unseen**: seen text averages 10.16, unseen 10.31 (+1.5%). The direction fits a model that is
+  more confident on its training text (smaller softmax curvature), but it is not established: `--set 1`
+  shifts each window by only 4,096 tokens, so the two sets read neighbouring text and their gap
+  (0.04–0.21) underestimates the sampling noise; counted as 3 vs 3 shards the groups overlap (train08,
+  seen, 10.218 > val, unseen, 10.209); and there is no recency trend (train06 is lowest, not train08).
+  So any seen vs unseen effect is at most ≈ 1.5%; whether it is exactly zero does not matter for L.
+
+All 12 runs converge in 15 products (relative residual ≤ 4.7 × 10⁻⁴; warm starts chained from the
+sweep's step-1530 eigenvector), ≈ 6 min each on the V100.
+
+### L of single matrices of layer 11 at step 1530 (`results/groups`)
+
+λ_max of G restricted to one weight matrix of the last block, validation data, 128 windows × 4,096 tokens
+(`scripts/run_groups.sh`: `cv_structure.py --skip_lanczos`, cached block inputs).
+
+| block | parameters | λ_max | λ_max(lm_head) / λ_max | 2/λ_max |
+|---|---|---|---|---|
+| lm_head | 38.6M | 10.16 | 1 | 0.197 |
+| `mlp.c_fc` | 2.36M | 0.4955 | 20 | 4.04 |
+| `mlp.c_proj` | 2.36M | 0.2799 | 36 | 7.14 |
+| `attn.c_q` | 590k | 0.08310 | 122 | 24.1 |
+| `attn.c_v` | 590k | 1.788 × 10⁻³ | 5,680 | 1,118 |
+
+- Each value is a lower bound on L of the full model; lm_head's is 20× above any layer-11 matrix, so it
+  sets the step size of plain GD (η < 2/L ≤ 0.197). With that one step size the other blocks sit 20× to
+  5,700× below their own stability limit: curvature differs by almost four orders of magnitude between
+  blocks, the setting where per-block step sizes (Adam, Muon) help.
+- The small values follow the architecture: q passes through QK-norm (the output does not change with the
+  scale of q), and v is averaged by attention and mixed with the value embeddings (see the c_v section below).
+- Checks: the cached product equals the full-model one exactly (2 windows × 1,024 tokens), symmetry error
+  ≤ 1.5 × 10⁻⁶, float32 vs float64 ≤ 1.9 × 10⁻⁶; power method converged (relative residual < 10⁻³) in
+  17–28 products, 30–50 s per product on the V100. c_v reproduces 1.7883 × 10⁻³ from `results/last_block`.
+- Not covered: joint blocks (all of the MLP or attention at once, whose λ_max can exceed the largest single
+  matrix), other layers (no cached path; `run_power.py --params` runs the full model per window).
+
 ### Other geometries at step 918 (lm_head)
 
 - **L∞ smoothness** (`results/linf`): max of xᵀGx over sign vectors x ∈ {±1}ⁿ is at least 4,964 (best of
@@ -199,8 +254,8 @@ lower bound on λ_max of the full G. For `lm_head`, hidden states are cached onc
 | `compare.py` | tables and plots of one experiment from the index |
 | `val_check.py` | sanity check: validation loss of a checkpoint |
 | `download_shards.py`, `cached_fineweb100B.py` | FineWeb shard download (10B sample used for final results) |
-| `scripts/` | `run_all.sh` (sweep), `run_resume.sh` (resume the sweep), `run_wstudy.sh` (window study), `run_check_now.sh` (random-start checks) |
-| `results/<experiment>/` | `checkpoints` (main sweep), `W_study_918` (number of windows), `warm_check` (random starts): one `.json` per run, `summary.csv`, overview plots; `linf`, `direction_curvature`: one `.json` per run; `mu_structure/step001530`, `step000918`: μ of lm_head; `last_block/step001530_L11_attn-c-v`: L and μ of attention c_v, layer 11; `linf_bounds/step000918`: L∞ and μ∞ of lm_head |
+| `scripts/` | `run_all.sh` (sweep), `run_resume.sh` (resume the sweep), `run_wstudy.sh` (window study), `run_check_now.sh` (random-start checks), `run_data.sh` (seen vs unseen data), `run_groups.sh` (single matrices of layer 11) |
+| `results/<experiment>/` | `checkpoints` (main sweep), `W_study_918` (number of windows), `warm_check` (random starts): one `.json` per run, `summary.csv`, overview plots; `linf`, `direction_curvature`: one `.json` per run; `mu_structure/step001530`, `step000918`: μ of lm_head; `last_block/step001530_L11_attn-c-v`: L and μ of attention c_v, layer 11; `linf_bounds/step000918`: L∞ and μ∞ of lm_head; `data_<source>` (`val`, `train01`, `train06`, `train08`, `train10`, `train11`): one `.json` per run at step 1530; `groups/step001530_L11_<matrix>`: L of one layer-11 matrix |
 | `results/index.csv` | one row per run, all experiments |
 | `logs/` | raw logs of the runs |
 
@@ -232,7 +287,14 @@ python compare.py --exp my_test --x step
 python linf_smooth.py --ckpt $W8/model_step000918.safetensors --step 918 --shard $VAL10 \
     --block lm_head --mode small
 setsid nohup bash scripts/run_all.sh > logs/run_all.txt 2>&1 < /dev/null &   # full sweep, ~4 h
+python download_shards.py 1 6 8 10 11         # for run_data.sh
+INIT_DIR=results/checkpoints STEPS=1530 setsid nohup bash scripts/run_data.sh \
+    > logs/run_data_1530.txt 2>&1 < /dev/null &                                 # data dependence, ~75 min
+setsid nohup bash scripts/run_groups.sh > logs/run_groups.txt 2>&1 < /dev/null & # layer-11 matrices, ~1 h
 ```
+
+`run_groups.sh` waits until no other experiment runs, so it can be queued behind `run_data.sh`; `INIT_DIR`
+points at the sweep's `*_eigvec.npy` (not in the repository) for warm starts, otherwise runs start at random.
 
 - `source <clone>/analysis/env.sh` works from any directory. To keep weights, shards or a venv
   elsewhere, set `VENV`, `W8`, `D10` or `VAL10` in `analysis/env.local.sh` (gitignored), e.g.
@@ -243,10 +305,12 @@ setsid nohup bash scripts/run_all.sh > logs/run_all.txt 2>&1 < /dev/null &   # f
 
 ## Open points
 
-- Dependence of λ_max on the data (seen vs unseen text, other shards) at the late checkpoints: not yet measured.
-- λ_max over checkpoints for the lm_head block only (lower bound on the full L); attention c_v of layer 11
-  at step 1530 only. Next: other attention matrices, MLP and embedding blocks, Adam-preconditioned
-  curvature, Muon.
+- Data dependence (step 1530): settled for the smoothness, since any seen vs unseen effect is at most ≈ 1.5%,
+  15× below the change over training. Optional: whether that 1.5% is real or noise would need window sets
+  spread over each shard rather than shifted by one window.
+- λ_max over checkpoints for the lm_head block only (lower bound on the full L); single matrices of
+  layer 11 (c_q, c_v, MLP c_fc, c_proj) at step 1530 only. Next: c_k and c_proj of attention, joint blocks
+  (whole MLP, whole attention), other layers, embedding blocks, Adam-preconditioned curvature, Muon.
 - L∞ of lm_head is bracketed within 5.5×; the best diagonal certificate (the SDP dual, within π/2 of L∞) could
   close most of it. μ∞, like μ, has only upper bounds.
 - μ of lm_head and of c_v has only an upper bound. A lower bound needs a preconditioned eigensolver

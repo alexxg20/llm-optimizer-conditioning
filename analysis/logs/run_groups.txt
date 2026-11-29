@@ -1,0 +1,137 @@
+===== step 1530  layer 11 attn.c_q.weight  Sun Nov 29 15:28:50 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+[    57 s] block transformer.h.11.attn.c_q.weight: shape (768, 768), n = 589,824; 128 windows x 4096 tokens cached
+[   108 s] 1. cached vs full model 0.00e+00, symmetry 7.65e-08, float32 vs float64 8.66e-07; 49.8 s per product on all windows (Lanczos at most 600 products = 8.3 h)
+iter    1  lambda=2.57479e-06  rel_change=nan  rel_resid=9.38e+01
+iter    2  lambda=0.0529878  rel_change=1.00e+00  rel_resid=4.24e-01
+iter    3  lambda=0.0683882  rel_change=2.25e-01  rel_resid=2.56e-01
+iter    4  lambda=0.0761834  rel_change=1.02e-01  rel_resid=1.76e-01
+iter    5  lambda=0.0801316  rel_change=4.93e-02  rel_resid=1.14e-01
+iter    6  lambda=0.0818606  rel_change=2.11e-02  rel_resid=7.31e-02
+iter    7  lambda=0.0825794  rel_change=8.70e-03  rel_resid=4.69e-02
+iter    8  lambda=0.0828785  rel_change=3.61e-03  rel_resid=3.04e-02
+iter    9  lambda=0.0830054  rel_change=1.53e-03  rel_resid=2.00e-02
+iter   10  lambda=0.0830604  rel_change=6.63e-04  rel_resid=1.33e-02
+iter   11  lambda=0.0830848  rel_change=2.93e-04  rel_resid=8.86e-03
+iter   12  lambda=0.0830957  rel_change=1.31e-04  rel_resid=5.96e-03
+iter   13  lambda=0.0831006  rel_change=5.94e-05  rel_resid=4.02e-03
+iter   14  lambda=0.0831029  rel_change=2.71e-05  rel_resid=2.72e-03
+iter   15  lambda=0.0831039  rel_change=1.24e-05  rel_resid=1.84e-03
+iter   16  lambda=0.0831044  rel_change=5.72e-06  rel_resid=1.25e-03
+iter   17  lambda=0.0831046  rel_change=2.63e-06  rel_resid=8.48e-04
+converged after 17 iterations
+[   972 s] 2. L = 0.0831046 after 17 products; float32 noise floor ~ 7.20e-08
+[   972 s] saved results/groups/step001530_L11_attn-c-q/summary.json (18 products, 15 min in products)
+[W1129 15:45:11.401328336 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== step 1530  layer 11 attn.c_v.weight  Sun Nov 29 15:45:12 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+[    57 s] block transformer.h.11.attn.c_v.weight: shape (768, 768), n = 589,824; 128 windows x 4096 tokens cached
+[   104 s] 1. cached vs full model 0.00e+00, symmetry 2.34e-07, float32 vs float64 9.83e-07; 44.9 s per product on all windows (Lanczos at most 600 products = 7.5 h)
+iter    1  lambda=4.21747e-07  rel_change=nan  rel_resid=4.08e+01
+iter    2  lambda=0.000912795  rel_change=1.00e+00  rel_resid=3.50e-01
+iter    3  lambda=0.00110277  rel_change=1.72e-01  rel_resid=2.37e-01
+iter    4  lambda=0.00121947  rel_change=9.57e-02  rel_resid=2.07e-01
+iter    5  lambda=0.00132442  rel_change=7.92e-02  rel_resid=2.02e-01
+iter    6  lambda=0.00143375  rel_change=7.63e-02  rel_resid=1.95e-01
+iter    7  lambda=0.00154078  rel_change=6.95e-02  rel_resid=1.76e-01
+iter    8  lambda=0.00163022  rel_change=5.49e-02  rel_resid=1.47e-01
+iter    9  lambda=0.00169381  rel_change=3.75e-02  rel_resid=1.15e-01
+iter   10  lambda=0.00173394  rel_change=2.31e-02  rel_resid=8.80e-02
+iter   11  lambda=0.00175753  rel_change=1.34e-02  rel_resid=6.60e-02
+iter   12  lambda=0.00177092  rel_change=7.56e-03  rel_resid=4.93e-02
+iter   13  lambda=0.00177844  rel_change=4.23e-03  rel_resid=3.68e-02
+iter   14  lambda=0.00178266  rel_change=2.37e-03  rel_resid=2.76e-02
+iter   15  lambda=0.00178504  rel_change=1.34e-03  rel_resid=2.08e-02
+iter   16  lambda=0.0017864  rel_change=7.61e-04  rel_resid=1.58e-02
+iter   17  lambda=0.00178718  rel_change=4.39e-04  rel_resid=1.20e-02
+iter   18  lambda=0.00178764  rel_change=2.56e-04  rel_resid=9.22e-03
+iter   19  lambda=0.00178791  rel_change=1.51e-04  rel_resid=7.11e-03
+iter   20  lambda=0.00178807  rel_change=8.95e-05  rel_resid=5.50e-03
+iter   21  lambda=0.00178817  rel_change=5.38e-05  rel_resid=4.28e-03
+iter   22  lambda=0.00178822  rel_change=3.27e-05  rel_resid=3.35e-03
+iter   23  lambda=0.00178826  rel_change=2.00e-05  rel_resid=2.63e-03
+iter   24  lambda=0.00178828  rel_change=1.23e-05  rel_resid=2.08e-03
+iter   25  lambda=0.0017883  rel_change=7.75e-06  rel_resid=1.65e-03
+iter   26  lambda=0.0017883  rel_change=4.85e-06  rel_resid=1.31e-03
+iter   27  lambda=0.00178831  rel_change=3.15e-06  rel_resid=1.05e-03
+iter   28  lambda=0.00178831  rel_change=1.97e-06  rel_resid=8.47e-04
+converged after 28 iterations
+[  1283 s] 2. L = 0.00178831 after 28 products; float32 noise floor ~ 1.76e-09
+   head 0: second moment of z in [1.083e-03, 6.996e+02], top axis 97.3% of the trace; G along a b^T: bottom axis 5.935e-10, top axis 3.464e-04
+   head 1: second moment of z in [7.576e-04, 7.031e+02], top axis 97.9% of the trace; G along a b^T: bottom axis 2.501e-10, top axis 2.324e-04
+   head 2: second moment of z in [1.437e-03, 6.982e+02], top axis 97.2% of the trace; G along a b^T: bottom axis 1.079e-09, top axis 4.845e-04
+   head 3: second moment of z in [1.534e-03, 6.984e+02], top axis 97.2% of the trace; G along a b^T: bottom axis 8.056e-10, top axis 3.414e-04
+   head 4: second moment of z in [8.195e-04, 7.017e+02], top axis 97.6% of the trace; G along a b^T: bottom axis 3.087e-10, top axis 2.704e-04
+   head 5: second moment of z in [6.344e-04, 6.997e+02], top axis 97.6% of the trace; G along a b^T: bottom axis 4.390e-10, top axis 5.267e-04
+[  1808 s] 3. helper check 0.0e+00; input second moment in [1.516e-02, 7.065e+02]; Rayleigh-Ritz on 12 directions: mu <= 2.4957e-10 (mu/L <= 1.40e-07)
+[  1808 s] saved results/groups/step001530_L11_attn-c-v/summary.json (41 products, 29 min in products)
+[W1129 16:15:29.043380169 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== step 1530  layer 11 mlp.c_fc.weight  Sun Nov 29 16:15:29 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+[    55 s] block transformer.h.11.mlp.c_fc.weight: shape (3072, 768), n = 2,359,296; 128 windows x 4096 tokens cached
+[    99 s] 1. cached vs full model 0.00e+00, symmetry 1.37e-07, float32 vs float64 1.90e-06; 42.4 s per product on all windows (Lanczos at most 600 products = 7.1 h)
+iter    1  lambda=9.21412e-06  rel_change=nan  rel_resid=6.02e+01
+iter    2  lambda=0.19143  rel_change=1.00e+00  rel_resid=7.46e-01
+iter    3  lambda=0.341332  rel_change=4.39e-01  rel_resid=2.78e-01
+iter    4  lambda=0.389777  rel_change=1.24e-01  rel_resid=2.31e-01
+iter    5  lambda=0.430106  rel_change=9.38e-02  rel_resid=1.99e-01
+iter    6  lambda=0.461062  rel_change=6.71e-02  rel_resid=1.52e-01
+iter    7  lambda=0.479405  rel_change=3.83e-02  rel_resid=1.06e-01
+iter    8  lambda=0.488466  rel_change=1.86e-02  rel_resid=7.08e-02
+iter    9  lambda=0.492531  rel_change=8.25e-03  rel_resid=4.63e-02
+iter   10  lambda=0.494275  rel_change=3.53e-03  rel_resid=3.00e-02
+iter   11  lambda=0.495009  rel_change=1.48e-03  rel_resid=1.94e-02
+iter   12  lambda=0.495315  rel_change=6.18e-04  rel_resid=1.25e-02
+iter   13  lambda=0.495442  rel_change=2.57e-04  rel_resid=8.06e-03
+iter   14  lambda=0.495495  rel_change=1.07e-04  rel_resid=5.19e-03
+iter   15  lambda=0.495517  rel_change=4.43e-05  rel_resid=3.34e-03
+iter   16  lambda=0.495526  rel_change=1.82e-05  rel_resid=2.15e-03
+iter   17  lambda=0.49553  rel_change=7.59e-06  rel_resid=1.39e-03
+iter   18  lambda=0.495531  rel_change=3.23e-06  rel_resid=8.93e-04
+converged after 18 iterations
+[   848 s] 2. L = 0.495531 after 18 products; float32 noise floor ~ 9.40e-07
+[   848 s] saved results/groups/step001530_L11_mlp-c-fc/summary.json (19 products, 13 min in products)
+[W1129 16:29:46.383588838 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== step 1530  layer 11 mlp.c_proj.weight  Sun Nov 29 16:29:47 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+[    44 s] block transformer.h.11.mlp.c_proj.weight: shape (768, 3072), n = 2,359,296; 128 windows x 4096 tokens cached
+[    76 s] 1. cached vs full model 0.00e+00, symmetry 1.47e-06, float32 vs float64 7.71e-07; 30.1 s per product on all windows (Lanczos at most 600 products = 5.0 h)
+iter    1  lambda=8.13523e-06  rel_change=nan  rel_resid=5.94e+01
+iter    2  lambda=0.115455  rel_change=1.00e+00  rel_resid=6.17e-01
+iter    3  lambda=0.179254  rel_change=3.56e-01  rel_resid=2.50e-01
+iter    4  lambda=0.198277  rel_change=9.59e-02  rel_resid=1.80e-01
+iter    5  lambda=0.210775  rel_change=5.93e-02  rel_resid=1.72e-01
+iter    6  lambda=0.223597  rel_change=5.73e-02  rel_resid=1.77e-01
+iter    7  lambda=0.237775  rel_change=5.96e-02  rel_resid=1.73e-01
+iter    8  lambda=0.251516  rel_change=5.46e-02  rel_resid=1.54e-01
+iter    9  lambda=0.262541  rel_change=4.20e-02  rel_resid=1.26e-01
+iter   10  lambda=0.270019  rel_change=2.77e-02  rel_resid=9.74e-02
+iter   11  lambda=0.274523  rel_change=1.64e-02  rel_resid=7.27e-02
+iter   12  lambda=0.277047  rel_change=9.11e-03  rel_resid=5.33e-02
+iter   13  lambda=0.278406  rel_change=4.88e-03  rel_resid=3.87e-02
+iter   14  lambda=0.279126  rel_change=2.58e-03  rel_resid=2.80e-02
+iter   15  lambda=0.279503  rel_change=1.35e-03  rel_resid=2.03e-02
+iter   16  lambda=0.279702  rel_change=7.09e-04  rel_resid=1.47e-02
+iter   17  lambda=0.279806  rel_change=3.74e-04  rel_resid=1.07e-02
+iter   18  lambda=0.279862  rel_change=1.98e-04  rel_resid=7.81e-03
+iter   19  lambda=0.279891  rel_change=1.06e-04  rel_resid=5.72e-03
+iter   20  lambda=0.279907  rel_change=5.67e-05  rel_resid=4.21e-03
+iter   21  lambda=0.279916  rel_change=3.07e-05  rel_resid=3.10e-03
+iter   22  lambda=0.27992  rel_change=1.68e-05  rel_resid=2.30e-03
+iter   23  lambda=0.279923  rel_change=9.23e-06  rel_resid=1.71e-03
+iter   24  lambda=0.279924  rel_change=5.12e-06  rel_resid=1.28e-03
+iter   25  lambda=0.279925  rel_change=2.86e-06  rel_resid=9.59e-04
+converged after 25 iterations
+[   862 s] 2. L = 0.279925 after 25 products; float32 noise floor ~ 2.16e-07
+[   862 s] saved results/groups/step001530_L11_mlp-c-proj/summary.json (26 products, 14 min in products)
+[W1129 16:44:18.035204773 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+ step matrix                                n   lambda_max  products  cached_vs_full
+ 1530 transformer.h.11.attn.c_q.weight    589,824   8.3105e-02        17         0.0e+00
+ 1530 transformer.h.11.attn.c_v.weight    589,824   1.7883e-03        28         0.0e+00
+ 1530 transformer.h.11.mlp.c_fc.weight  2,359,296   4.9553e-01        18         0.0e+00
+ 1530 transformer.h.11.mlp.c_proj.weight  2,359,296   2.7993e-01        25         0.0e+00
+===== done Sun Nov 29 16:44:19 CET 2026 =====
