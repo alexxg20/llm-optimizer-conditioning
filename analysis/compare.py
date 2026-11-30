@@ -1,7 +1,6 @@
 """Compare power-method runs recorded in results/index.csv.
 
 Usage:
-    python compare.py --exp S_study --x S
     python compare.py --exp W_study_918 --x W
     python compare.py --exp checkpoints --x step
 """
