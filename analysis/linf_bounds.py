@@ -26,10 +26,9 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from scipy.linalg import eigh_tridiagonal
 
 from load import load_model
-from power_method import exact_max, sign_ascent, sign_power
+from power_method import exact_max, kw_eps, lanczos_top, sign_ascent, sign_power
 from prox_hvp import cache_hidden, make_matvec_lmhead
 
 p = argparse.ArgumentParser()
@@ -60,44 +59,6 @@ def load_shard(path):
     header = np.fromfile(path, dtype=np.int32, count=256)
     assert header[0] == 20240520 and header[1] == 1, "not a valid shard"
     return np.fromfile(path, dtype=np.uint16, count=int(header[2]), offset=256 * 4)
-
-
-def kw_eps(n, k, delta):
-    """eps with 1.648 sqrt(n) exp(-sqrt(eps) (2k - 1)) = delta."""
-    eps = (math.log(1.648 * math.sqrt(n) / delta) / (2 * k - 1)) ** 2
-    assert eps < 1, "too few Lanczos steps for this delta"
-    return eps
-
-
-def lanczos_top(matvec, n, k, rng, basis=None):
-    """Largest Ritz value after k Lanczos steps from a random unit vector, without reorthogonalization
-    (the largest Ritz value stays accurate). With basis (k x n, e.g. a memmap) also the top Ritz vector."""
-    q = rng.standard_normal(n)
-    q /= np.linalg.norm(q)
-    q_prev, beta = np.zeros(n), 0.0
-    al, be, track = [], [], []
-    for j in range(k):
-        if basis is not None:
-            basis[j] = q
-        w = matvec(q)
-        a = float(q @ w)
-        w -= a * q + beta * q_prev
-        beta = float(np.linalg.norm(w))
-        al.append(a)
-        be.append(beta)
-        q_prev, q = q, w / beta
-        if (j + 1) % 10 == 0 or j + 1 == k:
-            th = eigh_tridiagonal(np.array(al), np.array(be[:-1]), eigvals_only=True,
-                                  select="i", select_range=(j, j))[0]
-            track.append({"k": j + 1, "theta": float(th)})
-            log(f"   Lanczos {j + 1:3d}: theta = {th:.6e}")
-    th, s = eigh_tridiagonal(np.array(al), np.array(be[:-1]), select="i", select_range=(k - 1, k - 1))
-    y = None
-    if basis is not None:
-        y = np.zeros(n)
-        for j in range(k):
-            y += s[j, 0] * basis[j]
-    return float(th[0]), track, y
 
 
 def floored(d):
@@ -186,7 +147,7 @@ if args.mode == "small":
         dv = floored(dv)
         A = Gs / np.sqrt(np.outer(dv, dv))
         lam = float(np.linalg.eigvalsh(A)[-1])
-        th, _, y = lanczos_top(lambda v: A @ v, 20, 20, rng, basis=np.zeros((20, 20)))
+        th, _, y = lanczos_top(lambda v: A @ v, 20, 20, rng, basis=np.zeros((20, 20)), log=log)
         val, _, _ = sign_ascent(lambda x: Gs @ x, np.where(y / np.sqrt(dv) >= 0, 1.0, -1.0), 50)
         checks[name] = {"sum_d": float(dv.sum()), "bound": float(dv.sum() * lam),
                         "lanczos_vs_eigh": abs(th - lam) / lam, "rounding": val}
@@ -235,7 +196,7 @@ def certify(name, dv):
     s_inv = 1 / np.sqrt(dv)
     t = time.time()
     log(f"2. certificate {name}: sum d = {dv.sum():.6e}")
-    th, track, y = lanczos_top(lambda v: s_inv * G(s_inv * v), n, args.lanczos, rng, basis=basis)
+    th, track, y = lanczos_top(lambda v: s_inv * G(s_inv * v), n, args.lanczos, rng, basis=basis, log=log)
     bound = float(dv.sum() * th / (1 - eps))
     if name == "structural":
         bound = min(bound, float(dv.sum()))

@@ -149,3 +149,51 @@ def make_matvec_last_block(model, names, windows, cache, attn_blocksize, dtype=t
         return out.double().cpu().numpy()
 
     return matvec, sum(sizes)
+
+def lmhead_chunk_loss_grad(H, y, Wt, want_grad):
+    """Cross-entropy of the soft-capped logits at each position of one chunk, and the chunk's summed gradient in W."""
+    T = torch.tanh(H @ Wt.T / 30)
+    Fz = 30 * T
+    lse = torch.logsumexp(Fz, dim=1)
+    lt = (lse - Fz.gather(1, y[:, None]).squeeze(1)).double()
+    if not want_grad:
+        return lt, None
+    R = torch.exp(Fz - lse[:, None])
+    R[torch.arange(len(y), device=y.device), y] -= 1                # softmax minus one-hot
+    return lt, (R * (1 - T * T)).T @ H
+
+
+def lmhead_loss_grad(Wt, hs, targets, chunk, want_grad=False):
+    """Mean loss over all cached positions (hs[i] predicts targets[i]) and, with want_grad, its gradient in W."""
+    loss = torch.zeros((), dtype=torch.float64, device="cuda")
+    g = torch.zeros_like(Wt) if want_grad else None
+    for h_cpu, y in zip(hs, targets):
+        for c0 in range(0, len(y), chunk):
+            lt, gc = lmhead_chunk_loss_grad(h_cpu[c0 : c0 + chunk].cuda(), y[c0 : c0 + chunk], Wt, want_grad)
+            loss += lt.sum()
+            if want_grad:
+                g += gc
+    N = sum(len(y) for y in targets)
+    return float(loss) / N, (g / N if want_grad else None)
+
+
+def lmhead_quadratic_forms(Wt, hs, targets, X, chunk):
+    """x^T G x and x^T H x for the lm_head direction X (V x d): Gauss-Newton and exact Hessian of the mean loss.
+    With a_tk = h_t . x_k and F = 30 tanh(z / 30): dF/ds = D a and d2F/ds2 = -(2/30) T D a^2 along W + s X, so
+    x^T H x = x^T G x + (1/N) sum_t sum_k (p_tk - y_tk) (-(2/30) T_tk D_tk a_tk^2)."""
+    gn = torch.zeros((), dtype=torch.float64, device="cuda")
+    res = torch.zeros((), dtype=torch.float64, device="cuda")
+    for h_cpu, y in zip(hs, targets):
+        for c0 in range(0, len(y), chunk):
+            H, yc = h_cpu[c0 : c0 + chunk].cuda(), y[c0 : c0 + chunk]
+            T = torch.tanh(H @ Wt.T / 30)
+            Pc = torch.softmax(30 * T, dim=1)
+            D = 1 - T * T
+            A = H @ X.T
+            U = D * A
+            gn += ((Pc * U * U).sum(1, dtype=torch.float64) - (Pc * U).sum(1, dtype=torch.float64) ** 2).sum()
+            Pc[torch.arange(len(yc), device=yc.device), yc] -= 1
+            res += (Pc * (-(2 / 30) * T * D * A * A)).sum(dtype=torch.float64)
+            del T, Pc, D, A, U
+    N = sum(len(y) for y in targets)
+    return float(gn) / N, float(gn + res) / N

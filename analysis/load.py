@@ -30,3 +30,25 @@ def load_model(ckpt_path, device="cuda", bf16_embeddings=True):
         model.transformer.vte.to(torch.bfloat16)
     print(f"loaded {ckpt_path} with {sum(p.numel() for p in model.parameters())/1e6:.1f}M parameters")
     return model
+
+def load_adam_lmhead(full_path, step, W):
+    """Adam's state for lm_head (optimizers[1] in build_optimizers(), pretraining/train_feasibility.py) from a
+    full checkpoint, after checking that its lm_head equals W."""
+    full = torch.load(full_path, map_location="cpu", mmap=True, weights_only=True)
+    assert full["step"] == step, f"full checkpoint is at step {full['step']}, not {step}"
+    w_diff = float((full["model"]["lm_head.weight"].float().to(W.device) - W).abs().max())
+    assert w_diff == 0.0, f"lm_head differs between the weights and the full checkpoint (max |diff| = {w_diff:.3e})"
+    opt = full["optimizers"][1]
+    (state,) = opt["state"].values()
+    group = opt["param_groups"][0]
+    m, v = state["exp_avg"].float().to(W.device), state["exp_avg_sq"].float().to(W.device)
+    assert m.shape == W.shape and v.shape == W.shape
+    return {"m": m, "v": v, "beta1": group["betas"][0], "beta2": group["betas"][1], "eps": group["eps"],
+            "lr": group["lr"], "t": float(state["step"])}
+
+def adam_next_step(adam, g):
+    """(m'_hat, sqrt(v'_hat)) of Adam's next update m'_hat / (sqrt(v'_hat) + eps) if its next gradient were g.
+    v' must include g: dividing by the stored v alone blows up coordinates whose stored v is ~0."""
+    b1, b2, t1 = adam["beta1"], adam["beta2"], adam["t"] + 1
+    m1_hat = (b1 * adam["m"] + (1 - b1) * g) / (1 - b1 ** t1)
+    return m1_hat, ((b2 * adam["v"] + (1 - b2) * g * g) / (1 - b2 ** t1)).sqrt()

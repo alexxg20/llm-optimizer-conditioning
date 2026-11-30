@@ -23,8 +23,8 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from load import load_model
-from prox_hvp import cache_hidden, make_matvec_lmhead
+from load import adam_next_step, load_adam_lmhead, load_model
+from prox_hvp import cache_hidden, lmhead_chunk_loss_grad, lmhead_loss_grad, make_matvec_lmhead
 
 p = argparse.ArgumentParser()
 p.add_argument("--ckpt", required=True, help="weights (.safetensors) at this step")
@@ -65,47 +65,14 @@ torch.cuda.empty_cache()
 V, d = W.shape
 n, N, CH = V * d, args.W * args.S, args.chunk
 
-# 2. Adam's state for lm_head: optimizers[1] in build_optimizers() (pretraining/train_feasibility.py)
-full = torch.load(args.full, map_location="cpu", mmap=True, weights_only=True)
-assert full["step"] == args.step, f"full checkpoint is at step {full['step']}, not {args.step}"
-W_full = full["model"]["lm_head.weight"].float().cuda()
-w_diff = float((W_full - W).abs().max())
-assert w_diff == 0.0, f"lm_head differs between --ckpt and --full (max |diff| = {w_diff:.3e})"
-opt = full["optimizers"][1]
-(state,) = opt["state"].values()
-group = opt["param_groups"][0]
-beta1, beta2 = group["betas"]
-eps, lr, t = group["eps"], group["lr"], float(state["step"])
-m = state["exp_avg"].float().cuda()
-v = state["exp_avg_sq"].float().cuda()
-assert m.shape == W.shape and v.shape == W.shape
-del full, W_full
+# 2. Adam's state for lm_head
+adam = load_adam_lmhead(args.full, args.step, W)
+beta1, beta2, eps, lr, t = (adam[k] for k in ("beta1", "beta2", "eps", "lr", "t"))
 print(f"setup {time.time() - t0:.0f} s; Adam state at t = {t:.0f}, lr = {lr:.3e}, eps = {eps:g}", flush=True)
 
 
-def chunk_loss_grad(H, y, Wt, want_grad):
-    """Cross-entropy of the soft-capped logits at each position of one chunk, and the chunk's summed gradient in W."""
-    T = torch.tanh(H @ Wt.T / 30)
-    Fz = 30 * T
-    lse = torch.logsumexp(Fz, dim=1)
-    lt = (lse - Fz.gather(1, y[:, None]).squeeze(1)).double()
-    if not want_grad:
-        return lt, None
-    R = torch.exp(Fz - lse[:, None])
-    R[torch.arange(len(y), device=y.device), y] -= 1                # softmax minus one-hot
-    return lt, (R * (1 - T * T)).T @ H
-
-
 def loss_and_grad(Wt, want_grad=False):
-    loss = torch.zeros((), dtype=torch.float64, device="cuda")
-    g = torch.zeros_like(Wt) if want_grad else None
-    for h_cpu, y in zip(hs, targets):
-        for c0 in range(0, args.S, CH):
-            lt, gc = chunk_loss_grad(h_cpu[c0 : c0 + CH].cuda(), y[c0 : c0 + CH], Wt, want_grad)
-            loss += lt.sum()
-            if want_grad:
-                g += gc
-    return float(loss) / N, (g / N if want_grad else None)
+    return lmhead_loss_grad(Wt, hs, targets, CH, want_grad)
 
 
 def loss_by_target_group(Wt, group_of_token, n_groups):
@@ -114,7 +81,7 @@ def loss_by_target_group(Wt, group_of_token, n_groups):
     for h_cpu, y in zip(hs, targets):
         for c0 in range(0, args.S, CH):
             yc = y[c0 : c0 + CH]
-            lt, _ = chunk_loss_grad(h_cpu[c0 : c0 + CH].cuda(), yc, Wt, False)
+            lt, _ = lmhead_chunk_loss_grad(h_cpu[c0 : c0 + CH].cuda(), yc, Wt, False)
             acc.scatter_add_(0, group_of_token[yc], lt)
     return (acc / N).cpu().numpy()
 
@@ -123,7 +90,7 @@ def loss_by_target_group(Wt, group_of_token, n_groups):
 H0, y0 = hs[0][:CH].cuda(), targets[0][:CH]
 Wa = W.clone().requires_grad_(True)
 F.cross_entropy(30 * torch.tanh(H0 @ Wa.T / 30), y0, reduction="sum").backward()
-_, g0 = chunk_loss_grad(H0, y0, W, True)
+_, g0 = lmhead_chunk_loss_grad(H0, y0, W, True)
 grad_check = float((g0 - Wa.grad).norm() / Wa.grad.norm())
 print(f"[check] gradient vs autograd on one chunk, relative difference: {grad_check:.2e}", flush=True)
 assert grad_check < 1e-4
@@ -135,14 +102,13 @@ g1, g2sq = float(g64.abs().sum()), float((g64 * g64).sum())
 phi = g1 ** 2 / (n * g2sq)
 print(f"loss at the checkpoint: {L0:.6f};  ||g||_2 = {g2sq ** 0.5:.4e}, ||g||_1 = {g1:.4e}")
 print(f"gradient density phi = ||g||_1^2 / (n ||g||_2^2) = {phi:.4e}", flush=True)
-v_hat = v / (1 - beta2 ** t)
+v_hat = adam["v"] / (1 - beta2 ** t)
 print(f"Adam: ||sqrt(v_hat)||_2 = {float(v_hat.double().sum()) ** 0.5:.4e} (RMS of training gradients); "
       f"coordinates with sqrt(v_hat) < eps: {float((v_hat.sqrt() < eps).double().mean()):.2%}", flush=True)
 del v_hat
-t1 = t + 1
-m1_hat = (beta1 * m + (1 - beta1) * g) / (1 - beta1 ** t1)
-denom = ((beta2 * v + (1 - beta2) * g * g) / (1 - beta2 ** t1)).sqrt() + eps
-del m, v
+m1_hat, sqrt_v1 = adam_next_step(adam, g)
+denom = sqrt_v1 + eps
+del adam, sqrt_v1
 
 # 4. curvature along each direction, predicted and actual decrease
 matvec, _ = make_matvec_lmhead(W, hs)

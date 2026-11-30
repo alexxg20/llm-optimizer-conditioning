@@ -97,6 +97,7 @@ sweep's step-1530 eigenvector), ≈ 6 min each on the V100.
 - **One step on the quadratic** (`results/direction_curvature`): with the best step size for each direction,
   sign descent lowers the loss 86.5× more than gradient descent, Adam's next update 80× more and Adam without
   momentum 104× more. The quadratic predicts the actual loss change within 5% for every direction.
+- **Adam's geometry**: λ_max, μ and κ of P^-½ G P^-½ with P Adam's denominator, in the section after the next.
 
 ### ℓ∞ geometry of lm_head at step 918 (`results/linf_bounds/step000918`)
 
@@ -149,6 +150,56 @@ as λ_max is for gradient descent.
 repository); it takes ≈ 4.3 h on an RTX 5070 Ti (424 products) and keeps a 12.4 GB Lanczos basis on disk
 while it runs. Then `mu_structure.py` and `mu_by_frequency.py` at the same step (≈ 15 min), then
 `muinf_rows.py --mode full` (≈ 7 min).
+
+### Adam's geometry of lm_head at step 918 (`results/adam_conditioning/step000918`)
+
+With a fixed denominator P = diag(√v̂′ + ε), Adam without momentum is gradient descent in y = P^½x, where the
+quadratic model has curvature G̃ = P^-½ G P^-½. So κ̃ = λ_max(G̃)/λ_min(G̃) is Adam's condition number, at the
+same checkpoint and for the same G as κ₂ (`adam_conditioning.py`, `adam_conditioning.json`). P is the
+denominator of Adam's next update (v′ = β₂v + (1 − β₂)g², v from the training state), as in
+`direction_curvature.py`. The checkpoint comes from Adam/Muon training, so κ₂ is the condition number GD would
+face at this point, not along its own trajectory.
+
+- **λ_max(G̃) ∈ [1,865.7, 1,885.2]**: 80 Lanczos steps (converged after 10, Ritz residual 3.9 × 10⁻⁷); the lower
+  bound is the Rayleigh quotient of the Ritz vector, the upper bound holds with probability ≥ 99.9% as for L∞.
+  98% of the top eigenvector lies on rows of tokens seen 10–99 times. Check: the Rayleigh quotient at P^-½g
+  reproduces 1/η* of `adam_no_mom` in `direction_curvature.py` (87.612, to 6.3 × 10⁻¹⁰).
+- **Edge of stability**: full-batch Adam with a frozen P on a quadratic is stable while λ_max(P^-½ H P^-½) <
+  2/η = 250 without momentum and < (2 + 2β₁)/((1 − β₁)η) = 2,250 with β₁ = 0.8, at lr η = 0.008 (Cohen et al.,
+  2022, *Adaptive gradient methods at the edge of stability*). H − G can have either sign; along the top
+  direction of G̃, xᵀHx/xᵀPx = 1,872.3, 0.36% above G (exact, `prox_hvp.lmhead_quadratic_forms`; a central
+  difference of the loss agrees to 4.4 × 10⁻⁴). That is 83% of the threshold with momentum and at least 7.4 times
+  the one without. It is a lower bound (another direction could be sharper for H), for lm_head alone with the
+  other parameters fixed, P frozen (its v′ includes the gradient on the 128 validation windows, at weight
+  1 − β₂ = 0.05) and full batches.
+- **λ_min(G̃) ≤ 1.31 × 10⁻⁷**, from row blocks as for κ₂ (interlacing: λ_min(G̃) ≤ λ_min(P_j^-½ G_jj P_j^-½)):
+  2,640 rows screened in float32 by s_j/median(P_j), 74 again in float64. The flattest is row 33153 (target
+  count 0, median √v̂′ ≈ 3.8 × 10⁻⁷, GD block 7.2 × 10⁻¹⁴). GD's flattest rows (row 36130 and the 286 identical
+  rows, never targets) have √v̂′ ≈ 10⁻¹¹ < ε, so P = ε caps the boost of their curvature at 1/ε = 10⁸. They end
+  at 2.21 × 10⁻⁶ and, for the identical rows, at the exact eigenvalue 2.35 × 10⁻⁶ (×285, reproduced by one
+  product to 2.4 × 10⁻⁵), 17× above row 33153.
+- **κ̃ ≥ 1.42 × 10¹⁰, against κ₂ ≥ 5.2 × 10¹⁴** (3.7 × 10⁴ times smaller): the preconditioner multiplies the top
+  curvature by 159 (1,865.7/11.71) and row 33153's by 1.8 × 10⁶. Both are lower bounds, so this does not prove
+  κ̃ < κ₂, but the gap is 2.7 × 10³ to 3.7 × 10⁴ for every cutoff below. There κ̃'s λ_max comes from the
+  restricted Ritz vector or 16 row blocks and κ₂'s from one row block, which favours κ̃.
+- **ε barely matters**: 1.19% of the coordinates have √v̂′ < ε = 10⁻⁸. With ε = 0 the flattest row's bound moves
+  by 1.5% (1.33 × 10⁻⁷), the count ≥ 1 bound by 4.7%, single rows by up to 40% (row 17629), and λ_max along the
+  same direction by +2% (1,902). Both ends rise, so whether κ̃ itself rises or falls is not known. Only the
+  never-target rows with √v̂′ ≪ ε would change a lot (to 1.2–3.0 × 10⁻³), and they are not the flattest.
+
+  λ̃_max of the rows kept is the larger of the top Ritz vector restricted to them and the sharpest of 16 row
+  blocks; κ₂ as in `mu_by_frequency.py`:
+
+  | target count ≥ | rows | λ_min(G̃) ≤ | (row, count) | λ_max(G̃) ≥ | κ̃ ≥ | κ₂ ≥ |
+  |---|---|---|---|---|---|---|
+  | 0 (all) | 50,304 | 1.31e-7 | (33153, 0) | 1,865 | 1.42e10 | 5.2e14 |
+  | 1 | 32,416 | 3.58e-7 | (5815, 2) | 1,860 | 5.21e9 | 1.7e14 |
+  | 10 | 6,207 | 2.43e-5 | (37412, 13) | 1,832 | 7.56e7 | 3.8e11 |
+  | 100 | 516 | 3.06e-3 | (251, 946) | 822 | 2.69e5 | 4.3e9 |
+  | 1,000 | 44 | 3.69e-3 | (247, 3076) | 822 | 2.22e5 | 6.1e8 |
+
+`adam_conditioning.py` needs `direction_curvature.py`'s JSON and `mu_structure.py` and `mu_by_frequency.py` at
+the same step; it takes ≈ 63 min on an RTX 5070 Ti (89 products) and keeps a 12.4 GB Lanczos basis on disk.
 
 ### μ of lm_head at step 1530 (`results/mu_structure/step001530`)
 
@@ -234,10 +285,10 @@ lower bound on λ_max of the full G. For `lm_head`, hidden states are cached onc
 | file | role |
 |---|---|
 | `gpt_model.py` | model definition from the pinned `train_gpt2.py`; attention rewritten explicitly (needed for forward-mode autodiff), `forward(..., return_logits=True)` |
-| `load.py` | loads a `.safetensors` checkpoint (strict key match) |
+| `load.py` | loads a `.safetensors` checkpoint (strict key match); Adam's lm_head state from a full checkpoint and its next update |
 | `linearize.py` | linearized model and its checks (exactness, adjoint test, finite differences) |
-| `prox_hvp.py` | G·v for one window, average over windows, cached-hidden-state version for lm_head, cached-input version for parameters of the last block |
-| `power_method.py` | power iteration with convergence history and warm start; sign ascent and brute-force maximum over sign vectors (for L∞) |
+| `prox_hvp.py` | G·v for one window, average over windows, cached-hidden-state version for lm_head, cached-input version for parameters of the last block; loss and gradient of lm_head from the cached hidden states |
+| `power_method.py` | power iteration with convergence history and warm start; sign ascent and brute-force maximum over sign vectors (for L∞); Lanczos for the top eigenvalue with the Kuczyński–Woźniakowski bound |
 | `run_power.py` | driver for one checkpoint: data windows, parameter block, results + `results/index.csv` |
 | `mu_block.py` | μ (smallest, or smallest nonzero, eigenvalue of G) of one block: `lm_head`, `wte` or one attention layer |
 | `mu_float64.py` | μ of `lm_head` in float64, with a residual bound and a full-rank check |
@@ -249,19 +300,21 @@ lower bound on λ_max of the full G. For `lm_head`, hidden states are cached onc
 | `jacobian_nullspace.py` | exact rank of the lm_head Jacobian (before the softmax) from the eigenvalues of its 768 × 768 row blocks, and its null vectors |
 | `linf_smooth.py` | L∞ smoothness of one block: max of xᵀGx over sign vectors, by sign power iteration (`--mode small` checks it against brute force) |
 | `linf_bounds.py` | two-sided bounds on L∞ of lm_head: structural bound, diagonal certificates with Lanczos, sign ascent from their Ritz vectors (`--mode small` checks them against brute force on a 20-coordinate block) |
-| `muinf_rows.py` | upper bounds on μ∞ (min of xᵀGx over ‖x‖∞ = 1) of lm_head from box QPs on row blocks, for all rows and for frequent tokens (`--mode small` checks the QPs against enumeration) |
+| `muinf_rows.py` | upper bounds on μ∞ (min of xᵀGx over ‖x‖∞ = 1) of lm_head from the closed form 1/max_i (G_jj⁻¹)_ii on row blocks, for all rows and for frequent tokens (`--mode small` checks the closed form against enumeration of active sets) |
 | `direction_curvature.py` | one step of GD, sign descent and Adam on the quadratic model of lm_head: best step size, predicted and actual loss decrease (needs the full checkpoint with the optimizer state) |
+| `adam_conditioning.py` | λ_max, μ and κ of lm_head in Adam's geometry, P^-½ G P^-½ with P Adam's denominator: Lanczos, row blocks, identical rows, per target count, ε = 0 |
 | `compare.py` | tables and plots of one experiment from the index |
 | `val_check.py` | sanity check: validation loss of a checkpoint |
 | `download_shards.py`, `cached_fineweb100B.py` | FineWeb shard download (10B sample used for final results) |
 | `scripts/` | `run_all.sh` (sweep), `run_resume.sh` (resume the sweep), `run_wstudy.sh` (window study), `run_check_now.sh` (random-start checks), `run_data.sh` (seen vs unseen data), `run_groups.sh` (single matrices of layer 11) |
-| `results/<experiment>/` | `checkpoints` (main sweep), `W_study_918` (number of windows), `warm_check` (random starts): one `.json` per run, `summary.csv`, overview plots; `linf`, `direction_curvature`: one `.json` per run; `mu_structure/step001530`, `step000918`: μ of lm_head; `last_block/step001530_L11_attn-c-v`: L and μ of attention c_v, layer 11; `linf_bounds/step000918`: L∞ and μ∞ of lm_head; `data_<source>` (`val`, `train01`, `train06`, `train08`, `train10`, `train11`): one `.json` per run at step 1530; `groups/step001530_L11_<matrix>`: L of one layer-11 matrix |
+| `results/<experiment>/` | `checkpoints` (main sweep), `W_study_918` (number of windows), `warm_check` (random starts): one `.json` per run, `summary.csv`, overview plots; `linf`, `direction_curvature`: one `.json` per run; `mu_structure/step001530`, `step000918`: μ of lm_head; `last_block/step001530_L11_attn-c-v`: L and μ of attention c_v, layer 11; `linf_bounds/step000918`: L∞ and μ∞ of lm_head; `adam_conditioning/step000918`: lm_head in Adam's geometry; `data_<source>` (`val`, `train01`, `train06`, `train08`, `train10`, `train11`): one `.json` per run at step 1530; `groups/step001530_L11_<matrix>`: L of one layer-11 matrix |
 | `results/index.csv` | one row per run, all experiments |
 | `logs/` | raw logs of the runs |
 
 Eigenvectors (`*_eigvec.npy`, 154 MB each), `cv_structure.py`'s Ritz vector (`ritz_vector.npy`; without it
 `cv_float64_check.py` skips that direction), the best sign vectors (`signs_*.npy`, `best_signs.npy`, 39 MB each;
-`linf_bounds.py` and `muinf_rows.py` read them), data shards and model weights are not in the repository.
+`linf_bounds.py` and `muinf_rows.py` read them), `adam_conditioning.py`'s Ritz vector (`ritz_vector.npy`), data
+shards and model weights are not in the repository.
 
 ## Running
 
@@ -310,7 +363,9 @@ points at the sweep's `*_eigvec.npy` (not in the repository) for warm starts, ot
   spread over each shard rather than shifted by one window.
 - λ_max over checkpoints for the lm_head block only (lower bound on the full L); single matrices of
   layer 11 (c_q, c_v, MLP c_fc, c_proj) at step 1530 only. Next: c_k and c_proj of attention, joint blocks
-  (whole MLP, whole attention), other layers, embedding blocks, Adam-preconditioned curvature, Muon.
+  (whole MLP, whole attention), other layers, embedding blocks, Muon.
+- Adam's geometry (λ_max, μ, κ of P^-½ G P^-½) for lm_head at step 918 only. Over checkpoints, λ_max(G̃) would show
+  whether lm_head stays near Adam's stability threshold (83% at step 918); like μ, its λ_min has only upper bounds.
 - L∞ of lm_head is bracketed within 5.5×; the best diagonal certificate (the SDP dual, within π/2 of L∞) could
   close most of it. μ∞, like μ, has only upper bounds.
 - μ of lm_head and of c_v has only an upper bound. A lower bound needs a preconditioned eigensolver
