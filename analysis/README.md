@@ -23,7 +23,7 @@ tokens of FineWeb-10B validation text (the data dependence also uses training sh
   10.16 at the end (step 1530), a 22% fall. The number of windows (±1.5% from W = 16 on), random starts (same
   value) and the evaluation data (10.01–10.50 at step 1530, against 10.16) change it much less.
 - **lm_head caps GD's step size**: at step 1530 it alone requires η < 2/10.16 = 0.197, 20× to 5,700× below what
-  the four layer-11 matrices measured would allow.
+  the six layer-11 matrices measured would allow.
 - **Full rank, but extremely ill-conditioned**: at step 1530, G of lm_head is full rank, yet μ ≤ 2.6 × 10⁻¹⁴ and
   κ ≥ 3.9 × 10¹⁴; the flattest directions found lie on rows of tokens with target count 0. Attention c_v of
   layer 11 has κ ≥ 7.1 × 10⁶. No eigensolver resolves μ here (float32 products are off by 6.4 × 10⁻⁷ relative;
@@ -39,6 +39,10 @@ tokens of FineWeb-10B validation text (the data dependence also uses training sh
   checkpoint. On the flattest row blocks found, Adam's denominator raises the curvature 1.8 × 10⁶ to 10⁸ times,
   the top only 159 times; both κ are lower bounds, so κ̃ < κ₂ is not proven. Along its sharpest direction the
   Hessian of lm_head reaches at least 83% of Adam's stability threshold with momentum.
+- **Muon's smoothness** (step 1530, the six Muon matrices of layer 11): L_op = max ⟨D, GD⟩ over ‖D‖_op ≤ 1 is
+  bracketed within 1.7× (c_q, c_fc) to 4.3× (c_v, mlp.c_proj), 11.7× for attention c_k, and is 1.25–2.7× λ_max,
+  far below the trivial 768 λ_max. For the step-1530 gradient, Muon's guaranteed one-step decrease is at least
+  1.7× (c_v) to 19× (attention c_proj) that of GD.
 
 ## Smoothness L of gradient descent over training (lm_head block, FineWeb-10B validation, 128 windows × 4,096 tokens)
 
@@ -101,7 +105,12 @@ sweep's step-1530 eigenvector), ≈ 6 min each on the V100.
 | `mlp.c_fc` | 2.36M | 0.4955 | 20 | 4.04 |
 | `mlp.c_proj` | 2.36M | 0.2799 | 36 | 7.14 |
 | `attn.c_q` | 590k | 0.08310 | 122 | 24.1 |
+| `attn.c_k` | 590k | 0.02174 | 467 | 92.0 |
+| `attn.c_proj` | 590k | 0.01251 | 812 | 160 |
 | `attn.c_v` | 590k | 1.788 × 10⁻³ | 5,680 | 1,118 |
+
+c_k and attention c_proj come from the power method of `opnorm_bounds.py --mode full` (Muon section below; same
+windows and tolerance, 22 and 42 products).
 
 - Each value is a lower bound on L of the full model; lm_head's is 20× above any layer-11 matrix measured, so
   of these blocks it caps the step size of plain GD (η < 2/L ≤ 0.197). With that one step size the other blocks sit 20× to
@@ -299,6 +308,67 @@ face at this point, not along its own trajectory.
   | 100 | 516 | 3.06e-3 | (251, 946) | 822 | 2.69e5 | 4.3e9 |
   | 1,000 | 44 | 3.69e-3 | (247, 3076) | 822 | 2.22e5 | 6.1e8 |
 
+## Muon at step 1530 (the six Muon matrices of layer 11)
+
+Muon's step without momentum is −η s polar(g) (s = max(1, m/n)^½), so its norm is the operator norm ‖D‖_op =
+σ_max(D) (ℓ2 → ℓ2), and its smoothness constant is L_op = max ⟨D, GD⟩ over ‖D‖_op ≤ 1 (in Muon's RMS units,
+s² L_op). The ball is not an ellipsoid, so L_op is not an eigenvalue: λ_max ≤ L_op ≤ min(m, n) λ_max, and we
+bracket it. Same G and windows as above (validation, 128 windows × 4,096 tokens), one product = JVP + VJP through
+block 11, final norm and lm_head from cached inputs, float32, 41–49 s on the V100. Everything is in
+`opnorm_bounds.py`, one `--mode` per phase (`scripts/run_opnorm.sh`).
+
+- **Lower bounds** (Phase 1, `--mode full`): polar power iteration Q ← polar(GQ), the operator-norm analogue of
+  sign ascent (⟨Q, GQ⟩ never decreases), from the top eigenvector, polar(g) and 2 random starts, until the duality
+  gap (‖GQ‖_* − ⟨Q, GQ⟩)/⟨Q, GQ⟩ < 10⁻⁴. Later starts from the models' maximisers (Phases 2 and 3b) never exceed
+  these values; four of six reach them within 0.05%.
+- **Kronecker models** (Phase 2, `--mode kfac`; Phase 2b, `--mode nkp`): G ≈ B ⊗ A. For PSD B, A the maximum of
+  tr(B D A Dᵀ) over ‖D‖_op ≤ 1 is Σ λ_i(B) λ_i(A) (both sorted), at D = U_B V_Aᵀ. K-FAC takes A = mean xxᵀ of the
+  input and B = mean δδᵀ of the output gradients with targets sampled from the model (4 per window; unbiased:
+  (1/S) E⟨ĝ, D⟩² = ⟨D, GD⟩), one pass of ≈ 2 min. The refit is the nearest Kronecker product of the exact G in
+  Frobenius norm (Van Loan–Pitsianis), by power iteration with one sampled pass per iteration (2–4 iterations). K-FAC
+  misses c_k and c_v, whose gradients couple tokens through attention (λ_max 4.07× and 0.06× the exact one); the
+  refit brings them to 1.17× and 1.71×. For the other four both are within 7%.
+- **Upper bounds** (Phase 3, `--mode cert`): if G ⪯ c M with M = B_d ⊗ A_d (B_d = B + d λ_max(B) I, A_d
+  likewise), then L_op ≤ c L_op(M) = c Σ λ_i(B_d) λ_i(A_d). c = λ_max(M^-½ G M^-½) from 60 Lanczos steps at a
+  random start with the Kuczyński–Woźniakowski bound c ≤ θ/(1 − ε) (ε ≈ 1.4–1.5%, probability ≥ 99.9%); the
+  damping d comes from a 10-step Lanczos scout, since it trades c against L_op(M).
+- **Tighter upper bounds** (Phase 3b, `--mode cert2`): models diagonal in the eigenbasis u_i v_jᵀ of Phase 3's
+  factors, M = Σ W_ij vec(u_i v_jᵀ) vec(u_i v_jᵀ)ᵀ. Their L_op is exactly the maximum-weight matching of W (the
+  squared entries of UᵀDV have row and column sums ≤ 1; attained at U P Vᵀ), 1–3 s with
+  `scipy.optimize.linear_sum_assignment`. W = E^t K_d^(1−t): K_d are Phase 3's damped Kronecker weights (t = 0)
+  and E_ij the curvature of G along u_i v_jᵀ from one sampled pass (2 min). A scout over (t, d) picks t = 0.25 and
+  3× Phase 3's damping for all five matrices it improves; the final Lanczos runs only where the scout gains > 5%.
+  The reported upper bound is the smaller of Phases 3 and 3b (probability ≥ 99.8% each, ≥ 98.9% for all six).
+
+| matrix | shape | λ_max | L_op ≥ | L_op ≤ | upper / lower (Phase 3 → 3b) | Muon/GD guaranteed | Muon/GD best step |
+|---|---|---|---|---|---|---|---|
+| `attn.c_q` | 768 × 768 | 0.08310 | 0.1038 | 0.1801 | 2.38 → **1.73** | 10.0–17.3 | 20.2 |
+| `attn.c_k` | 768 × 768 | 0.02174 | 0.04313 | 0.5033 | 11.67 (unchanged) | 2.2–25.6 | 29.9 |
+| `attn.c_v` | 768 × 768 | 1.788 × 10⁻³ | 2.285 × 10⁻³ | 9.922 × 10⁻³ | 5.36 → **4.34** | 1.7–7.2 | 8.3 |
+| `attn.c_proj` | 768 × 768 | 0.01251 | 0.01955 | 0.05669 | 3.84 → **2.90** | 19.0–55.1 | 59.7 |
+| `mlp.c_fc` | 3072 × 768 | 0.4955 | 0.7692 | 1.306 | 2.34 → **1.70** | 11.4–19.4 | 27.1 |
+| `mlp.c_proj` | 768 × 3072 | 0.2799 | 0.7523 | 3.215 | 6.25 → **4.27** | 13.1–56.2 | 57.9 |
+
+- **What it guarantees**: with the best step size, one step lowers the quadratic by at least ‖g‖_*²/(2 L_op) for
+  Muon (‖·‖_* the nuclear norm, dual of ‖·‖_op) and ‖g‖_F²/(2 λ_max) for GD. Their ratio is
+  (‖g‖_*²/‖g‖_F²)(λ_max/L_op): the gradient's nuclear-to-Frobenius ratio (9.2 for c_v to 151 for mlp.c_proj)
+  outweighs L_op/λ_max, so Muon's guarantee is larger for every matrix; the range comes from the bracket on L_op.
+  "Best step" is the actual ratio of the best one-step decreases on the quadratic (Muon along polar(g), GD along g).
+- **Where the gap is**: in Phase 3 mostly in the damping, which makes M dominate G but inflates L_op(M). Phase 3b
+  lowers the upper bound by 19–32% for five matrices. What remains: for c_q, attention c_proj and c_fc, c ≈ 1.1 and
+  the gap is L_op(M) itself (1.5–2.5× the lower bound); for c_v and mlp.c_proj, c = 32 and 3.4, a model of the
+  wrong shape. For c_k, mixing in E makes c much worse (≈ 2,500 at t = 0.5), so its curvature lies in couplings
+  between basis directions that a diagonal model cannot hold; it keeps Phase 3's 11.7×.
+- **Checks**: `--mode synthetic` runs before every mode: the Kronecker closed form against 20,000 random
+  semi-orthogonal matrices and polar ascent, the matching against the exact 2 × 2 L_op and the Kronecker closed
+  form, whitened operators against dense ones. On the real matrices: polar ascent never decreases, the sampled
+  estimates against exact products, the whitened operator at the best Q equals exact/model, the bound on c is
+  above c at every known direction, and every upper bound is above the lower bound. Phase 1's one-step-size
+  gradient check failed for c_q and c_k (2.6% and 3.5%, truncation error of the central difference);
+  `--recheck_grad` at h₀, h₀/4, h₀/16 passes.
+- Results (`results/opnorm/step001530_L11_<matrix>/`: `full.json`, `kfac.json`, `nkp.json`, `cert.json`,
+  `cert2.json`) and logs are not yet in the repository.
+
 ## How it works
 
 For each checkpoint θ_ref and token window, G·v = Jᵀ H_ℓ J v is computed without forming J:
@@ -318,7 +388,7 @@ lower bound on λ_max of the full G. For `lm_head`, hidden states are cached onc
 | `load.py` | loads a `.safetensors` checkpoint (strict key match); Adam's lm_head state from a full checkpoint and its next update |
 | `linearize.py` | linearized model and its checks (exactness, adjoint test, finite differences) |
 | `prox_hvp.py` | G·v for one window, average over windows, cached-hidden-state version for lm_head, cached-input version for parameters of the last block; loss and gradient of lm_head from the cached hidden states |
-| `power_method.py` | power iteration with convergence history and warm start; sign ascent and brute-force maximum over sign vectors (for L∞); Lanczos for the top eigenvalue with the Kuczyński–Woźniakowski bound |
+| `power_method.py` | power iteration with convergence history and warm start; sign ascent and brute-force maximum over sign vectors (for L∞); Lanczos for the top eigenvalue with the Kuczyński–Woźniakowski bound; for L_op: polar ascent, Kronecker closed form and maximiser, nearest Kronecker product, whitened operators, maximum-weight matching for eigenbasis-diagonal models, exact 2 × 2 L_op |
 | `run_power.py` | driver for one checkpoint: data windows, parameter block, results + `results/index.csv` |
 | `mu_block.py` | μ (smallest, or smallest nonzero, eigenvalue of G) of one block by an iterative eigensolver; superseded by `mu_structure.py`, kept because its false convergence is part of the evidence (μ section) |
 | `mu_float64.py` | μ of `lm_head` in float64, with a residual bound and a full-rank check; superseded by `mu_structure.py`. Its run was stopped after 230 products (`logs/mu_float64_1530.txt`); only its float32-vs-float64 product check is used |
@@ -333,11 +403,12 @@ lower bound on λ_max of the full G. For `lm_head`, hidden states are cached onc
 | `muinf_rows.py` | upper bounds on μ∞ (min of xᵀGx over ‖x‖∞ = 1) of lm_head from the closed form 1/max_i (G_jj⁻¹)_ii on row blocks, for all rows and for frequent tokens (`--mode small` checks the closed form against enumeration of active sets) |
 | `direction_curvature.py` | one step of GD, sign descent and Adam on the quadratic model of lm_head: best step size, predicted and actual loss decrease (needs the full checkpoint with the optimizer state) |
 | `adam_conditioning.py` | λ_max, μ and κ of lm_head in Adam's geometry, P^-½ G P^-½ with P Adam's denominator: Lanczos, row blocks, identical rows, per target count, ε = 0 |
+| `opnorm_bounds.py` | Muon's smoothness L_op of the layer-11 matrices: synthetic tests, lower bounds by polar ascent (`full`), K-FAC and refit Kronecker models (`kfac`, `nkp`), upper bounds by Kronecker (`cert`) and eigenbasis-diagonal (`cert2`) certificates |
 | `compare.py` | tables and plots of one experiment from the index |
 | `val_check.py` | sanity check: validation loss of a checkpoint |
 | `env.sh`, `requirements.txt` | environment: venv, paths of weights and shards (`$W8`, `$D10`, `$VAL10`), pinned packages |
 | `download_shards.py`, `cached_fineweb100B.py` | FineWeb shard download (10B sample used for final results) |
-| `scripts/` | `run_all.sh` (sweep), `run_resume.sh` (resume the sweep), `run_wstudy.sh` (window study), `run_check_now.sh` (random-start checks), `run_data.sh` (seen vs unseen data), `run_groups.sh` (single matrices of layer 11) |
+| `scripts/` | `run_all.sh` (sweep), `run_resume.sh` (resume the sweep), `run_wstudy.sh` (window study), `run_check_now.sh` (random-start checks), `run_data.sh` (seen vs unseen data), `run_groups.sh` (single matrices of layer 11), `run_opnorm.sh` (Muon's L_op, `MODE=full`, `kfac`, `nkp`, `cert`, `cert2`) |
 | `results/<experiment>/` | `checkpoints` (main sweep), `W_study_918` (number of windows), `warm_check` (random starts): one `.json` per run, `summary.csv`, overview plots; `linf`, `direction_curvature`: one `.json` per run; `mu_structure/step001530`, `step000918`: μ of lm_head; `last_block/step001530_L11_attn-c-v`: L and μ of attention c_v, layer 11; `linf_bounds/step000918`: L∞ and μ∞ of lm_head; `jacobian_nullspace/step001530`: rank of the lm_head Jacobian; `mu_block`: `mu_block.py`'s run; `adam_conditioning/step000918`: lm_head in Adam's geometry; `data_<source>` (`val`, `train01`, `train06`, `train08`, `train10`, `train11`): one `.json` per run at step 1530; `groups/step001530_L11_<matrix>`: L of one layer-11 matrix |
 | `results/index.csv` | one row per run, all experiments |
 | `logs/` | raw logs of the runs |
@@ -377,6 +448,8 @@ python download_shards.py 1 6 8 10 11         # for run_data.sh
 INIT_DIR=results/checkpoints STEPS=1530 setsid nohup bash scripts/run_data.sh \
     > logs/run_data_1530.txt 2>&1 < /dev/null &                                 # data dependence, ~85 min
 setsid nohup bash scripts/run_groups.sh > logs/run_groups.txt 2>&1 < /dev/null & # layer-11 matrices, ~75 min
+MODE=full setsid nohup bash scripts/run_opnorm.sh > logs/opnorm_full_1530.txt 2>&1 < /dev/null &
+                                    # Muon's L_op; then MODE=kfac, nkp, cert, cert2 in this order, each after the last
 ```
 
 `run_groups.sh` waits until no other experiment runs, so it can be queued behind `run_data.sh`; `INIT_DIR`
@@ -403,6 +476,7 @@ What each result needs, how long it ran and where:
 | one step on the quadratic | `direction_curvature.py` (needs `full/`; `--split` for the split) | ≈ 4 min (10 min) | RTX 5070 Ti, 2.9.1 |
 | L∞ and μ∞ | `linf_smooth.py --mode full`, `linf_bounds.py --mode full` (424 products), then `mu_structure.py`, `mu_by_frequency.py`, `muinf_rows.py --mode full` at step 918 | ≈ 5.1 h + 4.3 h, then 6 + 3 + 7 min | RTX 5070 Ti, 2.9.1 |
 | Adam's geometry | `direction_curvature.py`, `mu_structure.py`, `mu_by_frequency.py` at step 918, then `adam_conditioning.py` (89 products) | ≈ 63 min | RTX 5070 Ti, 2.9.1 |
+| Muon's L_op | `scripts/run_opnorm.sh` with `MODE=full`, `kfac`, `nkp`, `cert`, `cert2` | ≈ 4.8 h, 42 min, 22 min, 9.0 h, 6.6 h | V100, 2.9.1 |
 
 The sweep, window study and random starts used Python 3.12 and CUDA 12.1; the `mu_block.py` and `mu_float64.py`
 runs recorded no versions; the other runs used Python 3.13 and CUDA 12.8. `direction_curvature.py`,
@@ -417,8 +491,11 @@ in the repository.
   15× below the change over training. Optional: whether that 1.5% is real or noise would need window sets
   spread over each shard rather than shifted by one window.
 - λ_max over checkpoints for the lm_head block only (lower bound on the full L); single matrices of
-  layer 11 (c_q, c_v, MLP c_fc, c_proj) at step 1530 only. Next: c_k and c_proj of attention, joint blocks
-  (whole MLP, whole attention), other layers, embedding blocks, Muon.
+  layer 11 (all six) at step 1530 only. Next: joint blocks (whole MLP, whole attention), other layers, embedding
+  blocks.
+- Muon's L_op for layer 11 at step 1530 only, without momentum. Five brackets are within 1.7–4.3×; attention c_k's
+  is 11.7×, and a model diagonal in the Kronecker eigenbasis does not help it: a per-head model would be the next
+  step. Other layers and checkpoints are not covered.
 - Adam's geometry (λ_max, μ, κ of P^-½ G P^-½) for lm_head at step 918 only. Over checkpoints, λ_max(G̃) would show
   whether lm_head stays near Adam's stability threshold (83% at step 918); like μ, its λ_min has only upper bounds.
 - L∞ of lm_head is bracketed within 5.5×; the best diagonal certificate (the SDP dual, within π/2 of L∞) could

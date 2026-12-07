@@ -148,6 +148,160 @@ def lanczos_top(matvec, n, k, rng, basis=None, log=print):
     return float(th[0]), track, y
 
 
+# ------------------------------------------------ operator-norm ball (Muon's geometry)
+# A weight matrix D of shape (m, n) is the flat vector D.reshape(-1) (row-major, as in the products).
+# L_op = max <D, G D> over ||D||_op <= 1. With this flattening, tr(B D A D^T) = x^T kron(B, A) x
+# for B (m x m, output side) and A (n x n, input side).
+
+
+def polar(X):
+    """Polar factor U V^T of X = U diag(s) V^T (thin SVD): X with all singular values set to 1."""
+    U, _, Vt = np.linalg.svd(X, full_matrices=False)
+    return U @ Vt
+
+
+def polar_ascent(Gop, Q0, shape, iters=200, tol=1e-6, log=None):
+    """Polar power iteration Q <- polar(G Q): the operator-norm analogue of sign_ascent.
+
+    Starts at Q0 / ||Q0||_op (on the ball, not yet semi-orthogonal: from D0 = the top eigenvector this gives
+    f >= lambda_max, since ||D0||_op <= ||D0||_F = 1). f(Q) = <Q, G Q> never decreases for PSD G:
+    f(Q') - f(Q) >= 2 <G Q, Q' - Q> >= 0, because Q' = polar(G Q) maximises <G Q, .> over the ball (the maximum
+    is the nuclear norm ||G Q||_*). Every iterate is a lower bound on L_op. Stops when the gap
+    (||G Q||_* - f(Q)) / f(Q) < tol; the gap is >= 0 and zero exactly at a fixed point Q = polar(G Q), a
+    stationary point of f on the ball (a local, not necessarily global, maximum).
+    """
+    Q = np.asarray(Q0, dtype=np.float64).reshape(shape)
+    Q = Q / np.linalg.norm(Q, 2)
+    Y = np.asarray(Gop(Q.reshape(-1)), dtype=np.float64).reshape(shape)
+    val = float((Q * Y).sum())
+    values, max_drop, products, gap = [val], 0.0, 1, float("inf")
+    for k in range(1, iters + 1):
+        U, s, Vt = np.linalg.svd(Y, full_matrices=False)
+        gap = (float(s.sum()) - val) / abs(val)
+        if gap < tol:
+            break
+        Qn = U @ Vt
+        Yn = np.asarray(Gop(Qn.reshape(-1)), dtype=np.float64).reshape(shape)
+        vn = float((Qn * Yn).sum())
+        products += 1
+        max_drop = max(max_drop, (val - vn) / abs(val))
+        Q, Y, val = Qn, Yn, vn
+        values.append(val)
+        if log is not None:
+            log(f"   polar step {k:4d}: value {val:.8e} (gap before the step {gap:.2e})")
+    else:                                                   # out of steps: the gap of the last iterate
+        gap = (float(np.linalg.svd(Y, compute_uv=False).sum()) - val) / abs(val)
+    return {"value": val, "Q": Q, "products": products, "gap": gap, "max_rel_drop": max_drop, "values": values}
+
+
+def kron_opnorm_max(lam_B, lam_A):
+    """max of tr(B D A D^T) over ||D||_op <= 1 for PSD B, A with eigenvalues lam_B, lam_A:
+    sum_i lam_i(B) lam_i(A), both sorted decreasingly, over i < min(m, n). Attained at D = U_B V_A^T
+    (top eigenvectors paired)."""
+    b = np.sort(np.clip(lam_B, 0, None))[::-1]
+    a = np.sort(np.clip(lam_A, 0, None))[::-1]
+    r = min(len(a), len(b))
+    return float(b[:r] @ a[:r])
+
+
+def kron_maximiser(B, A):
+    """D = U_B V_A^T with the eigenvectors sorted decreasingly: the maximiser in kron_opnorm_max."""
+    _, UB = np.linalg.eigh(B)
+    _, VA = np.linalg.eigh(A)
+    r = min(len(A), len(B))
+    return UB[:, ::-1][:, :r] @ VA[:, ::-1][:, :r].T
+
+
+def nearest_kronecker(Gm, m, n):
+    """B (m x m), A (n x n) minimising ||Gm - kron(B, A)||_F (Van Loan & Pitsianis 1993): the top singular pair of
+    the rearrangement R[(i,k), (j,l)] = Gm[(i,j), (k,l)]. Signs are fixed so that tr B, tr A > 0.
+    Returns B, A and the relative error ||Gm - kron(B, A)||_F / ||Gm||_F."""
+    R = Gm.reshape(m, n, m, n).transpose(0, 2, 1, 3).reshape(m * m, n * n)
+    U, s, Vt = np.linalg.svd(R, full_matrices=False)
+    B = U[:, 0].reshape(m, m) * np.sqrt(s[0])
+    A = Vt[0].reshape(n, n) * np.sqrt(s[0])
+    if np.trace(B) < 0:
+        B, A = -B, -A
+    B, A = (B + B.T) / 2, (A + A.T) / 2
+    return B, A, float(np.linalg.norm(Gm - np.kron(B, A)) / np.linalg.norm(Gm))
+
+
+def inv_sqrt_psd(M, damp):
+    """(M + damp * lambda_max(M) I)^-1/2 and the eigenvalues of M + damp * lambda_max(M) I (negatives clipped)."""
+    lam, V = np.linalg.eigh((M + M.T) / 2)
+    lam = np.clip(lam, 0, None) + damp * lam.max()
+    assert lam.min() > 0, "singular factor: use damp > 0"
+    return (V / np.sqrt(lam)) @ V.T, lam
+
+
+def kron_certificate_dense(Gm, B, A, damp=0.0):
+    """Upper bound on L_op from G <= c kron(B, A): L_op <= c * kron_opnorm_max(B, A), with the smallest such c,
+    c = lambda_max(kron(B, A)^-1/2 G kron(B, A)^-1/2). Valid for any positive definite B, A (closeness of
+    kron(B, A) to G only makes it tight). Dense G (Phase 0); for the full operator use kron_whitened_op."""
+    Bm, lamB = inv_sqrt_psd(B, damp)
+    Am, lamA = inv_sqrt_psd(A, damp)
+    Wh = np.kron(Bm, Am)
+    c = float(np.linalg.eigvalsh(Wh @ Gm @ Wh)[-1])
+    return {"c": c, "kron_max": kron_opnorm_max(lamB, lamA), "upper_bound": c * kron_opnorm_max(lamB, lamA)}
+
+
+def kron_whitened_op(Gop, Bm, Am, shape):
+    """x -> kron(Bm, Am) G kron(Bm, Am) x without forming the Kronecker product: D -> Bm (G(Bm D Am)) Am."""
+    def op(x):
+        D = Bm @ np.asarray(x, dtype=np.float64).reshape(shape) @ Am
+        Y = np.asarray(Gop(D.reshape(-1)), dtype=np.float64).reshape(shape)
+        return (Bm @ Y @ Am).reshape(-1)
+    return op
+
+
+def diag_basis_opnorm_max(W):
+    """max of sum_ij W_ij (U^T D V)_ij^2 over ||D||_op <= 1, for W >= 0 (m x n) and any orthogonal U (m x m),
+    V (n x n): the maximum weight matching of W, exactly.
+    Upper bound: P = (U^T D V)^2 entrywise has row and column sums <= ||D||_op^2 <= 1 (row i of U^T D V is a
+    rotated row of U^T D), and a linear function over that polytope (bipartite matchings, integral) peaks at a
+    matching. Attained: D = U P V^T, P the matching's partial permutation, has ||D||_op = 1. For
+    W = lam_B lam_A^T it equals kron_opnorm_max. Returns the value and the matching (rows, cols)."""
+    from scipy.optimize import linear_sum_assignment
+    W = np.clip(np.asarray(W, dtype=np.float64), 0, None)
+    ri, ci = linear_sum_assignment(W, maximize=True)
+    return float(W[ri, ci].sum()), (ri, ci)
+
+
+def diag_basis_maximiser(U, V, rows_cols, shape):
+    """D = U P V^T with P the partial permutation of a matching: the maximiser in diag_basis_opnorm_max."""
+    P = np.zeros(shape)
+    P[rows_cols] = 1.0
+    return U @ P @ V.T
+
+
+def diag_basis_whitened_op(Gop, U, V, W, shape):
+    """x -> M^-1/2 G M^-1/2 x for M = sum_ij W_ij vec(u_i v_j^T) vec(u_i v_j^T)^T (W > 0), without forming M:
+    M^-1/2 D = U ((U^T D V) / sqrt(W)) V^T. With W = lam_B lam_A^T it is kron_whitened_op."""
+    h = 1 / np.sqrt(np.asarray(W, dtype=np.float64))
+
+    def wh(D):
+        return U @ ((U.T @ D @ V) * h) @ V.T
+
+    def op(x):
+        D = wh(np.asarray(x, dtype=np.float64).reshape(shape))
+        Y = np.asarray(Gop(D.reshape(-1)), dtype=np.float64).reshape(shape)
+        return wh(Y).reshape(-1)
+    return op
+
+
+def exact_opnorm_2x2(G4):
+    """Exact L_op for 2 x 2 matrices (G4 is 4 x 4). The maximum of a convex function over the ball is at an extreme
+    point, an orthogonal matrix: a rotation c I + s J or a reflection c F + s K, J = [[0,-1],[1,0]],
+    F = [[1,0],[0,-1]], K = [[0,1],[1,0]]. On each family f = (c, s) M (c, s)^T with M = E^T G E, so the
+    maximum is the larger lambda_max(M). Returns the value and the maximiser."""
+    best, Dbest = -np.inf, None
+    for E in (np.array([[1, 0, 0, 1], [0, -1, 1, 0]], float).T, np.array([[1, 0, 0, -1], [0, 1, 1, 0]], float).T):
+        lam, V = np.linalg.eigh(E.T @ G4 @ E)
+        if lam[-1] > best:
+            best, Dbest = float(lam[-1]), (E @ V[:, -1]).reshape(2, 2)
+    return best, Dbest
+
+
 def plot_history(hist, out_png, title):
     import matplotlib
     matplotlib.use("Agg")                               # no display needed on the cluster
