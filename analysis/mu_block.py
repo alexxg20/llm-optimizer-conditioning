@@ -8,9 +8,17 @@ Blocks:
   --block wte       embedding, transformer.wte.weight
   --block attn      query, key and value weights of one attention layer (--layer L)
 
+Solvers for the shifted operator c*I - G:
+  --solver lanczos  eigsh / ARPACK, k eigenvalues at once, NOT checkpointable
+  --solver power    the same power iteration used for lambda_max; state is one vector,
+                    so it checkpoints every --ckpt_every iterations and --resume continues it
+
 Examples:
   python mu_block.py --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10 \
       --block lm_head --lam_max <lambda_max of lm_head at step 1530>
+  python mu_block.py --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10 \
+      --block lm_head --lam_max 10.156249046325684 \
+      --solver power --ckpt_every 20 --max_hours 12 --resume
   python mu_block.py --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10 \
       --block attn --layer 0 --lam_max <lambda_max of that block> --W 16
 """
@@ -35,12 +43,27 @@ p.add_argument("--W", type=int, default=128, help="number of windows")
 p.add_argument("--set", type=int, default=0)
 p.add_argument("--lam_max", type=float, required=True,
                help="lambda_max of this block from run_power.py (sets the shift)")
-p.add_argument("--k", type=int, default=10, help="number of smallest eigenvalues to compute")
+p.add_argument("--k", type=int, default=10, help="--solver lanczos: number of smallest eigenvalues")
 p.add_argument("--rank_tol", type=float, default=1e-10,
                help="lm_head: hidden-state eigenvalues below rank_tol * largest count as zero")
 p.add_argument("--zero_tol", type=float, default=1e-6,
                help="an eigenvalue below zero_tol * lam_max counts as zero")
 p.add_argument("--seed", type=int, default=0)
+# --- solver choice and checkpointing -------------------------------------------------
+p.add_argument("--solver", choices=["lanczos", "power"], default="lanczos",
+               help="power: the same power_iteration used for lambda_max; checkpointable")
+p.add_argument("--iters", type=int, default=100000, help="--solver power: max iterations")
+p.add_argument("--tol_power", type=float, default=1e-3,
+               help="--solver power: stop when ||Bv - lam v|| / |lam| < tol")
+p.add_argument("--min_iters", type=int, default=15, help="--solver power: never stop before this")
+p.add_argument("--ckpt_every", type=int, default=20,
+               help="--solver power: write the state file every N iterations")
+p.add_argument("--max_hours", type=float, default=0.0,
+               help="--solver power: stop cleanly after this many hours (0 = no limit)")
+p.add_argument("--resume", action="store_true",
+               help="--solver power: continue from the state file if it exists")
+p.add_argument("--state", default=None, help="state file path (default: alongside the results)")
+# -------------------------------------------------------------------------------------
 p.add_argument("--out", default="results")
 p.add_argument("--exp", default="mu_block")
 args = p.parse_args()
@@ -194,14 +217,109 @@ def Bop(x):
     return c * y - Pc(G(y))
 
 
-# 5. smallest eigenvalues of G on the complement
-B = LinearOperator((n, n), matvec=Bop, dtype=np.float64)
-vals, _ = eigsh(B, k=args.k, which="LA", tol=1e-6)               # largest eigenvalues of Bop (Lanzcos)
-g = np.sort(c - vals)                                             # smallest eigenvalues of G
+# 5. largest eigenvalues of Bop  ==  smallest eigenvalues of G on the complement
+suffix0 = f"_L{args.layer}" if args.block == "attn" else ""
+state_path = Path(args.state) if args.state else (
+    Path(args.out) / args.exp / f"{args.block}{suffix0}_step{args.step:06d}_W{args.W}_state.npz")
+state_path.parent.mkdir(parents=True, exist_ok=True)
+
+stop_reason, iters_done, hist_lam, hist_res = "eigsh", None, [], []
+
+if args.solver == "power":
+    srng = np.random.default_rng(args.seed + 1)
+    v = srng.standard_normal(n)
+    it = it0 = 0
+    elapsed0 = 0.0
+
+    if args.resume and state_path.exists():
+        st = np.load(state_path)
+        if st["v"].shape[0] != n or not np.isclose(float(st["lam_max"]), lam):
+            print(f"[resume] {state_path} does not match this run (n or lam_max differ); "
+                  f"starting fresh", flush=True)
+        else:
+            v = st["v"]
+            it = it0 = int(st["iters"])
+            elapsed0 = float(st["elapsed"])
+            hist_lam, hist_res = st["lam"].tolist(), st["res"].tolist()
+            print(f"[resume] {state_path}: {it0} iterations done, {elapsed0 / 3600:.2f} h elapsed, "
+                  f"last mu estimate {c - hist_lam[-1]:.6e}", flush=True)
+    else:
+        print(f"[resume] starting fresh; state will be written to {state_path}", flush=True)
+
+    v = Pc(v)
+    v /= np.linalg.norm(v)
+
+    def save_state(k):
+        np.savez(state_path, v=v, iters=k, elapsed=elapsed0 + time.time() - t0,
+                 lam=np.array(hist_lam), res=np.array(hist_res), c=c, lam_max=lam)
+
+    stop_reason = "iteration budget"
+    for it in range(it0 + 1, args.iters + 1):
+        w = Bop(v)
+        lam_B = float(v @ w)                                       # Rayleigh quotient on B
+        mu_est = c - lam_B                                         # = v' G v
+        rn = float(np.linalg.norm(w - lam_B * v))                  # = ||G v - (v'Gv) v||
+        resid = rn / abs(mu_est) if mu_est != 0 else np.inf        # relative to mu, not to c
+        hist_lam.append(lam_B)
+        hist_res.append(resid)
+        hrs = (elapsed0 + time.time() - t0) / 3600
+        print(f"   iter {it:6d}  mu_est={mu_est:.6e}  resid/mu={resid:.3e}  "
+              f"resid={rn:.3e}  {hrs:.2f} h", flush=True)
+
+        nw = np.linalg.norm(w)
+        if nw == 0:
+            raise RuntimeError("Bop returned zero: the vector is in the null space")
+        v = w / nw
+
+        if it % args.ckpt_every == 0:
+            save_state(it)
+        if resid < args.tol_power and it >= args.min_iters:
+            stop_reason = "converged"
+            break
+        if args.max_hours and hrs > args.max_hours:
+            stop_reason = "wall-clock limit"
+            break
+
+    save_state(it)
+    iters_done = int(it)
+    print(f"[solver] power iteration stopped: {stop_reason}; {it} iterations, "
+          f"{count['products']} products, state in {state_path}", flush=True)
+    g = np.array([c - hist_lam[-1]])
+    vecs = v.reshape(-1, 1)
+else:
+    B = LinearOperator((n, n), matvec=Bop, dtype=np.float64)
+    vals, vecs = eigsh(B, k=args.k, which="LA", tol=1e-6)           # Lanczos, not checkpointable
+    order = np.argsort(c - vals)
+    g = (c - vals)[order]
+    vecs = vecs[:, order]
+    print(f"[solver] Lanczos (eigsh), k = {args.k}, tol = 1e-6", flush=True)
+
 print(f"\n[7d] {count['products']} products in {time.time() - t0:.0f} s")
 print("[7d] smallest eigenvalues of G on the complement:")
 for m in g:
     print(f"      {m:.6e}   (relative to lam: {m / lam:.3e})")
+
+# 5b. is the result converged? one extra G product, and the better-conditioned number
+vb = Pc(vecs[:, 0])
+vb /= np.linalg.norm(vb)
+Gv = G(vb)
+ray = float(vb @ Gv)
+res_chk = float(np.linalg.norm(Gv - ray * vb))
+print(f"\n[check] from the solver (c - lam_B)      : {g[0]:.6e}")
+print(f"[check] Rayleigh quotient v'Gv           : {ray:.6e}")
+print(f"[check] ||Gv||_2                         : {np.linalg.norm(Gv):.6e}")
+print(f"[check] residual ||Gv - (v'Gv)v||        : {res_chk:.6e}")
+print(f"[check] an eigenvalue lies in [{ray - res_chk:.6e}, {ray + res_chk:.6e}]")
+print(f"[check] solver accuracy ~ tol * ||B||    : "
+      f"{(args.tol_power if args.solver == 'power' else 1e-6) * c:.3e}")
+print(f"[check] rigorous: lambda_min(G) <= v'Gv = {ray:.6e}  (holds for any unit v)")
+if res_chk > abs(ray):
+    print("[check] residual exceeds the value: NOT converged. Report as an upper bound only.")
+if ray > 0.5 * lam:
+    print("[check] *** v'Gv is near lam_max, not near zero: the shift failed. "
+          "Check --lam_max matches this --block / --step / --W.")
+g = g.copy()
+g[0] = min(g[0], ray)            # both are valid upper bounds; keep the better-conditioned one
 
 # 6. full rank, and mu
 thr = args.zero_tol * lam
@@ -216,23 +334,33 @@ else:
     mu_def = "smallest nonzero eigenvalue (G is not full rank)"
 
 print(f"\n[rank] exact nullity = {nullity:,}")
-print(f"[rank] zero threshold = {thr:.3e}; computed eigenvalues below it: {n_zero} of {args.k}")
+print(f"[rank] zero threshold = {thr:.3e}; computed eigenvalues below it: {n_zero} of {len(g)}")
 print(f"[rank] full rank: {full_rank}")
 if mu is None:
-    print("[mu] no nonzero eigenvalue among the k computed: rerun with a larger --k")
+    if args.solver == "power":
+        print("[mu] the estimate is below the zero threshold: this run has not resolved mu.")
+    else:
+        print("[mu] no nonzero eigenvalue among the k computed: rerun with a larger --k")
 else:
     print(f"[mu] {mu_def} = {mu:.6e}  (relative {mu / lam:.3e}); lam / mu = {lam / mu:.3e}")
+print(f"[mu] upper bound from this run = {ray:.6e}; kappa >= {lam / ray:.3e}")
 
 # 7. save
 out = Path(args.out) / args.exp
 out.mkdir(parents=True, exist_ok=True)
 stamp = time.strftime("%Y%m%d-%H%M%S")
 suffix = f"_L{args.layer}" if args.block == "attn" else ""
-tag = f"{args.block}{suffix}_step{args.step:06d}_W{args.W}_{stamp}"
+tag = f"{args.block}{suffix}_step{args.step:06d}_W{args.W}_{args.solver}_{stamp}"
 results = {"config": vars(args) | {"n": n}, "tensors": {k: list(shapes[k]) for k in names},
            "exact_nullity": nullity, "noise_floor": floor, "lam_max": lam, "shift_c": c,
            "smallest_eigs": g.tolist(), "relative": (g / lam).tolist(),
            "zero_threshold": thr, "full_rank": full_rank, "mu": mu, "mu_definition": mu_def,
-           "products": count["products"]}
+           "products": count["products"],
+           "solver": args.solver, "stop_reason": stop_reason, "iterations": iters_done,
+           "rayleigh_on_G": ray, "residual_on_G": res_chk,
+           "interval": [ray - res_chk, ray + res_chk],
+           "kappa_lower_bound": lam / ray,
+           "seconds": time.time() - t0,
+           "history": {"lam_B": hist_lam, "rel_resid": hist_res} if args.solver == "power" else None}
 (out / f"{tag}.json").write_text(json.dumps(results, indent=2, default=float))
-print(f"\nsaved {out / (tag + '.json')}")
+print(f"saved {out / (tag + '.json')}")
