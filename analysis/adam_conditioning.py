@@ -10,8 +10,8 @@ checkpoint, g the gradient on these windows.
    direction_curvature.py).
 2. Row blocks: lambda_min(G~) <= lambda_min(P_j^-1/2 G_jj P_j^-1/2) (Cauchy interlacing). Rows screened by
    s_j / median(P_j) in float32 (plus the rows flattest for G), the best again in float64, per target-count
-   cutoff. Identical rows of W get identical gradients, so their P rows are equal (asserted), and the eigenvalues
-   of P_j^-1/2 Gid P_j^-1/2, Gid = (1/N) sum_t p D^2 h h^T, are exact eigenvalues of G~ (as for G in
+   cutoff. For rows identical in W and in P (P also depends on which tokens are targets in these windows), the
+   eigenvalues of P_j^-1/2 Gid P_j^-1/2, Gid = (1/N) sum_t p D^2 h h^T, are exact eigenvalues of G~ (as for G in
    mu_structure.py, step 3), with eigenvectors (e_j - e_k) (x) z.
 3. lambda_max(G~): k Lanczos steps from a random start. The Rayleigh quotient of the top Ritz vector y is a lower
    bound; lambda_max <= theta / (1 - eps) except with probability <= delta (Kuczynski & Wozniakowski 1992). Compared with Adam's stability thresholds
@@ -154,15 +154,24 @@ lse_all = torch.empty(N, device="cuda")
 for a, b in chunks:
     lse_all[a:b] = torch.logsumexp(30 * torch.tanh(Hall[a:b] @ Wt.T / 30), dim=1)
 
+Prow, P0row = P.reshape(V, d), P0.reshape(V, d)
+# identical rows of W can still differ in P: the gradient has the term -h_t for each window position where that
+# token is the target. So rows are grouped by W, P and P0 (P0 for the exact eps = 0 eigenvalue); the others are
+# ordinary rows for the row-block bound.
 _, inv, cnt = np.unique(Wt.cpu().numpy(), axis=0, return_inverse=True, return_counts=True)
 inv = inv.ravel()
-groups = [np.flatnonzero(inv == k) for k in np.flatnonzero(cnt > 1)]
+groups = []
+for grp in (np.flatnonzero(inv == k) for k in np.flatnonzero(cnt > 1)):
+    _, sub, scnt = np.unique(np.hstack([Prow[grp], P0row[grp]]), axis=0, return_inverse=True, return_counts=True)
+    sub = sub.ravel()
+    groups += [grp[sub == k] for k in np.flatnonzero(scnt > 1)]
+    if (scnt == 1).any():
+        own = grp[scnt[sub] == 1]
+        log(f"2. {len(own)} of {len(grp)} identical rows of W have their own P (target counts {freq[own].tolist()}): "
+            "treated as ordinary rows")
 identical = np.zeros(V, dtype=bool)
 for grp in groups:
     identical[grp] = True
-Prow, P0row = P.reshape(V, d), P0.reshape(V, d)
-for grp in groups:
-    assert (Prow[grp] == Prow[grp[0]]).all(), "identical rows of W with different P"
 
 proxy = s_np / np.median(Prow, axis=1)
 order = [j for j in np.argsort(proxy, kind="stable") if not identical[j]]
@@ -286,9 +295,11 @@ Gy = Gtilde_op(y)
 rq_y = float(y @ Gy)
 resid = float(np.linalg.norm(Gy - rq_y * y) / rq_y)
 upper = th / (1 - eps_kw)
-eos = {"no_momentum": 2 / lr, "momentum": (2 + 2 * b1) / ((1 - b1) * lr)}
+# the cooldown ends at lr = 0 (step 1530), where any curvature is stable
+eos = {"no_momentum": 2 / lr, "momentum": (2 + 2 * b1) / ((1 - b1) * lr)} if lr > 0 else None
+eos_msg = f"{eos['no_momentum']:.0f} (no momentum), {eos['momentum']:.0f} (b1 = {b1})" if eos else "none (lr = 0)"
 log(f"3. lambda_max(G~) in [{rq_y:.6e}, {upper:.6e}] (theta {th:.6e}); Ritz vector relative residual {resid:.1e}; "
-    f"Adam stability thresholds at lr {lr:g}: {eos['no_momentum']:.0f} (no momentum), {eos['momentum']:.0f} (b1 = {b1})")
+    f"Adam stability thresholds at lr {lr:g}: {eos_msg}")
 above_check = th >= rq_g * (1 - 1e-6)
 if not above_check:
     log(f"   warning: theta is below the check vector's Rayleigh quotient {rq_g:.6e}; Lanczos has not converged")
