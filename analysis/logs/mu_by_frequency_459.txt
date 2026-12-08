@@ -1,0 +1,9 @@
+checkpoint step: 459
+loaded /home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/weights/model_step000459.safetensors with 625.8M parameters
+tokens seen >= m    rows  min lmin(G_jj)     (row, count)   lmin(A_R)    mu_R <=  lmax(G_RR) >=  kappa_R >=
+               1   32416       2.043e-13        (9364, 2)   1.190e-08  2.043e-13        11.5144    5.64e+13
+              10    6207       1.134e-10      (42660, 13)   2.568e-07  1.134e-10        11.5144    1.02e+11
+             100     516       9.555e-09      (1378, 121)   3.954e-06  9.555e-09        11.5144    1.21e+09
+            1000      44       5.795e-08      (247, 3076)   3.864e-05  5.795e-08        11.5144    1.99e+08
+saved results/mu_structure/step000459/by_frequency.json (173 s)
+[W1201 00:07:44.487614330 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

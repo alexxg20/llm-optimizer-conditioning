@@ -1,0 +1,30 @@
+checkpoint step: 1530
+loaded /home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/weights/model_step001530.safetensors with 625.8M parameters
+[    60 s] block transformer.h.11.attn.c_k.weight: shape (768, 768), n = 589,824; 128 windows x 4096 tokens cached
+[   127 s] 1. cached vs full model 0.00e+00, symmetry 1.25e-07, float32 vs float64 1.31e-06; 64.2 s per product on all windows (Lanczos at most 600 products = 10.7 h)
+iter    1  lambda=1.14202e-06  rel_change=nan  rel_resid=5.95e+01
+iter    2  lambda=0.0124364  rel_change=1.00e+00  rel_resid=5.41e-01
+iter    3  lambda=0.0178257  rel_change=3.02e-01  rel_resid=2.47e-01
+iter    4  lambda=0.0196665  rel_change=9.36e-02  rel_resid=1.65e-01
+iter    5  lambda=0.0205917  rel_change=4.49e-02  rel_resid=1.18e-01
+iter    6  lambda=0.0210929  rel_change=2.38e-02  rel_resid=8.70e-02
+iter    7  lambda=0.0213722  rel_change=1.31e-02  rel_resid=6.49e-02
+iter    8  lambda=0.0215297  rel_change=7.32e-03  rel_resid=4.86e-02
+iter    9  lambda=0.0216189  rel_change=4.13e-03  rel_resid=3.65e-02
+iter   10  lambda=0.0216694  rel_change=2.33e-03  rel_resid=2.74e-02
+iter   11  lambda=0.0216979  rel_change=1.31e-03  rel_resid=2.06e-02
+iter   12  lambda=0.021714  rel_change=7.42e-04  rel_resid=1.55e-02
+iter   13  lambda=0.0217231  rel_change=4.18e-04  rel_resid=1.16e-02
+iter   14  lambda=0.0217282  rel_change=2.36e-04  rel_resid=8.71e-03
+iter   15  lambda=0.0217311  rel_change=1.33e-04  rel_resid=6.54e-03
+iter   16  lambda=0.0217328  rel_change=7.48e-05  rel_resid=4.91e-03
+iter   17  lambda=0.0217337  rel_change=4.23e-05  rel_resid=3.69e-03
+iter   18  lambda=0.0217342  rel_change=2.37e-05  rel_resid=2.77e-03
+iter   19  lambda=0.0217345  rel_change=1.35e-05  rel_resid=2.08e-03
+iter   20  lambda=0.0217346  rel_change=7.60e-06  rel_resid=1.56e-03
+iter   21  lambda=0.0217347  rel_change=4.18e-06  rel_resid=1.17e-03
+iter   22  lambda=0.0217348  rel_change=2.39e-06  rel_resid=8.78e-04
+converged after 22 iterations
+[  1435 s] 2. L = 0.0217348 after 22 products; float32 noise floor ~ 2.85e-08
+[  1435 s] saved results/groups/step001530_L11_attn-c-k/summary.json (23 products, 23 min in products)
+[W1130 23:26:29.674668399 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

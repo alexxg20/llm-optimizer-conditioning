@@ -1,0 +1,65 @@
+===== start Mon Nov 30 11:02:29 PM CET 2026; steps: 459 1224 153 765 1530; matrices: attn.c_k.weight attn.c_proj.weight; W = 128; results in results =====
+===== step 1530  layer 11 attn.c_k.weight  23:02:29 =====
+   cv_structure_1530_attn-c-k: start 23:02:29
+   cv_structure_1530_attn-c-k: done 23:26:29
+===== step 1530  layer 11 attn.c_proj.weight  23:26:29 =====
+   cv_structure_1530_attn-c-proj: start 23:26:29
+   cv_structure_1530_attn-c-proj: done 23:58:20
+===== step 459 (lambda_max 11.777338027954102)  23:58:20 =====
+   mu_structure_459: start 23:58:20
+   mu_structure_459: done 00:04:47
+   mu_by_frequency_459: start 00:04:47
+   mu_by_frequency_459: done 00:07:44
+   direction_curvature_459_split: start 00:07:44
+   direction_curvature_459_split: done 00:15:00
+   adam_conditioning_459: start 00:15:00
+   adam_conditioning_459: done 01:17:31
+===== step 1224 (lambda_max 10.890057563781738)  01:17:31 =====
+   mu_structure_1224: start 01:17:31
+   mu_structure_1224: done 01:23:55
+   mu_by_frequency_1224: start 01:23:55
+   mu_by_frequency_1224: done 01:26:53
+   direction_curvature_1224_split: start 01:26:53
+   direction_curvature_1224_split: done 01:34:09
+   adam_conditioning_1224: start 01:34:09
+   adam_conditioning_1224: done 02:36:23
+===== step 153 (lambda_max 8.869803428649902)  02:36:23 =====
+   mu_structure_153: start 02:36:23
+   mu_structure_153: done 02:42:47
+   mu_by_frequency_153: start 02:42:47
+   mu_by_frequency_153: done 02:45:45
+   direction_curvature_153_split: start 02:45:45
+   direction_curvature_153_split: done 02:53:00
+   adam_conditioning_153: start 02:53:00
+   adam_conditioning_153: done 03:54:50
+===== step 765 (lambda_max 13.066540718078613)  03:54:50 =====
+   mu_structure_765: start 03:54:50
+   mu_structure_765: done 04:01:14
+   mu_by_frequency_765: start 04:01:14
+   mu_by_frequency_765: done 04:04:11
+   direction_curvature_765_split: start 04:04:11
+   direction_curvature_765_split: done 04:11:27
+   adam_conditioning_765: start 04:11:27
+   adam_conditioning_765: done 05:13:41
+===== step 1530 (lambda_max 10.156249046325684)  05:13:41 =====
+   mu_structure_1530: results/mu_structure/step001530/summary.json exists, skipped
+   mu_by_frequency_1530: results/mu_structure/step001530/by_frequency.json exists, skipped
+   direction_curvature_1530_split: start 05:13:41
+   direction_curvature_1530_split: done 05:21:00
+   adam_conditioning_1530: start 05:21:01
+   adam_conditioning_1530: done 06:23:19
+
+ step       lr  lam_max(G~)   x^T H x  % limit  kappa~ >= kappa_2 >=
+  153  0.00800       2333.3    2320.7     103%   3.68e+08   9.14e+11
+  459  0.00800       2466.9    2466.2     110%   3.55e+09   9.56e+13
+  765  0.00800       1423.2    1412.7      63%   2.47e+09   3.26e+14
+  918  0.00800       1865.7    1872.3      83%   1.42e+10   5.30e+14
+ 1224  0.00408       1473.7    1464.8      33%   3.12e+09   6.92e+14
+ 1530  0.00000       4450.0    4444.8      n/a   4.03e+10   3.93e+14
+transformer.h.11.attn.c_k.weight lambda_max 2.1735e-02
+transformer.h.11.attn.c_proj.weight lambda_max 1.2508e-02
+transformer.h.11.attn.c_q.weight lambda_max 8.3105e-02
+transformer.h.11.attn.c_v.weight lambda_max 1.7883e-03
+transformer.h.11.mlp.c_fc.weight lambda_max 4.9553e-01
+transformer.h.11.mlp.c_proj.weight lambda_max 2.7993e-01
+===== done Tue Dec  1 06:23:19 AM CET 2026, 440 min =====

@@ -23,26 +23,39 @@ tokens of FineWeb-10B validation text (the data dependence also uses training sh
   10.16 at the end (step 1530), a 22% fall. The number of windows (±1.5% from W = 16 on), random starts (same
   value) and the evaluation data (10.01–10.50 at step 1530, against 10.16) change it much less.
 - **lm_head caps GD's step size**: at step 1530 it alone requires η < 2/10.16 = 0.197, 20× to 5,700× below what
-  the six layer-11 matrices measured would allow.
+  any of the six matrices of layer 11 would allow.
 - **Full rank, but extremely ill-conditioned**: at step 1530, G of lm_head is full rank, yet μ ≤ 2.6 × 10⁻¹⁴ and
-  κ ≥ 3.9 × 10¹⁴; the flattest directions found lie on rows of tokens with target count 0. Attention c_v of
+  κ ≥ 3.9 × 10¹⁴; the flattest directions found lie on rows of tokens with target count 0. Over training κ ≥
+  9.1 × 10¹¹ at step 153 grows to 3.2–6.9 × 10¹⁴ from step 765 on (6 checkpoints). Attention c_v of
   layer 11 has κ ≥ 7.1 × 10⁶. No eigensolver resolves μ here (float32 products are off by 6.4 × 10⁻⁷ relative;
   on a model of the spectrum, float64 Lanczos extrapolates to about 10⁶ products), so all μ values are upper
   bounds from the structure of G.
-- **One step on the quadratic** (step 918): with the best step size, sign descent and Adam lower the quadratic
-  80–104× more than GD. GD's decrease comes 88% from the rows of the 516 most frequent tokens, Adam's 70% from
-  the rows of tokens seen 1–9 times.
 - **Sign descent (ℓ∞ geometry)** (step 918): 4,963 ≤ L∞ ≤ 2.898 × 10⁴, so its guaranteed decrease for one step
   is at least 22× that of GD. κ∞ ≥ 7.0 × 10¹⁶: whether the ℓ∞ geometry also helps the conditioning is not
   settled.
-- **Adam's geometry** (step 918): in Adam's coordinates κ̃ ≥ 1.42 × 10¹⁰, against κ₂ ≥ 5.2 × 10¹⁴ at the same
-  checkpoint. On the flattest row blocks found, Adam's denominator raises the curvature 1.8 × 10⁶ to 10⁸ times,
-  the top only 159 times; both κ are lower bounds, so κ̃ < κ₂ is not proven. Along its sharpest direction the
-  Hessian of lm_head reaches at least 83% of Adam's stability threshold with momentum.
 - **Muon's smoothness** (step 1530, the six Muon matrices of layer 11): L_op = max ⟨D, GD⟩ over ‖D‖_op ≤ 1 is
   bracketed within 1.7× (c_q, c_fc) to 4.3× (c_v, mlp.c_proj), 11.7× for attention c_k, and is 1.25–2.7× λ_max,
   far below the trivial 768 λ_max. For the step-1530 gradient, Muon's guaranteed one-step decrease is at least
   1.7× (c_v) to 19× (attention c_proj) that of GD.
+- **Adam's geometry** (lm_head, 6 checkpoints; Adam is not one of the three norms, it rescales GD's): in Adam's
+  coordinates κ̃ ≥ 3.6 × 10⁸ to 4.0 × 10¹⁰, against κ₂ ≥ 9.1 × 10¹¹ to 6.9 × 10¹⁴ at the same checkpoints; both
+  are lower bounds, so κ̃ < κ₂ is not proven. While lr = 0.008 (steps 153–918) the sharpness in Adam's
+  coordinates is at 62–109% of Adam's stability threshold with momentum.
+- **One step on the quadratic** (lm_head, steps 153–1530): with the best step size, Adam lowers the quadratic
+  74–331× more than GD (at step 918, sign descent and Adam 80–104×). GD's decrease comes mostly from the rows of
+  frequent tokens until step 918, Adam's and sign descent's from the rows of tokens seen 1–9 times.
+
+## Figures
+
+Made by `make_figures.py` from the results below (`figures/*.png`, and `.pdf` for print); it skips checkpoints
+without results, so rerunning it after new runs updates them.
+
+![λ_max of lm_head over training](figures/fig1_smoothness_over_training.png)
+![λ_max of lm_head and of single layer-11 matrices at step 1530](figures/fig2_curvature_by_block.png)
+![Lower bounds on κ at step 918 for gradient descent, sign descent and Adam](figures/fig3_condition_numbers_step918.png)
+![Share of the one-step decrease by token frequency at step 918](figures/fig4_who_learns_what_step918.png)
+![Adam's sharpness on lm_head against its stability thresholds over training](figures/fig5_adam_stability_over_training.png)
+![Lower bounds on κ₂ and on Adam's κ̃ over training](figures/fig6_condition_numbers_over_training.png)
 
 ## Smoothness L of gradient descent over training (lm_head block, FineWeb-10B validation, 128 windows × 4,096 tokens)
 
@@ -105,22 +118,24 @@ sweep's step-1530 eigenvector), ≈ 6 min each on the V100.
 | `mlp.c_fc` | 2.36M | 0.4955 | 20 | 4.04 |
 | `mlp.c_proj` | 2.36M | 0.2799 | 36 | 7.14 |
 | `attn.c_q` | 590k | 0.08310 | 122 | 24.1 |
-| `attn.c_k` | 590k | 0.02174 | 467 | 92.0 |
+| `attn.c_k` | 590k | 0.02173 | 467 | 92.0 |
 | `attn.c_proj` | 590k | 0.01251 | 812 | 160 |
 | `attn.c_v` | 590k | 1.788 × 10⁻³ | 5,680 | 1,118 |
 
-c_k and attention c_proj come from the power method of `opnorm_bounds.py --mode full` (Muon section below; same
-windows and tolerance, 22 and 42 products).
+c_k and attention c_proj were measured twice, with the same windows and tolerance (22 and 42 products):
+`cv_structure.py --skip_lanczos` (`scripts/run_geometry_sweep.sh`, the values above) and the power method of
+`opnorm_bounds.py --mode full` (Muon section below; 0.02174 and 0.01251).
 
-- Each value is a lower bound on L of the full model; lm_head's is 20× above any layer-11 matrix measured, so
+- Each value is a lower bound on L of the full model; lm_head's is 20× above every matrix of layer 11, so
   of these blocks it caps the step size of plain GD (η < 2/L ≤ 0.197). With that one step size the other blocks sit 20× to
   5,700× below their own stability limit: curvature differs by almost four orders of magnitude between
   blocks, the setting where per-block step sizes (Adam, Muon) help.
-- The small values follow the architecture: q passes through QK-norm (the output does not change with the
-  scale of q), and v is averaged by attention and mixed with the value embeddings (see the c_v section below).
+- The small values follow the architecture: q and k pass through QK-norm (the output does not change with
+  their scale), and v is averaged by attention and mixed with the value embeddings (see the c_v section below).
 - Checks: the cached product equals the full-model one exactly (2 windows × 1,024 tokens), symmetry error
   ≤ 1.5 × 10⁻⁶, float32 vs float64 ≤ 1.9 × 10⁻⁶; power method converged (relative residual < 10⁻³) in
-  17–28 products, 30–50 s per product on the V100. c_v reproduces 1.7883 × 10⁻³ from `results/last_block`.
+  17–42 products, 30–50 s per product on the V100 (c_k and c_proj, run later by `scripts/run_geometry_sweep.sh`:
+  64 and 44 s per product on the RTX 5070 Ti). c_v reproduces 1.7883 × 10⁻³ from `results/last_block`.
 - Not covered: joint blocks (all of the MLP or attention at once, whose λ_max can exceed the largest single
   matrix), other layers (no cached path; `run_power.py --params` runs the full model per window).
 
@@ -369,6 +384,74 @@ block 11, final norm and lm_head from cached inputs, float32, 41–49 s on the V
 - Results (`results/opnorm/step001530_L11_<matrix>/`: `full.json`, `kfac.json`, `nkp.json`, `cert.json`,
   `cert2.json`) and logs are not yet in the repository.
 
+## Adam over training (lm_head, steps 153–1530)
+
+A side analysis: Adam's geometry is not one of the three norms above. The step-918 analyses of lm_head (μ and κ₂, one step on the quadratic with `--split`, Adam's geometry) at five
+more checkpoints, with the same data and settings (`scripts/run_geometry_sweep.sh`; `results/mu_structure/stepNNNNNN`,
+`results/direction_curvature/stepNNNNNN_*.json`, `results/adam_conditioning/stepNNNNNN`). lr is the learning
+rate of Adam's next update: 0.008 until step 930, then linear down to 0 at step 1530. Adam's threshold with
+momentum is (2 + 2β₁)/((1 − β₁)·lr), 2,250 at lr 0.008.
+
+| step | lr | λ_max(G) | λ_max(G̃) | top eigenvector of G̃ on tokens seen | xᵀHx/xᵀPx | of the threshold with momentum | κ̃ ≥ | κ₂ ≥ |
+|---|---|---|---|---|---|---|---|---|
+| 153 | 0.008 | 8.87 | [2,333.3, 2,357.7] | 1–9 times (100%) | 2,320.7 | 103% | 3.6e8 | 9.1e11 |
+| 459 | 0.008 | 11.78 | [2,466.9, 2,492.7] | 10–99 times (100%) | 2,466.2 | 109% | 3.5e9 | 9.5e13 |
+| 765 | 0.008 | 13.07 | [1,423.2, 1,438.1] | 10–99 times (98%) | 1,412.6 | 62% | 2.4e9 | 3.2e14 |
+| 918 | 0.008 | 11.71 | [1,865.7, 1,885.2] | 10–99 times (98%) | 1,872.3 | 83% | 1.4e10 | 5.2e14 |
+| 1224 | 0.00408 | 10.89 | [1,473.6, 1,489.1] | 10–99 times (98%) | 1,464.8 | 33% | 3.1e9 | 6.9e14 |
+| 1530 | 0 | 10.16 | [4,450.0, 4,496.4] | ≥ 1,000 times (100%) | 4,444.7 | no threshold | 4.0e10 | 3.9e14 |
+
+- **Stability threshold**: at steps 153 and 459 λ_max(G̃) is at 103.7–104.8% and 109.6–110.8% of the threshold
+  with momentum (the Hessian along the same direction is within 0.6% of G̃). That threshold is for full-batch
+  Adam with P frozen, measured on these 128 windows (P includes their gradient); training adapts P and uses
+  mini-batches. How much G̃ moves with the windows was not measured (λ_max(G) moves by ±1.5%), so step 153 is
+  at the threshold and step 459 above it. At steps 765 and 918 the sharpness is below (62% and 83%, lower
+  bounds). In the cooldown the threshold grows as 1/lr (4,411 at step 1224) while the sharpness is 1,465.
+  Checks as at step 918: every Ritz residual ≤ 7.7 × 10⁻⁷, the Rayleigh quotient at P^-½g reproduces
+  `direction_curvature.py` to ≤ 8.6 × 10⁻¹⁰, and the central difference of the loss agrees with the exact Hessian
+  term to ≤ 0.45%, except 1.2% at step 153 (probably finite-difference error; the central difference gives 104%
+  of the threshold there, the exact term 103%).
+- **Step 1530**: λ_max(G̃) triples while λ_max(G) falls 7%, and the top eigenvector moves to the 44 most frequent
+  tokens. Over the same interval Adam's denominator shrinks on exactly those rows: in the training state, the
+  largest √v̂ of each of the 44 rows falls 1.4–5.1× from step 1224 (median 2.2×; median 1.1–1.5× for the other
+  target counts), and the largest √v̂ overall 4.4×. Whether this causes the jump is not measured: from step 918
+  to 1224 the same maxima also fell (median 1.7×) while λ_max(G̃) fell, and G restricted to these rows was not
+  compared across checkpoints.
+- **κ̃ against κ₂**: κ₂ ≥ 9.1 × 10¹¹ at step 153 grows to 3.2–6.9 × 10¹⁴ from step 765 on; κ̃ rises about 110× from step 153
+  to 1530, not monotonically (its μ̃ comes from screening rows and moves between checkpoints). Over all checkpoints and target-count cutoffs
+  (as in the step-918 table), κ₂'s bound is 100 to 2.2 × 10⁵ times κ̃'s. Both are lower bounds. At steps 153
+  and 459, 3 of the 485 and 1 of the 339 identical rows of W are targets in the windows, so their P differs and
+  they count as ordinary rows.
+- **The quadratic model for one step**: actual / predicted − 1 for the loss decrease, at each direction's best
+  step size and, last column, at Adam's learning rate:
+
+  | step | GD | sign descent | Adam | Adam without momentum | Adam at its lr |
+  |---|---|---|---|---|---|
+  | 153 | +3.3% | −6.0% | −19.0% | −12.9% | −0.6% |
+  | 459 | −1.6% | +6.2% | −2.8% | −0.4% | −0.2% |
+  | 765 | +0.5% | −0.8% | −9.5% | −11.1% | −0.3% |
+  | 918 | −4.9% | +2.1% | −1.6% | −0.9% | −0.2% |
+  | 1224 | −1.0% | +5.0% | −4.5% | −8.4% | −0.1% |
+  | 1530 | +0.1% | +5.4% | +0.7% | −6.2% | none (lr = 0) |
+
+  The best step along Adam's direction is 4.5–11× its learning rate, where the error grows to 19%. This tests one
+  step, not whether the quadratic predicts the training dynamics (the paper's question).
+- **Which rows one step improves**: shares of the best-step decrease, split over rows by target count as at
+  step 918:
+
+  | step | GD: count ≥ 100 | GD: 1–99 | Adam: 1–9 | Adam: ≥ 100 | sign: 1–9 | sign: ≥ 100 | decrease, Adam / GD |
+  |---|---|---|---|---|---|---|---|
+  | 153 | 89% | 11% | 65% | −4% | 71% | −21% | 74× |
+  | 459 | 87% | 12% | 69% | 2% | 74% | −21% | 89× |
+  | 765 | 94% | 6% | 70% | −1% | 75% | −23% | 102× |
+  | 918 | 88% | 12% | 70% | −1% | 75% | −22% | 80× |
+  | 1224 | 65% | 33% | 73% | −4% | 78% | −25% | 331× |
+  | 1530 | 14% | 82% | 83% | −29% | 80% | −28% | 240× |
+
+  At every checkpoint, one best step of Adam or sign descent lowers the quadratic mostly on the rows of rare
+  tokens; GD's mostly on the frequent ones until step 918, and on rarer ones in the cooldown. These steps are
+  4.5–11× Adam's learning rate, and one step is not the training trajectory.
+
 ## How it works
 
 For each checkpoint θ_ref and token window, G·v = Jᵀ H_ℓ J v is computed without forming J:
@@ -405,11 +488,12 @@ lower bound on λ_max of the full G. For `lm_head`, hidden states are cached onc
 | `adam_conditioning.py` | λ_max, μ and κ of lm_head in Adam's geometry, P^-½ G P^-½ with P Adam's denominator: Lanczos, row blocks, identical rows, per target count, ε = 0 |
 | `opnorm_bounds.py` | Muon's smoothness L_op of the layer-11 matrices: synthetic tests, lower bounds by polar ascent (`full`), K-FAC and refit Kronecker models (`kfac`, `nkp`), upper bounds by Kronecker (`cert`) and eigenbasis-diagonal (`cert2`) certificates |
 | `compare.py` | tables and plots of one experiment from the index |
+| `make_figures.py` | the figures in `figures/`, from the result files |
 | `val_check.py` | sanity check: validation loss of a checkpoint |
 | `env.sh`, `requirements.txt` | environment: venv, paths of weights and shards (`$W8`, `$D10`, `$VAL10`), pinned packages |
 | `download_shards.py`, `cached_fineweb100B.py` | FineWeb shard download (10B sample used for final results) |
-| `scripts/` | `run_all.sh` (sweep), `run_resume.sh` (resume the sweep), `run_wstudy.sh` (window study), `run_check_now.sh` (random-start checks), `run_data.sh` (seen vs unseen data), `run_groups.sh` (single matrices of layer 11), `run_opnorm.sh` (Muon's L_op, `MODE=full`, `kfac`, `nkp`, `cert`, `cert2`) |
-| `results/<experiment>/` | `checkpoints` (main sweep), `W_study_918` (number of windows), `warm_check` (random starts): one `.json` per run, `summary.csv`, overview plots; `linf`, `direction_curvature`: one `.json` per run; `mu_structure/step001530`, `step000918`: μ of lm_head; `last_block/step001530_L11_attn-c-v`: L and μ of attention c_v, layer 11; `linf_bounds/step000918`: L∞ and μ∞ of lm_head; `jacobian_nullspace/step001530`: rank of the lm_head Jacobian; `mu_block`: `mu_block.py`'s run; `adam_conditioning/step000918`: lm_head in Adam's geometry; `data_<source>` (`val`, `train01`, `train06`, `train08`, `train10`, `train11`): one `.json` per run at step 1530; `groups/step001530_L11_<matrix>`: L of one layer-11 matrix |
+| `scripts/` | `run_all.sh` (sweep), `run_resume.sh` (resume the sweep), `run_wstudy.sh` (window study), `run_check_now.sh` (random-start checks), `run_data.sh` (seen vs unseen data), `run_groups.sh` (single matrices of layer 11), `run_opnorm.sh` (Muon's L_op, `MODE=full`, `kfac`, `nkp`, `cert`, `cert2`), `run_geometry_sweep.sh` (missing layer-11 matrices, then the step-918 lm_head analyses at other checkpoints; time-limited, skips existing results) |
+| `results/<experiment>/` | `checkpoints` (main sweep), `W_study_918` (number of windows), `warm_check` (random starts): one `.json` per run, `summary.csv`, overview plots; `linf`, `direction_curvature`: one `.json` per run; `mu_structure/stepNNNNNN` (steps 153, 459, 765, 918, 1224, 1530): μ of lm_head; `last_block/step001530_L11_attn-c-v`: L and μ of attention c_v, layer 11; `linf_bounds/step000918`: L∞ and μ∞ of lm_head; `jacobian_nullspace/step001530`: rank of the lm_head Jacobian; `mu_block`: `mu_block.py`'s run; `adam_conditioning/stepNNNNNN` (the same steps): lm_head in Adam's geometry; `data_<source>` (`val`, `train01`, `train06`, `train08`, `train10`, `train11`): one `.json` per run at step 1530; `groups/step001530_L11_<matrix>`: L of one layer-11 matrix |
 | `results/index.csv` | one row per run, all experiments |
 | `logs/` | raw logs of the runs |
 
@@ -477,6 +561,8 @@ What each result needs, how long it ran and where:
 | L∞ and μ∞ | `linf_smooth.py --mode full`, `linf_bounds.py --mode full` (424 products), then `mu_structure.py`, `mu_by_frequency.py`, `muinf_rows.py --mode full` at step 918 | ≈ 5.1 h + 4.3 h, then 6 + 3 + 7 min | RTX 5070 Ti, 2.9.1 |
 | Adam's geometry | `direction_curvature.py`, `mu_structure.py`, `mu_by_frequency.py` at step 918, then `adam_conditioning.py` (89 products) | ≈ 63 min | RTX 5070 Ti, 2.9.1 |
 | Muon's L_op | `scripts/run_opnorm.sh` with `MODE=full`, `kfac`, `nkp`, `cert`, `cert2` | ≈ 4.8 h, 42 min, 22 min, 9.0 h, 6.6 h | V100, 2.9.1 |
+| layer-11 c_k and c_proj, then the four lm_head analyses above at steps 459, 1224, 153, 765, 1530 (μ at 1530 reused) | `scripts/run_geometry_sweep.sh` (download the checkpoints first: see its header) | 440 min: 24 + 32 min, then 79 min per checkpoint (70 at step 1530) | RTX 5070 Ti, 2.9.1 |
+| figures | `make_figures.py` | ≈ 10 s | none |
 
 The sweep, window study and random starts used Python 3.12 and CUDA 12.1; the `mu_block.py` and `mu_float64.py`
 runs recorded no versions; the other runs used Python 3.13 and CUDA 12.8. `direction_curvature.py`,
@@ -496,8 +582,9 @@ in the repository.
 - Muon's L_op for layer 11 at step 1530 only, without momentum. Five brackets are within 1.7–4.3×; attention c_k's
   is 11.7×, and a model diagonal in the Kronecker eigenbasis does not help it: a per-head model would be the next
   step. Other layers and checkpoints are not covered.
-- Adam's geometry (λ_max, μ, κ of P^-½ G P^-½) for lm_head at step 918 only. Over checkpoints, λ_max(G̃) would show
-  whether lm_head stays near Adam's stability threshold (83% at step 918); like μ, its λ_min has only upper bounds.
+- Adam's geometry (side analysis) at 6 of the 10 checkpoints with an Adam state (step 0 has none); steps 306,
+  612, 1071 and 1377 would take one more night with `scripts/run_geometry_sweep.sh`. The sharpness is a lower
+  bound, for lm_head alone with P frozen; like μ, λ_min(G̃) has only upper bounds.
 - L∞ of lm_head is bracketed within 5.5×; the best diagonal certificate (the SDP dual, within π/2 of L∞) could
   close most of it. μ∞, like μ, has only upper bounds.
 - μ of lm_head and of c_v has only an upper bound. A lower bound needs a preconditioned eigensolver

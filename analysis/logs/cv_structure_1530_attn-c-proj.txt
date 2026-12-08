@@ -1,0 +1,50 @@
+checkpoint step: 1530
+loaded /home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/weights/model_step001530.safetensors with 625.8M parameters
+[    50 s] block transformer.h.11.attn.c_proj.weight: shape (768, 768), n = 589,824; 128 windows x 4096 tokens cached
+[    97 s] 1. cached vs full model 0.00e+00, symmetry 6.58e-07, float32 vs float64 1.01e-06; 43.5 s per product on all windows (Lanczos at most 600 products = 7.3 h)
+iter    1  lambda=1.66156e-06  rel_change=nan  rel_resid=2.84e+01
+iter    2  lambda=0.00383396  rel_change=1.00e+00  rel_resid=6.85e-01
+iter    3  lambda=0.0067264  rel_change=4.30e-01  rel_resid=3.69e-01
+iter    4  lambda=0.00863253  rel_change=2.21e-01  rel_resid=3.45e-01
+iter    5  lambda=0.0105725  rel_change=1.83e-01  rel_resid=2.55e-01
+iter    6  lambda=0.0117233  rel_change=9.82e-02  rel_resid=1.56e-01
+iter    7  lambda=0.0121786  rel_change=3.74e-02  rel_resid=9.09e-02
+iter    8  lambda=0.0123397  rel_change=1.31e-02  rel_resid=5.51e-02
+iter    9  lambda=0.0124016  rel_change=4.99e-03  rel_resid=3.67e-02
+iter   10  lambda=0.0124305  rel_change=2.32e-03  rel_resid=2.75e-02
+iter   11  lambda=0.0124474  rel_change=1.36e-03  rel_resid=2.26e-02
+iter   12  lambda=0.0124593  rel_change=9.50e-04  rel_resid=1.96e-02
+iter   13  lambda=0.0124683  rel_change=7.28e-04  rel_resid=1.75e-02
+iter   14  lambda=0.0124756  rel_change=5.83e-04  rel_resid=1.58e-02
+iter   15  lambda=0.0124815  rel_change=4.74e-04  rel_resid=1.43e-02
+iter   16  lambda=0.0124864  rel_change=3.88e-04  rel_resid=1.29e-02
+iter   17  lambda=0.0124903  rel_change=3.18e-04  rel_resid=1.17e-02
+iter   18  lambda=0.0124936  rel_change=2.61e-04  rel_resid=1.06e-02
+iter   19  lambda=0.0124963  rel_change=2.14e-04  rel_resid=9.59e-03
+iter   20  lambda=0.0124985  rel_change=1.75e-04  rel_resid=8.68e-03
+iter   21  lambda=0.0125003  rel_change=1.44e-04  rel_resid=7.86e-03
+iter   22  lambda=0.0125017  rel_change=1.18e-04  rel_resid=7.11e-03
+iter   23  lambda=0.0125029  rel_change=9.61e-05  rel_resid=6.43e-03
+iter   24  lambda=0.0125039  rel_change=7.86e-05  rel_resid=5.81e-03
+iter   25  lambda=0.0125047  rel_change=6.43e-05  rel_resid=5.25e-03
+iter   26  lambda=0.0125054  rel_change=5.25e-05  rel_resid=4.75e-03
+iter   27  lambda=0.0125059  rel_change=4.29e-05  rel_resid=4.29e-03
+iter   28  lambda=0.0125064  rel_change=3.51e-05  rel_resid=3.88e-03
+iter   29  lambda=0.0125067  rel_change=2.86e-05  rel_resid=3.51e-03
+iter   30  lambda=0.012507  rel_change=2.34e-05  rel_resid=3.17e-03
+iter   31  lambda=0.0125072  rel_change=1.91e-05  rel_resid=2.86e-03
+iter   32  lambda=0.0125074  rel_change=1.56e-05  rel_resid=2.59e-03
+iter   33  lambda=0.0125076  rel_change=1.27e-05  rel_resid=2.34e-03
+iter   34  lambda=0.0125077  rel_change=1.04e-05  rel_resid=2.11e-03
+iter   35  lambda=0.0125078  rel_change=8.49e-06  rel_resid=1.91e-03
+iter   36  lambda=0.0125079  rel_change=6.94e-06  rel_resid=1.72e-03
+iter   37  lambda=0.012508  rel_change=5.66e-06  rel_resid=1.56e-03
+iter   38  lambda=0.0125081  rel_change=4.62e-06  rel_resid=1.41e-03
+iter   39  lambda=0.0125081  rel_change=3.78e-06  rel_resid=1.27e-03
+iter   40  lambda=0.0125081  rel_change=3.08e-06  rel_resid=1.15e-03
+iter   41  lambda=0.0125082  rel_change=2.51e-06  rel_resid=1.04e-03
+iter   42  lambda=0.0125082  rel_change=2.05e-06  rel_resid=9.39e-04
+converged after 42 iterations
+[  1906 s] 2. L = 0.0125082 after 42 products; float32 noise floor ~ 1.26e-08
+[  1906 s] saved results/groups/step001530_L11_attn-c-proj/summary.json (43 products, 31 min in products)
+[W1130 23:58:20.724093549 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

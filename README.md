@@ -16,9 +16,10 @@ the geometry of each optimizer) is compared across gradient descent, Adam and Mu
   [`pretraining/RESULTS.md`](pretraining/RESULTS.md).
 - [`analysis/`](analysis/README.md): curvature of the local quadratic model at those checkpoints,
   with matrix-free Gauss–Newton–vector products. The smoothness constant of gradient descent of the
-  `lm_head` block at all 11 checkpoints (with checks on windows, random starts and data) and of four
-  layer-11 matrices; bounds on μ and κ of `lm_head` and attention `c_v`; and the geometries of sign
-  descent (ℓ∞) and Adam at step 918. A summary of the findings opens its README.
+  `lm_head` block at all 11 checkpoints (with checks on windows, random starts and data) and of the six
+  layer-11 matrices; bounds on μ and κ of `lm_head` and attention `c_v`; the geometries of sign descent (ℓ∞)
+  at step 918 and of Muon (operator norm) for the layer-11 matrices at step 1530; Adam's at six checkpoints.
+  A summary of the findings opens its README.
 
 ## Checkpoints and data
 

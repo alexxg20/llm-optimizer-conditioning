@@ -1,0 +1,41 @@
+checkpoint step: 1530
+loaded /home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/weights/model_step001530.safetensors with 625.8M parameters
+[    64 s] setup; Adam t = 1530, lr 0, b1 0.8, eps 1e-08; P in [1.000e-08, 9.218e-03]; coordinates with sqrt(v'_hat) < eps: 1.20%
+[   100 s] 1. Rayleigh quotient at P^-1/2 g: 9.110791e+01; 1 / eta*(adam_no_mom) = 9.110791e+01; relative difference 8.5e-10
+[   135 s] 2. float32 screen 256/2674 rows, running min 1.1039e-07
+[   160 s] 2. float32 screen 512/2674 rows, running min 1.1039e-07
+[   186 s] 2. float32 screen 768/2674 rows, running min 1.1039e-07
+[   211 s] 2. float32 screen 1024/2674 rows, running min 1.1039e-07
+[   236 s] 2. float32 screen 1280/2674 rows, running min 1.1039e-07
+[   262 s] 2. float32 screen 1536/2674 rows, running min 1.1039e-07
+[   287 s] 2. float32 screen 1792/2674 rows, running min 1.1039e-07
+[   312 s] 2. float32 screen 2048/2674 rows, running min 1.1039e-07
+[   338 s] 2. float32 screen 2304/2674 rows, running min 1.1039e-07
+[   363 s] 2. float32 screen 2560/2674 rows, running min 1.1039e-07
+[   375 s] 2. float32 screen 2674/2674 rows, running min 1.1039e-07
+[   489 s] 2. sharpest of 16 candidate rows: lambda_max(G~_jj) = 3.9964e+03
+[   489 s] 2. float64 blocks of 76 rows; flattest row 42728 (targets 0): mu~ <= 1.1039e-07 (eps = 0: 1.1227e-07); its mu_2 block 5.2234e-14
+[   524 s] 2. identical group of 269 rows: exact eigenvalue of G~ 2.6853e-06 (x 268), product's Rayleigh quotient 2.6853e-06, relative residual 1.9e-05
+[   559 s] 2. G~ entry (42728, 288): product 5.804949e-07, closed form 5.804982e-07, relative difference 5.7e-06
+[   593 s] 2. G~ entry (247, 47): product 2.005484e+00, closed form 2.005495e+00, relative difference 5.3e-06
+[   593 s] 3. Lanczos, 80 steps: lambda_max <= theta / (1 - 0.0103) with probability >= 0.999
+[   956 s]    Lanczos  10: theta = 4.448865e+03
+[  1319 s]    Lanczos  20: theta = 4.450045e+03
+[  1683 s]    Lanczos  30: theta = 4.450045e+03
+[  2046 s]    Lanczos  40: theta = 4.450045e+03
+[  2409 s]    Lanczos  50: theta = 4.450045e+03
+[  2773 s]    Lanczos  60: theta = 4.450045e+03
+[  3138 s]    Lanczos  70: theta = 4.450045e+03
+[  3504 s]    Lanczos  80: theta = 4.450045e+03
+[  3545 s] 3. lambda_max(G~) in [4.450045e+03, 4.496388e+03] (theta 4.450045e+03); Ritz vector relative residual 2.9e-07; Adam stability thresholds at lr 0: none (lr = 0)
+[  3592 s] 3. Hessian at the same direction: x^T H x / x^T P x = 4.444757e+03 (Gauss-Newton part 4.450046e+03, vs the product 2.5e-07); central difference 4.424853e+03 (relative 4.5e-03)
+[  3592 s] 3. eps = 0: x^T G x / x^T P0 x = 4.450517e+03 at the same direction; Ritz vector mass by target count: 0 0.000, 1-9 0.000, 10-99 0.000, 100-999 0.001, >=1000 0.999
+
+tokens seen >= m    rows      mu~ <=    (row, count)    mu_2 row   lmax~ >=   kappa~ >=  kappa_2 >=   mu~ eps=0
+               0   50304   1.104e-07      (42728, 0)   5.223e-14  4.450e+03   4.031e+10   3.928e+14   1.123e-07
+               1   32416   1.851e-06       (9364, 2)   3.777e-13  4.450e+03   2.405e+09   4.681e+13   1.930e-06
+              10    6207   3.863e-05     (37412, 13)   3.917e-11  4.450e+03   1.152e+08   2.546e+11   3.889e-05
+             100     516   3.408e-03     (1378, 121)   1.839e-09  4.450e+03   1.306e+06   5.424e+09   3.470e-03
+            1000      44   4.434e-03     (247, 3076)   1.086e-08  4.448e+03   1.003e+06   9.184e+08   4.450e-03
+[  3733 s] saved results/adam_conditioning/step001530/adam_conditioning.json; 89 products
+[W1201 06:23:18.978433170 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

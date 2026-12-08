@@ -1,0 +1,74 @@
+{
+  "cutoffs": [
+    {
+      "min_count": 1,
+      "rows": 32416,
+      "row_bound": 9.719273576245908e-12,
+      "flattest_row": 5815,
+      "its_count": 2,
+      "shift_bound": 2.1995530864950665e-08,
+      "mu_upper_bound": 9.719273576245908e-12,
+      "sharpest_row": 11,
+      "lambda_max_lower_bound": 8.05548964425674,
+      "kappa_lower_bound": 828816020154.4807,
+      "L_over_mu_R": 912599420015.0793
+    },
+    {
+      "min_count": 10,
+      "rows": 6207,
+      "row_bound": 1.7056364286926485e-10,
+      "flattest_row": 37412,
+      "its_count": 13,
+      "shift_bound": 4.822638582789666e-07,
+      "mu_upper_bound": 1.7056364286926485e-10,
+      "sharpest_row": 11,
+      "lambda_max_lower_bound": 8.05548964425674,
+      "kappa_lower_bound": 47228644444.64981,
+      "L_over_mu_R": 52002896276.36828
+    },
+    {
+      "min_count": 100,
+      "rows": 516,
+      "row_bound": 2.0988637416566956e-08,
+      "flattest_row": 1378,
+      "its_count": 121,
+      "shift_bound": 8.16969981658083e-06,
+      "mu_upper_bound": 2.0988637416566956e-08,
+      "sharpest_row": 11,
+      "lambda_max_lower_bound": 8.05548964425674,
+      "kappa_lower_bound": 383802411.0082679,
+      "L_over_mu_R": 422600250.4406838
+    },
+    {
+      "min_count": 1000,
+      "rows": 44,
+      "row_bound": 4.545006106546138e-07,
+      "flattest_row": 247,
+      "its_count": 3076,
+      "shift_bound": 8.731993550466144e-05,
+      "mu_upper_bound": 4.545006106546138e-07,
+      "sharpest_row": 11,
+      "lambda_max_lower_bound": 8.05548964425674,
+      "kappa_lower_bound": 17723825.78904455,
+      "L_over_mu_R": 19515492.874420546
+    }
+  ],
+  "seconds": 173.1334114074707,
+  "config": {
+    "ckpt": "/home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/weights/model_step000153.safetensors",
+    "step": 153,
+    "shard": "/home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/fineweb10B/fineweb_val_000000.bin",
+    "lam_max": 8.869803428649902,
+    "S": 4096,
+    "W": 128,
+    "chunk": 1024,
+    "per": 16,
+    "cutoffs": [
+      1,
+      10,
+      100,
+      1000
+    ],
+    "out": "results/mu_structure"
+  }
+}

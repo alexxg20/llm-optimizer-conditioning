@@ -1,0 +1,47 @@
+checkpoint step: 765
+loaded /home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/weights/model_step000765.safetensors with 625.8M parameters
+setup 49 s; Adam state at t = 765, lr = 8.000e-03, eps = 1e-08
+[check] gradient vs autograd on one chunk, relative difference: 1.97e-07
+loss at the checkpoint: 3.612352;  ||g||_2 = 1.8335e-01, ||g||_1 = 3.2920e+01
+gradient density phi = ||g||_1^2 / (n ||g||_2^2) = 8.3446e-04
+Adam: ||sqrt(v_hat)||_2 = 1.7068e-01 (RMS of training gradients); coordinates with sqrt(v_hat) < eps: 1.16%
+  gd          best         eta = 1.167e-01  predicted 1.9607e-03  actual 1.9705e-03
+  gd          1/lam_max    eta = 7.653e-02  predicted 1.7287e-03  actual 1.7314e-03
+  sign        best         eta = 1.210e-02  predicted 1.9917e-01  actual 1.9751e-01
+  adam        best         eta = 5.193e-02  predicted 2.0036e-01  actual 1.8127e-01
+  adam        adam lr      eta = 8.000e-03  predicted 5.6976e-02  actual 5.6812e-02
+  adam_no_mom best         eta = 1.254e-02  predicted 2.6025e-01  actual 2.3146e-01
+  adam_no_mom adam lr      eta = 8.000e-03  predicted 2.2613e-01  actual 2.1725e-01
+
+direction   step                eta  curv/|d|^2   predicted      actual
+gd          best          1.167e-01   8.572e+00  1.9607e-03  1.9705e-03
+gd          1/lam_max     7.653e-02   8.572e+00  1.7287e-03  1.7314e-03
+sign        best          1.210e-02   7.042e-05  1.9917e-01  1.9751e-01
+adam        best          5.193e-02   4.411e-05  2.0036e-01  1.8127e-01
+adam        adam lr       8.000e-03   4.411e-05  5.6976e-02  5.6812e-02
+adam_no_mom best          1.254e-02   1.051e-04  2.6025e-01  2.3146e-01
+adam_no_mom adam lr       8.000e-03   1.051e-04  2.2613e-01  2.1725e-01
+
+best-step decrease relative to GD: gd 1x, sign 102x, adam 102x, adam_no_mom 133x
+
+best step split by how often a token is a target in the 524,288 positions
+direction   group          rows  targets   predicted   only rows  at targets
+gd          count 0       17888    0.00%  4.2050e-06  4.1880e-06  0.0000e+00
+gd          count 1-9     26209   14.42%  2.7442e-05  2.7389e-05  8.7088e-04
+gd          count 10-99    5691   27.84%  9.0516e-05  9.0472e-05  1.9558e-03
+gd          count >=100     516   57.75%  1.8385e-03  1.8483e-03 -8.5616e-04
+sign        count 0       17888    0.00%  1.1541e-02  1.4506e-02  0.0000e+00
+sign        count 1-9     26209   14.42%  1.4987e-01  1.4822e-01  1.4622e-01
+sign        count 10-99    5691   27.84%  8.3182e-02  8.2371e-02  1.1002e-01
+sign        count >=100     516   57.75% -4.5420e-02 -4.6308e-02 -5.8731e-02
+adam        count 0       17888    0.00%  1.2913e-03  3.5405e-03  0.0000e+00
+adam        count 1-9     26209   14.42%  1.4009e-01  1.2730e-01  1.4231e-01
+adam        count 10-99    5691   27.84%  6.1018e-02  4.6665e-02  8.9320e-02
+adam        count >=100     516   57.75% -2.0428e-03 -3.5447e-03 -5.0358e-02
+adam_no_mom count 0       17888    0.00%  8.1396e-03  1.0334e-02  0.0000e+00
+adam_no_mom count 1-9     26209   14.42%  1.9782e-01  1.8427e-01  1.8736e-01
+adam_no_mom count 10-99    5691   27.84%  9.6288e-02  7.9956e-02  1.2879e-01
+adam_no_mom count >=100     516   57.75% -4.1994e-02 -4.2701e-02 -8.4687e-02
+
+saved results/direction_curvature/step000765_20261201-041126.json  (431 s)
+[W1201 04:11:27.569814490 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

@@ -1,0 +1,58 @@
+checkpoint step: 153
+loaded /home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/weights/model_step000153.safetensors with 625.8M parameters
+[   50 s] setup; V = 50,304, d = 768, N = 524,288; 485 identical rows in 1 group(s), largest 485; target counts of identical rows: max 2
+[   98 s] pass A done
+
+C = mean h h^T: lambda_min 3.6791e-02, lambda_max 3.2431e+02
+smallest p_tk: 1.325e-16   (soft-cap floor e^-60/V = 1.741e-31)
+
+1. Full rank: smallest principal angle between diag(D_j) col(H) and diag(D_k) col(H)
+   rows (   13,    11), targets ( 20294,  19094): 1 - cos = 2.835e-06 (angle 2.381e-03 rad); pessimistic error on cos 1.0e-07
+   rows (   13,    63), targets ( 20294,      0): 1 - cos = 1.907e-05 (angle 6.175e-03 rad); pessimistic error on cos 1.0e-07
+   rows (17298, 17304), targets (     3,      3): 1 - cos = 1.113e-05 (angle 4.718e-03 rad); pessimistic error on cos 1.0e-07
+   -> G is nonsingular (kernel = {0})
+
+6. Block-Jacobi ratio x^T G x / x^T B x on shift directions 1_S v^T:
+   S = all rows          : min 1.227e-03, max 7.177e-03
+   S = top 10 targets    : min 4.255e-01, max 9.736e-01
+   S = top 100 targets   : min 1.880e-01, max 8.459e-01
+   S = top 1000 targets  : min 7.941e-02, max 6.080e-01
+   S = top 10000 targets : min 2.633e-02, max 3.274e-01
+   curvature of the 768 shift directions (eigenvalues of A = K / V): [1.372e-09, 1.219e-05]
+[  126 s] pass B rows 256/2048, running min 9.7046e-12
+[  152 s] pass B rows 512/2048, running min 9.7046e-12
+[  178 s] pass B rows 768/2048, running min 9.7046e-12
+[  204 s] pass B rows 1024/2048, running min 9.7046e-12
+[  230 s] pass B rows 1280/2048, running min 9.7046e-12
+[  256 s] pass B rows 1536/2048, running min 9.7046e-12
+[  282 s] pass B rows 1792/2048, running min 9.7046e-12
+[  307 s] pass B rows 2048/2048, running min 9.7046e-12
+[  347 s] pass C done
+
+2. Row blocks: lambda_min(G_jj), float32 screen of 2048 rows (s_j up to 1.040e-07)
+   row 15272 (targets    0): s_j 3.673e-10, float32 9.70464e-12, float64 9.70465e-12
+   row 49082 (targets    0): s_j 3.802e-10, float32 1.02035e-11, float64 1.02035e-11
+   row 22675 (targets    0): s_j 6.885e-10, float32 1.02668e-11, float64 1.02668e-11
+   row  4322 (targets    0): s_j 4.008e-10, float32 1.03097e-11, float64 1.03097e-11
+   row 43801 (targets    0): s_j 4.227e-10, float32 1.03676e-11, float64 1.03676e-11
+   row 14695 (targets    0): s_j 4.516e-10, float32 1.05446e-11, float64 1.05447e-11
+   row 15755 (targets    0): s_j 4.151e-10, float32 1.07257e-11, float64 1.07257e-11
+   row 25698 (targets    0): s_j 3.853e-10, float32 1.07279e-11, float64 1.07279e-11
+   rows with lambda_min(G_jj) below 3e-14, 1e-13, 1e-12: [0, 0, 0]
+
+3. Identical rows: exact eigenvalues of G
+   group of 485 rows (e.g. [90, 124, 125, 152, 153, 154]): eigenvalue 9.71927e-12, repeated >= 484 times (its own row block: 9.71927e-12)
+
+4. Rayleigh-Ritz on 2048 row vectors: lambda_i(G) <= theta_i
+   theta_1..5 = [9.70465e-12 1.02035e-11 1.02668e-11 1.03097e-11 1.03676e-11]
+   theta_10, 100, 1000, 2048: 1.094e-11, 4.063e-11, 7.097e-10, 2.994e-09
+   theta_1 below the best single-row quotient by 2.19e-13 (relative); largest coupling / sqrt(diag diag) = 4.36e-06
+   with the identical-row eigenvectors, eigenvalues of G below 3e-14, 1e-13, 1e-12: at least [0, 0, 0]
+[  379 s] passes D, E done
+
+5. Best row 15272: theta = 9.704649e-12, ||G x - theta x|| = 2.267e-12, r^T G r / r^T r = 1.385e+00
+   one Rayleigh-Ritz step on span(x, r): 9.7046491159e-12 (lower by 3.8e-13, relative)
+
+mu = lambda_min(G) <= 9.7046e-12; kappa >= 9.14e+11 (lambda_max = 8.869803428649902)
+saved results/mu_structure/step000153/summary.json and results/mu_structure/step000153/spectrum.npz
+[W1201 02:42:47.318418517 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
