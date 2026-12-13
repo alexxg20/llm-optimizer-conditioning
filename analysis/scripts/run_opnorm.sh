@@ -16,22 +16,37 @@
 #     sampled pass (~3 min), then per matrix a Lanczos scout (4-8 x 10 products), the final 60 Lanczos steps only
 #     where the scout beats Phase 3 by > 5%, and polar ascent from the new model's maximiser (<= 30 products):
 #     about 1-2 h per matrix, 6-12 h in total. Results: cert2.json, E_diag.npy.
-# Results in results/opnorm/stepNNNNNN_L11_<matrix>/; a rerun skips what is done, so it can be relaunched.
+# LAYER=5 (default 11): the matrices of another block. Every product then runs that block and all later ones, about
+#   3-4x the time per product of layer 11 for LAYER=5 (estimate; Phase 1: ~3 h per matrix, ~18 h for six). The
+#   first product logs its time and peak GPU memory.
+# EXPANDABLE=0: run with PyTorch's default CUDA allocator instead of env.sh's expandable_segments:True. With
+#   expandable segments, running out of GPU memory inside a backward pass shows up as 'CUDA driver error: invalid
+#   device context' (the first kfac attempt, and the first LAYER=5 attempt); the default allocator reports it as
+#   'CUDA out of memory' with the numbers.
+# EXTRA: further arguments for opnorm_bounds.py, e.g. EXTRA="--cert_factors kfac" (MODE=cert with K-FAC factors
+#   for every matrix; results in cert_kfac.json, cert.json is kept).
+# Results in results/opnorm/stepNNNNNN_L<layer>_<matrix>/; a rerun skips what is done, so it can be relaunched.
 # Launch: setsid nohup bash scripts/run_opnorm.sh > logs/opnorm_full_1530.txt 2>&1 < /dev/null &
 #         MODE=kfac setsid nohup bash scripts/run_opnorm.sh > logs/opnorm_kfac_1530.txt 2>&1 < /dev/null &
 #         MODE=nkp setsid nohup bash scripts/run_opnorm.sh > logs/opnorm_nkp_1530.txt 2>&1 < /dev/null &
 #         MODE=cert setsid nohup bash scripts/run_opnorm.sh > logs/opnorm_cert_1530.txt 2>&1 < /dev/null &
 #         MODE=cert2 setsid nohup bash scripts/run_opnorm.sh > logs/opnorm_cert2_1530.txt 2>&1 < /dev/null &
+#         MODE=cert EXTRA="--cert_factors kfac" PARAMS="attn.c_q.weight attn.c_k.weight mlp.c_fc.weight mlp.c_proj.weight" \
+#           setsid nohup bash scripts/run_opnorm.sh > logs/opnorm_cert_kfac_1530.txt 2>&1 < /dev/null &
+#         LAYER=5 setsid nohup bash scripts/run_opnorm.sh > logs/opnorm_full_L5_1530.txt 2>&1 < /dev/null &
 source "$(dirname "${BASH_SOURCE[0]}")/../env.sh" || exit 1
+[ "${EXPANDABLE:-1}" = 0 ] && unset PYTORCH_CUDA_ALLOC_CONF
 MODE=${MODE:-full}
 STEP=${STEP:-1530}
+LAYER=${LAYER:-11}
+EXTRA=${EXTRA:-}
 PARAMS=${PARAMS:-"attn.c_q.weight attn.c_k.weight attn.c_v.weight attn.c_proj.weight mlp.c_fc.weight mlp.c_proj.weight"}
 s6=$(printf "%06d" $STEP)
 [ -f "$W8/model_step${s6}.safetensors" ] || { echo "missing weights for step $STEP"; exit 1; }
 
 while pgrep -f "run_power.py|cv_structure.py|opnorm_bounds.py" > /dev/null; do sleep 60; done
 
-echo "===== $MODE, step $STEP  $(date) ====="
+echo "===== $MODE, layer $LAYER, step $STEP, allocator ${PYTORCH_CUDA_ALLOC_CONF:-default}  $(date) ====="
 python opnorm_bounds.py --mode $MODE --ckpt $W8/model_step${s6}.safetensors --step $STEP --shard $VAL10 \
-  --params $PARAMS
+  --layer $LAYER --params $PARAMS $EXTRA
 echo "===== done (exit $?) $(date) ====="

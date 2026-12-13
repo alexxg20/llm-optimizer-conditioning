@@ -1,4 +1,4 @@
-"""Smoothness of Muon for one weight matrix of the last block: L_op = max <D, G D> over ||D||_op <= 1.
+"""Smoothness of Muon for one weight matrix of a block (default the last): L_op = max <D, G D> over ||D||_op <= 1.
 
 Muon's step (without momentum, exact polar factor) is -eta s polar(g), s = max(1, m/n)^1/2, so its norm is
 ||D||_op = sigma_max(D) and L_op is the smoothness constant in it (L_mu = s^2 L_op in Muon's units). The ball is
@@ -28,7 +28,7 @@ not an ellipsoid, so L_op is not an eigenvalue: we bracket it.
      numbers on the quadratic model: GD along g and Muon along polar(g) (Phase 4 does this at step 918)
   3. polar ascent from the top eigenvector, from polar(g) and from --random random starts, until the gap
      (||G Q||_* - <Q, G Q>) / <Q, G Q> < --tol or --iters steps; the best Q is saved as best_Q.npy
-  Results go to <out>/stepNNNNNN_L11_<matrix>/full.json after every start; a rerun skips finished matrices and
+  Results go to <out>/stepNNNNNN_L<layer>_<matrix>/full.json after every start; a rerun skips finished matrices and
   starts. Products are float32 (relative error ~1e-6), so drops below ~1e-6 relative are rounding.
 --mode kfac (Phase 2, after --mode full): K-FAC factors G ~ kron(B, A), A = mean x x^T of the matrix's input,
   B = mean delta delta^T of the gradients at its output with targets sampled from the model (--samples per
@@ -63,6 +63,17 @@ not an ellipsoid, so L_op is not an eigenvalue: we bracket it.
   python opnorm_bounds.py --mode nkp   --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10
   python opnorm_bounds.py --mode cert  --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10
   python opnorm_bounds.py --mode cert2 --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10
+
+--layer L (default -1, the last block): the matrices of block L. For the last block the products run only that
+  block and lm_head, from cached inputs. For an earlier block every product runs block L, all later blocks (with
+  the U-net skip connections) and lm_head, and the earlier blocks are recomputed per window without gradients
+  (prox_hvp.tail_context / tail_body / make_matvec_tail / tail_loss_backward). The logits are formed 1024 tokens
+  at a time and the later blocks are checkpointed (recomputed in the backward pass): keeping all of them and the
+  full 4096 x 50304 logits needed > 9 GiB for L = 5 and ran out of memory on Gnoto's 9.3 GiB GPU. About 3-4x the
+  cost per product of the last block for L = 5; the first product logs its time and peak GPU memory.
+  No matrix of an earlier block is local on tokens, so --nkp_estimator auto uses the window estimator for all;
+  --mode small (float64) is available only for the last block.
+  python opnorm_bounds.py --mode full  --layer 5 --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10
 """
 import argparse, json, re, sys, time
 from pathlib import Path
@@ -79,7 +90,7 @@ p.add_argument("--ckpt", help="weights (.safetensors), --mode small / full")
 p.add_argument("--step", type=int)
 p.add_argument("--shard")
 p.add_argument("--params", nargs="+", default=None,
-               help="matrices of the last block, relative to it (default: small c_q, c_fc, c_proj; full all six)")
+               help="matrices of block --layer, relative to it (default: small c_q, c_fc, c_proj; full all six)")
 p.add_argument("--S", type=int, default=None, help="tokens per window (default: small 1024, full 4096)")
 p.add_argument("--W", type=int, default=None, help="windows (default: small 4, full 128)")
 p.add_argument("--sub", type=int, nargs=2, default=[16, 12], help="small: rows x columns of the explicit sub-block")
@@ -95,9 +106,10 @@ p.add_argument("--nkp_iters", type=int, default=15, help="nkp: maximum power ite
 p.add_argument("--nkp_tol", type=float, default=1e-3, help="nkp: stop when B (x) A changes less than this (relative)")
 p.add_argument("--nkp_samples", type=int, default=None, help="nkp: sampled targets per window (default --samples)")
 p.add_argument("--nkp_estimator", choices=["auto", "token", "window"], default="auto",
-               help="nkp: auto = token for c_q, attn.c_proj, c_fc, mlp.c_proj; window for c_k, c_v")
+               help="nkp: auto = token for c_q, attn.c_proj, c_fc, mlp.c_proj of the last block; window for c_k, c_v "
+                    "and for every matrix of earlier blocks")
 p.add_argument("--cert_factors", choices=["auto", "kfac", "refit"], default="auto",
-               help="cert: factor pair (auto: the one with the lower floor)")
+               help="cert: factor pair (auto: the one with the lower floor, results in cert.json; kfac or refit: results in cert_kfac.json or cert_refit.json, so cert.json is kept)")
 p.add_argument("--scout_steps", type=int, default=10, help="cert: Lanczos steps per damping in the scout")
 p.add_argument("--scout_floor", type=float, default=3.0,
                help="cert: scout only dampings whose floor is within this factor of the smallest")
@@ -109,6 +121,8 @@ p.add_argument("--min_gain", type=float, default=0.05,
                help="cert2: run the final Lanczos only if the best scout beats Phase 3's best scout by this fraction")
 p.add_argument("--no_model_start", action="store_true",
                help="cert2: skip polar ascent from the new model's maximiser (the new lower-bound start)")
+p.add_argument("--layer", type=int, default=-1,
+               help="block whose matrices are analysed (default -1: the last, 11); results in ..._L<layer>_...")
 p.add_argument("--seed", type=int, default=0)
 p.add_argument("--out", default="results/opnorm")
 args = p.parse_args()
@@ -355,7 +369,8 @@ if args.mode in ("small", "full", "kfac", "nkp", "cert", "cert2"):
     from gpt_model import norm
     from load import load_model
     from power_method import power_iteration
-    from prox_hvp import block_mask, cache_last_block, make_matvec_last_block
+    from prox_hvp import (block_mask, cache_last_block, make_matvec_last_block, make_matvec_tail, tail_context,
+                          tail_loss_backward)
 
     assert args.ckpt and args.step is not None and args.shard, f"--mode {args.mode} needs --ckpt, --step, --shard"
     torch.backends.cuda.matmul.allow_tf32 = False
@@ -369,25 +384,52 @@ if args.mode in ("small", "full", "kfac", "nkp", "cert", "cert2"):
     targets = [torch.from_numpy(tokens[s + 1 : s + args.S + 1].astype(np.int64)).cuda() for s in starts]
     model = load_model(args.ckpt, bf16_embeddings=True)
     model.requires_grad_(False)
-    blk, head = model.transformer.h[-1], model.lm_head
-    layer = len(model.transformer.h) - 1
-    cache = cache_last_block(model, windows, attn_blocksize)
+    n_layer = len(model.transformer.h)
+    layer = args.layer % n_layer
+    LAST = layer == n_layer - 1
+    blk, head = model.transformer.h[layer], model.lm_head
     params = dict(blk.named_parameters())
     tag_of = lambda name: re.sub(r"[^A-Za-z0-9]+", "-", name.replace(".weight", "")).strip("-")
-    log(f"{args.mode}: layer {layer}, {args.W} windows x {args.S} tokens cached")
+    if LAST:
+        # the last block: its inputs are cached once, and each product runs only the block and lm_head
+        cache = cache_last_block(model, windows, attn_blocksize)
+        make_mv = lambda names, dtype=torch.float32: make_matvec_last_block(model, names, windows, cache,
+                                                                             attn_blocksize, dtype=dtype)
+
+        def logits_of(p_, i):
+            """Soft-capped logits (S x V) of window i with the last block's parameters p_."""
+            x, vi, x0 = (t.cuda() for t in cache[i])
+            mask = block_mask(windows[i], attn_blocksize)
+            return (30 * torch.tanh(head(norm(functional_call(blk, p_, (x, vi, x0, mask)))) / 30))[0]
+        log(f"{args.mode}: layer {layer}, {args.W} windows x {args.S} tokens cached")
+    else:
+        # an earlier block: every matrix reaches later positions through the later attention layers, and the
+        # function runs from block `layer` to the logits (tail_body, tail_head), the earlier blocks recomputed per window
+        assert args.mode != "small", "--mode small needs float64 products, available only for the last block"
+
+        def make_mv(names, dtype=torch.float32):
+            assert dtype == torch.float32, "products below the last block are float32 only"
+            return make_matvec_tail(model, layer, names, windows, attn_blocksize)
+
+        # loss_grad and sample_pass use tail_loss_backward: logits in chunks of tokens, later blocks checkpointed
+        log(f"{args.mode}: layer {layer} of {n_layer}, {args.W} windows x {args.S} tokens, earlier blocks "
+            f"recomputed per window")
 
     def loss_grad(name, Wmat, idx, want_grad):
-        """Mean cross-entropy over the windows idx, as GPT.forward computes it (soft-capped logits), from the cached
-        inputs of the last block, with the matrix `name` set to Wmat; with want_grad also its gradient there. G is
-        the Gauss-Newton matrix of this same function (make_matvec_last_block: 1/S per window, mean over windows)."""
+        """Mean cross-entropy over the windows idx, as GPT.forward computes it (soft-capped logits), with the matrix
+        `name` of block `layer` set to Wmat; with want_grad also its gradient there. G is the Gauss-Newton matrix of
+        this same function (make_mv: 1/S per window, mean over windows)."""
         p_ = {name: Wmat.detach().clone().requires_grad_(want_grad)}
         total = 0.0
         for i in idx:
-            x, vi, x0 = (t.cuda() for t in cache[i])
-            mask = block_mask(windows[i], attn_blocksize)
+            if not LAST:
+                ctx = tail_context(model, layer, windows[i], attn_blocksize)
+                total += tail_loss_backward(model, layer, p_, ctx, lambda z, c0, c1: targets[i][c0:c1],
+                                            1 / (len(windows[i]) * len(idx)), want_grad)
+                continue
             with torch.set_grad_enabled(want_grad):
-                z = 30 * torch.tanh(head(norm(functional_call(blk, p_, (x, vi, x0, mask)))) / 30)
-                loss = F.cross_entropy(z[0].float(), targets[i]) / len(idx)
+                z = logits_of(p_, i)
+                loss = F.cross_entropy(z.float(), targets[i]) / len(idx)
                 if want_grad:
                     loss.backward()
             total += loss.item()
@@ -421,14 +463,14 @@ if args.mode == "small":
         f0 = len(failures)
         m, n = params[name].shape
         nn = m * n
-        mv32, _ = make_matvec_last_block(model, [name], windows, cache, attn_blocksize)
+        mv32, _ = make_mv([name])
         log(f"{name} ({m} x {n}): top eigenvector of G on these windows (float32 power method)")
         hist, v = power_iteration(mv32, nn, iters=80, tol=1e-3, seed=args.seed, min_iters=5)
         V = v.reshape(m, n)
         rows = np.argsort(-(V ** 2).sum(1))[:k]
         cols = np.argsort(-(V ** 2).sum(0))[:l]
         idx = (rows[:, None] * n + cols[None, :]).reshape(-1)
-        mv64, _ = make_matvec_last_block(model, [name], windows, cache, attn_blocksize, dtype=torch.float64)
+        mv64, _ = make_mv([name], dtype=torch.float64)
         Gs = np.zeros((k * l, k * l))
         ts = time.time()
         for j, i in enumerate(idx):
@@ -484,13 +526,21 @@ if args.mode == "full":
         rec.setdefault("runs", {})
         save = lambda: fjson.write_text(json.dumps(strip(rec), indent=2))
         nprod = {"k": 0, "sec": 0.0}
-        mv_raw, _ = make_matvec_last_block(model, [name], windows, cache, attn_blocksize)
+        mv_raw, _ = make_mv([name])
 
         def mv(x):
             ts = time.time()
+            if nprod["k"] == 0:
+                torch.cuda.reset_peak_memory_stats()
             y = mv_raw(x)
             nprod["k"] += 1
             nprod["sec"] += time.time() - ts
+            if nprod["k"] == 1:
+                free, total = torch.cuda.mem_get_info()
+                log(f"   first product: {time.time() - ts:.0f} s for {len(windows)} windows; peak GPU memory of this "
+                    f"process {torch.cuda.max_memory_allocated() / 2**30:.1f} GiB (reserved "
+                    f"{torch.cuda.max_memory_reserved() / 2**30:.1f}), device {(total - free) / 2**30:.1f} of "
+                    f"{total / 2**30:.1f} GiB in use")
             return y
 
         # 1. top eigenvector (run_groups.sh did not keep it)
@@ -619,9 +669,10 @@ if args.mode in ("kfac", "nkp", "cert", "cert2"):
         p_all = {nm: params[nm].detach().requires_grad_(True) for nm in need}
         torch.manual_seed(args.seed)
         ntok = 0
+        sample = lambda z, c0, c1: torch.multinomial(torch.softmax(z, dim=-1), 1).squeeze(1)
         for i in range(len(windows)):
-            x, vi, x0 = (t.cuda() for t in cache[i])
-            mask = block_mask(windows[i], attn_blocksize)
+            S = len(windows[i])
+            ctx = None if LAST else tail_context(model, layer, windows[i], attn_blocksize)
             for s in range(samples):
                 xin, dout = {}, {}
 
@@ -632,19 +683,23 @@ if args.mode in ("kfac", "nkp", "cert", "cert2"):
                 hooks = [mods[nm].register_forward_hook(lambda mod, inp, out, nm=nm: fwd_hook(mod, inp, out, nm))
                          for nm in need]
                 try:
-                    with torch.set_grad_enabled(True):
-                        z = (30 * torch.tanh(head(norm(functional_call(blk, p_all, (x, vi, x0, mask)))) / 30))[0].float()
-                        S = z.shape[0]
-                        yhat = torch.multinomial(torch.softmax(z.detach(), dim=-1), 1).squeeze(1)
-                        loss = F.cross_entropy(z, yhat, reduction="sum")
-                        loss.backward()
+                    if LAST:
+                        with torch.set_grad_enabled(True):
+                            z = logits_of(p_all, i).float()
+                            yhat = torch.multinomial(torch.softmax(z.detach(), dim=-1), 1).squeeze(1)
+                            loss = F.cross_entropy(z, yhat, reduction="sum")
+                            loss.backward()
+                            del z, loss
+                    else:
+                        # targets drawn chunk by chunk: the same distribution, a different order of RNG draws
+                        tail_loss_backward(model, layer, p_all, ctx, sample, 1.0, True)
                 finally:
                     for h_ in hooks:
                         h_.remove()
                 for nm in need:
                     p_all[nm].grad = None
                     consume(nm, xin[nm].reshape(S, -1).double(), dout[nm].reshape(S, -1).double(), s)
-                del xin, dout, z, loss
+                del xin, dout
             ntok += S
             if i == 0:
                 log(f"   {label}: first window done ({time.time() - ts:.0f} s)")
@@ -739,7 +794,7 @@ if args.mode == "kfac":
         if "runs" in rec and "kfac" in rec["runs"]:
             log(f"   polar ascent from U_B V_A^T done before, skipped")
         else:
-            mv_raw, _ = make_matvec_last_block(model, [name], windows, cache, attn_blocksize)
+            mv_raw, _ = make_mv([name])
             nprod = {"k": 0}
 
             def mv(x_):
@@ -800,7 +855,8 @@ if args.mode == "nkp":
     # Then, for K-FAC's and the refit factors: the same comparisons as Phase 2, and a preview of Phase 3:
     # c = lambda_max of G whitened by B (x) A is at least exact/model at every direction whose exact <D, G D> is
     # known, so the certificate c sum_i lambda_i(B) lambda_i(A) can be no smaller than that, at each damping.
-    LOCAL = {"attn.c_q.weight", "attn.c_proj.weight", "mlp.c_fc.weight", "mlp.c_proj.weight"}
+    # local on tokens: the output at t reaches the loss only through position t (last block only)
+    LOCAL = {"attn.c_q.weight", "attn.c_proj.weight", "mlp.c_fc.weight", "mlp.c_proj.weight"} if LAST else set()
     est_of = lambda nm: args.nkp_estimator if args.nkp_estimator != "auto" else ("token" if nm in LOCAL else "window")
     samples = args.nkp_samples or args.samples
     kf, recs = {}, {}
@@ -917,7 +973,7 @@ if args.mode == "nkp":
         for key in ("refit top eigenvector", "refit maximiser"):
             if key not in rec.get("exact", {}):
                 if mv_raw is None:
-                    mv_raw, _ = make_matvec_last_block(model, [name], windows, cache, attn_blocksize)
+                    mv_raw, _ = make_mv([name])
                 D = np.outer(UB_[:, -1], VA_[:, -1]) if key == "refit top eigenvector" else kron_maximiser(Bn, An)
                 rec.setdefault("exact", {})[key] = float(D.reshape(-1) @ mv_raw(D.reshape(-1)))
                 fn.write_text(json.dumps(strip(rec), indent=2))
@@ -1022,7 +1078,8 @@ if args.mode == "cert":
             f_ = d / extra
             if f_.exists():
                 lower1 = max(lower1, json.loads(f_.read_text()).get("lower", lower1))
-        fc = d / "cert.json"
+        # auto: cert.json; a forced factor pair (--cert_factors kfac / refit) writes cert_<factors>.json beside it
+        fc = d / ("cert.json" if args.cert_factors == "auto" else f"cert_{args.cert_factors}.json")
         rec = json.loads(fc.read_text()) if fc.exists() else {}
         nprod, base = {"k": 0}, rec.get("products", 0)
 
@@ -1080,7 +1137,7 @@ if args.mode == "cert":
         def ensure_mv():
             global mv_raw
             if mv_raw is None:
-                mv_raw, _ = make_matvec_last_block(model, [name], windows, cache, attn_blocksize)
+                mv_raw, _ = make_mv([name])
 
         # 2. damping scout
         rec.setdefault("scout", {})
@@ -1194,7 +1251,8 @@ if args.mode == "cert2":
     #   3. polar ascent from the new model's maximiser U P V^T (P: the matching), a new start for the lower bound
     # The reported upper bound is the smaller of Phase 3's and Phase 3b's: both hold together with probability
     # >= 1 - 2 --kw_delta.
-    LOCAL = {"attn.c_q.weight", "attn.c_proj.weight", "mlp.c_fc.weight", "mlp.c_proj.weight"}
+    # local on tokens: the output at t reaches the loss only through position t (last block only)
+    LOCAL = {"attn.c_q.weight", "attn.c_proj.weight", "mlp.c_fc.weight", "mlp.c_proj.weight"} if LAST else set()
     est_of = lambda nm: args.nkp_estimator if args.nkp_estimator != "auto" else ("token" if nm in LOCAL else "window")
     samples = args.nkp_samples or args.samples
     cert1, recs = {}, {}
@@ -1277,7 +1335,7 @@ if args.mode == "cert2":
         def ensure_mv():
             global mv_raw
             if mv_raw is None:
-                mv_raw, _ = make_matvec_last_block(model, [name], windows, cache, attn_blocksize)
+                mv_raw, _ = make_mv([name])
 
         def G(x_):
             nprod["k"] += 1

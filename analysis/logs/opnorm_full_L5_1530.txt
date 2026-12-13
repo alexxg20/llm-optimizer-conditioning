@@ -1,0 +1,946 @@
+===== full, layer 5, step 1530, allocator default  Mon Dec  7 18:33:47 CET 2026 =====
+[     0 s] a. flattening convention
+[     0 s]    PASS  tr(B D A D^T) = x^T kron(B, A) x: 3.380629844121e-01 vs 3.380629844121e-01
+[     0 s] b. pure Kronecker: closed form
+[     1 s] b. kron 7x5: lambda_max 1.000000e+00; L_op in [1.171951e+00, 1.171951e+00] (ratio 1.0000); nearest Kronecker error 0.000; best start 'U_B V_A^T'; 101/102 starts reach it; 2 distinct local maxima
+[     1 s]    certificate identity (trivial r lambda_max)   : c 1.0000e+00 x 5.0000e+00 = 5.000000e+00
+[     1 s]    certificate nearest Kronecker, damp 0         : c 1.0000e+00 x 1.1720e+00 = 1.171951e+00
+[     1 s]    certificate nearest Kronecker, damp 0.0001    : c 9.9980e-01 x 1.1723e+00 = 1.172045e+00
+[     1 s]    certificate nearest Kronecker, damp 0.001     : c 9.9800e-01 x 1.1752e+00 = 1.172893e+00
+[     1 s]    certificate nearest Kronecker, damp 0.01      : c 9.8030e-01 x 1.2053e+00 = 1.181540e+00
+[     1 s]    certificate nearest Kronecker, damp 0.1       : c 8.2645e-01 x 1.5503e+00 = 1.281271e+00
+[     1 s]    certificate nearest Kronecker, damp 1         : c 2.5000e-01 x 9.4558e+00 = 2.363955e+00
+[     1 s]    certificate nearest Kronecker, damp 10        : c 8.2645e-03 x 5.3401e+02 = 4.413311e+00
+[     1 s]    PASS  b. kron 7x5: polar ascent never decreases: largest relative drop 0.0e+00
+[     1 s]    PASS  b. kron 7x5: all runs at a fixed point: largest gap 9.8e-11
+[     1 s]    PASS  b. kron 7x5: lambda_max <= lower (eigenvector start): 1.000000e+00 vs 1.000000e+00
+[     1 s]    PASS  b. kron 7x5: lower <= every certificate: lower 1.171951e+00, smallest certificate 1.171951e+00
+[     1 s]    PASS  b. 7x5: value at U_B V_A^T = closed form: 1.1719507102e+00 vs 1.1719507102e+00
+[     1 s]    PASS  b. 7x5: 20000 random semi-orthogonal <= closed form: best 1.056316e+00 (0.9013 of it)
+[     1 s]    PASS  b. 7x5: polar ascent reaches, never exceeds, the closed form: 1.1719507102e+00
+[     1 s]    PASS  b. 7x5: nearest Kronecker certificate is exact (c = 1): 1.1719507102e+00
+[     2 s] b. kron 5x7: lambda_max 1.000000e+00; L_op in [1.171951e+00, 1.171951e+00] (ratio 1.0000); nearest Kronecker error 0.000; best start 'U_B V_A^T'; 101/102 starts reach it; 2 distinct local maxima
+[     2 s]    certificate identity (trivial r lambda_max)   : c 1.0000e+00 x 5.0000e+00 = 5.000000e+00
+[     2 s]    certificate nearest Kronecker, damp 0         : c 1.0000e+00 x 1.1720e+00 = 1.171951e+00
+[     2 s]    certificate nearest Kronecker, damp 0.0001    : c 9.9980e-01 x 1.1723e+00 = 1.172045e+00
+[     2 s]    certificate nearest Kronecker, damp 0.001     : c 9.9800e-01 x 1.1752e+00 = 1.172893e+00
+[     2 s]    certificate nearest Kronecker, damp 0.01      : c 9.8030e-01 x 1.2053e+00 = 1.181540e+00
+[     2 s]    certificate nearest Kronecker, damp 0.1       : c 8.2645e-01 x 1.5503e+00 = 1.281271e+00
+[     2 s]    certificate nearest Kronecker, damp 1         : c 2.5000e-01 x 9.4558e+00 = 2.363955e+00
+[     2 s]    certificate nearest Kronecker, damp 10        : c 8.2645e-03 x 5.3401e+02 = 4.413311e+00
+[     2 s]    PASS  b. kron 5x7: polar ascent never decreases: largest relative drop 0.0e+00
+[     2 s]    PASS  b. kron 5x7: all runs at a fixed point: largest gap 9.9e-11
+[     2 s]    PASS  b. kron 5x7: lambda_max <= lower (eigenvector start): 1.000000e+00 vs 1.000000e+00
+[     2 s]    PASS  b. kron 5x7: lower <= every certificate: lower 1.171951e+00, smallest certificate 1.171951e+00
+[     2 s]    PASS  b. 5x7: value at U_B V_A^T = closed form: 1.1719507102e+00 vs 1.1719507102e+00
+[     2 s]    PASS  b. 5x7: 20000 random semi-orthogonal <= closed form: best 1.085754e+00 (0.9264 of it)
+[     2 s]    PASS  b. 5x7: polar ascent reaches, never exceeds, the closed form: 1.1719507102e+00
+[     2 s]    PASS  b. 5x7: nearest Kronecker certificate is exact (c = 1): 1.1719507102e+00
+[     2 s] c. Kronecker + low rank + noise
+[     2 s] c. general 6x4: lambda_max 1.083802e+00; L_op in [2.007084e+00, 2.351262e+00] (ratio 1.1715); nearest Kronecker error 0.321; best start 'random 67'; 139/202 starts reach it; 2 distinct local maxima
+[     2 s]    certificate identity (trivial r lambda_max)   : c 1.0838e+00 x 4.0000e+00 = 4.335207e+00
+[     2 s]    certificate nearest Kronecker, damp 0         : c 2.1083e+01 x 1.2114e+00 = 2.553980e+01
+[     2 s]    certificate nearest Kronecker, damp 0.0001    : c 2.1015e+01 x 1.2117e+00 = 2.546539e+01
+[     2 s]    certificate nearest Kronecker, damp 0.001     : c 2.0427e+01 x 1.2148e+00 = 2.481416e+01
+[     2 s]    certificate nearest Kronecker, damp 0.01      : c 1.5842e+01 x 1.2455e+00 = 1.973041e+01
+[     2 s]    certificate nearest Kronecker, damp 0.1       : c 4.0554e+00 x 1.5904e+00 = 6.449857e+00
+[     2 s]    certificate nearest Kronecker, damp 1         : c 2.6598e-01 x 8.8398e+00 = 2.351262e+00
+[     2 s]    certificate nearest Kronecker, damp 10        : c 8.4216e-03 x 4.6130e+02 = 3.884877e+00
+[     2 s]    PASS  c. general 6x4: polar ascent never decreases: largest relative drop 0.0e+00
+[     2 s]    PASS  c. general 6x4: all runs at a fixed point: largest gap 1.0e-10
+[     2 s]    PASS  c. general 6x4: lambda_max <= lower (eigenvector start): 2.007084e+00 vs 1.083802e+00
+[     2 s]    PASS  c. general 6x4: lower <= every certificate: lower 2.007084e+00, smallest certificate 2.351262e+00
+[     2 s]    PASS  c. general 6x4: 2 x 2 polar ascent reaches the exact L_op: exact 5.08883564e-01, polar ascent 5.08883564e-01
+[     2 s]    PASS  c. general 6x4: 1 x n polar ascent = lambda_max: lambda_max 2.59639676e-01, polar ascent 2.59639676e-01
+[     2 s]    PASS  c. whitened operator = explicit kron form: relative difference 8.4e-16
+[     2 s] d. 2 x 2: exact formula against a scan of O(2) and polar ascent (20 random operators)
+[     2 s]    PASS  d. scan of O(2) matches the exact formula (scan never above): worst relative difference 2.2e-08
+[     2 s]    PASS  d. polar ascent (30 starts) reaches the exact 2 x 2 value: worst relative difference 3.2e-13
+[     2 s] e. m x 1: Euclidean ball, L_op = lambda_max
+[     2 s]    PASS  e. 6 x 1: polar ascent = lambda_max: 1.0000000000e+00 vs 1.0000000000e+00
+[     2 s] f. model diagonal in a Kronecker eigenbasis (Phase 3b): L_op = maximum weight matching
+[     3 s]    PASS  f. 2 x 2: matching = exact L_op (20 random models): worst relative difference 5.9e-16
+[     3 s]    PASS  f. 5x3: value at U P V^T = matching, ||U P V^T||_op = 1: 2.2217335543e+00 vs 2.2217335543e+00
+[     3 s]    PASS  f. 5x3: 20000 random semi-orthogonal and 50 polar-ascent runs <= matching: best random 0.8974, polar ascent 1.0000000000 of it
+[     3 s]    PASS  f. 5x3: W = lam_B lam_A^T gives the Kronecker closed form: 8.5003482765e-01
+[     3 s]    PASS  f. 5x3: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 2.6e-13
+[     4 s]    PASS  f. 3x5: value at U P V^T = matching, ||U P V^T||_op = 1: 9.0507092882e-01 vs 9.0507092882e-01
+[     4 s]    PASS  f. 3x5: 20000 random semi-orthogonal and 50 polar-ascent runs <= matching: best random 0.9362, polar ascent 1.0000000000 of it
+[     4 s]    PASS  f. 3x5: W = lam_B lam_A^T gives the Kronecker closed form: 7.6032822572e-01
+[     4 s]    PASS  f. 3x5: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 3.9e-15
+[     5 s]    PASS  f. 4x4: value at U P V^T = matching, ||U P V^T||_op = 1: 2.1792727387e+00 vs 2.1792727387e+00
+[     5 s]    PASS  f. 4x4: 20000 random semi-orthogonal and 50 polar-ascent runs <= matching: best random 0.9436, polar ascent 1.0000000000 of it
+[     5 s]    PASS  f. 4x4: W = lam_B lam_A^T gives the Kronecker closed form: 5.7399371484e-01
+[     5 s]    PASS  f. 4x4: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 5.3e-14
+[     5 s] synthetic: 0 failures; saved results/opnorm/synthetic.json
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+[    16 s] full: layer 5 of 12, 128 windows x 4096 tokens, earlier blocks recomputed per window
+[    16 s] attn.c_q.weight (768 x 768): 1. top eigenvector of G (power method)
+[   128 s]    first product: 112 s for 128 windows; peak GPU memory of this process 4.1 GiB (reserved 4.8), device 5.7 of 9.3 GiB in use
+iter    1  lambda=6.1088e-07  rel_change=nan  rel_resid=3.77e+01
+iter    2  lambda=0.00465372  rel_change=1.00e+00  rel_resid=9.89e-01
+iter    3  lambda=0.0113876  rel_change=5.91e-01  rel_resid=2.70e-01
+iter    4  lambda=0.0126116  rel_change=9.71e-02  rel_resid=1.35e-01
+iter    5  lambda=0.012995  rel_change=2.95e-02  rel_resid=9.05e-02
+iter    6  lambda=0.0131774  rel_change=1.38e-02  rel_resid=6.44e-02
+iter    7  lambda=0.0132715  rel_change=7.09e-03  rel_resid=4.62e-02
+iter    8  lambda=0.0133201  rel_change=3.65e-03  rel_resid=3.31e-02
+iter    9  lambda=0.0133451  rel_change=1.87e-03  rel_resid=2.36e-02
+iter   10  lambda=0.0133578  rel_change=9.53e-04  rel_resid=1.68e-02
+iter   11  lambda=0.0133642  rel_change=4.84e-04  rel_resid=1.20e-02
+iter   12  lambda=0.0133675  rel_change=2.45e-04  rel_resid=8.52e-03
+iter   13  lambda=0.0133692  rel_change=1.24e-04  rel_resid=6.06e-03
+iter   14  lambda=0.01337  rel_change=6.29e-05  rel_resid=4.31e-03
+iter   15  lambda=0.0133705  rel_change=3.18e-05  rel_resid=3.07e-03
+iter   16  lambda=0.0133707  rel_change=1.61e-05  rel_resid=2.18e-03
+iter   17  lambda=0.0133708  rel_change=8.13e-06  rel_resid=1.55e-03
+iter   18  lambda=0.0133708  rel_change=4.12e-06  rel_resid=1.10e-03
+iter   19  lambda=0.0133709  rel_change=2.09e-06  rel_resid=7.85e-04
+converged after 19 iterations
+[  2139 s] attn.c_q.weight: lambda_max = 1.337086e-02; so 1.337086e-02 <= L_op <= 1.026882e+01 (r = 768)
+[  2139 s] attn.c_q.weight: 2. gradient on all windows, checked by a central difference on 4
+[  2204 s]    PASS  attn-c-q: gradient vs central difference (4 windows): |g4| = 5.855554e-03; central differences at h0 = 5.12e-01, h0/4, h0/16: 5.828241e-03, 5.854025e-03, 5.855130e-03; relative errors 4.7e-03, 2.6e-04, 7.2e-05
+[  2316 s] attn.c_q.weight: loss 3.330686; |g|_F 1.1856e-03, |g|_* 1.0751e-02, |g|_op 1.0264e-03; GD: curvature along g 1.7991e-03, best decrease 3.9066e-04
+[  2316 s] attn.c_q.weight: 3. polar ascent from top eigenvector
+[  2554 s]    polar step    1: value 2.73959791e-02 (gap before the step 3.78e-01)
+[  2682 s]    polar step    2: value 2.84326065e-02 (gap before the step 1.20e-02)
+[  2807 s]    polar step    3: value 2.87644261e-02 (gap before the step 3.60e-03)
+[  2933 s]    polar step    4: value 2.88995173e-02 (gap before the step 1.39e-03)
+[  3060 s]    polar step    5: value 2.89687257e-02 (gap before the step 6.81e-04)
+[  3185 s]    polar step    6: value 2.90105301e-02 (gap before the step 4.00e-04)
+[  3310 s]    polar step    7: value 2.90383379e-02 (gap before the step 2.62e-04)
+[  3438 s]    polar step    8: value 2.90574382e-02 (gap before the step 1.79e-04)
+[  3563 s]    polar step    9: value 2.90707574e-02 (gap before the step 1.25e-04)
+[  3564 s]    top eigenvector: 1.341819e-02 -> 2.907076e-02 in 10 products, gap 8.8e-05
+[  3564 s] attn.c_q.weight: 3. polar ascent from polar(g)
+[  3836 s]    polar step    1: value 1.79329721e-02 (gap before the step 8.88e-01)
+[  3968 s]    polar step    2: value 2.05219790e-02 (gap before the step 4.87e-02)
+[  4145 s]    polar step    3: value 2.12831889e-02 (gap before the step 1.09e-02)
+[  4322 s]    polar step    4: value 2.17435784e-02 (gap before the step 5.76e-03)
+[  4498 s]    polar step    5: value 2.21540511e-02 (gap before the step 4.66e-03)
+[  4676 s]    polar step    6: value 2.26176119e-02 (gap before the step 4.97e-03)
+[  4853 s]    polar step    7: value 2.31701863e-02 (gap before the step 5.83e-03)
+[  5030 s]    polar step    8: value 2.38092683e-02 (gap before the step 6.63e-03)
+[  5207 s]    polar step    9: value 2.45072171e-02 (gap before the step 7.23e-03)
+[  5384 s]    polar step   10: value 2.51713767e-02 (gap before the step 6.89e-03)
+[  5562 s]    polar step   11: value 2.57843783e-02 (gap before the step 6.17e-03)
+[  5739 s]    polar step   12: value 2.63502965e-02 (gap before the step 5.60e-03)
+[  5915 s]    polar step   13: value 2.68486088e-02 (gap before the step 4.89e-03)
+[  6092 s]    polar step   14: value 2.72599166e-02 (gap before the step 4.03e-03)
+[  6270 s]    polar step   15: value 2.75740963e-02 (gap before the step 3.09e-03)
+[  6447 s]    polar step   16: value 2.78094000e-02 (gap before the step 2.26e-03)
+[  6624 s]    polar step   17: value 2.80028771e-02 (gap before the step 1.80e-03)
+[  6801 s]    polar step   18: value 2.81699257e-02 (gap before the step 1.54e-03)
+[  6979 s]    polar step   19: value 2.83139578e-02 (gap before the step 1.32e-03)
+[  7156 s]    polar step   20: value 2.84383787e-02 (gap before the step 1.14e-03)
+[  7333 s]    polar step   21: value 2.85405192e-02 (gap before the step 9.47e-04)
+[  7510 s]    polar step   22: value 2.86196193e-02 (gap before the step 7.37e-04)
+[  7663 s]    polar step   23: value 2.86807774e-02 (gap before the step 5.65e-04)
+[  7789 s]    polar step   24: value 2.87303068e-02 (gap before the step 4.50e-04)
+[  7914 s]    polar step   25: value 2.87732990e-02 (gap before the step 3.83e-04)
+[  8041 s]    polar step   26: value 2.88135533e-02 (gap before the step 3.52e-04)
+[  8166 s]    polar step   27: value 2.88527121e-02 (gap before the step 3.42e-04)
+[  8312 s]    polar step   28: value 2.88887224e-02 (gap before the step 3.21e-04)
+[  8478 s]    polar step   29: value 2.89186011e-02 (gap before the step 2.73e-04)
+[  8644 s]    polar step   30: value 2.89411121e-02 (gap before the step 2.09e-04)
+[  8644 s]    polar(g): 3.631452e-03 -> 2.894111e-02 in 31 products, gap 1.5e-04
+[  8644 s] attn.c_q.weight: 3. polar ascent from random 0
+[  8976 s]    polar step    1: value 1.04789388e-02 (gap before the step 4.56e+00)
+[  9136 s]    polar step    2: value 2.31776235e-02 (gap before the step 3.13e-01)
+[  9294 s]    polar step    3: value 2.69736978e-02 (gap before the step 5.31e-02)
+[  9451 s]    polar step    4: value 2.80396219e-02 (gap before the step 1.23e-02)
+[  9608 s]    polar step    5: value 2.84664407e-02 (gap before the step 4.50e-03)
+[  9765 s]    polar step    6: value 2.86828154e-02 (gap before the step 2.16e-03)
+[  9922 s]    polar step    7: value 2.88086147e-02 (gap before the step 1.23e-03)
+[ 10079 s]    polar step    8: value 2.88813294e-02 (gap before the step 7.17e-04)
+[ 10236 s]    polar step    9: value 2.89226184e-02 (gap before the step 4.06e-04)
+[ 10393 s]    polar step   10: value 2.89466476e-02 (gap before the step 2.34e-04)
+[ 10550 s]    polar step   11: value 2.89614512e-02 (gap before the step 1.42e-04)
+[ 10550 s]    random 0: 1.184924e-04 -> 2.896145e-02 in 12 products, gap 9.4e-05
+[ 10550 s] attn.c_q.weight: 3. polar ascent from random 1
+[ 10864 s]    polar step    1: value 1.22848334e-02 (gap before the step 4.94e+00)
+[ 11021 s]    polar step    2: value 2.07791772e-02 (gap before the step 1.86e-01)
+[ 11178 s]    polar step    3: value 2.50980981e-02 (gap before the step 5.82e-02)
+[ 11335 s]    polar step    4: value 2.72597170e-02 (gap before the step 2.52e-02)
+[ 11492 s]    polar step    5: value 2.82305572e-02 (gap before the step 1.07e-02)
+[ 11649 s]    polar step    6: value 2.86633147e-02 (gap before the step 4.55e-03)
+[ 11806 s]    polar step    7: value 2.88744733e-02 (gap before the step 2.14e-03)
+[ 11963 s]    polar step    8: value 2.89858661e-02 (gap before the step 1.11e-03)
+[ 12120 s]    polar step    9: value 2.90444857e-02 (gap before the step 5.85e-04)
+[ 12272 s]    polar step   10: value 2.90752667e-02 (gap before the step 3.05e-04)
+[ 12429 s]    polar step   11: value 2.90925572e-02 (gap before the step 1.68e-04)
+[ 12597 s]    polar step   12: value 2.91031765e-02 (gap before the step 1.02e-04)
+[ 12598 s]    random 1: 1.431727e-04 -> 2.910318e-02 in 13 products, gap 6.3e-05
+[ 12598 s]    PASS  attn-c-q: eigenvector start >= lambda_max: 1.341819e-02 vs 1.337086e-02
+[ 12598 s]    PASS  attn-c-q: lower <= r lambda_max: 2.910318e-02 vs 1.026882e+01
+[ 12598 s]    PASS  attn-c-q: polar ascent never decreases (beyond float32 rounding): largest relative drop 0.0e+00
+[ 12598 s] attn.c_q.weight: L_op >= 2.910318e-02 = 2.1766 lambda_max (best start 'random 1', 1/4 starts within 0.1%); Muon: curvature along polar(g) 3.6315e-03, best decrease 1.5914e-02
+[ 12598 s] attn.c_k.weight (768 x 768): 1. top eigenvector of G (power method)
+[ 12765 s]    first product: 168 s for 128 windows; peak GPU memory of this process 4.1 GiB (reserved 4.3), device 5.2 of 9.3 GiB in use
+iter    1  lambda=5.03489e-07  rel_change=nan  rel_resid=2.51e+01
+iter    2  lambda=0.0014852  rel_change=1.00e+00  rel_resid=8.11e-01
+iter    3  lambda=0.00313697  rel_change=5.27e-01  rel_resid=3.47e-01
+iter    4  lambda=0.00371046  rel_change=1.55e-01  rel_resid=1.65e-01
+iter    5  lambda=0.00386606  rel_change=4.02e-02  rel_resid=8.82e-02
+iter    6  lambda=0.00391352  rel_change=1.21e-02  rel_resid=5.17e-02
+iter    7  lambda=0.00393056  rel_change=4.33e-03  rel_resid=3.29e-02
+iter    8  lambda=0.00393767  rel_change=1.81e-03  rel_resid=2.25e-02
+iter    9  lambda=0.00394108  rel_change=8.67e-04  rel_resid=1.64e-02
+iter   10  lambda=0.00394296  rel_change=4.76e-04  rel_resid=1.28e-02
+iter   11  lambda=0.00394413  rel_change=2.97e-04  rel_resid=1.05e-02
+iter   12  lambda=0.00394494  rel_change=2.06e-04  rel_resid=9.10e-03
+iter   13  lambda=0.00394556  rel_change=1.56e-04  rel_resid=8.15e-03
+iter   14  lambda=0.00394606  rel_change=1.27e-04  rel_resid=7.53e-03
+iter   15  lambda=0.0039465  rel_change=1.10e-04  rel_resid=7.12e-03
+iter   16  lambda=0.00394689  rel_change=9.94e-05  rel_resid=6.86e-03
+iter   17  lambda=0.00394726  rel_change=9.29e-05  rel_resid=6.70e-03
+iter   18  lambda=0.00394761  rel_change=8.91e-05  rel_resid=6.61e-03
+iter   19  lambda=0.00394795  rel_change=8.72e-05  rel_resid=6.58e-03
+iter   20  lambda=0.00394829  rel_change=8.64e-05  rel_resid=6.57e-03
+iter   21  lambda=0.00394863  rel_change=8.64e-05  rel_resid=6.59e-03
+iter   22  lambda=0.00394898  rel_change=8.70e-05  rel_resid=6.62e-03
+iter   23  lambda=0.00394932  rel_change=8.80e-05  rel_resid=6.67e-03
+iter   24  lambda=0.00394968  rel_change=8.92e-05  rel_resid=6.72e-03
+iter   25  lambda=0.00395004  rel_change=9.07e-05  rel_resid=6.78e-03
+iter   26  lambda=0.0039504  rel_change=9.22e-05  rel_resid=6.83e-03
+iter   27  lambda=0.00395077  rel_change=9.38e-05  rel_resid=6.89e-03
+iter   28  lambda=0.00395115  rel_change=9.55e-05  rel_resid=6.96e-03
+iter   29  lambda=0.00395153  rel_change=9.72e-05  rel_resid=7.02e-03
+iter   30  lambda=0.00395192  rel_change=9.89e-05  rel_resid=7.08e-03
+iter   31  lambda=0.00395232  rel_change=1.01e-04  rel_resid=7.14e-03
+iter   32  lambda=0.00395273  rel_change=1.02e-04  rel_resid=7.20e-03
+iter   33  lambda=0.00395314  rel_change=1.04e-04  rel_resid=7.26e-03
+iter   34  lambda=0.00395356  rel_change=1.06e-04  rel_resid=7.32e-03
+iter   35  lambda=0.00395398  rel_change=1.08e-04  rel_resid=7.38e-03
+iter   36  lambda=0.00395441  rel_change=1.09e-04  rel_resid=7.44e-03
+iter   37  lambda=0.00395485  rel_change=1.11e-04  rel_resid=7.50e-03
+iter   38  lambda=0.0039553  rel_change=1.13e-04  rel_resid=7.55e-03
+iter   39  lambda=0.00395575  rel_change=1.14e-04  rel_resid=7.60e-03
+iter   40  lambda=0.00395621  rel_change=1.16e-04  rel_resid=7.66e-03
+iter   41  lambda=0.00395668  rel_change=1.18e-04  rel_resid=7.71e-03
+iter   42  lambda=0.00395715  rel_change=1.19e-04  rel_resid=7.76e-03
+iter   43  lambda=0.00395763  rel_change=1.21e-04  rel_resid=7.80e-03
+iter   44  lambda=0.00395811  rel_change=1.22e-04  rel_resid=7.85e-03
+iter   45  lambda=0.0039586  rel_change=1.24e-04  rel_resid=7.90e-03
+iter   46  lambda=0.00395909  rel_change=1.25e-04  rel_resid=7.94e-03
+iter   47  lambda=0.00395959  rel_change=1.26e-04  rel_resid=7.98e-03
+iter   48  lambda=0.0039601  rel_change=1.28e-04  rel_resid=8.02e-03
+iter   49  lambda=0.00396061  rel_change=1.29e-04  rel_resid=8.06e-03
+iter   50  lambda=0.00396113  rel_change=1.30e-04  rel_resid=8.09e-03
+iter   51  lambda=0.00396165  rel_change=1.31e-04  rel_resid=8.13e-03
+iter   52  lambda=0.00396217  rel_change=1.32e-04  rel_resid=8.16e-03
+iter   53  lambda=0.0039627  rel_change=1.33e-04  rel_resid=8.19e-03
+iter   54  lambda=0.00396323  rel_change=1.34e-04  rel_resid=8.21e-03
+iter   55  lambda=0.00396377  rel_change=1.35e-04  rel_resid=8.24e-03
+iter   56  lambda=0.0039643  rel_change=1.36e-04  rel_resid=8.26e-03
+iter   57  lambda=0.00396485  rel_change=1.37e-04  rel_resid=8.28e-03
+iter   58  lambda=0.00396539  rel_change=1.37e-04  rel_resid=8.30e-03
+iter   59  lambda=0.00396594  rel_change=1.38e-04  rel_resid=8.32e-03
+iter   60  lambda=0.00396649  rel_change=1.38e-04  rel_resid=8.33e-03
+iter   61  lambda=0.00396704  rel_change=1.39e-04  rel_resid=8.34e-03
+iter   62  lambda=0.00396759  rel_change=1.39e-04  rel_resid=8.35e-03
+iter   63  lambda=0.00396815  rel_change=1.40e-04  rel_resid=8.36e-03
+iter   64  lambda=0.0039687  rel_change=1.40e-04  rel_resid=8.37e-03
+iter   65  lambda=0.00396926  rel_change=1.40e-04  rel_resid=8.37e-03
+iter   66  lambda=0.00396981  rel_change=1.40e-04  rel_resid=8.37e-03
+iter   67  lambda=0.00397037  rel_change=1.40e-04  rel_resid=8.37e-03
+iter   68  lambda=0.00397092  rel_change=1.40e-04  rel_resid=8.36e-03
+iter   69  lambda=0.00397148  rel_change=1.40e-04  rel_resid=8.35e-03
+iter   70  lambda=0.00397203  rel_change=1.39e-04  rel_resid=8.35e-03
+iter   71  lambda=0.00397259  rel_change=1.39e-04  rel_resid=8.33e-03
+iter   72  lambda=0.00397314  rel_change=1.39e-04  rel_resid=8.32e-03
+iter   73  lambda=0.00397369  rel_change=1.38e-04  rel_resid=8.30e-03
+iter   74  lambda=0.00397423  rel_change=1.38e-04  rel_resid=8.29e-03
+iter   75  lambda=0.00397478  rel_change=1.37e-04  rel_resid=8.26e-03
+iter   76  lambda=0.00397532  rel_change=1.36e-04  rel_resid=8.24e-03
+iter   77  lambda=0.00397586  rel_change=1.36e-04  rel_resid=8.22e-03
+iter   78  lambda=0.0039764  rel_change=1.35e-04  rel_resid=8.19e-03
+iter   79  lambda=0.00397693  rel_change=1.34e-04  rel_resid=8.16e-03
+iter   80  lambda=0.00397746  rel_change=1.33e-04  rel_resid=8.13e-03
+iter   81  lambda=0.00397798  rel_change=1.32e-04  rel_resid=8.10e-03
+iter   82  lambda=0.0039785  rel_change=1.31e-04  rel_resid=8.06e-03
+iter   83  lambda=0.00397902  rel_change=1.30e-04  rel_resid=8.02e-03
+iter   84  lambda=0.00397953  rel_change=1.28e-04  rel_resid=7.99e-03
+iter   85  lambda=0.00398004  rel_change=1.27e-04  rel_resid=7.94e-03
+iter   86  lambda=0.00398054  rel_change=1.26e-04  rel_resid=7.90e-03
+iter   87  lambda=0.00398103  rel_change=1.25e-04  rel_resid=7.86e-03
+iter   88  lambda=0.00398152  rel_change=1.23e-04  rel_resid=7.81e-03
+iter   89  lambda=0.00398201  rel_change=1.22e-04  rel_resid=7.76e-03
+iter   90  lambda=0.00398249  rel_change=1.20e-04  rel_resid=7.71e-03
+iter   91  lambda=0.00398296  rel_change=1.19e-04  rel_resid=7.66e-03
+iter   92  lambda=0.00398342  rel_change=1.17e-04  rel_resid=7.61e-03
+iter   93  lambda=0.00398388  rel_change=1.15e-04  rel_resid=7.56e-03
+iter   94  lambda=0.00398434  rel_change=1.14e-04  rel_resid=7.50e-03
+iter   95  lambda=0.00398478  rel_change=1.12e-04  rel_resid=7.45e-03
+iter   96  lambda=0.00398522  rel_change=1.10e-04  rel_resid=7.39e-03
+iter   97  lambda=0.00398566  rel_change=1.09e-04  rel_resid=7.33e-03
+iter   98  lambda=0.00398609  rel_change=1.07e-04  rel_resid=7.27e-03
+iter   99  lambda=0.0039865  rel_change=1.05e-04  rel_resid=7.21e-03
+iter  100  lambda=0.00398692  rel_change=1.04e-04  rel_resid=7.15e-03
+[ 26574 s] attn.c_k.weight: lambda_max = 3.986917e-03; so 3.986917e-03 <= L_op <= 3.061953e+00 (r = 768)
+[ 26574 s] attn.c_k.weight: 2. gradient on all windows, checked by a central difference on 4
+[ 26639 s]    PASS  attn-c-k: gradient vs central difference (4 windows): |g4| = 5.296233e-03; central differences at h0 = 5.66e-01, h0/4, h0/16: 5.272542e-03, 5.295165e-03, 5.297954e-03; relative errors 4.5e-03, 2.0e-04, 3.2e-04
+[ 26751 s] attn.c_k.weight: loss 3.330686; |g|_F 1.0406e-03, |g|_* 1.1853e-02, |g|_op 7.5499e-04; GD: curvature along g 6.7964e-04, best decrease 7.9658e-04
+[ 26751 s] attn.c_k.weight: 3. polar ascent from top eigenvector
+[ 26975 s]    polar step    1: value 2.33020713e-02 (gap before the step 1.13e+00)
+[ 27088 s]    polar step    2: value 2.53619220e-02 (gap before the step 2.86e-02)
+[ 27200 s]    polar step    3: value 2.58989323e-02 (gap before the step 6.81e-03)
+[ 27312 s]    polar step    4: value 2.60613903e-02 (gap before the step 1.98e-03)
+[ 27424 s]    polar step    5: value 2.61186563e-02 (gap before the step 6.75e-04)
+[ 27535 s]    polar step    6: value 2.61428926e-02 (gap before the step 2.75e-04)
+[ 27647 s]    polar step    7: value 2.61552050e-02 (gap before the step 1.35e-04)
+[ 27648 s]    top eigenvector: 4.306187e-03 -> 2.615520e-02 in 8 products, gap 7.7e-05
+[ 27648 s] attn.c_k.weight: 3. polar ascent from polar(g)
+[ 27872 s]    polar step    1: value 1.76777547e-02 (gap before the step 8.27e-01)
+[ 27984 s]    polar step    2: value 2.10126251e-02 (gap before the step 6.13e-02)
+[ 28096 s]    polar step    3: value 2.19858677e-02 (gap before the step 1.41e-02)
+[ 28208 s]    polar step    4: value 2.24516271e-02 (gap before the step 5.95e-03)
+[ 28320 s]    polar step    5: value 2.27735037e-02 (gap before the step 3.77e-03)
+[ 28432 s]    polar step    6: value 2.30558009e-02 (gap before the step 3.13e-03)
+[ 28544 s]    polar step    7: value 2.33410851e-02 (gap before the step 3.03e-03)
+[ 28656 s]    polar step    8: value 2.36761170e-02 (gap before the step 3.36e-03)
+[ 28768 s]    polar step    9: value 2.40838750e-02 (gap before the step 4.15e-03)
+[ 28880 s]    polar step   10: value 2.44647119e-02 (gap before the step 4.10e-03)
+[ 28992 s]    polar step   11: value 2.47800161e-02 (gap before the step 3.34e-03)
+[ 29104 s]    polar step   12: value 2.50459501e-02 (gap before the step 2.79e-03)
+[ 29216 s]    polar step   13: value 2.52519532e-02 (gap before the step 2.21e-03)
+[ 29328 s]    polar step   14: value 2.53968483e-02 (gap before the step 1.57e-03)
+[ 29440 s]    polar step   15: value 2.54937507e-02 (gap before the step 1.05e-03)
+[ 29552 s]    polar step   16: value 2.55583058e-02 (gap before the step 6.94e-04)
+[ 29664 s]    polar step   17: value 2.56025498e-02 (gap before the step 4.71e-04)
+[ 29776 s]    polar step   18: value 2.56342706e-02 (gap before the step 3.33e-04)
+[ 29888 s]    polar step   19: value 2.56582549e-02 (gap before the step 2.48e-04)
+[ 30000 s]    polar step   20: value 2.56775091e-02 (gap before the step 1.96e-04)
+[ 30112 s]    polar step   21: value 2.56940576e-02 (gap before the step 1.65e-04)
+[ 30224 s]    polar step   22: value 2.57091119e-02 (gap before the step 1.49e-04)
+[ 30336 s]    polar step   23: value 2.57236308e-02 (gap before the step 1.42e-04)
+[ 30448 s]    polar step   24: value 2.57382519e-02 (gap before the step 1.41e-04)
+[ 30560 s]    polar step   25: value 2.57533791e-02 (gap before the step 1.45e-04)
+[ 30672 s]    polar step   26: value 2.57691863e-02 (gap before the step 1.52e-04)
+[ 30784 s]    polar step   27: value 2.57855791e-02 (gap before the step 1.58e-04)
+[ 30896 s]    polar step   28: value 2.58021548e-02 (gap before the step 1.61e-04)
+[ 31008 s]    polar step   29: value 2.58182847e-02 (gap before the step 1.58e-04)
+[ 31120 s]    polar step   30: value 2.58333545e-02 (gap before the step 1.49e-04)
+[ 31120 s]    polar(g): 3.798510e-03 -> 2.583335e-02 in 31 products, gap 1.4e-04
+[ 31120 s] attn.c_k.weight: 3. polar ascent from random 0
+[ 31344 s]    polar step    1: value 1.25816215e-02 (gap before the step 5.78e+00)
+[ 31456 s]    polar step    2: value 2.01840971e-02 (gap before the step 1.78e-01)
+[ 31568 s]    polar step    3: value 2.26265415e-02 (gap before the step 3.69e-02)
+[ 31681 s]    polar step    4: value 2.36939397e-02 (gap before the step 1.34e-02)
+[ 31793 s]    polar step    5: value 2.43448145e-02 (gap before the step 7.52e-03)
+[ 31905 s]    polar step    6: value 2.47677243e-02 (gap before the step 4.78e-03)
+[ 32017 s]    polar step    7: value 2.50488791e-02 (gap before the step 3.09e-03)
+[ 32129 s]    polar step    8: value 2.52478329e-02 (gap before the step 2.14e-03)
+[ 32240 s]    polar step    9: value 2.53923334e-02 (gap before the step 1.54e-03)
+[ 32352 s]    polar step   10: value 2.54980691e-02 (gap before the step 1.12e-03)
+[ 32464 s]    polar step   11: value 2.55758698e-02 (gap before the step 8.19e-04)
+[ 32576 s]    polar step   12: value 2.56335620e-02 (gap before the step 6.05e-04)
+[ 32688 s]    polar step   13: value 2.56754655e-02 (gap before the step 4.42e-04)
+[ 32799 s]    polar step   14: value 2.57048135e-02 (gap before the step 3.12e-04)
+[ 32911 s]    polar step   15: value 2.57251239e-02 (gap before the step 2.15e-04)
+[ 33023 s]    polar step   16: value 2.57394831e-02 (gap before the step 1.51e-04)
+[ 33136 s]    polar step   17: value 2.57499740e-02 (gap before the step 1.09e-04)
+[ 33136 s]    random 0: 1.032774e-04 -> 2.574997e-02 in 18 products, gap 8.2e-05
+[ 33136 s] attn.c_k.weight: 3. polar ascent from random 1
+[ 33359 s]    polar step    1: value 9.93053350e-03 (gap before the step 5.29e+00)
+[ 33471 s]    polar step    2: value 1.81169058e-02 (gap before the step 2.18e-01)
+[ 33583 s]    polar step    3: value 2.15234048e-02 (gap before the step 5.60e-02)
+[ 33695 s]    polar step    4: value 2.30330603e-02 (gap before the step 2.02e-02)
+[ 33807 s]    polar step    5: value 2.38360465e-02 (gap before the step 9.93e-03)
+[ 33918 s]    polar step    6: value 2.42918727e-02 (gap before the step 5.38e-03)
+[ 34030 s]    polar step    7: value 2.45748536e-02 (gap before the step 3.21e-03)
+[ 34142 s]    polar step    8: value 2.47704882e-02 (gap before the step 2.14e-03)
+[ 34254 s]    polar step    9: value 2.49247578e-02 (gap before the step 1.62e-03)
+[ 34366 s]    polar step   10: value 2.50647843e-02 (gap before the step 1.41e-03)
+[ 34479 s]    polar step   11: value 2.51983272e-02 (gap before the step 1.35e-03)
+[ 34591 s]    polar step   12: value 2.53100236e-02 (gap before the step 1.18e-03)
+[ 34703 s]    polar step   13: value 2.53915101e-02 (gap before the step 8.72e-04)
+[ 34815 s]    polar step   14: value 2.54493801e-02 (gap before the step 6.16e-04)
+[ 34928 s]    polar step   15: value 2.54914098e-02 (gap before the step 4.44e-04)
+[ 35040 s]    polar step   16: value 2.55227428e-02 (gap before the step 3.29e-04)
+[ 35152 s]    polar step   17: value 2.55467614e-02 (gap before the step 2.50e-04)
+[ 35265 s]    polar step   18: value 2.55658932e-02 (gap before the step 1.97e-04)
+[ 35377 s]    polar step   19: value 2.55821166e-02 (gap before the step 1.63e-04)
+[ 35489 s]    polar step   20: value 2.55972087e-02 (gap before the step 1.48e-04)
+[ 35601 s]    polar step   21: value 2.56123685e-02 (gap before the step 1.47e-04)
+[ 35713 s]    polar step   22: value 2.56273729e-02 (gap before the step 1.48e-04)
+[ 35824 s]    polar step   23: value 2.56412120e-02 (gap before the step 1.38e-04)
+[ 35936 s]    polar step   24: value 2.56538469e-02 (gap before the step 1.25e-04)
+[ 36048 s]    polar step   25: value 2.56660006e-02 (gap before the step 1.18e-04)
+[ 36160 s]    polar step   26: value 2.56786488e-02 (gap before the step 1.21e-04)
+[ 36272 s]    polar step   27: value 2.56929741e-02 (gap before the step 1.34e-04)
+[ 36383 s]    polar step   28: value 2.57108855e-02 (gap before the step 1.62e-04)
+[ 36495 s]    polar step   29: value 2.57364729e-02 (gap before the step 2.22e-04)
+[ 36607 s]    polar step   30: value 2.57806080e-02 (gap before the step 3.60e-04)
+[ 36607 s]    random 1: 9.730168e-05 -> 2.578061e-02 in 31 products, gap 7.1e-04
+[ 36607 s]    PASS  attn-c-k: eigenvector start >= lambda_max: 4.306187e-03 vs 3.986917e-03
+[ 36607 s]    PASS  attn-c-k: lower <= r lambda_max: 2.615520e-02 vs 3.061953e+00
+[ 36607 s]    PASS  attn-c-k: polar ascent never decreases (beyond float32 rounding): largest relative drop 0.0e+00
+[ 36607 s] attn.c_k.weight: L_op >= 2.615520e-02 = 6.5603 lambda_max (best start 'top eigenvector', 1/4 starts within 0.1%); Muon: curvature along polar(g) 3.7985e-03, best decrease 1.8494e-02
+[ 36607 s] attn.c_v.weight (768 x 768): 1. top eigenvector of G (power method)
+[ 36716 s]    first product: 109 s for 128 windows; peak GPU memory of this process 4.0 GiB (reserved 4.3), device 5.2 of 9.3 GiB in use
+iter    1  lambda=8.35908e-06  rel_change=nan  rel_resid=5.09e+01
+iter    2  lambda=0.0370713  rel_change=1.00e+00  rel_resid=4.47e-01
+iter    3  lambda=0.0486572  rel_change=2.38e-01  rel_resid=2.30e-01
+iter    4  lambda=0.0529704  rel_change=8.14e-02  rel_resid=1.55e-01
+iter    5  lambda=0.0552315  rel_change=4.09e-02  rel_resid=1.21e-01
+iter    6  lambda=0.0567055  rel_change=2.60e-02  rel_resid=1.00e-01
+iter    7  lambda=0.0577745  rel_change=1.85e-02  rel_resid=8.69e-02
+iter    8  lambda=0.0586002  rel_change=1.41e-02  rel_resid=7.74e-02
+iter    9  lambda=0.0592731  rel_change=1.14e-02  rel_resid=7.10e-02
+iter   10  lambda=0.0598536  rel_change=9.70e-03  rel_resid=6.71e-02
+iter   11  lambda=0.0603849  rel_change=8.80e-03  rel_resid=6.53e-02
+iter   12  lambda=0.0608987  rel_change=8.44e-03  rel_resid=6.51e-02
+iter   13  lambda=0.0614176  rel_change=8.45e-03  rel_resid=6.58e-02
+iter   14  lambda=0.0619558  rel_change=8.69e-03  rel_resid=6.71e-02
+iter   15  lambda=0.0625195  rel_change=9.02e-03  rel_resid=6.83e-02
+iter   16  lambda=0.0631072  rel_change=9.31e-03  rel_resid=6.90e-02
+iter   17  lambda=0.0637105  rel_change=9.47e-03  rel_resid=6.90e-02
+iter   18  lambda=0.0643154  rel_change=9.41e-03  rel_resid=6.81e-02
+iter   19  lambda=0.0649054  rel_change=9.09e-03  rel_resid=6.62e-02
+iter   20  lambda=0.0654638  rel_change=8.53e-03  rel_resid=6.34e-02
+iter   21  lambda=0.0659768  rel_change=7.78e-03  rel_resid=5.98e-02
+iter   22  lambda=0.0664349  rel_change=6.90e-03  rel_resid=5.58e-02
+iter   23  lambda=0.0668335  rel_change=5.96e-03  rel_resid=5.14e-02
+iter   24  lambda=0.0671724  rel_change=5.05e-03  rel_resid=4.69e-02
+iter   25  lambda=0.0674549  rel_change=4.19e-03  rel_resid=4.25e-02
+iter   26  lambda=0.0676867  rel_change=3.42e-03  rel_resid=3.82e-02
+iter   27  lambda=0.0678742  rel_change=2.76e-03  rel_resid=3.42e-02
+iter   28  lambda=0.0680243  rel_change=2.21e-03  rel_resid=3.04e-02
+iter   29  lambda=0.0681433  rel_change=1.75e-03  rel_resid=2.70e-02
+iter   30  lambda=0.0682372  rel_change=1.38e-03  rel_resid=2.39e-02
+iter   31  lambda=0.0683108  rel_change=1.08e-03  rel_resid=2.11e-02
+iter   32  lambda=0.0683682  rel_change=8.40e-04  rel_resid=1.86e-02
+iter   33  lambda=0.0684129  rel_change=6.54e-04  rel_resid=1.64e-02
+iter   34  lambda=0.0684477  rel_change=5.08e-04  rel_resid=1.45e-02
+iter   35  lambda=0.0684746  rel_change=3.94e-04  rel_resid=1.27e-02
+iter   36  lambda=0.0684955  rel_change=3.05e-04  rel_resid=1.12e-02
+iter   37  lambda=0.0685117  rel_change=2.36e-04  rel_resid=9.86e-03
+iter   38  lambda=0.0685242  rel_change=1.83e-04  rel_resid=8.67e-03
+iter   39  lambda=0.0685339  rel_change=1.41e-04  rel_resid=7.63e-03
+iter   40  lambda=0.0685414  rel_change=1.10e-04  rel_resid=6.72e-03
+iter   41  lambda=0.0685472  rel_change=8.49e-05  rel_resid=5.91e-03
+iter   42  lambda=0.0685517  rel_change=6.58e-05  rel_resid=5.21e-03
+iter   43  lambda=0.0685552  rel_change=5.11e-05  rel_resid=4.59e-03
+iter   44  lambda=0.0685579  rel_change=3.97e-05  rel_resid=4.05e-03
+iter   45  lambda=0.06856  rel_change=3.08e-05  rel_resid=3.57e-03
+iter   46  lambda=0.0685617  rel_change=2.40e-05  rel_resid=3.15e-03
+iter   47  lambda=0.068563  rel_change=1.87e-05  rel_resid=2.79e-03
+iter   48  lambda=0.068564  rel_change=1.46e-05  rel_resid=2.46e-03
+iter   49  lambda=0.0685648  rel_change=1.14e-05  rel_resid=2.18e-03
+iter   50  lambda=0.0685654  rel_change=8.97e-06  rel_resid=1.93e-03
+iter   51  lambda=0.0685659  rel_change=7.03e-06  rel_resid=1.71e-03
+iter   52  lambda=0.0685662  rel_change=5.56e-06  rel_resid=1.52e-03
+iter   53  lambda=0.0685665  rel_change=4.37e-06  rel_resid=1.35e-03
+iter   54  lambda=0.0685668  rel_change=3.45e-06  rel_resid=1.20e-03
+iter   55  lambda=0.068567  rel_change=2.73e-06  rel_resid=1.07e-03
+iter   56  lambda=0.0685671  rel_change=2.19e-06  rel_resid=9.56e-04
+converged after 56 iterations
+[ 42680 s] attn.c_v.weight: lambda_max = 6.856711e-02; so 6.856711e-02 <= L_op <= 5.265954e+01 (r = 768)
+[ 42680 s] attn.c_v.weight: 2. gradient on all windows, checked by a central difference on 4
+[ 42743 s]    PASS  attn-c-v: gradient vs central difference (4 windows): |g4| = 2.174127e-02; central differences at h0 = 1.38e-01, h0/4, h0/16: 2.172884e-02, 2.173905e-02, 2.173883e-02; relative errors 5.7e-04, 1.0e-04, 1.1e-04
+[ 42851 s] attn.c_v.weight: loss 3.330686; |g|_F 4.1992e-03, |g|_* 2.3388e-02, |g|_op 4.0235e-03; GD: curvature along g 2.5137e-02, best decrease 3.5074e-04
+[ 42852 s] attn.c_v.weight: 3. polar ascent from top eigenvector
+[ 43068 s]    polar step    1: value 1.53186543e-01 (gap before the step 4.63e-01)
+[ 43177 s]    polar step    2: value 1.54568931e-01 (gap before the step 3.07e-03)
+[ 43285 s]    polar step    3: value 1.55034457e-01 (gap before the step 8.79e-04)
+[ 43393 s]    polar step    4: value 1.55302575e-01 (gap before the step 4.79e-04)
+[ 43502 s]    polar step    5: value 1.55485568e-01 (gap before the step 3.19e-04)
+[ 43610 s]    polar step    6: value 1.55619546e-01 (gap before the step 2.31e-04)
+[ 43718 s]    polar step    7: value 1.55720824e-01 (gap before the step 1.74e-04)
+[ 43827 s]    polar step    8: value 1.55798579e-01 (gap before the step 1.33e-04)
+[ 43935 s]    polar step    9: value 1.55858753e-01 (gap before the step 1.03e-04)
+[ 43936 s]    top eigenvector: 6.904947e-02 -> 1.558588e-01 in 10 products, gap 8.0e-05
+[ 43936 s] attn.c_v.weight: 3. polar ascent from polar(g)
+[ 44152 s]    polar step    1: value 1.08157408e-01 (gap before the step 5.11e-01)
+[ 44260 s]    polar step    2: value 1.22957265e-01 (gap before the step 4.17e-02)
+[ 44369 s]    polar step    3: value 1.29280848e-01 (gap before the step 1.50e-02)
+[ 44477 s]    polar step    4: value 1.32632195e-01 (gap before the step 7.36e-03)
+[ 44585 s]    polar step    5: value 1.34599830e-01 (gap before the step 4.16e-03)
+[ 44693 s]    polar step    6: value 1.35809949e-01 (gap before the step 2.50e-03)
+[ 44802 s]    polar step    7: value 1.36580059e-01 (gap before the step 1.57e-03)
+[ 44910 s]    polar step    8: value 1.37089217e-01 (gap before the step 1.02e-03)
+[ 45019 s]    polar step    9: value 1.37441337e-01 (gap before the step 6.97e-04)
+[ 45127 s]    polar step   10: value 1.37697948e-01 (gap before the step 5.00e-04)
+[ 45235 s]    polar step   11: value 1.37896698e-01 (gap before the step 3.81e-04)
+[ 45344 s]    polar step   12: value 1.38061781e-01 (gap before the step 3.10e-04)
+[ 45452 s]    polar step   13: value 1.38209819e-01 (gap before the step 2.73e-04)
+[ 45560 s]    polar step   14: value 1.38353050e-01 (gap before the step 2.59e-04)
+[ 45669 s]    polar step   15: value 1.38501184e-01 (gap before the step 2.63e-04)
+[ 45777 s]    polar step   16: value 1.38662582e-01 (gap before the step 2.83e-04)
+[ 45885 s]    polar step   17: value 1.38844974e-01 (gap before the step 3.18e-04)
+[ 45994 s]    polar step   18: value 1.39055725e-01 (gap before the step 3.65e-04)
+[ 46102 s]    polar step   19: value 1.39301968e-01 (gap before the step 4.25e-04)
+[ 46211 s]    polar step   20: value 1.39590627e-01 (gap before the step 4.97e-04)
+[ 46319 s]    polar step   21: value 1.39928272e-01 (gap before the step 5.81e-04)
+[ 46427 s]    polar step   22: value 1.40320920e-01 (gap before the step 6.75e-04)
+[ 46536 s]    polar step   23: value 1.40773627e-01 (gap before the step 7.78e-04)
+[ 46644 s]    polar step   24: value 1.41290326e-01 (gap before the step 8.88e-04)
+[ 46752 s]    polar step   25: value 1.41873758e-01 (gap before the step 1.00e-03)
+[ 46861 s]    polar step   26: value 1.42523488e-01 (gap before the step 1.12e-03)
+[ 46969 s]    polar step   27: value 1.43230037e-01 (gap before the step 1.22e-03)
+[ 47077 s]    polar step   28: value 1.43972364e-01 (gap before the step 1.28e-03)
+[ 47186 s]    polar step   29: value 1.44732822e-01 (gap before the step 1.31e-03)
+[ 47294 s]    polar step   30: value 1.45499595e-01 (gap before the step 1.32e-03)
+[ 47294 s]    polar(g): 3.901830e-02 -> 1.454996e-01 in 31 products, gap 1.3e-03
+[ 47294 s] attn.c_v.weight: 3. polar ascent from random 0
+[ 47511 s]    polar step    1: value 8.15195615e-02 (gap before the step 4.28e+00)
+[ 47619 s]    polar step    2: value 1.07370813e-01 (gap before the step 9.30e-02)
+[ 47727 s]    polar step    3: value 1.19113298e-01 (gap before the step 3.11e-02)
+[ 47836 s]    polar step    4: value 1.25946009e-01 (gap before the step 1.58e-02)
+[ 47944 s]    polar step    5: value 1.30751791e-01 (gap before the step 1.01e-02)
+[ 48052 s]    polar step    6: value 1.34701530e-01 (gap before the step 7.77e-03)
+[ 48161 s]    polar step    7: value 1.38260589e-01 (gap before the step 6.71e-03)
+[ 48269 s]    polar step    8: value 1.41553556e-01 (gap before the step 6.05e-03)
+[ 48378 s]    polar step    9: value 1.44539891e-01 (gap before the step 5.41e-03)
+[ 48486 s]    polar step   10: value 1.47136545e-01 (gap before the step 4.66e-03)
+[ 48594 s]    polar step   11: value 1.49290378e-01 (gap before the step 3.84e-03)
+[ 48703 s]    polar step   12: value 1.51000554e-01 (gap before the step 3.04e-03)
+[ 48811 s]    polar step   13: value 1.52312790e-01 (gap before the step 2.32e-03)
+[ 48919 s]    polar step   14: value 1.53295889e-01 (gap before the step 1.73e-03)
+[ 49028 s]    polar step   15: value 1.54021972e-01 (gap before the step 1.27e-03)
+[ 49136 s]    polar step   16: value 1.54553800e-01 (gap before the step 9.30e-04)
+[ 49244 s]    polar step   17: value 1.54942405e-01 (gap before the step 6.78e-04)
+[ 49353 s]    polar step   18: value 1.55226772e-01 (gap before the step 4.94e-04)
+[ 49462 s]    polar step   19: value 1.55435711e-01 (gap before the step 3.62e-04)
+[ 49570 s]    polar step   20: value 1.55590048e-01 (gap before the step 2.67e-04)
+[ 49679 s]    polar step   21: value 1.55704691e-01 (gap before the step 1.98e-04)
+[ 49788 s]    polar step   22: value 1.55790358e-01 (gap before the step 1.47e-04)
+[ 49896 s]    polar step   23: value 1.55854742e-01 (gap before the step 1.11e-04)
+[ 49897 s]    random 0: 1.875970e-03 -> 1.558547e-01 in 24 products, gap 8.3e-05
+[ 49897 s] attn.c_v.weight: 3. polar ascent from random 1
+[ 50114 s]    polar step    1: value 9.01033762e-02 (gap before the step 4.43e+00)
+[ 50223 s]    polar step    2: value 1.15448149e-01 (gap before the step 8.02e-02)
+[ 50331 s]    polar step    3: value 1.28943012e-01 (gap before the step 3.24e-02)
+[ 50440 s]    polar step    4: value 1.37399802e-01 (gap before the step 1.79e-02)
+[ 50573 s]    polar step    5: value 1.43219310e-01 (gap before the step 1.14e-02)
+[ 50725 s]    polar step    6: value 1.47360058e-01 (gap before the step 7.81e-03)
+[ 50876 s]    polar step    7: value 1.50252626e-01 (gap before the step 5.35e-03)
+[ 51028 s]    polar step    8: value 1.52212147e-01 (gap before the step 3.58e-03)
+[ 51179 s]    polar step    9: value 1.53510505e-01 (gap before the step 2.35e-03)
+[ 51321 s]    polar step   10: value 1.54363738e-01 (gap before the step 1.53e-03)
+[ 51434 s]    polar step   11: value 1.54925943e-01 (gap before the step 1.00e-03)
+[ 51543 s]    polar step   12: value 1.55300111e-01 (gap before the step 6.64e-04)
+[ 51651 s]    polar step   13: value 1.55550746e-01 (gap before the step 4.44e-04)
+[ 51760 s]    polar step   14: value 1.55717990e-01 (gap before the step 2.96e-04)
+[ 51868 s]    polar step   15: value 1.55829142e-01 (gap before the step 1.97e-04)
+[ 51977 s]    polar step   16: value 1.55903304e-01 (gap before the step 1.31e-04)
+[ 51977 s]    random 1: 2.068497e-03 -> 1.559033e-01 in 17 products, gap 8.8e-05
+[ 51977 s]    PASS  attn-c-v: eigenvector start >= lambda_max: 6.904947e-02 vs 6.856711e-02
+[ 51977 s]    PASS  attn-c-v: lower <= r lambda_max: 1.559033e-01 vs 5.265954e+01
+[ 51977 s]    PASS  attn-c-v: polar ascent never decreases (beyond float32 rounding): largest relative drop 0.0e+00
+[ 51977 s] attn.c_v.weight: L_op >= 1.559033e-01 = 2.2737 lambda_max (best start 'random 1', 3/4 starts within 0.1%); Muon: curvature along polar(g) 3.9018e-02, best decrease 7.0095e-03
+[ 51977 s] attn.c_proj.weight (768 x 768): 1. top eigenvector of G (power method)
+[ 52085 s]    first product: 107 s for 128 windows; peak GPU memory of this process 3.9 GiB (reserved 4.3), device 5.2 of 9.3 GiB in use
+iter    1  lambda=8.99867e-06  rel_change=nan  rel_resid=3.42e+01
+iter    2  lambda=0.0211368  rel_change=1.00e+00  rel_resid=5.82e-01
+iter    3  lambda=0.0335754  rel_change=3.70e-01  rel_resid=3.43e-01
+iter    4  lambda=0.040543  rel_change=1.72e-01  rel_resid=2.38e-01
+iter    5  lambda=0.044591  rel_change=9.08e-02  rel_resid=1.72e-01
+iter    6  lambda=0.0468828  rel_change=4.89e-02  rel_resid=1.24e-01
+iter    7  lambda=0.0481232  rel_change=2.58e-02  rel_resid=8.87e-02
+iter    8  lambda=0.0487757  rel_change=1.34e-02  rel_resid=6.37e-02
+iter    9  lambda=0.0491171  rel_change=6.95e-03  rel_resid=4.61e-02
+iter   10  lambda=0.0492976  rel_change=3.66e-03  rel_resid=3.37e-02
+iter   11  lambda=0.049395  rel_change=1.97e-03  rel_resid=2.50e-02
+iter   12  lambda=0.0494491  rel_change=1.09e-03  rel_resid=1.88e-02
+iter   13  lambda=0.0494799  rel_change=6.24e-04  rel_resid=1.44e-02
+iter   14  lambda=0.0494981  rel_change=3.67e-04  rel_resid=1.12e-02
+iter   15  lambda=0.0495092  rel_change=2.23e-04  rel_resid=8.82e-03
+iter   16  lambda=0.0495161  rel_change=1.40e-04  rel_resid=7.06e-03
+iter   17  lambda=0.0495206  rel_change=9.00e-05  rel_resid=5.72e-03
+iter   18  lambda=0.0495235  rel_change=5.94e-05  rel_resid=4.68e-03
+iter   19  lambda=0.0495255  rel_change=4.00e-05  rel_resid=3.87e-03
+iter   20  lambda=0.0495268  rel_change=2.75e-05  rel_resid=3.23e-03
+iter   21  lambda=0.0495278  rel_change=1.92e-05  rel_resid=2.71e-03
+iter   22  lambda=0.0495285  rel_change=1.36e-05  rel_resid=2.29e-03
+iter   23  lambda=0.0495289  rel_change=9.69e-06  rel_resid=1.94e-03
+iter   24  lambda=0.0495293  rel_change=7.00e-06  rel_resid=1.66e-03
+iter   25  lambda=0.0495295  rel_change=5.09e-06  rel_resid=1.42e-03
+iter   26  lambda=0.0495297  rel_change=3.73e-06  rel_resid=1.22e-03
+iter   27  lambda=0.0495299  rel_change=2.74e-06  rel_resid=1.04e-03
+iter   28  lambda=0.04953  rel_change=2.04e-06  rel_resid=9.00e-04
+converged after 28 iterations
+[ 54981 s] attn.c_proj.weight: lambda_max = 4.952996e-02; so 4.952996e-02 <= L_op <= 3.803901e+01 (r = 768)
+[ 54981 s] attn.c_proj.weight: 2. gradient on all windows, checked by a central difference on 4
+[ 55044 s]    PASS  attn-c-proj: gradient vs central difference (4 windows): |g4| = 2.151539e-02; central differences at h0 = 1.39e-01, h0/4, h0/16: 2.150769e-02, 2.151554e-02, 2.151383e-02; relative errors 3.6e-04, 7.0e-06, 7.2e-05
+[ 55151 s] attn.c_proj.weight: loss 3.330686; |g|_F 4.2770e-03, |g|_* 2.9747e-02, |g|_op 4.0003e-03; GD: curvature along g 1.7509e-02, best decrease 5.2239e-04
+[ 55152 s] attn.c_proj.weight: 3. polar ascent from top eigenvector
+[ 55366 s]    polar step    1: value 1.24503196e-01 (gap before the step 5.30e-01)
+[ 55473 s]    polar step    2: value 1.28618921e-01 (gap before the step 1.05e-02)
+[ 55580 s]    polar step    3: value 1.30129276e-01 (gap before the step 3.54e-03)
+[ 55688 s]    polar step    4: value 1.30830003e-01 (gap before the step 1.57e-03)
+[ 55795 s]    polar step    5: value 1.31216641e-01 (gap before the step 8.31e-04)
+[ 55902 s]    polar step    6: value 1.31467026e-01 (gap before the step 5.19e-04)
+[ 56010 s]    polar step    7: value 1.31654449e-01 (gap before the step 3.76e-04)
+[ 56117 s]    polar step    8: value 1.31811338e-01 (gap before the step 3.08e-04)
+[ 56224 s]    polar step    9: value 1.31952091e-01 (gap before the step 2.73e-04)
+[ 56332 s]    polar step   10: value 1.32082641e-01 (gap before the step 2.51e-04)
+[ 56439 s]    polar step   11: value 1.32204993e-01 (gap before the step 2.35e-04)
+[ 56547 s]    polar step   12: value 1.32319502e-01 (gap before the step 2.20e-04)
+[ 56654 s]    polar step   13: value 1.32425963e-01 (gap before the step 2.05e-04)
+[ 56761 s]    polar step   14: value 1.32524044e-01 (gap before the step 1.89e-04)
+[ 56869 s]    polar step   15: value 1.32613505e-01 (gap before the step 1.73e-04)
+[ 56976 s]    polar step   16: value 1.32694291e-01 (gap before the step 1.56e-04)
+[ 57084 s]    polar step   17: value 1.32766575e-01 (gap before the step 1.40e-04)
+[ 57191 s]    polar step   18: value 1.32830721e-01 (gap before the step 1.24e-04)
+[ 57298 s]    polar step   19: value 1.32887230e-01 (gap before the step 1.10e-04)
+[ 57299 s]    top eigenvector: 4.975937e-02 -> 1.328872e-01 in 20 products, gap 9.6e-05
+[ 57299 s] attn.c_proj.weight: 3. polar ascent from polar(g)
+[ 57514 s]    polar step    1: value 1.01767168e-01 (gap before the step 6.71e-01)
+[ 57621 s]    polar step    2: value 1.17101212e-01 (gap before the step 4.69e-02)
+[ 57728 s]    polar step    3: value 1.22982999e-01 (gap before the step 1.49e-02)
+[ 57835 s]    polar step    4: value 1.25832538e-01 (gap before the step 6.72e-03)
+[ 57942 s]    polar step    5: value 1.27342238e-01 (gap before the step 3.43e-03)
+[ 58050 s]    polar step    6: value 1.28197553e-01 (gap before the step 1.90e-03)
+[ 58157 s]    polar step    7: value 1.28712896e-01 (gap before the step 1.12e-03)
+[ 58264 s]    polar step    8: value 1.29041228e-01 (gap before the step 7.04e-04)
+[ 58371 s]    polar step    9: value 1.29261657e-01 (gap before the step 4.66e-04)
+[ 58478 s]    polar step   10: value 1.29416971e-01 (gap before the step 3.25e-04)
+[ 58586 s]    polar step   11: value 1.29531077e-01 (gap before the step 2.36e-04)
+[ 58693 s]    polar step   12: value 1.29617892e-01 (gap before the step 1.78e-04)
+[ 58800 s]    polar step   13: value 1.29685938e-01 (gap before the step 1.39e-04)
+[ 58907 s]    polar step   14: value 1.29740685e-01 (gap before the step 1.11e-04)
+[ 58908 s]    polar(g): 2.854041e-02 -> 1.297407e-01 in 15 products, gap 9.1e-05
+[ 58908 s] attn.c_proj.weight: 3. polar ascent from random 0
+[ 59122 s]    polar step    1: value 7.06178086e-02 (gap before the step 3.53e+00)
+[ 59229 s]    polar step    2: value 1.00466082e-01 (gap before the step 1.24e-01)
+[ 59337 s]    polar step    3: value 1.12422408e-01 (gap before the step 3.45e-02)
+[ 59444 s]    polar step    4: value 1.18884781e-01 (gap before the step 1.60e-02)
+[ 59551 s]    polar step    5: value 1.22935451e-01 (gap before the step 9.39e-03)
+[ 59658 s]    polar step    6: value 1.25554228e-01 (gap before the step 5.87e-03)
+[ 59766 s]    polar step    7: value 1.27283313e-01 (gap before the step 3.77e-03)
+[ 59873 s]    polar step    8: value 1.28472762e-01 (gap before the step 2.53e-03)
+[ 59980 s]    polar step    9: value 1.29337399e-01 (gap before the step 1.80e-03)
+[ 60088 s]    polar step   10: value 1.30003359e-01 (gap before the step 1.36e-03)
+[ 60195 s]    polar step   11: value 1.30541840e-01 (gap before the step 1.08e-03)
+[ 60302 s]    polar step   12: value 1.30990708e-01 (gap before the step 8.96e-04)
+[ 60409 s]    polar step   13: value 1.31368806e-01 (gap before the step 7.52e-04)
+[ 60516 s]    polar step   14: value 1.31686652e-01 (gap before the step 6.31e-04)
+[ 60623 s]    polar step   15: value 1.31953053e-01 (gap before the step 5.28e-04)
+[ 60730 s]    polar step   16: value 1.32176166e-01 (gap before the step 4.41e-04)
+[ 60837 s]    polar step   17: value 1.32362815e-01 (gap before the step 3.69e-04)
+[ 60944 s]    polar step   18: value 1.32518617e-01 (gap before the step 3.08e-04)
+[ 61051 s]    polar step   19: value 1.32648416e-01 (gap before the step 2.56e-04)
+[ 61158 s]    polar step   20: value 1.32756351e-01 (gap before the step 2.13e-04)
+[ 61266 s]    polar step   21: value 1.32845938e-01 (gap before the step 1.77e-04)
+[ 61373 s]    polar step   22: value 1.32920170e-01 (gap before the step 1.46e-04)
+[ 61480 s]    polar step   23: value 1.32981601e-01 (gap before the step 1.21e-04)
+[ 61587 s]    polar step   24: value 1.33032398e-01 (gap before the step 1.00e-04)
+[ 61587 s]    random 0: 1.917033e-03 -> 1.330324e-01 in 25 products, gap 8.3e-05
+[ 61587 s] attn.c_proj.weight: 3. polar ascent from random 1
+[ 61801 s]    polar step    1: value 6.44985225e-02 (gap before the step 3.31e+00)
+[ 61908 s]    polar step    2: value 9.38547624e-02 (gap before the step 1.26e-01)
+[ 62016 s]    polar step    3: value 1.07532651e-01 (gap before the step 4.24e-02)
+[ 62123 s]    polar step    4: value 1.14385440e-01 (gap before the step 1.81e-02)
+[ 62230 s]    polar step    5: value 1.18632955e-01 (gap before the step 1.01e-02)
+[ 62337 s]    polar step    6: value 1.21800739e-01 (gap before the step 7.02e-03)
+[ 62444 s]    polar step    7: value 1.24393278e-01 (gap before the step 5.56e-03)
+[ 62551 s]    polar step    8: value 1.26488922e-01 (gap before the step 4.43e-03)
+[ 62659 s]    polar step    9: value 1.28143935e-01 (gap before the step 3.46e-03)
+[ 62766 s]    polar step   10: value 1.29419244e-01 (gap before the step 2.65e-03)
+[ 62873 s]    polar step   11: value 1.30376512e-01 (gap before the step 1.98e-03)
+[ 62980 s]    polar step   12: value 1.31080184e-01 (gap before the step 1.45e-03)
+[ 63088 s]    polar step   13: value 1.31594310e-01 (gap before the step 1.06e-03)
+[ 63195 s]    polar step   14: value 1.31978120e-01 (gap before the step 7.76e-04)
+[ 63302 s]    polar step   15: value 1.32296042e-01 (gap before the step 6.17e-04)
+[ 63410 s]    polar step   16: value 1.32550281e-01 (gap before the step 5.22e-04)
+[ 63517 s]    polar step   17: value 1.32713327e-01 (gap before the step 3.41e-04)
+[ 63624 s]    polar step   18: value 1.32825263e-01 (gap before the step 2.27e-04)
+[ 63731 s]    polar step   19: value 1.32909013e-01 (gap before the step 1.68e-04)
+[ 63839 s]    polar step   20: value 1.32973492e-01 (gap before the step 1.29e-04)
+[ 63946 s]    polar step   21: value 1.33023811e-01 (gap before the step 1.00e-04)
+[ 63946 s]    random 1: 2.026593e-03 -> 1.330238e-01 in 22 products, gap 7.9e-05
+[ 63946 s]    PASS  attn-c-proj: eigenvector start >= lambda_max: 4.975937e-02 vs 4.952996e-02
+[ 63946 s]    PASS  attn-c-proj: lower <= r lambda_max: 1.330324e-01 vs 3.803901e+01
+[ 63946 s]    PASS  attn-c-proj: polar ascent never decreases (beyond float32 rounding): largest relative drop 0.0e+00
+[ 63946 s] attn.c_proj.weight: L_op >= 1.330324e-01 = 2.6859 lambda_max (best start 'random 0', 2/4 starts within 0.1%); Muon: curvature along polar(g) 2.8540e-02, best decrease 1.5502e-02
+[ 63946 s] mlp.c_fc.weight (3072 x 768): 1. top eigenvector of G (power method)
+[ 64053 s]    first product: 107 s for 128 windows; peak GPU memory of this process 3.9 GiB (reserved 4.5), device 5.4 of 9.3 GiB in use
+iter    1  lambda=4.72804e-06  rel_change=nan  rel_resid=3.99e+01
+iter    2  lambda=0.0224549  rel_change=1.00e+00  rel_resid=7.56e-01
+iter    3  lambda=0.0420568  rel_change=4.66e-01  rel_resid=3.11e-01
+iter    4  lambda=0.0489091  rel_change=1.40e-01  rel_resid=2.03e-01
+iter    5  lambda=0.0524627  rel_change=6.77e-02  rel_resid=1.53e-01
+iter    6  lambda=0.0547128  rel_change=4.11e-02  rel_resid=1.29e-01
+iter    7  lambda=0.0564582  rel_change=3.09e-02  rel_resid=1.18e-01
+iter    8  lambda=0.0580032  rel_change=2.66e-02  rel_resid=1.12e-01
+iter    9  lambda=0.0594409  rel_change=2.42e-02  rel_resid=1.07e-01
+iter   10  lambda=0.0607775  rel_change=2.20e-02  rel_resid=1.01e-01
+iter   11  lambda=0.0619869  rel_change=1.95e-02  rel_resid=9.40e-02
+iter   12  lambda=0.063041  rel_change=1.67e-02  rel_resid=8.57e-02
+iter   13  lambda=0.0639244  rel_change=1.38e-02  rel_resid=7.69e-02
+iter   14  lambda=0.0646387  rel_change=1.11e-02  rel_resid=6.79e-02
+iter   15  lambda=0.065199  rel_change=8.59e-03  rel_resid=5.93e-02
+iter   16  lambda=0.0656281  rel_change=6.54e-03  rel_resid=5.14e-02
+iter   17  lambda=0.0659508  rel_change=4.89e-03  rel_resid=4.42e-02
+iter   18  lambda=0.0661902  rel_change=3.62e-03  rel_resid=3.79e-02
+iter   19  lambda=0.0663663  rel_change=2.65e-03  rel_resid=3.23e-02
+iter   20  lambda=0.0664949  rel_change=1.93e-03  rel_resid=2.76e-02
+iter   21  lambda=0.0665885  rel_change=1.40e-03  rel_resid=2.35e-02
+iter   22  lambda=0.0666563  rel_change=1.02e-03  rel_resid=2.00e-02
+iter   23  lambda=0.0667055  rel_change=7.37e-04  rel_resid=1.70e-02
+iter   24  lambda=0.0667411  rel_change=5.33e-04  rel_resid=1.44e-02
+iter   25  lambda=0.0667669  rel_change=3.86e-04  rel_resid=1.23e-02
+iter   26  lambda=0.0667855  rel_change=2.79e-04  rel_resid=1.04e-02
+iter   27  lambda=0.066799  rel_change=2.02e-04  rel_resid=8.89e-03
+iter   28  lambda=0.0668088  rel_change=1.46e-04  rel_resid=7.57e-03
+iter   29  lambda=0.0668159  rel_change=1.06e-04  rel_resid=6.44e-03
+iter   30  lambda=0.066821  rel_change=7.68e-05  rel_resid=5.48e-03
+iter   31  lambda=0.0668247  rel_change=5.57e-05  rel_resid=4.67e-03
+iter   32  lambda=0.0668274  rel_change=4.03e-05  rel_resid=3.98e-03
+iter   33  lambda=0.0668294  rel_change=2.93e-05  rel_resid=3.39e-03
+iter   34  lambda=0.0668308  rel_change=2.13e-05  rel_resid=2.89e-03
+iter   35  lambda=0.0668318  rel_change=1.54e-05  rel_resid=2.46e-03
+iter   36  lambda=0.0668326  rel_change=1.13e-05  rel_resid=2.10e-03
+iter   37  lambda=0.0668331  rel_change=8.06e-06  rel_resid=1.79e-03
+iter   38  lambda=0.0668335  rel_change=5.96e-06  rel_resid=1.52e-03
+iter   39  lambda=0.0668338  rel_change=4.28e-06  rel_resid=1.30e-03
+iter   40  lambda=0.066834  rel_change=3.12e-06  rel_resid=1.11e-03
+iter   41  lambda=0.0668342  rel_change=2.27e-06  rel_resid=9.44e-04
+converged after 41 iterations
+[ 68331 s] mlp.c_fc.weight: lambda_max = 6.683417e-02; so 6.683417e-02 <= L_op <= 5.132864e+01 (r = 768)
+[ 68331 s] mlp.c_fc.weight: 2. gradient on all windows, checked by a central difference on 4
+[ 68394 s]    PASS  mlp-c-fc: gradient vs central difference (4 windows): |g4| = 3.120452e-02; central differences at h0 = 9.61e-02, h0/4, h0/16: 3.119931e-02, 3.120473e-02, 3.120349e-02; relative errors 1.7e-04, 7.0e-06, 3.3e-05
+[ 68501 s] mlp.c_fc.weight: loss 3.330686; |g|_F 6.0217e-03, |g|_* 4.2963e-02, |g|_op 5.7232e-03; GD: curvature along g 1.1318e-02, best decrease 1.6019e-03
+[ 68502 s] mlp.c_fc.weight: 3. polar ascent from top eigenvector
+[ 68717 s]    polar step    1: value 2.10658995e-01 (gap before the step 6.44e-01)
+[ 68825 s]    polar step    2: value 2.31442942e-01 (gap before the step 3.15e-02)
+[ 68932 s]    polar step    3: value 2.38269254e-01 (gap before the step 9.13e-03)
+[ 69040 s]    polar step    4: value 2.40973322e-01 (gap before the step 3.42e-03)
+[ 69148 s]    polar step    5: value 2.42205753e-01 (gap before the step 1.50e-03)
+[ 69255 s]    polar step    6: value 2.42832445e-01 (gap before the step 7.47e-04)
+[ 69363 s]    polar step    7: value 2.43175002e-01 (gap before the step 4.03e-04)
+[ 69471 s]    polar step    8: value 2.43370187e-01 (gap before the step 2.28e-04)
+[ 69579 s]    polar step    9: value 2.43486555e-01 (gap before the step 1.34e-04)
+[ 69579 s]    top eigenvector: 6.729976e-02 -> 2.434866e-01 in 10 products, gap 8.4e-05
+[ 69579 s] mlp.c_fc.weight: 3. polar ascent from polar(g)
+[ 69795 s]    polar step    1: value 1.75584666e-01 (gap before the step 1.08e+00)
+[ 69902 s]    polar step    2: value 2.19605017e-01 (gap before the step 7.90e-02)
+[ 70010 s]    polar step    3: value 2.33005402e-01 (gap before the step 1.91e-02)
+[ 70118 s]    polar step    4: value 2.37930980e-01 (gap before the step 6.43e-03)
+[ 70226 s]    polar step    5: value 2.40113528e-01 (gap before the step 2.70e-03)
+[ 70334 s]    polar step    6: value 2.41188663e-01 (gap before the step 1.31e-03)
+[ 70441 s]    polar step    7: value 2.41753896e-01 (gap before the step 6.69e-04)
+[ 70549 s]    polar step    8: value 2.42092960e-01 (gap before the step 3.89e-04)
+[ 70657 s]    polar step    9: value 2.42322170e-01 (gap before the step 2.57e-04)
+[ 70765 s]    polar step   10: value 2.42491361e-01 (gap before the step 1.86e-04)
+[ 70872 s]    polar step   11: value 2.42624565e-01 (gap before the step 1.45e-04)
+[ 70980 s]    polar step   12: value 2.42734489e-01 (gap before the step 1.18e-04)
+[ 71088 s]    polar step   13: value 2.42828426e-01 (gap before the step 1.00e-04)
+[ 71089 s]    polar(g): 2.765340e-02 -> 2.428284e-01 in 14 products, gap 8.7e-05
+[ 71089 s] mlp.c_fc.weight: 3. polar ascent from random 0
+[ 71304 s]    polar step    1: value 8.58827548e-02 (gap before the step 3.89e+00)
+[ 71412 s]    polar step    2: value 1.60691124e-01 (gap before the step 2.35e-01)
+[ 71520 s]    polar step    3: value 1.87521205e-01 (gap before the step 5.11e-02)
+[ 71627 s]    polar step    4: value 1.98721084e-01 (gap before the step 1.73e-02)
+[ 71735 s]    polar step    5: value 2.05081518e-01 (gap before the step 8.86e-03)
+[ 71843 s]    polar step    6: value 2.09293421e-01 (gap before the step 5.58e-03)
+[ 71951 s]    polar step    7: value 2.12311983e-01 (gap before the step 3.86e-03)
+[ 72058 s]    polar step    8: value 2.14608541e-01 (gap before the step 2.86e-03)
+[ 72166 s]    polar step    9: value 2.16461218e-01 (gap before the step 2.25e-03)
+[ 72274 s]    polar step   10: value 2.18061766e-01 (gap before the step 1.90e-03)
+[ 72382 s]    polar step   11: value 2.19525205e-01 (gap before the step 1.70e-03)
+[ 72490 s]    polar step   12: value 2.20911945e-01 (gap before the step 1.59e-03)
+[ 72598 s]    polar step   13: value 2.22240322e-01 (gap before the step 1.52e-03)
+[ 72706 s]    polar step   14: value 2.23528336e-01 (gap before the step 1.46e-03)
+[ 72814 s]    polar step   15: value 2.24798565e-01 (gap before the step 1.42e-03)
+[ 72921 s]    polar step   16: value 2.26068141e-01 (gap before the step 1.41e-03)
+[ 73029 s]    polar step   17: value 2.27352879e-01 (gap before the step 1.41e-03)
+[ 73138 s]    polar step   18: value 2.28668938e-01 (gap before the step 1.44e-03)
+[ 73277 s]    polar step   19: value 2.30031673e-01 (gap before the step 1.47e-03)
+[ 73429 s]    polar step   20: value 2.31454266e-01 (gap before the step 1.53e-03)
+[ 73581 s]    polar step   21: value 2.32950689e-01 (gap before the step 1.59e-03)
+[ 73708 s]    polar step   22: value 2.34555109e-01 (gap before the step 1.68e-03)
+[ 73856 s]    polar step   23: value 2.36363997e-01 (gap before the step 1.85e-03)
+[ 74008 s]    polar step   24: value 2.38731662e-01 (gap before the step 2.25e-03)
+[ 74160 s]    polar step   25: value 2.42424005e-01 (gap before the step 3.46e-03)
+[ 74299 s]    polar step   26: value 2.45865257e-01 (gap before the step 3.85e-03)
+[ 74448 s]    polar step   27: value 2.47943656e-01 (gap before the step 2.41e-03)
+[ 74597 s]    polar step   28: value 2.49082127e-01 (gap before the step 1.32e-03)
+[ 74746 s]    polar step   29: value 2.49722641e-01 (gap before the step 7.29e-04)
+[ 74897 s]    polar step   30: value 2.50111580e-01 (gap before the step 4.33e-04)
+[ 74897 s]    random 0: 1.629537e-03 -> 2.501116e-01 in 31 products, gap 2.8e-04
+[ 74897 s] mlp.c_fc.weight: 3. polar ascent from random 1
+[ 75197 s]    polar step    1: value 1.09596410e-01 (gap before the step 4.23e+00)
+[ 75347 s]    polar step    2: value 1.95798922e-01 (gap before the step 2.21e-01)
+[ 75497 s]    polar step    3: value 2.24477928e-01 (gap before the step 4.52e-02)
+[ 75644 s]    polar step    4: value 2.34688858e-01 (gap before the step 1.39e-02)
+[ 75788 s]    polar step    5: value 2.38961129e-01 (gap before the step 5.38e-03)
+[ 75938 s]    polar step    6: value 2.41144178e-01 (gap before the step 2.61e-03)
+[ 76089 s]    polar step    7: value 2.42429363e-01 (gap before the step 1.49e-03)
+[ 76240 s]    polar step    8: value 2.43254701e-01 (gap before the step 9.37e-04)
+[ 76390 s]    polar step    9: value 2.43813305e-01 (gap before the step 6.27e-04)
+[ 76541 s]    polar step   10: value 2.44204097e-01 (gap before the step 4.35e-04)
+[ 76691 s]    polar step   11: value 2.44483904e-01 (gap before the step 3.09e-04)
+[ 76842 s]    polar step   12: value 2.44688469e-01 (gap before the step 2.25e-04)
+[ 76992 s]    polar step   13: value 2.44841258e-01 (gap before the step 1.67e-04)
+[ 77143 s]    polar step   14: value 2.44956035e-01 (gap before the step 1.26e-04)
+[ 77143 s]    random 1: 1.720817e-03 -> 2.449560e-01 in 15 products, gap 9.3e-05
+[ 77143 s]    PASS  mlp-c-fc: eigenvector start >= lambda_max: 6.729976e-02 vs 6.683417e-02
+[ 77143 s]    PASS  mlp-c-fc: lower <= r lambda_max: 2.501116e-01 vs 5.132864e+01
+[ 77143 s]    PASS  mlp-c-fc: polar ascent never decreases (beyond float32 rounding): largest relative drop 0.0e+00
+[ 77143 s] mlp.c_fc.weight: L_op >= 2.501116e-01 = 3.7423 lambda_max (best start 'random 0', 1/4 starts within 0.1%); Muon: curvature along polar(g) 2.7653e-02, best decrease 3.3375e-02
+[ 77143 s] mlp.c_proj.weight (768 x 3072): 1. top eigenvector of G (power method)
+[ 77293 s]    first product: 149 s for 128 windows; peak GPU memory of this process 3.9 GiB (reserved 4.5), device 5.4 of 9.3 GiB in use
+iter    1  lambda=1.42467e-06  rel_change=nan  rel_resid=8.36e+00
+iter    2  lambda=0.00144821  rel_change=9.99e-01  rel_resid=8.57e-01
+iter    3  lambda=0.00300121  rel_change=5.17e-01  rel_resid=3.27e-01
+iter    4  lambda=0.00357217  rel_change=1.60e-01  rel_resid=2.39e-01
+iter    5  lambda=0.00394465  rel_change=9.44e-02  rel_resid=1.85e-01
+iter    6  lambda=0.00418734  rel_change=5.80e-02  rel_resid=1.42e-01
+iter    7  lambda=0.00433674  rel_change=3.44e-02  rel_resid=1.08e-01
+iter    8  lambda=0.00442645  rel_change=2.03e-02  rel_resid=8.27e-02
+iter    9  lambda=0.00448023  rel_change=1.20e-02  rel_resid=6.38e-02
+iter   10  lambda=0.00451269  rel_change=7.19e-03  rel_resid=4.96e-02
+iter   11  lambda=0.00453247  rel_change=4.36e-03  rel_resid=3.87e-02
+iter   12  lambda=0.00454461  rel_change=2.67e-03  rel_resid=3.04e-02
+iter   13  lambda=0.00455213  rel_change=1.65e-03  rel_resid=2.40e-02
+iter   14  lambda=0.00455682  rel_change=1.03e-03  rel_resid=1.90e-02
+iter   15  lambda=0.00455976  rel_change=6.45e-04  rel_resid=1.51e-02
+iter   16  lambda=0.00456162  rel_change=4.08e-04  rel_resid=1.20e-02
+iter   17  lambda=0.00456281  rel_change=2.59e-04  rel_resid=9.60e-03
+iter   18  lambda=0.00456356  rel_change=1.66e-04  rel_resid=7.71e-03
+iter   19  lambda=0.00456405  rel_change=1.07e-04  rel_resid=6.21e-03
+iter   20  lambda=0.00456437  rel_change=6.98e-05  rel_resid=5.02e-03
+iter   21  lambda=0.00456458  rel_change=4.57e-05  rel_resid=4.08e-03
+iter   22  lambda=0.00456472  rel_change=3.02e-05  rel_resid=3.33e-03
+iter   23  lambda=0.00456481  rel_change=2.01e-05  rel_resid=2.72e-03
+iter   24  lambda=0.00456487  rel_change=1.35e-05  rel_resid=2.24e-03
+iter   25  lambda=0.00456491  rel_change=9.14e-06  rel_resid=1.85e-03
+iter   26  lambda=0.00456494  rel_change=6.24e-06  rel_resid=1.53e-03
+iter   27  lambda=0.00456496  rel_change=4.29e-06  rel_resid=1.27e-03
+iter   28  lambda=0.00456498  rel_change=2.97e-06  rel_resid=1.06e-03
+iter   29  lambda=0.00456498  rel_change=2.07e-06  rel_resid=8.90e-04
+converged after 29 iterations
+[ 81461 s] mlp.c_proj.weight: lambda_max = 4.564985e-03; so 4.564985e-03 <= L_op <= 3.505908e+00 (r = 768)
+[ 81461 s] mlp.c_proj.weight: 2. gradient on all windows, checked by a central difference on 4
+[ 81548 s]    PASS  mlp-c-proj: gradient vs central difference (4 windows): |g4| = 1.643078e-02; central differences at h0 = 1.83e-01, h0/4, h0/16: 1.643085e-02, 1.643040e-02, 1.643024e-02; relative errors 4.5e-06, 2.3e-05, 3.3e-05
+[ 81697 s] mlp.c_proj.weight: loss 3.330686; |g|_F 2.9789e-03, |g|_* 6.6205e-02, |g|_op 9.6075e-04; GD: curvature along g 2.9836e-04, best decrease 1.4871e-02
+[ 81698 s] mlp.c_proj.weight: 3. polar ascent from top eigenvector
+[ 81997 s]    polar step    1: value 1.16908307e-01 (gap before the step 3.15e+00)
+[ 82147 s]    polar step    2: value 1.29162151e-01 (gap before the step 3.44e-02)
+[ 82297 s]    polar step    3: value 1.32421992e-01 (gap before the step 7.88e-03)
+[ 82447 s]    polar step    4: value 1.33795480e-01 (gap before the step 3.01e-03)
+[ 82596 s]    polar step    5: value 1.34559451e-01 (gap before the step 1.60e-03)
+[ 82746 s]    polar step    6: value 1.35032604e-01 (gap before the step 9.74e-04)
+[ 82896 s]    polar step    7: value 1.35343322e-01 (gap before the step 6.31e-04)
+[ 83046 s]    polar step    8: value 1.35557987e-01 (gap before the step 4.30e-04)
+[ 83196 s]    polar step    9: value 1.35714177e-01 (gap before the step 3.09e-04)
+[ 83346 s]    polar step   10: value 1.35833353e-01 (gap before the step 2.33e-04)
+[ 83496 s]    polar step   11: value 1.35927689e-01 (gap before the step 1.83e-04)
+[ 83646 s]    polar step   12: value 1.36004200e-01 (gap before the step 1.48e-04)
+[ 83796 s]    polar step   13: value 1.36067149e-01 (gap before the step 1.21e-04)
+[ 83945 s]    polar step   14: value 1.36119416e-01 (gap before the step 1.00e-04)
+[ 83946 s]    top eigenvector: 5.389497e-03 -> 1.361194e-01 in 15 products, gap 8.4e-05
+[ 83946 s] mlp.c_proj.weight: 3. polar ascent from polar(g)
+[ 84245 s]    polar step    1: value 8.49821980e-02 (gap before the step 9.13e-01)
+[ 84395 s]    polar step    2: value 1.07103482e-01 (gap before the step 7.87e-02)
+[ 84545 s]    polar step    3: value 1.16171240e-01 (gap before the step 2.45e-02)
+[ 84695 s]    polar step    4: value 1.20961836e-01 (gap before the step 1.16e-02)
+[ 84844 s]    polar step    5: value 1.23798371e-01 (gap before the step 6.53e-03)
+[ 84994 s]    polar step    6: value 1.25591631e-01 (gap before the step 3.99e-03)
+[ 85144 s]    polar step    7: value 1.26809585e-01 (gap before the step 2.63e-03)
+[ 85294 s]    polar step    8: value 1.27702137e-01 (gap before the step 1.88e-03)
+[ 85444 s]    polar step    9: value 1.28404167e-01 (gap before the step 1.44e-03)
+[ 85594 s]    polar step   10: value 1.28990510e-01 (gap before the step 1.18e-03)
+[ 85743 s]    polar step   11: value 1.29499624e-01 (gap before the step 1.02e-03)
+[ 85893 s]    polar step   12: value 1.29951009e-01 (gap before the step 8.94e-04)
+[ 86043 s]    polar step   13: value 1.30355152e-01 (gap before the step 7.97e-04)
+[ 86193 s]    polar step   14: value 1.30716134e-01 (gap before the step 7.11e-04)
+[ 86342 s]    polar step   15: value 1.31036916e-01 (gap before the step 6.30e-04)
+[ 86492 s]    polar step   16: value 1.31330208e-01 (gap before the step 5.67e-04)
+[ 86642 s]    polar step   17: value 1.31618916e-01 (gap before the step 5.44e-04)
+[ 86792 s]    polar step   18: value 1.31906109e-01 (gap before the step 5.54e-04)
+[ 86942 s]    polar step   19: value 1.32138831e-01 (gap before the step 4.68e-04)
+[ 87092 s]    polar step   20: value 1.32329772e-01 (gap before the step 3.73e-04)
+[ 87242 s]    polar step   21: value 1.32504483e-01 (gap before the step 3.34e-04)
+[ 87392 s]    polar step   22: value 1.32675430e-01 (gap before the step 3.22e-04)
+[ 87541 s]    polar step   23: value 1.32850572e-01 (gap before the step 3.27e-04)
+[ 87691 s]    polar step   24: value 1.33033326e-01 (gap before the step 3.40e-04)
+[ 87841 s]    polar step   25: value 1.33223743e-01 (gap before the step 3.54e-04)
+[ 87991 s]    polar step   26: value 1.33425544e-01 (gap before the step 3.71e-04)
+[ 88141 s]    polar step   27: value 1.33647408e-01 (gap before the step 4.04e-04)
+[ 88291 s]    polar step   28: value 1.33890025e-01 (gap before the step 4.45e-04)
+[ 88441 s]    polar step   29: value 1.34118801e-01 (gap before the step 4.44e-04)
+[ 88590 s]    polar step   30: value 1.34293575e-01 (gap before the step 3.49e-04)
+[ 88591 s]    polar(g): 1.580207e-02 -> 1.342936e-01 in 31 products, gap 2.6e-04
+[ 88591 s] mlp.c_proj.weight: 3. polar ascent from random 0
+[ 88890 s]    polar step    1: value 4.99564677e-02 (gap before the step 4.16e+00)
+[ 89040 s]    polar step    2: value 9.31091856e-02 (gap before the step 2.49e-01)
+[ 89190 s]    polar step    3: value 1.07217741e-01 (gap before the step 4.51e-02)
+[ 89340 s]    polar step    4: value 1.13849520e-01 (gap before the step 1.76e-02)
+[ 89489 s]    polar step    5: value 1.17658820e-01 (gap before the step 9.32e-03)
+[ 89639 s]    polar step    6: value 1.20099940e-01 (gap before the step 5.67e-03)
+[ 89789 s]    polar step    7: value 1.21822581e-01 (gap before the step 3.84e-03)
+[ 89939 s]    polar step    8: value 1.23119759e-01 (gap before the step 2.83e-03)
+[ 90089 s]    polar step    9: value 1.24083281e-01 (gap before the step 2.11e-03)
+[ 90239 s]    polar step   10: value 1.24764915e-01 (gap before the step 1.49e-03)
+[ 90389 s]    polar step   11: value 1.25242519e-01 (gap before the step 1.04e-03)
+[ 90539 s]    polar step   12: value 1.25587258e-01 (gap before the step 7.39e-04)
+[ 90689 s]    polar step   13: value 1.25846866e-01 (gap before the step 5.50e-04)
+[ 90839 s]    polar step   14: value 1.26052534e-01 (gap before the step 4.29e-04)
+[ 90988 s]    polar step   15: value 1.26224601e-01 (gap before the step 3.54e-04)
+[ 91138 s]    polar step   16: value 1.26373289e-01 (gap before the step 3.04e-04)
+[ 91288 s]    polar step   17: value 1.26503294e-01 (gap before the step 2.65e-04)
+[ 91438 s]    polar step   18: value 1.26620031e-01 (gap before the step 2.36e-04)
+[ 91588 s]    polar step   19: value 1.26726964e-01 (gap before the step 2.15e-04)
+[ 91738 s]    polar step   20: value 1.26824922e-01 (gap before the step 1.97e-04)
+[ 91888 s]    polar step   21: value 1.26915702e-01 (gap before the step 1.82e-04)
+[ 92038 s]    polar step   22: value 1.27003675e-01 (gap before the step 1.73e-04)
+[ 92187 s]    polar step   23: value 1.27096079e-01 (gap before the step 1.77e-04)
+[ 92337 s]    polar step   24: value 1.27198747e-01 (gap before the step 1.97e-04)
+[ 92487 s]    polar step   25: value 1.27302162e-01 (gap before the step 2.06e-04)
+[ 92637 s]    polar step   26: value 1.27395753e-01 (gap before the step 1.88e-04)
+[ 92787 s]    polar step   27: value 1.27483765e-01 (gap before the step 1.74e-04)
+[ 92937 s]    polar step   28: value 1.27569422e-01 (gap before the step 1.69e-04)
+[ 93086 s]    polar step   29: value 1.27651870e-01 (gap before the step 1.63e-04)
+[ 93236 s]    polar step   30: value 1.27728303e-01 (gap before the step 1.53e-04)
+[ 93237 s]    random 0: 4.975003e-04 -> 1.277283e-01 in 31 products, gap 1.4e-04
+[ 93237 s] mlp.c_proj.weight: 3. polar ascent from random 1
+[ 93536 s]    polar step    1: value 5.15314621e-02 (gap before the step 4.26e+00)
+[ 93686 s]    polar step    2: value 9.45508201e-02 (gap before the step 2.44e-01)
+[ 93836 s]    polar step    3: value 1.08228325e-01 (gap before the step 4.31e-02)
+[ 93986 s]    polar step    4: value 1.14049655e-01 (gap before the step 1.59e-02)
+[ 94135 s]    polar step    5: value 1.16910789e-01 (gap before the step 7.19e-03)
+[ 94285 s]    polar step    6: value 1.18599312e-01 (gap before the step 3.99e-03)
+[ 94435 s]    polar step    7: value 1.19797465e-01 (gap before the step 2.68e-03)
+[ 94584 s]    polar step    8: value 1.20735476e-01 (gap before the step 2.07e-03)
+[ 94734 s]    polar step    9: value 1.21443824e-01 (gap before the step 1.56e-03)
+[ 94884 s]    polar step   10: value 1.21993371e-01 (gap before the step 1.19e-03)
+[ 95034 s]    polar step   11: value 1.22457866e-01 (gap before the step 9.77e-04)
+[ 95184 s]    polar step   12: value 1.22900554e-01 (gap before the step 8.96e-04)
+[ 95334 s]    polar step   13: value 1.23390656e-01 (gap before the step 9.51e-04)
+[ 95484 s]    polar step   14: value 1.23938964e-01 (gap before the step 1.09e-03)
+[ 95634 s]    polar step   15: value 1.24368033e-01 (gap before the step 9.56e-04)
+[ 95785 s]    polar step   16: value 1.24619892e-01 (gap before the step 5.63e-04)
+[ 95935 s]    polar step   17: value 1.24808482e-01 (gap before the step 3.89e-04)
+[ 96085 s]    polar step   18: value 1.24990010e-01 (gap before the step 3.61e-04)
+[ 96235 s]    polar step   19: value 1.25183503e-01 (gap before the step 3.77e-04)
+[ 96386 s]    polar step   20: value 1.25411071e-01 (gap before the step 4.28e-04)
+[ 96536 s]    polar step   21: value 1.25756026e-01 (gap before the step 5.84e-04)
+[ 96686 s]    polar step   22: value 1.26356998e-01 (gap before the step 1.07e-03)
+[ 96836 s]    polar step   23: value 1.26832444e-01 (gap before the step 1.05e-03)
+[ 96987 s]    polar step   24: value 1.27175916e-01 (gap before the step 6.88e-04)
+[ 97137 s]    polar step   25: value 1.27522333e-01 (gap before the step 6.71e-04)
+[ 97287 s]    polar step   26: value 1.27884850e-01 (gap before the step 7.03e-04)
+[ 97437 s]    polar step   27: value 1.28255562e-01 (gap before the step 7.22e-04)
+[ 97587 s]    polar step   28: value 1.28622880e-01 (gap before the step 7.19e-04)
+[ 97736 s]    polar step   29: value 1.28979533e-01 (gap before the step 6.98e-04)
+[ 97886 s]    polar step   30: value 1.29323011e-01 (gap before the step 6.72e-04)
+[ 97887 s]    random 1: 4.960925e-04 -> 1.293230e-01 in 31 products, gap 6.4e-04
+[ 97887 s]    PASS  mlp-c-proj: eigenvector start >= lambda_max: 5.389497e-03 vs 4.564985e-03
+[ 97887 s]    PASS  mlp-c-proj: lower <= r lambda_max: 1.361194e-01 vs 3.505908e+00
+[ 97887 s]    PASS  mlp-c-proj: polar ascent never decreases (beyond float32 rounding): largest relative drop 0.0e+00
+[ 97887 s] mlp.c_proj.weight: L_op >= 1.361194e-01 = 29.8182 lambda_max (best start 'top eigenvector', 1/4 starts within 0.1%); Muon: curvature along polar(g) 1.5802e-02, best decrease 1.3869e-01
+
+matrix                     shape  lambda_max     L_op >=  /lam_max  agree  q(polar g)    GD best  Muon best products
+attn.c_q.weight          768x768  1.3371e-02  2.9103e-02    2.1766   1/4   3.6315e-03  3.907e-04  1.591e-02       86
+attn.c_k.weight          768x768  3.9869e-03  2.6155e-02    6.5603   1/4   3.7985e-03  7.966e-04  1.849e-02      189
+attn.c_v.weight          768x768  6.8567e-02  1.5590e-01    2.2737   3/4   3.9018e-02  3.507e-04  7.009e-03      139
+attn.c_proj.weight       768x768  4.9530e-02  1.3303e-01    2.6859   2/4   2.8540e-02  5.224e-04  1.550e-02      111
+mlp.c_fc.weight         3072x768  6.6834e-02  2.5011e-01    3.7423   1/4   2.7653e-02  1.602e-03  3.337e-02      112
+mlp.c_proj.weight       768x3072  4.5650e-03  1.3612e-01   29.8182   1/4   1.5802e-02  1.487e-02  1.387e-01      138
+[ 97887 s] ALL CHECKS PASSED
+===== done (exit 0) Tue Dec  8 21:45:15 CET 2026 =====

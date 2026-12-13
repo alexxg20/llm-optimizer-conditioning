@@ -1,0 +1,256 @@
+===== kfac, layer 5, step 1530, allocator default  Wed Dec  9 15:20:46 CET 2026 =====
+[     0 s] a. flattening convention
+[     0 s]    PASS  tr(B D A D^T) = x^T kron(B, A) x: 3.380629844121e-01 vs 3.380629844121e-01
+[     0 s] b. pure Kronecker: closed form
+[     1 s] b. kron 7x5: lambda_max 1.000000e+00; L_op in [1.171951e+00, 1.171951e+00] (ratio 1.0000); nearest Kronecker error 0.000; best start 'U_B V_A^T'; 101/102 starts reach it; 2 distinct local maxima
+[     1 s]    certificate identity (trivial r lambda_max)   : c 1.0000e+00 x 5.0000e+00 = 5.000000e+00
+[     1 s]    certificate nearest Kronecker, damp 0         : c 1.0000e+00 x 1.1720e+00 = 1.171951e+00
+[     1 s]    certificate nearest Kronecker, damp 0.0001    : c 9.9980e-01 x 1.1723e+00 = 1.172045e+00
+[     1 s]    certificate nearest Kronecker, damp 0.001     : c 9.9800e-01 x 1.1752e+00 = 1.172893e+00
+[     1 s]    certificate nearest Kronecker, damp 0.01      : c 9.8030e-01 x 1.2053e+00 = 1.181540e+00
+[     1 s]    certificate nearest Kronecker, damp 0.1       : c 8.2645e-01 x 1.5503e+00 = 1.281271e+00
+[     1 s]    certificate nearest Kronecker, damp 1         : c 2.5000e-01 x 9.4558e+00 = 2.363955e+00
+[     1 s]    certificate nearest Kronecker, damp 10        : c 8.2645e-03 x 5.3401e+02 = 4.413311e+00
+[     1 s]    PASS  b. kron 7x5: polar ascent never decreases: largest relative drop 0.0e+00
+[     1 s]    PASS  b. kron 7x5: all runs at a fixed point: largest gap 9.8e-11
+[     1 s]    PASS  b. kron 7x5: lambda_max <= lower (eigenvector start): 1.000000e+00 vs 1.000000e+00
+[     1 s]    PASS  b. kron 7x5: lower <= every certificate: lower 1.171951e+00, smallest certificate 1.171951e+00
+[     1 s]    PASS  b. 7x5: value at U_B V_A^T = closed form: 1.1719507102e+00 vs 1.1719507102e+00
+[     1 s]    PASS  b. 7x5: 20000 random semi-orthogonal <= closed form: best 1.056316e+00 (0.9013 of it)
+[     1 s]    PASS  b. 7x5: polar ascent reaches, never exceeds, the closed form: 1.1719507102e+00
+[     1 s]    PASS  b. 7x5: nearest Kronecker certificate is exact (c = 1): 1.1719507102e+00
+[     2 s] b. kron 5x7: lambda_max 1.000000e+00; L_op in [1.171951e+00, 1.171951e+00] (ratio 1.0000); nearest Kronecker error 0.000; best start 'U_B V_A^T'; 101/102 starts reach it; 2 distinct local maxima
+[     2 s]    certificate identity (trivial r lambda_max)   : c 1.0000e+00 x 5.0000e+00 = 5.000000e+00
+[     2 s]    certificate nearest Kronecker, damp 0         : c 1.0000e+00 x 1.1720e+00 = 1.171951e+00
+[     2 s]    certificate nearest Kronecker, damp 0.0001    : c 9.9980e-01 x 1.1723e+00 = 1.172045e+00
+[     2 s]    certificate nearest Kronecker, damp 0.001     : c 9.9800e-01 x 1.1752e+00 = 1.172893e+00
+[     2 s]    certificate nearest Kronecker, damp 0.01      : c 9.8030e-01 x 1.2053e+00 = 1.181540e+00
+[     2 s]    certificate nearest Kronecker, damp 0.1       : c 8.2645e-01 x 1.5503e+00 = 1.281271e+00
+[     2 s]    certificate nearest Kronecker, damp 1         : c 2.5000e-01 x 9.4558e+00 = 2.363955e+00
+[     2 s]    certificate nearest Kronecker, damp 10        : c 8.2645e-03 x 5.3401e+02 = 4.413311e+00
+[     2 s]    PASS  b. kron 5x7: polar ascent never decreases: largest relative drop 0.0e+00
+[     2 s]    PASS  b. kron 5x7: all runs at a fixed point: largest gap 9.9e-11
+[     2 s]    PASS  b. kron 5x7: lambda_max <= lower (eigenvector start): 1.000000e+00 vs 1.000000e+00
+[     2 s]    PASS  b. kron 5x7: lower <= every certificate: lower 1.171951e+00, smallest certificate 1.171951e+00
+[     2 s]    PASS  b. 5x7: value at U_B V_A^T = closed form: 1.1719507102e+00 vs 1.1719507102e+00
+[     2 s]    PASS  b. 5x7: 20000 random semi-orthogonal <= closed form: best 1.085754e+00 (0.9264 of it)
+[     2 s]    PASS  b. 5x7: polar ascent reaches, never exceeds, the closed form: 1.1719507102e+00
+[     2 s]    PASS  b. 5x7: nearest Kronecker certificate is exact (c = 1): 1.1719507102e+00
+[     2 s] c. Kronecker + low rank + noise
+[     2 s] c. general 6x4: lambda_max 1.083802e+00; L_op in [2.007084e+00, 2.351262e+00] (ratio 1.1715); nearest Kronecker error 0.321; best start 'random 67'; 139/202 starts reach it; 2 distinct local maxima
+[     2 s]    certificate identity (trivial r lambda_max)   : c 1.0838e+00 x 4.0000e+00 = 4.335207e+00
+[     2 s]    certificate nearest Kronecker, damp 0         : c 2.1083e+01 x 1.2114e+00 = 2.553980e+01
+[     2 s]    certificate nearest Kronecker, damp 0.0001    : c 2.1015e+01 x 1.2117e+00 = 2.546539e+01
+[     2 s]    certificate nearest Kronecker, damp 0.001     : c 2.0427e+01 x 1.2148e+00 = 2.481416e+01
+[     2 s]    certificate nearest Kronecker, damp 0.01      : c 1.5842e+01 x 1.2455e+00 = 1.973041e+01
+[     2 s]    certificate nearest Kronecker, damp 0.1       : c 4.0554e+00 x 1.5904e+00 = 6.449857e+00
+[     2 s]    certificate nearest Kronecker, damp 1         : c 2.6598e-01 x 8.8398e+00 = 2.351262e+00
+[     2 s]    certificate nearest Kronecker, damp 10        : c 8.4216e-03 x 4.6130e+02 = 3.884877e+00
+[     2 s]    PASS  c. general 6x4: polar ascent never decreases: largest relative drop 0.0e+00
+[     2 s]    PASS  c. general 6x4: all runs at a fixed point: largest gap 1.0e-10
+[     2 s]    PASS  c. general 6x4: lambda_max <= lower (eigenvector start): 2.007084e+00 vs 1.083802e+00
+[     2 s]    PASS  c. general 6x4: lower <= every certificate: lower 2.007084e+00, smallest certificate 2.351262e+00
+[     2 s]    PASS  c. general 6x4: 2 x 2 polar ascent reaches the exact L_op: exact 5.08883564e-01, polar ascent 5.08883564e-01
+[     2 s]    PASS  c. general 6x4: 1 x n polar ascent = lambda_max: lambda_max 2.59639676e-01, polar ascent 2.59639676e-01
+[     2 s]    PASS  c. whitened operator = explicit kron form: relative difference 8.4e-16
+[     2 s] d. 2 x 2: exact formula against a scan of O(2) and polar ascent (20 random operators)
+[     2 s]    PASS  d. scan of O(2) matches the exact formula (scan never above): worst relative difference 2.2e-08
+[     2 s]    PASS  d. polar ascent (30 starts) reaches the exact 2 x 2 value: worst relative difference 3.2e-13
+[     2 s] e. m x 1: Euclidean ball, L_op = lambda_max
+[     2 s]    PASS  e. 6 x 1: polar ascent = lambda_max: 1.0000000000e+00 vs 1.0000000000e+00
+[     2 s] f. model diagonal in a Kronecker eigenbasis (Phase 3b): L_op = maximum weight matching
+[     3 s]    PASS  f. 2 x 2: matching = exact L_op (20 random models): worst relative difference 5.9e-16
+[     3 s]    PASS  f. 5x3: value at U P V^T = matching, ||U P V^T||_op = 1: 2.2217335543e+00 vs 2.2217335543e+00
+[     3 s]    PASS  f. 5x3: 20000 random semi-orthogonal and 50 polar-ascent runs <= matching: best random 0.8974, polar ascent 1.0000000000 of it
+[     3 s]    PASS  f. 5x3: W = lam_B lam_A^T gives the Kronecker closed form: 8.5003482765e-01
+[     3 s]    PASS  f. 5x3: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 2.6e-13
+[     4 s]    PASS  f. 3x5: value at U P V^T = matching, ||U P V^T||_op = 1: 9.0507092882e-01 vs 9.0507092882e-01
+[     4 s]    PASS  f. 3x5: 20000 random semi-orthogonal and 50 polar-ascent runs <= matching: best random 0.9362, polar ascent 1.0000000000 of it
+[     4 s]    PASS  f. 3x5: W = lam_B lam_A^T gives the Kronecker closed form: 7.6032822572e-01
+[     4 s]    PASS  f. 3x5: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 3.9e-15
+[     5 s]    PASS  f. 4x4: value at U P V^T = matching, ||U P V^T||_op = 1: 2.1792727387e+00 vs 2.1792727387e+00
+[     5 s]    PASS  f. 4x4: 20000 random semi-orthogonal and 50 polar-ascent runs <= matching: best random 0.9436, polar ascent 1.0000000000 of it
+[     5 s]    PASS  f. 4x4: W = lam_B lam_A^T gives the Kronecker closed form: 5.7399371484e-01
+[     5 s]    PASS  f. 4x4: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 5.3e-14
+[     5 s] synthetic: 0 failures; saved results/opnorm/synthetic.json
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+[    17 s] kfac: layer 5 of 12, 128 windows x 4096 tokens, earlier blocks recomputed per window
+[    17 s] kfac: one pass over 128 windows with 4 sampled targets each, for 6 matrices
+[    20 s]    kfac: first window done (3 s)
+[    98 s]    kfac: 32/128 windows (81 s)
+[   179 s]    kfac: 64/128 windows (161 s)
+[   260 s]    kfac: 96/128 windows (242 s)
+[   340 s]    kfac: 128/128 windows (323 s)
+[   341 s] kfac: factors saved (5.4 min)
+[   341 s] attn.c_q.weight (768 x 768): K-FAC model against the exact G
+[   341 s]    PASS  attn-c-q: sampled-target estimate of <D, G D> at the top eigenvector (unbiased for the exact G): 1.3477e-02 +- 8.0e-04 vs exact 1.3371e-02 (ratio 1.008, +0.1 standard errors)
+[   341 s]    PASS  attn-c-q: sampled-target estimate of <D, G D> at the best Q (unbiased for the exact G): 2.8666e-02 +- 1.8e-03 vs exact 2.9103e-02 (ratio 0.985, -0.2 standard errors)
+[   341 s]    PASS  attn-c-q: sampled-target estimate of <D, G D> at the gradient (unbiased for the exact G): 2.4630e-09 +- 1.6e-10 vs exact 2.5290e-09 (ratio 0.974, -0.4 standard errors)
+[   341 s]    K-FAC lambda_max 1.0254e-02 (exact 1.3371e-02, ratio 0.767); K-FAC L_op 1.1072e-02 = 1.080 x its lambda_max (exact: L_op >= 2.177 lambda_max)
+[   341 s]    K-FAC / exact <D, G D>: top eigenvector 0.748, best Q 0.332, gradient 0.722; |cos| between the top eigenvectors 0.980
+[   499 s]    exact curvature along K-FAC's top eigenvector u_B v_A^T: 1.3107e-02 = 0.980 lambda_max
+[   499 s] attn.c_q.weight: polar ascent from U_B V_A^T (K-FAC's maximiser)
+[   814 s]    polar step    1: value 2.64431352e-02 (gap before the step 3.16e-01)
+[   971 s]    polar step    2: value 2.78225068e-02 (gap before the step 1.63e-02)
+[  1128 s]    polar step    3: value 2.83205432e-02 (gap before the step 5.24e-03)
+[  1286 s]    polar step    4: value 2.86012330e-02 (gap before the step 2.72e-03)
+[  1443 s]    polar step    5: value 2.87820426e-02 (gap before the step 1.75e-03)
+[  1597 s]    polar step    6: value 2.88905948e-02 (gap before the step 1.07e-03)
+[  1756 s]    polar step    7: value 2.89525728e-02 (gap before the step 6.09e-04)
+[  1915 s]    polar step    8: value 2.89890856e-02 (gap before the step 3.53e-04)
+[  2074 s]    polar step    9: value 2.90126251e-02 (gap before the step 2.22e-04)
+[  2233 s]    polar step   10: value 2.90294429e-02 (gap before the step 1.55e-04)
+[  2392 s]    polar step   11: value 2.90426174e-02 (gap before the step 1.19e-04)
+[  2392 s]    U_B V_A^T: 1.397335e-02 -> 2.904262e-02 in 12 products, gap 1.0e-04
+[  2392 s]    PASS  attn-c-q: polar ascent never decreases (beyond float32 rounding): largest relative drop 0.0e+00
+[  2392 s] attn.c_q.weight: from U_B V_A^T 1.3973e-02 (K-FAC predicts 1.1072e-02) -> 2.9043e-02; Phase 1 L_op >= 2.9103e-02; now L_op >= 2.9103e-02 = 2.1766 lambda_max
+[  2392 s] attn.c_k.weight (768 x 768): K-FAC model against the exact G
+[  2392 s]    PASS  attn-c-k: sampled-target estimate of <D, G D> at the top eigenvector (unbiased for the exact G): 3.9842e-03 +- 2.6e-04 vs exact 3.9869e-03 (ratio 0.999, -0.0 standard errors)
+[  2392 s]    PASS  attn-c-k: sampled-target estimate of <D, G D> at the best Q (unbiased for the exact G): 2.4725e-02 +- 1.6e-03 vs exact 2.6155e-02 (ratio 0.945, -0.9 standard errors)
+[  2392 s]    PASS  attn-c-k: sampled-target estimate of <D, G D> at the gradient (unbiased for the exact G): 6.6369e-10 +- 4.0e-11 vs exact 7.3590e-10 (ratio 0.902, -1.8 standard errors)
+[  2393 s]    K-FAC lambda_max 1.8763e-02 (exact 3.9869e-03, ratio 4.706); K-FAC L_op 2.0272e-02 = 1.080 x its lambda_max (exact: L_op >= 6.560 lambda_max)
+[  2393 s]    K-FAC / exact <D, G D>: top eigenvector 1.165, best Q 0.190, gradient 1.889; |cos| between the top eigenvectors 0.246
+[  2551 s]    exact curvature along K-FAC's top eigenvector u_B v_A^T: 1.4267e-03 = 0.358 lambda_max
+[  2551 s] attn.c_k.weight: polar ascent from U_B V_A^T (K-FAC's maximiser)
+[  2855 s]    polar step    1: value 1.79725113e-02 (gap before the step 9.71e-01)
+[  3023 s]    polar step    2: value 2.15845052e-02 (gap before the step 6.30e-02)
+[  3191 s]    polar step    3: value 2.29362245e-02 (gap before the step 1.82e-02)
+[  3359 s]    polar step    4: value 2.36767713e-02 (gap before the step 8.95e-03)
+[  3527 s]    polar step    5: value 2.41906258e-02 (gap before the step 5.77e-03)
+[  3695 s]    polar step    6: value 2.45950812e-02 (gap before the step 4.39e-03)
+[  3862 s]    polar step    7: value 2.49148765e-02 (gap before the step 3.44e-03)
+[  4030 s]    polar step    8: value 2.51436812e-02 (gap before the step 2.51e-03)
+[  4197 s]    polar step    9: value 2.53015185e-02 (gap before the step 1.70e-03)
+[  4365 s]    polar step   10: value 2.54198255e-02 (gap before the step 1.23e-03)
+[  4532 s]    polar step   11: value 2.55184883e-02 (gap before the step 1.00e-03)
+[  4700 s]    polar step   12: value 2.56062632e-02 (gap before the step 8.80e-04)
+[  4867 s]    polar step   13: value 2.56843103e-02 (gap before the step 7.85e-04)
+[  5035 s]    polar step   14: value 2.57504359e-02 (gap before the step 6.73e-04)
+[  5202 s]    polar step   15: value 2.58030542e-02 (gap before the step 5.42e-04)
+[  5370 s]    polar step   16: value 2.58436048e-02 (gap before the step 4.18e-04)
+[  5537 s]    polar step   17: value 2.58747200e-02 (gap before the step 3.21e-04)
+[  5705 s]    polar step   18: value 2.58983714e-02 (gap before the step 2.44e-04)
+[  5872 s]    polar step   19: value 2.59163764e-02 (gap before the step 1.85e-04)
+[  6040 s]    polar step   20: value 2.59304145e-02 (gap before the step 1.43e-04)
+[  6208 s]    polar step   21: value 2.59416612e-02 (gap before the step 1.14e-04)
+[  6208 s]    U_B V_A^T: 3.206051e-03 -> 2.594166e-02 in 22 products, gap 9.3e-05
+[  6208 s]    PASS  attn-c-k: polar ascent never decreases (beyond float32 rounding): largest relative drop 0.0e+00
+[  6208 s] attn.c_k.weight: from U_B V_A^T 3.2061e-03 (K-FAC predicts 2.0272e-02) -> 2.5942e-02; Phase 1 L_op >= 2.6155e-02; now L_op >= 2.6155e-02 = 6.5603 lambda_max
+[  6208 s] attn.c_v.weight (768 x 768): K-FAC model against the exact G
+[  6208 s]    PASS  attn-c-v: sampled-target estimate of <D, G D> at the top eigenvector (unbiased for the exact G): 6.4084e-02 +- 3.9e-03 vs exact 6.8567e-02 (ratio 0.935, -1.2 standard errors)
+[  6208 s]    PASS  attn-c-v: sampled-target estimate of <D, G D> at the best Q (unbiased for the exact G): 1.4893e-01 +- 9.2e-03 vs exact 1.5590e-01 (ratio 0.955, -0.8 standard errors)
+[  6208 s]    PASS  attn-c-v: sampled-target estimate of <D, G D> at the gradient (unbiased for the exact G): 3.8656e-07 +- 2.5e-08 vs exact 4.4324e-07 (ratio 0.872, -2.3 standard errors)
+[  6208 s]    K-FAC lambda_max 5.7072e-03 (exact 6.8567e-02, ratio 0.083); K-FAC L_op 6.8437e-03 = 1.199 x its lambda_max (exact: L_op >= 2.274 lambda_max)
+[  6208 s]    K-FAC / exact <D, G D>: top eigenvector 0.033, best Q 0.018, gradient 0.051; |cos| between the top eigenvectors 0.099
+[  6345 s]    exact curvature along K-FAC's top eigenvector u_B v_A^T: 1.8368e-02 = 0.268 lambda_max
+[  6345 s] attn.c_v.weight: polar ascent from U_B V_A^T (K-FAC's maximiser)
+[  6561 s]    polar step    1: value 9.26146185e-02 (gap before the step 8.49e-01)
+[  6669 s]    polar step    2: value 1.18040822e-01 (gap before the step 7.61e-02)
+[  6777 s]    polar step    3: value 1.32798781e-01 (gap before the step 3.46e-02)
+[  6886 s]    polar step    4: value 1.41645585e-01 (gap before the step 1.86e-02)
+[  6994 s]    polar step    5: value 1.46908721e-01 (gap before the step 1.04e-02)
+[  7102 s]    polar step    6: value 1.50062307e-01 (gap before the step 6.02e-03)
+[  7210 s]    polar step    7: value 1.51988677e-01 (gap before the step 3.58e-03)
+[  7318 s]    polar step    8: value 1.53212538e-01 (gap before the step 2.23e-03)
+[  7438 s]    polar step    9: value 1.54022094e-01 (gap before the step 1.45e-03)
+[  7582 s]    polar step   10: value 1.54575851e-01 (gap before the step 9.80e-04)
+[  7744 s]    polar step   11: value 1.54965471e-01 (gap before the step 6.83e-04)
+[  7908 s]    polar step   12: value 1.55245626e-01 (gap before the step 4.88e-04)
+[  8069 s]    polar step   13: value 1.55450156e-01 (gap before the step 3.55e-04)
+[  8231 s]    polar step   14: value 1.55601083e-01 (gap before the step 2.61e-04)
+[  8393 s]    polar step   15: value 1.55713332e-01 (gap before the step 1.93e-04)
+[  8554 s]    polar step   16: value 1.55797408e-01 (gap before the step 1.45e-04)
+[  8716 s]    polar step   17: value 1.55860805e-01 (gap before the step 1.09e-04)
+[  8716 s]    U_B V_A^T: 1.975875e-02 -> 1.558608e-01 in 18 products, gap 8.2e-05
+[  8716 s]    PASS  attn-c-v: polar ascent never decreases (beyond float32 rounding): largest relative drop 0.0e+00
+[  8716 s] attn.c_v.weight: from U_B V_A^T 1.9759e-02 (K-FAC predicts 6.8437e-03) -> 1.5586e-01; Phase 1 L_op >= 1.5590e-01; now L_op >= 1.5590e-01 = 2.2737 lambda_max
+[  8716 s] attn.c_proj.weight (768 x 768): K-FAC model against the exact G
+[  8716 s]    PASS  attn-c-proj: sampled-target estimate of <D, G D> at the top eigenvector (unbiased for the exact G): 4.8527e-02 +- 3.2e-03 vs exact 4.9530e-02 (ratio 0.980, -0.3 standard errors)
+[  8716 s]    PASS  attn-c-proj: sampled-target estimate of <D, G D> at the best Q (unbiased for the exact G): 1.2393e-01 +- 7.8e-03 vs exact 1.3303e-01 (ratio 0.932, -1.2 standard errors)
+[  8716 s]    PASS  attn-c-proj: sampled-target estimate of <D, G D> at the gradient (unbiased for the exact G): 2.7488e-07 +- 1.7e-08 vs exact 3.2029e-07 (ratio 0.858, -2.7 standard errors)
+[  8717 s]    K-FAC lambda_max 2.8971e-02 (exact 4.9530e-02, ratio 0.585); K-FAC L_op 3.1224e-02 = 1.078 x its lambda_max (exact: L_op >= 2.686 lambda_max)
+[  8717 s]    K-FAC / exact <D, G D>: top eigenvector 0.125, best Q 0.068, gradient 0.274; |cos| between the top eigenvectors 0.065
+[  8877 s]    exact curvature along K-FAC's top eigenvector u_B v_A^T: 9.7002e-03 = 0.196 lambda_max
+[  8877 s] attn.c_proj.weight: polar ascent from U_B V_A^T (K-FAC's maximiser)
+[  9199 s]    polar step    1: value 7.36581748e-02 (gap before the step 9.21e-01)
+[  9359 s]    polar step    2: value 1.00951418e-01 (gap before the step 1.03e-01)
+[  9520 s]    polar step    3: value 1.15035783e-01 (gap before the step 3.96e-02)
+[  9680 s]    polar step    4: value 1.22300681e-01 (gap before the step 1.82e-02)
+[  9841 s]    polar step    5: value 1.26128472e-01 (gap before the step 8.94e-03)
+[ 10001 s]    polar step    6: value 1.28354079e-01 (gap before the step 4.93e-03)
+[ 10162 s]    polar step    7: value 1.29750745e-01 (gap before the step 3.02e-03)
+[ 10322 s]    polar step    8: value 1.30650476e-01 (gap before the step 1.91e-03)
+[ 10483 s]    polar step    9: value 1.31254223e-01 (gap before the step 1.26e-03)
+[ 10644 s]    polar step   10: value 1.31685763e-01 (gap before the step 8.82e-04)
+[ 10804 s]    polar step   11: value 1.32032659e-01 (gap before the step 6.77e-04)
+[ 10965 s]    polar step   12: value 1.32337289e-01 (gap before the step 6.04e-04)
+[ 11087 s]    polar step   13: value 1.32544752e-01 (gap before the step 4.34e-04)
+[ 11194 s]    polar step   14: value 1.32686924e-01 (gap before the step 2.88e-04)
+[ 11301 s]    polar step   15: value 1.32795956e-01 (gap before the step 2.18e-04)
+[ 11408 s]    polar step   16: value 1.32882525e-01 (gap before the step 1.72e-04)
+[ 11515 s]    polar step   17: value 1.32952039e-01 (gap before the step 1.38e-04)
+[ 11623 s]    polar step   18: value 1.33008225e-01 (gap before the step 1.11e-04)
+[ 11623 s]    U_B V_A^T: 1.263720e-02 -> 1.330082e-01 in 19 products, gap 9.0e-05
+[ 11623 s]    PASS  attn-c-proj: polar ascent never decreases (beyond float32 rounding): largest relative drop 0.0e+00
+[ 11623 s] attn.c_proj.weight: from U_B V_A^T 1.2637e-02 (K-FAC predicts 3.1224e-02) -> 1.3301e-01; Phase 1 L_op >= 1.3303e-01; now L_op >= 1.3303e-01 = 2.6859 lambda_max
+[ 11623 s] mlp.c_fc.weight (3072 x 768): K-FAC model against the exact G
+[ 11623 s]    PASS  mlp-c-fc: sampled-target estimate of <D, G D> at the top eigenvector (unbiased for the exact G): 7.2322e-02 +- 5.6e-03 vs exact 6.6834e-02 (ratio 1.082, +1.0 standard errors)
+[ 11623 s]    PASS  mlp-c-fc: sampled-target estimate of <D, G D> at the best Q (unbiased for the exact G): 2.2805e-01 +- 1.3e-02 vs exact 2.5011e-01 (ratio 0.912, -1.6 standard errors)
+[ 11623 s]    PASS  mlp-c-fc: sampled-target estimate of <D, G D> at the gradient (unbiased for the exact G): 3.6493e-07 +- 2.1e-08 vs exact 4.1040e-07 (ratio 0.889, -2.1 standard errors)
+[ 11632 s]    K-FAC lambda_max 3.5636e-02 (exact 6.6834e-02, ratio 0.533); K-FAC L_op 3.7229e-02 = 1.045 x its lambda_max (exact: L_op >= 3.742 lambda_max)
+[ 11632 s]    K-FAC / exact <D, G D>: top eigenvector 0.336, best Q 0.081, gradient 0.336; |cos| between the top eigenvectors 0.051
+[ 11739 s]    exact curvature along K-FAC's top eigenvector u_B v_A^T: 3.5556e-02 = 0.532 lambda_max
+[ 11739 s] mlp.c_fc.weight: polar ascent from U_B V_A^T (K-FAC's maximiser)
+[ 11960 s]    polar step    1: value 2.11370260e-01 (gap before the step 1.13e+00)
+[ 12068 s]    polar step    2: value 2.32334240e-01 (gap before the step 3.20e-02)
+[ 12219 s]    polar step    3: value 2.39814553e-01 (gap before the step 9.44e-03)
+[ 12370 s]    polar step    4: value 2.43996810e-01 (gap before the step 4.83e-03)
+[ 12518 s]    polar step    5: value 2.46585121e-01 (gap before the step 2.97e-03)
+[ 12679 s]    polar step    6: value 2.48137609e-01 (gap before the step 1.77e-03)
+[ 12841 s]    polar step    7: value 2.49079231e-01 (gap before the step 1.06e-03)
+[ 13002 s]    polar step    8: value 2.49674870e-01 (gap before the step 6.61e-04)
+[ 13163 s]    polar step    9: value 2.50072512e-01 (gap before the step 4.35e-04)
+[ 13323 s]    polar step   10: value 2.50352354e-01 (gap before the step 3.02e-04)
+[ 13484 s]    polar step   11: value 2.50558308e-01 (gap before the step 2.20e-04)
+[ 13645 s]    polar step   12: value 2.50715308e-01 (gap before the step 1.67e-04)
+[ 13805 s]    polar step   13: value 2.50838253e-01 (gap before the step 1.30e-04)
+[ 13966 s]    polar step   14: value 2.50936460e-01 (gap before the step 1.03e-04)
+[ 13967 s]    U_B V_A^T: 3.851699e-02 -> 2.509365e-01 in 15 products, gap 8.3e-05
+[ 13967 s]    PASS  mlp-c-fc: polar ascent never decreases (beyond float32 rounding): largest relative drop 0.0e+00
+[ 13967 s] mlp.c_fc.weight: from U_B V_A^T 3.8517e-02 (K-FAC predicts 3.7229e-02) -> 2.5094e-01; Phase 1 L_op >= 2.5011e-01; now L_op >= 2.5094e-01 = 3.7546 lambda_max (new best, saved kfac_Q.npy)
+[ 13967 s] mlp.c_proj.weight (768 x 3072): K-FAC model against the exact G
+[ 13967 s]    PASS  mlp-c-proj: sampled-target estimate of <D, G D> at the top eigenvector (unbiased for the exact G): 4.6210e-03 +- 3.2e-04 vs exact 4.5650e-03 (ratio 1.012, +0.2 standard errors)
+[ 13967 s]    PASS  mlp-c-proj: sampled-target estimate of <D, G D> at the best Q (unbiased for the exact G): 1.2715e-01 +- 7.2e-03 vs exact 1.3612e-01 (ratio 0.934, -1.2 standard errors)
+[ 13967 s]    PASS  mlp-c-proj: sampled-target estimate of <D, G D> at the gradient (unbiased for the exact G): 2.3164e-09 +- 1.5e-10 vs exact 2.6475e-09 (ratio 0.875, -2.3 standard errors)
+[ 13976 s]    K-FAC lambda_max 2.1034e-03 (exact 4.5650e-03, ratio 0.461); K-FAC L_op 8.1559e-03 = 3.877 x its lambda_max (exact: L_op >= 29.818 lambda_max)
+[ 13976 s]    K-FAC / exact <D, G D>: top eigenvector 0.076, best Q 0.029, gradient 0.122; |cos| between the top eigenvectors 0.015
+[ 14135 s]    exact curvature along K-FAC's top eigenvector u_B v_A^T: 3.5486e-04 = 0.078 lambda_max
+[ 14135 s] mlp.c_proj.weight: polar ascent from U_B V_A^T (K-FAC's maximiser)
+[ 14462 s]    polar step    1: value 5.44775461e-02 (gap before the step 1.13e+00)
+[ 14622 s]    polar step    2: value 9.45228527e-02 (gap before the step 1.91e-01)
+[ 14782 s]    polar step    3: value 1.15241974e-01 (gap before the step 6.25e-02)
+[ 14943 s]    polar step    4: value 1.24918520e-01 (gap before the step 2.46e-02)
+[ 15103 s]    polar step    5: value 1.29555651e-01 (gap before the step 1.08e-02)
+[ 15264 s]    polar step    6: value 1.31946258e-01 (gap before the step 5.31e-03)
+[ 15424 s]    polar step    7: value 1.33268693e-01 (gap before the step 2.84e-03)
+[ 15584 s]    polar step    8: value 1.34079186e-01 (gap before the step 1.68e-03)
+[ 15745 s]    polar step    9: value 1.34621594e-01 (gap before the step 1.11e-03)
+[ 15858 s]    polar step   10: value 1.34971565e-01 (gap before the step 7.25e-04)
+[ 15965 s]    polar step   11: value 1.35186538e-01 (gap before the step 4.45e-04)
+[ 16071 s]    polar step   12: value 1.35321752e-01 (gap before the step 2.77e-04)
+[ 16178 s]    polar step   13: value 1.35410477e-01 (gap before the step 1.80e-04)
+[ 16285 s]    polar step   14: value 1.35471390e-01 (gap before the step 1.22e-04)
+[ 16286 s]    U_B V_A^T: 5.595595e-03 -> 1.354714e-01 in 15 products, gap 8.7e-05
+[ 16286 s]    PASS  mlp-c-proj: polar ascent never decreases (beyond float32 rounding): largest relative drop 0.0e+00
+[ 16286 s] mlp.c_proj.weight: from U_B V_A^T 5.5956e-03 (K-FAC predicts 8.1559e-03) -> 1.3547e-01; Phase 1 L_op >= 1.3612e-01; now L_op >= 1.3612e-01 = 29.8182 lambda_max
+
+matrix                lambda_max KFAC/exact   L_op>=Ph1   KFAC L_op KFAC Lop/lam exact Lop/lam  cos top  KFAC start    KFAC end  mc best Q
+attn.c_q.weight       1.3371e-02      0.767  2.9103e-02  1.1072e-02        1.080         2.177    0.980  1.3973e-02  2.9043e-02      0.985
+attn.c_k.weight       3.9869e-03      4.706  2.6155e-02  2.0272e-02        1.080         6.560    0.246  3.2061e-03  2.5942e-02      0.945
+attn.c_v.weight       6.8567e-02      0.083  1.5590e-01  6.8437e-03        1.199         2.274    0.099  1.9759e-02  1.5586e-01      0.955
+attn.c_proj.weight    4.9530e-02      0.585  1.3303e-01  3.1224e-02        1.078         2.686    0.065  1.2637e-02  1.3301e-01      0.932
+mlp.c_fc.weight       6.6834e-02      0.533  2.5011e-01  3.7229e-02        1.045         3.755    0.051  3.8517e-02  2.5094e-01      0.912
+mlp.c_proj.weight     4.5650e-03      0.461  1.3612e-01  8.1559e-03        3.877        29.818    0.015  5.5956e-03  1.3547e-01      0.934
+[ 16286 s] ALL CHECKS PASSED
+===== done (exit 0) Wed Dec  9 19:52:13 CET 2026 =====

@@ -381,8 +381,25 @@ block 11, final norm and lm_head from cached inputs, float32, 41–49 s on the V
   above c at every known direction, and every upper bound is above the lower bound. Phase 1's one-step-size
   gradient check failed for c_q and c_k (2.6% and 3.5%, truncation error of the central difference);
   `--recheck_grad` at h₀, h₀/4, h₀/16 passes.
-- Results (`results/opnorm/step001530_L11_<matrix>/`: `full.json`, `kfac.json`, `nkp.json`, `cert.json`,
-  `cert2.json`) and logs are not yet in the repository.
+- **K-FAC only, layers 11 and 5** (the numbers in the report): Phase 3 with K-FAC factors and damping for every
+  matrix (`EXTRA="--cert_factors kfac"`, results in `cert_kfac.json`), no refit and no Phase 3b; for c_v and
+  attention c_proj of layer 11 Phase 3 had already chosen K-FAC. Layer 5 (`LAYER=5`) runs Phases 1, 2 and 3 on
+  the same windows; there no matrix is local (every output still passes through six attention layers), and
+  K-FAC loses the fit for all but c_q: |cos| between the top eigenvectors 0.015–0.065 for attention c_proj,
+  c_fc and mlp.c_proj (≥ 0.93 in layer 11).
+
+  | matrix | L11: L_op ≥ | L11: L_op ≤ | L11: up/low (d, c) | L5: L_op ≥ | L5: L_op ≤ | L5: up/low (d, c) | Muon/GD guaranteed L11 / L5 |
+  |---|---|---|---|---|---|---|---|
+  | `attn.c_q` | 0.1038 | 0.2434 | 2.34 (0.03, 1.36) | 0.02910 | 0.09609 | 3.30 (0.03, 3.68) | 7.4–17.3 / 11.4–37.8 |
+  | `attn.c_k` | 0.04313 | 0.5314 | 12.32 (0.03, 2.77) | 0.02616 | 0.2559 | 9.79 (0.1, 1.28) | 2.1–25.6 / 2.0–19.8 |
+  | `attn.c_v` | 2.285 × 10⁻³ | 0.01224 | 5.36 (0.003, 65.9) | 0.1559 | 1.422 | 9.12 (0.01, 106.8) | 1.3–7.2 / 1.5–13.6 |
+  | `attn.c_proj` | 0.01955 | 0.07504 | 3.84 (0.03, 1.56) | 0.1330 | 0.9693 | 7.29 (0.003, 24.3) | 14.4–55.1 / 2.5–18.0 |
+  | `mlp.c_fc` | 0.7692 | 1.854 | 2.41 (0.03, 1.51) | 0.2509 | 1.665 | 6.63 (0.01, 22.5) | 8.1–19.4 / 2.0–13.6 |
+  | `mlp.c_proj` | 0.7523 | 4.325 | 5.75 (0.01, 8.22) | 0.1361 | 0.6812 | 5.00 (0.1, 16.7) | 9.8–56.2 / 3.3–16.6 |
+
+- Logs: `logs/opnorm_{full,kfac,nkp,cert,cert2,cert_kfac}_1530.txt` (layer 11) and
+  `logs/opnorm_{full,kfac,cert}_L5_1530.txt` (layer 5). Results (`results/opnorm/step001530_L<layer>_<matrix>/`:
+  `full.json`, `kfac.json`, `nkp.json`, `cert.json`, `cert_kfac.json`, `cert2.json`) are not yet in the repository.
 
 ## Adam over training (lm_head, steps 153–1530)
 
@@ -561,6 +578,7 @@ What each result needs, how long it ran and where:
 | L∞ and μ∞ | `linf_smooth.py --mode full`, `linf_bounds.py --mode full` (424 products), then `mu_structure.py`, `mu_by_frequency.py`, `muinf_rows.py --mode full` at step 918 | ≈ 5.1 h + 4.3 h, then 6 + 3 + 7 min | RTX 5070 Ti, 2.9.1 |
 | Adam's geometry | `direction_curvature.py`, `mu_structure.py`, `mu_by_frequency.py` at step 918, then `adam_conditioning.py` (89 products) | ≈ 63 min | RTX 5070 Ti, 2.9.1 |
 | Muon's L_op | `scripts/run_opnorm.sh` with `MODE=full`, `kfac`, `nkp`, `cert`, `cert2` | ≈ 4.8 h, 42 min, 22 min, 9.0 h, 6.6 h | V100, 2.9.1 |
+| Muon's L_op, K-FAC only | `MODE=cert EXTRA="--cert_factors kfac"` (4 matrices of layer 11); `LAYER=5` with `MODE=full`, `kfac`, `cert` | ≈ 4.0 h; 27 h, 4.5 h, 31 h | V100, 2.9.1 |
 | layer-11 c_k and c_proj, then the four lm_head analyses above at steps 459, 1224, 153, 765, 1530 (μ at 1530 reused) | `scripts/run_geometry_sweep.sh` (download the checkpoints first: see its header) | 440 min: 24 + 32 min, then 79 min per checkpoint (70 at step 1530) | RTX 5070 Ti, 2.9.1 |
 | figures | `make_figures.py` | ≈ 10 s | none |
 
