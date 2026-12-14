@@ -18,8 +18,11 @@ the geometry of each optimizer) is compared across gradient descent, Adam and Mu
   with matrix-free Gauss–Newton–vector products. The smoothness constant of gradient descent of the
   `lm_head` block at all 11 checkpoints (with checks on windows, random starts and data) and of the six
   layer-11 matrices; bounds on μ and κ of `lm_head` and attention `c_v`; the geometries of sign descent (ℓ∞)
-  at steps 918 and 1530 and of Muon (operator norm) for the layer-11 matrices at step 1530; Adam's at six checkpoints.
-  A summary of the findings opens its README.
+  at steps 918 and 1530 and of Muon (operator norm) for the matrices of layers 11 and 5 at step 1530; Adam's at
+  six checkpoints.
+  A summary of the findings opens its README. To check the code without a GPU (tests, figures from the
+  committed results, lint, about a minute), see
+  [Checking the code without a GPU](analysis/README.md#checking-the-code-without-a-gpu).
 
 ## Checkpoints and data
 

@@ -14,6 +14,29 @@ The model and checkpoints come from our single-GPU reproduction of modded-nanogp
 published on Hugging Face: `epfl-optimizer-conditioning/modded-nanogpt-1gpu` (625.8M parameters,
 1,530 steps × 524,288 tokens, checkpoints every 153 steps).
 
+## Checking the code without a GPU
+
+The tests need neither a GPU, nor PyTorch, nor the checkpoints. From `analysis/`, with Python 3.13:
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt                    # torch is not needed for these steps
+python -m pytest                                   # 83 tests, about 15 s on a laptop CPU
+python -m figures.make_figures --out /tmp/figures  # the six figures, from the results in the repository
+ruff check .                                       # correctness lint (pyflakes rules)
+```
+
+- `tests/test_numerics.py`: the numerical claims behind the results, on small matrices with known answers. The
+  power method and Lanczos find λ_max, and θ/(1 − ε) bounds it (ε = 0.0103 for the lm_head runs). Sign ascent
+  never decreases and stops at a fixed point. Every diagonal certificate, and the structural one of the
+  unembedding, bounds the exact maximum over all sign vectors. The Kronecker certificate bounds the exact L_op.
+- `tests/test_self_checks.py`: the scripts' own self-tests (`sign_linf.muinf_rows --mode small`,
+  `muon_op.opnorm_bounds --mode synthetic`) and the figures, run as a user would run them.
+- `tests/test_results.py`: the committed results are complete and consistent: every λ_max run listed exists and
+  converged, lower bounds are below upper bounds, and derived numbers follow from the stored inputs.
+
+The GPU computations themselves need the checkpoints and hours: see [Running](#running).
+
 ## Layout
 
 One folder per geometry, each with its code, `results/`, `logs/` and a README with the results in detail.

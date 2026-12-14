@@ -5,6 +5,8 @@ report/
 __pycache__/
 *.py[cod]
 .venv/
+.pytest_cache/
+.ruff_cache/
 
 # Downloaded FineWeb token shards (~2 GB; re-download with upstream/data/cached_fineweb10B.py)
 pretraining/upstream/data/fineweb10B/

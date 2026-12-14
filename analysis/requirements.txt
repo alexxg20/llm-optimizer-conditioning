@@ -9,3 +9,6 @@ pandas==3.0.5
 # data/download_shards.py come with huggingface-hub (same pin as pretraining/requirements.txt).
 safetensors==0.8.0
 huggingface-hub==2.4.0
+# Only for checking the code: the tests (python -m pytest) and the lint (ruff check .); neither needs torch.
+pytest==9.2.0
+ruff==0.17.7
