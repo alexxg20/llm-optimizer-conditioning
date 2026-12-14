@@ -13,7 +13,7 @@ windows as run_power.py.
   4. Lanczos with full reorthogonalization for the smallest eigenvalues, an explicit residual of the
      result, and a comparison with the float32 noise floor
 
-  python cv_structure.py --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10
+  python -m gd_l2.mu.cv_structure --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10
 """
 import argparse, json, re, time
 from pathlib import Path
@@ -42,7 +42,7 @@ p.add_argument("--check_every", type=int, default=25, help="Lanczos steps betwee
 p.add_argument("--ritz_tol", type=float, default=0.05, help="stop when the smallest Ritz residual < ritz_tol * theta")
 p.add_argument("--skip_lanczos", action="store_true")
 p.add_argument("--seed", type=int, default=0)
-p.add_argument("--out", default="results/last_block")
+p.add_argument("--out", default="gd_l2/mu/results/last_block")
 args = p.parse_args()
 
 

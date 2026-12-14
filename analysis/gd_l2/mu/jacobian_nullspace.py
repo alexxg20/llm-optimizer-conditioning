@@ -27,7 +27,7 @@ p.add_argument("--W", type=int, default=128)
 p.add_argument("--tchunk", type=int, default=1024, help="tokens per chunk")
 p.add_argument("--jchunk", type=int, default=64, help="vocabulary rows per chunk")
 p.add_argument("--zero_tol", type=float, default=1e-6, help="zero threshold, relative to the largest eigenvalue")
-p.add_argument("--out", default="results/jacobian_nullspace")
+p.add_argument("--out", default="gd_l2/mu/results/jacobian_nullspace")
 args = p.parse_args()
 
 

@@ -20,7 +20,7 @@ so x^T G x = (1/N) sum_t Var_{p_t}(u_t) with u_tk = D_tk h_t . x_k (how x moves 
 6. Block-Jacobi ratio x^T G x / x^T B x on shift directions 1_S v^T, B = blockdiag(G_jj): how far
    a block-diagonal preconditioner is from G (relevant for a two-sided bracket).
 
-  python mu_structure.py --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10 --lam_max 10.15625
+  python -m gd_l2.mu.mu_structure --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10 --lam_max 10.15625
 """
 import argparse, json, time
 from pathlib import Path
@@ -42,7 +42,7 @@ p.add_argument("--W", type=int, default=128)
 p.add_argument("--chunk", type=int, default=1024, help="tokens per chunk")
 p.add_argument("--nsel", type=int, default=2048, help="rows whose blocks are screened")
 p.add_argument("--batch", type=int, default=256, help="rows per screening batch (lower it if GPU memory runs out)")
-p.add_argument("--out", default="results/mu_structure")
+p.add_argument("--out", default="gd_l2/mu/results/mu_structure")
 args = p.parse_args()
 MS = [10, 100, 1000, 10000]
 

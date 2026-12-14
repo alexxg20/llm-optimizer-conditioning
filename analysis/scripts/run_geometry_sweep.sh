@@ -22,7 +22,7 @@ W=${W:-128}
 RES=${RES:-}   # unset: each result and log goes to its folder of the repository; set (smoke test): all under $RES
 if [ -z "$RES" ]; then
   OUT_GROUPS=results/groups;                 LOG_GROUPS=logs
-  OUT_MU=results/mu_structure;               LOG_MU=logs
+  OUT_MU=gd_l2/mu/results/mu_structure;      LOG_MU=gd_l2/mu/logs
   OUT_DC=one_step/results/direction_curvature; LOG_DC=one_step/logs
   OUT_ADAM=adam/results/adam_conditioning;   LOG_ADAM=adam/logs
 else
@@ -76,7 +76,7 @@ for p in $MATRICES; do
   tag=$(echo "${p%.weight}" | sed 's/[^A-Za-z0-9]\+/-/g')
   echo "===== step $MATRIX_STEP  layer 11 $p  $(date +%T) ====="
   stage $LOG_GROUPS "cv_structure_${MATRIX_STEP}_$tag" "$OUT_GROUPS/step$(s6 $MATRIX_STEP)_L11_$tag/summary.json" \
-    python cv_structure.py --ckpt $W8/model_step$(s6 $MATRIX_STEP).safetensors --step $MATRIX_STEP --shard $VAL10 \
+    python -m gd_l2.mu.cv_structure --ckpt $W8/model_step$(s6 $MATRIX_STEP).safetensors --step $MATRIX_STEP --shard $VAL10 \
       --S 4096 --W $W --param $p --skip_lanczos --out $OUT_GROUPS
 done
 
@@ -91,9 +91,9 @@ for step in $STEPS; do
   CK="--ckpt $W8/model_step$S6.safetensors --step $step --shard $VAL10 --S 4096 --W $W"
   echo "===== step $step (lambda_max ${LAM[$step]})  $(date +%T) ====="
   stage $LOG_MU "mu_structure_$step" "$OUT_MU/step$S6/summary.json" \
-    python mu_structure.py $CK --lam_max ${LAM[$step]} --out $OUT_MU || continue
+    python -m gd_l2.mu.mu_structure $CK --lam_max ${LAM[$step]} --out $OUT_MU || continue
   stage $LOG_MU "mu_by_frequency_$step" "$OUT_MU/step$S6/by_frequency.json" \
-    python mu_by_frequency.py $CK --lam_max ${LAM[$step]} --out $OUT_MU || continue
+    python -m gd_l2.mu.mu_by_frequency $CK --lam_max ${LAM[$step]} --out $OUT_MU || continue
   # the newest result with the frequency split (file names end in their start time)
   split_json() { grep -l '^  "split": \[' $OUT_DC/step${S6}_*.json 2> /dev/null | sort | tail -1; }
   dc=$(split_json)

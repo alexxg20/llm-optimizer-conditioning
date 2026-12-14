@@ -8,7 +8,7 @@ The bound is the smaller of the two; it uses the 16 flattest rows (by s_j) of ea
 kappa(G_RR) >= lambda_max(G_jj) / bound, with j the row of R with the largest s_j (interlacing again).
 Needs spectrum.npz (s_j, target counts) from mu_structure.py.
 
-  python mu_by_frequency.py --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10 --lam_max 10.15625
+  python -m gd_l2.mu.mu_by_frequency --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10 --lam_max 10.15625
 """
 import argparse, json, time
 from pathlib import Path
@@ -29,7 +29,7 @@ p.add_argument("--W", type=int, default=128)
 p.add_argument("--chunk", type=int, default=1024, help="tokens per chunk")
 p.add_argument("--per", type=int, default=16, help="candidate rows per cutoff")
 p.add_argument("--cutoffs", type=int, nargs="+", default=[1, 10, 100, 1000])
-p.add_argument("--out", default="results/mu_structure")
+p.add_argument("--out", default="gd_l2/mu/results/mu_structure")
 args = p.parse_args()
 outdir = Path(args.out) / f"step{args.step:06d}"
 

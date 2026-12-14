@@ -24,7 +24,7 @@ checkpoint, g the gradient on these windows.
    of R with the largest s_j / median(P_j); next to kappa_2,R (mu_by_frequency.py).
 5. eps = 0 (P0 = sqrt(v'_hat)): the same rows, and x^T G x / x^T P0 x at x = P^-1/2 y, without products.
 
-Needs results/mu_structure/stepNNNNNN/{spectrum.npz, summary.json, by_frequency.json} and the
+Needs gd_l2/mu/results/mu_structure/stepNNNNNN/{spectrum.npz, summary.json, by_frequency.json} and the
 direction_curvature.py JSON for the same checkpoint and windows. Saves y as ritz_vector.npy (154 MB).
 
   python -m adam.adam_conditioning --ckpt $W8/model_step000918.safetensors --full full/ckpt_step000918.pt \
@@ -59,7 +59,7 @@ p.add_argument("--batch", type=int, default=256, help="rows per screening batch 
 p.add_argument("--lanczos", type=int, default=80, help="Lanczos steps (one product each)")
 p.add_argument("--delta", type=float, default=1e-3, help="failure probability of the Lanczos upper bound")
 p.add_argument("--seed", type=int, default=0)
-p.add_argument("--mu_dir", default="results/mu_structure", help="mu_structure.py / mu_by_frequency.py output")
+p.add_argument("--mu_dir", default="gd_l2/mu/results/mu_structure", help="mu_structure.py / mu_by_frequency.py output")
 p.add_argument("--out", default="adam/results/adam_conditioning")
 args = p.parse_args()
 

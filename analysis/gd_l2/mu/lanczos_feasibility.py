@@ -10,7 +10,7 @@ A. unrestarted Lanczos without reorthogonalization on the full model spectrum, G
 B. ARPACK eigsh on c*I - diag (as mu_block.py and mu_float64.py call it), with their settings, on a
    2M-eigenvalue random sample plus the extremes, CPU; products are capped at --cap
 
-  python lanczos_feasibility.py --step 1530
+  python -m gd_l2.mu.lanczos_feasibility --step 1530
 """
 import argparse, json, time
 from pathlib import Path
@@ -25,7 +25,7 @@ p.add_argument("--step", type=int, required=True)
 p.add_argument("--kmax", type=int, default=60000, help="Lanczos steps in part A")
 p.add_argument("--sample", type=int, default=2_000_000, help="eigenvalues in the ARPACK test of part B")
 p.add_argument("--cap", type=int, default=30000, help="maximum products per ARPACK run")
-p.add_argument("--out", default="results/mu_structure")
+p.add_argument("--out", default="gd_l2/mu/results/mu_structure")
 args = p.parse_args()
 outdir = Path(args.out) / f"step{args.step:06d}"
 

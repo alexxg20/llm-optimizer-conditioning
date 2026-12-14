@@ -300,7 +300,7 @@ def fig_edge_of_stability(root, out):
 
 def fig_kappa_training(root, out):
     gd = {}
-    for p in glob.glob(f"{root}/results/mu_structure/step*/summary.json"):
+    for p in glob.glob(f"{root}/gd_l2/mu/results/mu_structure/step*/summary.json"):
         s = load(p)
         gd[s["config"]["step"]] = s["kappa_lower_bound"]
     ad = {a["config"]["step"]: next(c["kappa_adam_lower_bound"] for c in a["cutoffs"] if c["min_count"] == 0)

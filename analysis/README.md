@@ -135,7 +135,7 @@ c_k and attention c_proj were measured twice, with the same windows and toleranc
 - Checks: the cached product equals the full-model one exactly (2 windows × 1,024 tokens), symmetry error
   ≤ 1.5 × 10⁻⁶, float32 vs float64 ≤ 1.9 × 10⁻⁶; power method converged (relative residual < 10⁻³) in
   17–42 products, 30–50 s per product on the V100 (c_k and c_proj, run later by `scripts/run_geometry_sweep.sh`:
-  64 and 44 s per product on the RTX 5070 Ti). c_v reproduces 1.7883 × 10⁻³ from `results/last_block`.
+  64 and 44 s per product on the RTX 5070 Ti). c_v reproduces 1.7883 × 10⁻³ from `gd_l2/mu/results/last_block`.
 - Not covered: joint blocks (all of the MLP or attention at once, whose λ_max can exceed the largest single
   matrix), other layers (no cached path; `run_power.py --params` runs the full model per window).
 
@@ -144,7 +144,7 @@ c_k and attention c_proj were measured twice, with the same windows and toleranc
 μ = λ_min(G) is the strong-convexity constant of the quadratic model, and κ = L/μ sets the linear rate of
 gradient descent on it.
 
-### μ of lm_head at step 1530 (`results/mu_structure/step001530`)
+### μ of lm_head at step 1530 (`gd_l2/mu/results/mu_structure/step001530`)
 
 G is full rank, but μ = λ_min(G) ≤ 2.586 × 10⁻¹⁴, so κ = L/μ ≥ 3.9 × 10¹⁴. The bounds come from 768 × 768
 blocks of G and small projections of it, not from an eigensolver on the full matrix. "Target count" means
@@ -157,7 +157,7 @@ the number of times a token is the target in the 524,288 evaluation tokens.
   For rows 13 and 11 the cosine of their smallest principal angle is 1 − 1.9 × 10⁻⁵, against a pessimistic
   rounding error of 1.1 × 10⁻⁷, so the kernel is {0}. Without the soft cap it would be the 768 shift
   directions ΔW = 1vᵀ.
-- **Jacobian** (`jacobian_nullspace.py`, `results/jacobian_nullspace/step001530`): the Jacobian J of the capped
+- **Jacobian** (`jacobian_nullspace.py`, `gd_l2/mu/results/jacobian_nullspace/step001530`): the Jacobian J of the capped
   logits with respect to lm_head has full column rank. JᵀJ is block diagonal over rows, and the smallest
   eigenvalue of its 50,304 blocks of 768 × 768 is 13.7× above the zero threshold (10⁻⁶ of the largest;
   cond(J) = 270). So each row's subspace in the argument above is 768-dimensional, and Jx = 0 only for x = 0.
@@ -181,7 +181,7 @@ the number of times a token is the target in the 524,288 evaluation tokens.
   at 5.8 × 10⁻⁷ after 93 products with `mu_block.py`'s settings, and does not converge in 25,528 products
   with `mu_float64.py`'s settings.
 
-### L and μ of attention c_v, layer 11, at step 1530 (`results/last_block/step001530_L11_attn-c-v`)
+### L and μ of attention c_v, layer 11, at step 1530 (`gd_l2/mu/results/last_block/step001530_L11_attn-c-v`)
 
 The value projection of the last attention layer (589,824 parameters), on the same 128 windows × 4,096
 tokens. Each product runs only the last block, the final norm and lm_head from cached inputs; on 2 windows
@@ -387,7 +387,7 @@ block 11, final norm and lm_head from cached inputs, float32, 41–49 s on the V
 ## Adam over training (lm_head, steps 153–1530)
 
 A side analysis: Adam's geometry is not one of the three norms above. The step-918 analyses of lm_head (μ and κ₂, one step on the quadratic with `--split`, Adam's geometry) at five
-more checkpoints, with the same data and settings (`scripts/run_geometry_sweep.sh`; `results/mu_structure/stepNNNNNN`,
+more checkpoints, with the same data and settings (`scripts/run_geometry_sweep.sh`; `gd_l2/mu/results/mu_structure/stepNNNNNN`,
 `one_step/results/direction_curvature/stepNNNNNN_*.json`, `adam/results/adam_conditioning/stepNNNNNN`). lr is the learning
 rate of Adam's next update: 0.008 until step 930, then linear down to 0 at step 1530. Adam's threshold with
 momentum is (2 + 2β₁)/((1 − β₁)·lr), 2,250 at lr 0.008.
@@ -475,12 +475,12 @@ lower bound on λ_max of the full G. For `lm_head`, hidden states are cached onc
 | `run_power.py` | driver for one checkpoint: data windows, parameter block, results + `results/index.csv` |
 | `mu_block.py` | μ (smallest, or smallest nonzero, eigenvalue of G) of one block by an iterative eigensolver; superseded by `mu_structure.py`, kept because its false convergence is part of the evidence (μ section) |
 | `mu_float64.py` | μ of `lm_head` in float64, with a residual bound and a full-rank check; superseded by `mu_structure.py`. Its run was stopped after 230 products (`logs/mu_float64_1530.txt`); only its float32-vs-float64 product check is used |
-| `mu_structure.py` | μ of lm_head from the structure of G: full-rank certificate, row-block and identical-row bounds, Rayleigh–Ritz, shift directions |
-| `mu_by_frequency.py` | upper bounds on μ of lm_head restricted to the rows of frequent tokens |
-| `lanczos_feasibility.py` | Lanczos and ARPACK on a matrix with the spectrum shape of lm_head's G and a known minimum |
-| `cv_structure.py` | L and μ of one matrix of the last block (default attention `c_v`, layer 11): operator checks, power method, per-head structure of `c_v`, Lanczos with full reorthogonalization |
-| `cv_float64_check.py` | float32 against float64 Rayleigh quotients of G along `cv_structure.py`'s flattest directions |
-| `jacobian_nullspace.py` | exact rank of the lm_head Jacobian (before the softmax) from the eigenvalues of its 768 × 768 row blocks, and its null vectors (none at step 1530) |
+| `gd_l2/mu/mu_structure.py` | μ of lm_head from the structure of G: full-rank certificate, row-block and identical-row bounds, Rayleigh–Ritz, shift directions |
+| `gd_l2/mu/mu_by_frequency.py` | upper bounds on μ of lm_head restricted to the rows of frequent tokens |
+| `gd_l2/mu/lanczos_feasibility.py` | Lanczos and ARPACK on a matrix with the spectrum shape of lm_head's G and a known minimum |
+| `gd_l2/mu/cv_structure.py` | L and μ of one matrix of the last block (default attention `c_v`, layer 11): operator checks, power method, per-head structure of `c_v`, Lanczos with full reorthogonalization |
+| `gd_l2/mu/cv_float64_check.py` | float32 against float64 Rayleigh quotients of G along `cv_structure.py`'s flattest directions |
+| `gd_l2/mu/jacobian_nullspace.py` | exact rank of the lm_head Jacobian (before the softmax) from the eigenvalues of its 768 × 768 row blocks, and its null vectors (none at step 1530) |
 | `sign_linf/linf_smooth.py` | L∞ smoothness of one block: max of xᵀGx over sign vectors, by sign power iteration (`--mode small` checks it against brute force) |
 | `sign_linf/linf_bounds.py` | two-sided bounds on L∞ of lm_head: structural bound, diagonal certificates with Lanczos, sign ascent from their Ritz vectors (`--mode small` checks them against brute force on a 20-coordinate block) |
 | `sign_linf/muinf_rows.py` | upper bounds on μ∞ (min of xᵀGx over ‖x‖∞ = 1) of lm_head from the closed form 1/max_i (G_jj⁻¹)_ii on row blocks, for all rows and for frequent tokens (`--mode small` checks the closed form against enumeration of active sets) |
