@@ -87,6 +87,30 @@ tokens of FineWeb-10B validation text (the data dependence also uses training sh
   74–331× more than GD (at step 918, sign descent and Adam 80–104×). GD's decrease comes mostly from the rows of
   frequent tokens until step 918, Adam's and sign descent's from the rows of tokens seen 1–9 times.
 
+### Where each finding comes from
+
+Every run below is launched from `analysis/` (full commands and times in [Running](#running)); the result files and
+logs are in the repository unless marked. "Test" names the test in `tests/` that checks the committed files.
+
+| finding | run | results | log | test |
+|---|---|---|---|---|
+| λ_max over training (13.07 at step 765, 10.16 at 1530) | `gd_l2/L/run_all.sh` | `gd_l2/L/results/checkpoints/summary.csv` | `gd_l2/L/logs/logs_checkpoints.txt`, `logs_checkpoints_4.txt` | `test_results` |
+| number of windows (±1.5% from W = 16 on) | `gd_l2/L/run_wstudy.sh` | `gd_l2/L/results/W_study_918/` | `gd_l2/L/logs/logs_wstudy.txt` | `test_results` |
+| random starts (same value) | `gd_l2/L/run_check_now.sh` (steps 765, 1530); one `gd_l2.L.run_power --seed 1` run at step 918 | `gd_l2/L/results/warm_check/` | `gd_l2/L/logs/logs_w128_random.txt`, `logs_warm_check.txt` | `test_results` |
+| evaluation data (10.01–10.50 at step 1530) | `gd_l2/L/run_data.sh` | `gd_l2/L/results/data_*/` | `gd_l2/L/logs/run_data_1530.txt` | `test_results` |
+| lm_head caps GD's step (the six layer-11 matrices) | `gd_l2/L/run_groups.sh`; c_k and c_proj by `scripts/run_geometry_sweep.sh` | `gd_l2/L/results/groups/` | `gd_l2/L/logs/run_groups.txt`, `cv_structure_1530_attn-c-{k,proj}.txt` | |
+| μ and κ₂ of lm_head over training | `gd_l2.mu.mu_structure`, `gd_l2.mu.mu_by_frequency` | `gd_l2/mu/results/mu_structure/stepNNNNNN/` | `gd_l2/mu/logs/mu_structure_*.txt`, `mu_by_frequency_*.txt` | |
+| G of lm_head is full rank | `gd_l2.mu.jacobian_nullspace` | `gd_l2/mu/results/jacobian_nullspace/step001530/` | `gd_l2/mu/logs/jacobian_nullspace_1530.txt` | |
+| κ ≥ 7.1 × 10⁶ for attention c_v | `gd_l2.mu.cv_structure`, `gd_l2.mu.cv_float64_check` | `gd_l2/mu/results/last_block/step001530_L11_attn-c-v/` | `gd_l2/mu/logs/cv_structure_1530.txt`, `cv_float64_check_1530.txt` | |
+| no eigensolver resolves μ (6.4 × 10⁻⁷; ~10⁶ products) | `gd_l2.mu.superseded.mu_float64`; `gd_l2.mu.lanczos_feasibility` | `gd_l2/mu/results/mu_structure/step001530/lanczos_feasibility.json` | `gd_l2/mu/superseded/logs/mu_float64_1530.txt`, `gd_l2/mu/logs/lanczos_feasibility_1530.txt` | |
+| L∞ at step 918: [4,963, 28,974] | `sign_linf.linf_smooth --mode full`, then `sign_linf.linf_bounds --mode full` | `sign_linf/results/linf/`, `sign_linf/results/linf_bounds/step000918/linf_bounds.json` | `sign_linf/logs/linf_full_918.txt`, `linf_bounds_918.txt` | `test_results` |
+| κ∞ ≥ 7.0 × 10¹⁶ at step 918 | `sign_linf.muinf_rows --mode full` | `sign_linf/results/linf_bounds/step000918/muinf_rows.json` | `sign_linf/logs/muinf_rows_918.txt` | |
+| L∞ and κ∞ at step 1530 | the same three runs at step 1530 | not yet in the repository | not yet in the repository | |
+| Muon's L_op, layers 11 and 5 | `muon_op/run_opnorm.sh` (`MODE=full`, `kfac`, `nkp`, `cert`, `cert2`; `LAYER=5`) | `muon_op/results/opnorm/` (not yet in the repository) | `muon_op/logs/opnorm_*.txt` | |
+| Adam's geometry (κ̃, sharpness) | `adam.adam_conditioning` | `adam/results/adam_conditioning/stepNNNNNN/` | `adam/logs/adam_conditioning_*.txt` | |
+| one step on the quadratic (74–331×) | `one_step.direction_curvature` | `one_step/results/direction_curvature/` | `one_step/logs/direction_curvature_*.txt` | `test_results` |
+| the six figures | `figures.make_figures` | `figures/*.png` | | `test_self_checks` |
+
 ## Figures
 
 Made by `figures/make_figures.py` from the results below (`figures/*.png`, and `.pdf` for print); it skips checkpoints
