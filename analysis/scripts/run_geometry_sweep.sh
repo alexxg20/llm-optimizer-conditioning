@@ -11,7 +11,7 @@
 #       full/ckpt_step000459.pt --local-dir .
 # Launch from analysis/ (systemd-inhibit keeps the machine awake, also with the lid closed):
 #   setsid nohup systemd-inhibit --what=sleep:idle:handle-lid-switch --why="analysis run" \
-#       bash scripts/run_geometry_sweep.sh > logs/run_geometry_sweep.txt 2>&1 < /dev/null &
+#       bash scripts/run_geometry_sweep.sh > scripts/logs/run_geometry_sweep.txt 2>&1 < /dev/null &
 # Smoke test outside the repo, on disk (not /tmp, often in RAM: Lanczos keeps a 12.4 GB basis whatever W is):
 #   RES=$HOME/sweep_smoke W=16 STEPS="153 1530" bash scripts/run_geometry_sweep.sh
 source "$(dirname "${BASH_SOURCE[0]}")/../env.sh" || exit 1
