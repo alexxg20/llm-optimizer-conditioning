@@ -13,7 +13,7 @@ v' must include g: dividing by the stored v alone blows up coordinates whose sto
 Each predicted decrease is compared with the actual loss change on the same tokens (lm_head only,
 other parameters fixed), which also measures how good the Gauss-Newton quadratic is here.
 
-  python direction_curvature.py --ckpt $W8/model_step000918.safetensors \
+  python -m one_step.direction_curvature --ckpt $W8/model_step000918.safetensors \
       --full full/ckpt_step000918.pt --step 918 --shard $VAL10 --lam_max 11.70624 --linf 4963.94
 """
 import argparse, json, time
@@ -38,7 +38,7 @@ p.add_argument("--lam_max", type=float, required=True, help="lambda_max of lm_he
 p.add_argument("--linf", type=float, default=None, help="L_inf lower bound at this step (sign_linf/linf_smooth.py)")
 p.add_argument("--split", action="store_true",
                help="also split each best step over rows grouped by how often their token is a target")
-p.add_argument("--out", default="results/direction_curvature")
+p.add_argument("--out", default="one_step/results/direction_curvature")
 args = p.parse_args()
 
 

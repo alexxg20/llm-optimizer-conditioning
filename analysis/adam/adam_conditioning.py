@@ -28,7 +28,7 @@ Needs results/mu_structure/stepNNNNNN/{spectrum.npz, summary.json, by_frequency.
 direction_curvature.py JSON for the same checkpoint and windows. Saves y as ritz_vector.npy (154 MB).
 
   python -m adam.adam_conditioning --ckpt $W8/model_step000918.safetensors --full full/ckpt_step000918.pt \
-      --step 918 --shard $VAL10 --dc_json results/direction_curvature/step000918_20261125-095324.json
+      --step 918 --shard $VAL10 --dc_json one_step/results/direction_curvature/step000918_20261125-095324.json
 """
 import argparse, json, time
 from pathlib import Path
