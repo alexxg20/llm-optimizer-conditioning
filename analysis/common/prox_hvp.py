@@ -111,7 +111,7 @@ def make_matvec_last_block(model, names, windows, cache, attn_blocksize, dtype=t
     rotary angles stay the float32 ones, since they are part of the model as trained, but rms_norm takes the
     float64 eps (2.2e-16 instead of 1.2e-7), so float32-float64 differences slightly overstate rounding.
     """
-    from gpt_model import norm
+    from .gpt_model import norm
     assert len(windows) == len(cache), "one cache entry per window"
     blk, head = model.transformer.h[-1], model.lm_head
     if dtype != torch.float32:

@@ -27,9 +27,9 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from load import load_model
-from power_method import exact_max, kw_eps, lanczos_top, sign_ascent, sign_power
-from prox_hvp import cache_hidden, make_matvec_lmhead
+from common.load import load_model
+from common.power_method import exact_max, kw_eps, lanczos_top, sign_ascent, sign_power
+from common.prox_hvp import cache_hidden, make_matvec_lmhead
 
 p = argparse.ArgumentParser()
 p.add_argument("--ckpt", required=True)

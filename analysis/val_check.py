@@ -2,7 +2,7 @@ import os
 import numpy as np
 import torch
 from pathlib import Path
-from load import load_model
+from common.load import load_model
 
 #Used to validate if the taken weights are correct
 

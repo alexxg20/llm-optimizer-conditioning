@@ -467,11 +467,11 @@ lower bound on λ_max of the full G. For `lm_head`, hidden states are cached onc
 
 | file | role |
 |---|---|
-| `gpt_model.py` | model definition from the pinned `train_gpt2.py`; attention rewritten explicitly (needed for forward-mode autodiff), `forward(..., return_logits=True)` |
-| `load.py` | loads a `.safetensors` checkpoint (strict key match); Adam's lm_head state from a full checkpoint and its next update |
+| `common/gpt_model.py` | model definition from the pinned `train_gpt2.py`; attention rewritten explicitly (needed for forward-mode autodiff), `forward(..., return_logits=True)` |
+| `common/load.py` | loads a `.safetensors` checkpoint (strict key match); Adam's lm_head state from a full checkpoint and its next update |
 | `linearize.py` | linearized model and its checks (exactness, adjoint test, finite differences) |
-| `prox_hvp.py` | G·v for one window, average over windows, cached-hidden-state version for lm_head, cached-input version for parameters of the last block; loss and gradient of lm_head from the cached hidden states |
-| `power_method.py` | power iteration with convergence history and warm start; sign ascent and brute-force maximum over sign vectors (for L∞); Lanczos for the top eigenvalue with the Kuczyński–Woźniakowski bound; for L_op: polar ascent, Kronecker closed form and maximiser, nearest Kronecker product, whitened operators, maximum-weight matching for eigenbasis-diagonal models, exact 2 × 2 L_op |
+| `common/prox_hvp.py` | G·v for one window, average over windows, cached-hidden-state version for lm_head, cached-input version for parameters of the last block; loss and gradient of lm_head from the cached hidden states |
+| `common/power_method.py` | power iteration with convergence history and warm start; sign ascent and brute-force maximum over sign vectors (for L∞); Lanczos for the top eigenvalue with the Kuczyński–Woźniakowski bound; for L_op: polar ascent, Kronecker closed form and maximiser, nearest Kronecker product, whitened operators, maximum-weight matching for eigenbasis-diagonal models, exact 2 × 2 L_op |
 | `run_power.py` | driver for one checkpoint: data windows, parameter block, results + `results/index.csv` |
 | `mu_block.py` | μ (smallest, or smallest nonzero, eigenvalue of G) of one block by an iterative eigensolver; superseded by `mu_structure.py`, kept because its false convergence is part of the evidence (μ section) |
 | `mu_float64.py` | μ of `lm_head` in float64, with a residual bound and a full-rank check; superseded by `mu_structure.py`. Its run was stopped after 230 products (`logs/mu_float64_1530.txt`); only its float32-vs-float64 product check is used |

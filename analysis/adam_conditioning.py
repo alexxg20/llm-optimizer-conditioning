@@ -37,9 +37,9 @@ import numpy as np
 import scipy.linalg as sla
 import torch
 
-from load import adam_next_step, load_adam_lmhead, load_model
-from power_method import kw_eps, lanczos_top
-from prox_hvp import cache_hidden, lmhead_loss_grad, lmhead_quadratic_forms, make_matvec_lmhead
+from common.load import adam_next_step, load_adam_lmhead, load_model
+from common.power_method import kw_eps, lanczos_top
+from common.prox_hvp import cache_hidden, lmhead_loss_grad, lmhead_quadratic_forms, make_matvec_lmhead
 
 p = argparse.ArgumentParser()
 p.add_argument("--ckpt", required=True, help="weights (.safetensors) at this step")

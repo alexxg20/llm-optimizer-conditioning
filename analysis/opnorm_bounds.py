@@ -69,7 +69,7 @@ from pathlib import Path
 
 import numpy as np
 
-from power_method import (diag_basis_maximiser, diag_basis_opnorm_max, diag_basis_whitened_op, exact_opnorm_2x2,
+from common.power_method import (diag_basis_maximiser, diag_basis_opnorm_max, diag_basis_whitened_op, exact_opnorm_2x2,
                           kron_certificate_dense, kron_maximiser, kron_opnorm_max, kron_whitened_op, inv_sqrt_psd,
                           kw_eps, lanczos_top, nearest_kronecker, polar, polar_ascent)
 
@@ -352,10 +352,10 @@ if args.mode in ("small", "full", "kfac", "nkp", "cert", "cert2"):
     import torch
     import torch.nn.functional as F
     from torch.func import functional_call
-    from gpt_model import norm
-    from load import load_model
-    from power_method import power_iteration
-    from prox_hvp import block_mask, cache_last_block, make_matvec_last_block
+    from common.gpt_model import norm
+    from common.load import load_model
+    from common.power_method import power_iteration
+    from common.prox_hvp import block_mask, cache_last_block, make_matvec_last_block
 
     assert args.ckpt and args.step is not None and args.shard, f"--mode {args.mode} needs --ckpt, --step, --shard"
     torch.backends.cuda.matmul.allow_tf32 = False

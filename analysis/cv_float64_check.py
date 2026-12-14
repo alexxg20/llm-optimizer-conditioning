@@ -15,9 +15,9 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from gpt_model import norm
-from load import load_model
-from prox_hvp import block_mask, cache_last_block, make_matvec_last_block
+from common.gpt_model import norm
+from common.load import load_model
+from common.prox_hvp import block_mask, cache_last_block, make_matvec_last_block
 
 p = argparse.ArgumentParser()
 p.add_argument("--ckpt", required=True)

@@ -23,8 +23,8 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from load import adam_next_step, load_adam_lmhead, load_model
-from prox_hvp import cache_hidden, lmhead_chunk_loss_grad, lmhead_loss_grad, make_matvec_lmhead
+from common.load import adam_next_step, load_adam_lmhead, load_model
+from common.prox_hvp import cache_hidden, lmhead_chunk_loss_grad, lmhead_loss_grad, make_matvec_lmhead
 
 p = argparse.ArgumentParser()
 p.add_argument("--ckpt", required=True, help="weights (.safetensors) at this step")
