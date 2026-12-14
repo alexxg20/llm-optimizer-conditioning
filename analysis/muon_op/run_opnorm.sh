@@ -29,7 +29,7 @@ PARAMS=${PARAMS:-"attn.c_q.weight attn.c_k.weight attn.c_v.weight attn.c_proj.we
 s6=$(printf "%06d" $STEP)
 [ -f "$W8/model_step${s6}.safetensors" ] || { echo "missing weights for step $STEP"; exit 1; }
 
-while pgrep -f "run_power.py|gd_l2.mu.cv_structure|muon_op.opnorm_bounds" > /dev/null; do sleep 60; done
+while pgrep -f "gd_l2.L.run_power|gd_l2.mu.cv_structure|muon_op.opnorm_bounds" > /dev/null; do sleep 60; done
 
 echo "===== $MODE, step $STEP  $(date) ====="
 python -m muon_op.opnorm_bounds --mode $MODE --ckpt $W8/model_step${s6}.safetensors --step $STEP --shard $VAL10 \

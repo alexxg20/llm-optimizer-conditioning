@@ -1,7 +1,7 @@
 """Largest eigenvalue of the Gauss-Newton matrix (Hessian of the prox loss) at one checkpoint.
 
 Example:
-    python run_power.py --ckpt $W8/model_step000918.safetensors --step 918 --shard $VAL10 \
+    python -m gd_l2.L.run_power --ckpt $W8/model_step000918.safetensors --step 918 --shard $VAL10 \
         --S 4096 --W 128 --params lm_head --exp checkpoints [--init prev_eigvec.npy]
 """
 import argparse, json, re, csv, time, subprocess, platform
@@ -26,7 +26,7 @@ p.add_argument("--tol", type=float, default=1e-3)             # stop when the re
 p.add_argument("--min_iters", type=int, default=15)           # never stop before this many iterations
 p.add_argument("--seed", type=int, default=0)
 p.add_argument("--init", default=None, help=".npy file with a starting vector (warm start)")
-p.add_argument("--out", default="results")
+p.add_argument("--out", default="gd_l2/L/results")
 p.add_argument("--exp", default="misc", help="experiment name, e.g. S_study, W_study, checkpoints")
 args = p.parse_args()
 
@@ -116,7 +116,7 @@ config = vars(args) | {
 np.save(out / f"{tag}_eigvec.npy", v_final)
 plot_history(hist, out / f"{tag}.png", title=f"power method, {tag}")
 
-# one summary row per run in results/index.csv
+# one summary row per run in <out>/index.csv
 index = Path(args.out) / "index.csv"
 row = {k: config[k] for k in ["timestamp", "exp", "step", "params", "S", "W", "seed", "set", "init",
                               "lambda_max", "two_over_lambda", "iterations", "final_resid",

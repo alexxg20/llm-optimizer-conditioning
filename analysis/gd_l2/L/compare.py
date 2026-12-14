@@ -1,8 +1,8 @@
-"""Compare power-method runs recorded in results/index.csv.
+"""Compare power-method runs recorded in gd_l2/L/results/index.csv.
 
 Usage:
-    python compare.py --exp W_study_918 --x W
-    python compare.py --exp checkpoints --x step
+    python -m gd_l2.L.compare --exp W_study_918 --x W
+    python -m gd_l2.L.compare --exp checkpoints --x step
 """
 import argparse
 import json
@@ -14,7 +14,7 @@ matplotlib.use("Agg")                      # no display needed on the cluster
 import matplotlib.pyplot as plt
 
 p = argparse.ArgumentParser()
-p.add_argument("--results", default="results", help="folder that contains index.csv")
+p.add_argument("--results", default="gd_l2/L/results", help="folder that contains index.csv")
 p.add_argument("--exp", required=True, help="experiment name to compare (the --exp used in run_power.py)")
 p.add_argument("--x", default="step", help="column for the x axis: step, S or W")
 args = p.parse_args()
