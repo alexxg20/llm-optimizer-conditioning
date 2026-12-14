@@ -1,3 +1,17 @@
+"""The GPT model of modded-nanogpt record #14, to load the checkpoints and differentiate through the model.
+
+Copied from train_gpt2.py of modded-nanogpt by Keller Jordan et al., https://github.com/KellerJordan/modded-nanogpt
+(MIT license), commit 973030408364f8738b4ad9e8f912d8cbbf56e4d4 (2024-12-05, record #14 "Value Embeddings"), the
+file kept unmodified in pretraining/upstream/train_gpt2.py. This is its model part (its first 290 lines: Muon,
+the model classes and GPTConfig), without the data loader and the training loop. Our changes:
+  - CausalSelfAttention: explicit softmax attention with a boolean mask instead of flex_attention, so that
+    torch.func.jvp (forward-mode differentiation, used by every Gauss-Newton product) works through it;
+  - GPT.forward: the same document-causal sliding-window mask, built as a boolean matrix instead of with
+    create_block_mask; target and attn_blocksize optional; return_logits=True returns the soft-capped logits;
+    token and value embeddings cast to float32;
+  - the line that reads the script's own source for logging is removed.
+Everything else is upstream's code, including its imports, some of them unused here.
+"""
 import os
 import sys
 

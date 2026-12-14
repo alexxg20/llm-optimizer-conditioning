@@ -1,3 +1,5 @@
+# Adapted from data/cached_fineweb10B.py of modded-nanogpt (https://github.com/KellerJordan/modded-nanogpt, MIT
+# license; kept unmodified in pretraining/upstream/data/): the FineWeb-100B dataset instead of 10B, saved in analysis/.
 import os
 import sys
 from huggingface_hub import hf_hub_download

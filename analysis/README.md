@@ -94,6 +94,15 @@ Eigenvectors (`*_eigvec.npy`, 154 MB each), `cv_structure.py`'s Ritz vector (`ri
 `linf_bounds.py` and `muinf_rows.py` read them), `adam_conditioning.py`'s Ritz vector (`ritz_vector.npy`), data
 shards and model weights are not in the repository.
 
+## External code
+
+`common/gpt_model.py` is the model part of modded-nanogpt's `train_gpt2.py`
+([KellerJordan/modded-nanogpt](https://github.com/KellerJordan/modded-nanogpt), MIT license, record #14, the commit
+pinned in `../pretraining/upstream/SOURCE.txt`), with explicit attention instead of `flex_attention` so that
+forward-mode differentiation works through it; its header lists every change. `data/cached_fineweb100B.py` is
+adapted from the same repository's FineWeb downloader. Everything else in `analysis/` is ours. Libraries: PyTorch,
+NumPy, SciPy, pandas, matplotlib, safetensors and huggingface-hub (`requirements.txt`).
+
 ## Running
 
 Reference environment: EPFL Gnoto with a Tesla V100 (9.3 GiB, compute capability 7.0). Its image
