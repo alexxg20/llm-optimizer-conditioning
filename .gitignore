@@ -1,3 +1,6 @@
+# Report drafts: kept out of the repository until the final version
+report/
+
 # Python
 __pycache__/
 *.py[cod]
