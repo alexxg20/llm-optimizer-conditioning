@@ -22,7 +22,7 @@ The step-1530 result files and logs are on the GPU machine and not yet in the re
     from step 40 on), and the Kuczyński–Woźniakowski bound with ε = 0.0103 gives L∞ ≤ 29,479.5 × 0.90281/(1 − 0.0103)
     = 26,892 with probability ≥ 99.9% (29,479.5 is Σc after the floor of 10⁻³ of the mean). The certificates
     c = diag(G) and c = |Gx*| (Ritz values 760.7 and 164.9) give only 2.99 × 10⁵ and 1.06 × 10⁶.
-  - For reference: tr G = 388.2 (the mean of xᵀGx over random sign vectors) and x = sign(g) gives 2,362, 2.7 times
+  - For reference: tr G = 388.1 (the mean of xᵀGx over random sign vectors) and x = sign(g) gives 2,361, 2.7 times
     below x*.
 - **What the upper bound says about G**: for the top unit eigenvector v₁, ‖v₁‖₁² ≤ L∞/λ_max ≤ 2,903, so the
   sharpest direction occupies at most about 2,900 of the 3.9 × 10⁷ coordinates in this sense. Restricted to the 44
