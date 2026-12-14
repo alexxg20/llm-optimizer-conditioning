@@ -18,8 +18,8 @@ Lower bounds: sign ascent from x* and from sign(D^-1/2 y), y the top Ritz vector
                 states) against brute force over all 2^20 sign vectors; no Gauss-Newton products
   --mode full   the whole block
 
-  python linf_bounds.py --ckpt $W8/model_step000918.safetensors --step 918 --shard $VAL10 --mode full \
-      --signs results/linf/signs_lm_head_20261124-231159.npy
+  python -m sign_linf.linf_bounds --ckpt $W8/model_step000918.safetensors --step 918 --shard $VAL10 --mode full \
+      --signs sign_linf/results/linf/signs_lm_head_20261124-231159.npy
 """
 import argparse, json, math, time
 from pathlib import Path
@@ -46,7 +46,7 @@ p.add_argument("--S", type=int, default=4096)
 p.add_argument("--W", type=int, default=128)
 p.add_argument("--chunk", type=int, default=1024, help="tokens per chunk in the diagonal pass")
 p.add_argument("--seed", type=int, default=0)
-p.add_argument("--out", default="results/linf_bounds")
+p.add_argument("--out", default="sign_linf/results/linf_bounds")
 args = p.parse_args()
 assert args.mode == "small" or args.signs, "--mode full needs --signs (linf_smooth.py --mode full)"
 

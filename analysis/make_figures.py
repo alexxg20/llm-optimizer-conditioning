@@ -186,7 +186,7 @@ def fig_kappa_918(root, out, step=918):
         print(f"fig3 skipped: no Adam result at step {step}")
         return
     a = load(f"{root}/results/adam_conditioning/step{step:06d}/adam_conditioning.json")["cutoffs"]
-    m = load(f"{root}/results/linf_bounds/step{step:06d}/muinf_rows.json")["cutoffs"]
+    m = load(f"{root}/sign_linf/results/linf_bounds/step{step:06d}/muinf_rows.json")["cutoffs"]
     cut = [c["min_count"] for c in a]
     kap = {"gd": [c["kappa_2_lower_bound"] for c in a], "adam": [c["kappa_adam_lower_bound"] for c in a],
            "sign": [next(r["kappa_inf_lower_bound"] for r in m if r["min_count"] == c) for c in cut]}
