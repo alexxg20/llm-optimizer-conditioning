@@ -225,7 +225,7 @@ try:
             f = np.clip(np.sqrt(z * z * dv.sum() / (z * z * dv).sum()), 0.1, 10.0)    # optimum: |z_i| constant
             dv, z = certify(f"{best} (update {u})", dv * f)
 finally:
-    del basis
+    basis = None          # closes the memory map before the file is removed
     (outdir / "lanczos_basis.tmp.npy").unlink()
 
 upper = min(c["bound"] for c in certs)

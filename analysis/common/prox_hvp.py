@@ -45,9 +45,6 @@ def make_matvec_windows(model, theta_ref, windows, attn_blocksize):
 
     return matvec, n_total
 
-# add to prox_hvp.py
-import torch.nn.functional as F
-
 def cache_hidden(model, windows, attn_blocksize):
     """Final normalised hidden states (input to lm_head) for each window, stored on the CPU."""
     store = {}
@@ -77,7 +74,8 @@ def make_matvec_lmhead(W_ref, hs):
             del z, Jv, p
             _, vjp_fn = vjp(f, W_ref)
             acc += vjp_fn(u)[0]
-            del u, vjp_fn, h
+            del u, vjp_fn
+            h = None                                    # frees this window's hidden states
         return (acc / len(hs)).reshape(-1).cpu().numpy()
 
     return matvec, n
@@ -279,7 +277,8 @@ def make_matvec_tail(model, layer, names, windows, attn_blocksize, chunk=1024):
                 Hv = torch.autograd.grad(xo, [th[k] for k in names], grad_outputs=xbar)
             for k, g in zip(names, Hv):
                 acc[k] += g
-            del xo, xbar, Hv, th, ctx
+            del xo, xbar, Hv, th
+            ctx = None                                  # frees this window's context
         out = torch.cat([acc[k].reshape(-1) for k in names]) / len(windows)
         return out.double().cpu().numpy()
 

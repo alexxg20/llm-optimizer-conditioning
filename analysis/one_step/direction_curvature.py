@@ -182,7 +182,7 @@ for r in rows:
     print(f"{r['direction']:11s} {r['step']:12s} {r['eta']:10.3e} {r['curvature_per_unit_length']:11.3e} "
           f"{r['predicted_decrease']:11.4e} {r['actual_decrease']:11.4e}")
 best = {r["direction"]: r["predicted_decrease"] for r in rows if r["step"] == "best"}
-print(f"\nbest-step decrease relative to GD: " + ", ".join(f"{k} {v / best['gd']:.3g}x" for k, v in best.items()))
+print("\nbest-step decrease relative to GD: " + ", ".join(f"{k} {v / best['gd']:.3g}x" for k, v in best.items()))
 rho = None
 if args.linf is not None:
     rho = args.linf / (n * args.lam_max)

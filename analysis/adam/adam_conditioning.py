@@ -259,7 +259,7 @@ for grp in groups:
     log(f"2. identical group of {len(grp)} rows: exact eigenvalue of G~ {lam:.4e} (x {len(grp) - 1}), "
         f"product's Rayleigh quotient {rq:.4e}, relative residual {ident[-1]['relative_residual']:.1e}")
     assert abs(rq - lam) <= 1e-3 * lam, "identical-row eigenvector not reproduced by the product"
-del Hall, lse_all
+Hall = lse_all = None     # frees the GPU copies; blocks() is not called after this
 torch.cuda.empty_cache()
 
 diag_check = []

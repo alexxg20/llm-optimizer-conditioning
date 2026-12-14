@@ -1,0 +1,12 @@
+# Tool settings for the analysis code (run from analysis/).
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+# Correctness checks only (pyflakes rules and syntax errors), not style.
+select = ["F", "E9"]
+
+[tool.ruff.lint.per-file-ignores]
+# Upstream modded-nanogpt code kept as it is (see its header): its imports are not all used here.
+"common/gpt_model.py" = ["F401", "F811"]

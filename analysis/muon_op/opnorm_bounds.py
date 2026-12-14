@@ -792,7 +792,7 @@ if args.mode == "kfac":
             + f"; |cos| between the top eigenvectors {rec['model']['cos_top_eigvec']:.3f}")
 
         if "runs" in rec and "kfac" in rec["runs"]:
-            log(f"   polar ascent from U_B V_A^T done before, skipped")
+            log("   polar ascent from U_B V_A^T done before, skipped")
         else:
             mv_raw, _ = make_mv([name])
             nprod = {"k": 0}
