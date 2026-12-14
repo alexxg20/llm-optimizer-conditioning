@@ -14,12 +14,12 @@ Solvers for the shifted operator c*I - G:
                     so it checkpoints every --ckpt_every iterations and --resume continues it
 
 Examples:
-  python mu_block.py --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10 \
+  python -m gd_l2.mu.superseded.mu_block --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10 \
       --block lm_head --lam_max <lambda_max of lm_head at step 1530>
-  python mu_block.py --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10 \
+  python -m gd_l2.mu.superseded.mu_block --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10 \
       --block lm_head --lam_max 10.156249046325684 \
       --solver power --ckpt_every 20 --max_hours 12 --resume
-  python mu_block.py --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10 \
+  python -m gd_l2.mu.superseded.mu_block --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10 \
       --block attn --layer 0 --lam_max <lambda_max of that block> --W 16
 """
 import argparse, json, re, time
@@ -64,7 +64,7 @@ p.add_argument("--resume", action="store_true",
                help="--solver power: continue from the state file if it exists")
 p.add_argument("--state", default=None, help="state file path (default: alongside the results)")
 # -------------------------------------------------------------------------------------
-p.add_argument("--out", default="results")
+p.add_argument("--out", default="gd_l2/mu/superseded/results")
 p.add_argument("--exp", default="mu_block")
 args = p.parse_args()
 

@@ -173,7 +173,7 @@ the number of times a token is the target in the 524,288 evaluation tokens.
   restricted block's λ_max is at least 9.97 (its sharpest row), so κ ≥ 9.1 × 10⁸ even for the 44 most
   frequent tokens.
 - **Eigensolvers** (`lanczos_feasibility.py`, `lanczos_feasibility.json`): float32 products of G are off by
-  6.4 × 10⁻⁷ relative (`logs/mu_float64_1530.txt`), far above μ, so float32 cannot resolve it; `mu_block.py`'s
+  6.4 × 10⁻⁷ relative (`gd_l2/mu/superseded/logs/mu_float64_1530.txt`), far above μ, so float32 cannot resolve it; `mu_block.py`'s
   2.77 × 10⁻⁷ (971 products) is not μ. On a model of the spectrum (row weights × hidden-state eigenvalues,
   38.6M eigenvalues, minimum 4.5 × 10⁻¹⁴), float64 Lanczos without reorthogonalization is at 3.0 × 10⁻¹⁰
   after 60,000 products; extrapolating the last two points (slope −2.7 in log–log) to the model's minimum
@@ -473,8 +473,8 @@ lower bound on λ_max of the full G. For `lm_head`, hidden states are cached onc
 | `common/prox_hvp.py` | G·v for one window, average over windows, cached-hidden-state version for lm_head, cached-input version for parameters of the last block; loss and gradient of lm_head from the cached hidden states |
 | `common/power_method.py` | power iteration with convergence history and warm start; sign ascent and brute-force maximum over sign vectors (for L∞); Lanczos for the top eigenvalue with the Kuczyński–Woźniakowski bound; for L_op: polar ascent, Kronecker closed form and maximiser, nearest Kronecker product, whitened operators, maximum-weight matching for eigenbasis-diagonal models, exact 2 × 2 L_op |
 | `run_power.py` | driver for one checkpoint: data windows, parameter block, results + `results/index.csv` |
-| `mu_block.py` | μ (smallest, or smallest nonzero, eigenvalue of G) of one block by an iterative eigensolver; superseded by `mu_structure.py`, kept because its false convergence is part of the evidence (μ section) |
-| `mu_float64.py` | μ of `lm_head` in float64, with a residual bound and a full-rank check; superseded by `mu_structure.py`. Its run was stopped after 230 products (`logs/mu_float64_1530.txt`); only its float32-vs-float64 product check is used |
+| `gd_l2/mu/superseded/mu_block.py` | μ (smallest, or smallest nonzero, eigenvalue of G) of one block by an iterative eigensolver; superseded by `mu_structure.py`, kept because its false convergence is part of the evidence (μ section) |
+| `gd_l2/mu/superseded/mu_float64.py` | μ of `lm_head` in float64, with a residual bound and a full-rank check; superseded by `mu_structure.py`. Its run was stopped after 230 products (`gd_l2/mu/superseded/logs/mu_float64_1530.txt`); only its float32-vs-float64 product check is used |
 | `gd_l2/mu/mu_structure.py` | μ of lm_head from the structure of G: full-rank certificate, row-block and identical-row bounds, Rayleigh–Ritz, shift directions |
 | `gd_l2/mu/mu_by_frequency.py` | upper bounds on μ of lm_head restricted to the rows of frequent tokens |
 | `gd_l2/mu/lanczos_feasibility.py` | Lanczos and ARPACK on a matrix with the spectrum shape of lm_head's G and a known minimum |

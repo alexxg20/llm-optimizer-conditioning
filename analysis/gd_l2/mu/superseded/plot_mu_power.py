@@ -6,8 +6,8 @@ Shows that the shifted power-iteration route does not reach mu:
 
 Reads the live state file (works mid-run) or a finished results JSON.
 
-  python plot_mu_power.py --state results/mu_block/lm_head_step001530_W128_state.npz
-  python plot_mu_power.py --json  'results/mu_block/lm_head_step001530_W128_power_*.json'
+  python -m gd_l2.mu.superseded.plot_mu_power --state gd_l2/mu/superseded/results/mu_block/lm_head_step001530_W128_state.npz
+  python -m gd_l2.mu.superseded.plot_mu_power --json  'gd_l2/mu/superseded/results/mu_block/lm_head_step001530_W128_power_*.json'
 """
 import argparse, json, glob
 import numpy as np
@@ -21,7 +21,7 @@ p.add_argument("--json", default=None)
 p.add_argument("--bound", type=float, default=2.5855e-14, help="structural upper bound on mu")
 p.add_argument("--tol", type=float, default=1e-3, help="the convergence target that was used")
 p.add_argument("--secs", type=float, default=25.0, help="seconds per product, for the extrapolation")
-p.add_argument("--out", default="mu_power_nonconvergence.png")
+p.add_argument("--out", default="gd_l2/mu/superseded/mu_power_nonconvergence.png")
 p.add_argument("--title", default="Power iteration on $2\\lambda_{max}I-G$, lm_head, step 1530")
 args = p.parse_args()
 

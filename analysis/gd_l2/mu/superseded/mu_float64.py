@@ -30,7 +30,7 @@ p.add_argument("--tol", type=float, default=1e-9, help="relative tolerance of th
 p.add_argument("--maxiter", type=int, default=1500, help="maximum number of products")
 p.add_argument("--zero_tol", type=float, default=1e-9, help="zero threshold, relative to lam_max")
 p.add_argument("--seed", type=int, default=0)
-p.add_argument("--out", default="results")
+p.add_argument("--out", default="gd_l2/mu/superseded/results")
 p.add_argument("--exp", default="mu_float64")
 args = p.parse_args()
 
