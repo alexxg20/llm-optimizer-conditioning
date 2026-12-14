@@ -6,7 +6,7 @@ from common.load import load_model
 
 #Used to validate if the taken weights are correct
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]   # analysis/
 CKPT = os.path.join(os.environ.get("W8") or HERE / "weights", "model_step000153.safetensors")   # W8 is set by env.sh
 VAL = HERE / "fineweb100B" / "fineweb_val_000000.bin"
 S = 1024
