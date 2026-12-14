@@ -27,7 +27,7 @@ checkpoint, g the gradient on these windows.
 Needs results/mu_structure/stepNNNNNN/{spectrum.npz, summary.json, by_frequency.json} and the
 direction_curvature.py JSON for the same checkpoint and windows. Saves y as ritz_vector.npy (154 MB).
 
-  python adam_conditioning.py --ckpt $W8/model_step000918.safetensors --full full/ckpt_step000918.pt \
+  python -m adam.adam_conditioning --ckpt $W8/model_step000918.safetensors --full full/ckpt_step000918.pt \
       --step 918 --shard $VAL10 --dc_json results/direction_curvature/step000918_20261125-095324.json
 """
 import argparse, json, time
@@ -60,7 +60,7 @@ p.add_argument("--lanczos", type=int, default=80, help="Lanczos steps (one produ
 p.add_argument("--delta", type=float, default=1e-3, help="failure probability of the Lanczos upper bound")
 p.add_argument("--seed", type=int, default=0)
 p.add_argument("--mu_dir", default="results/mu_structure", help="mu_structure.py / mu_by_frequency.py output")
-p.add_argument("--out", default="results/adam_conditioning")
+p.add_argument("--out", default="adam/results/adam_conditioning")
 args = p.parse_args()
 
 t0 = time.time()

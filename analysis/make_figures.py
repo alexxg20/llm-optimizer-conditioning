@@ -182,10 +182,10 @@ def fig_blocks(root, out, step=1530):
 
 
 def fig_kappa_918(root, out, step=918):
-    if not Path(f"{root}/results/adam_conditioning/step{step:06d}/adam_conditioning.json").exists():
+    if not Path(f"{root}/adam/results/adam_conditioning/step{step:06d}/adam_conditioning.json").exists():
         print(f"fig3 skipped: no Adam result at step {step}")
         return
-    a = load(f"{root}/results/adam_conditioning/step{step:06d}/adam_conditioning.json")["cutoffs"]
+    a = load(f"{root}/adam/results/adam_conditioning/step{step:06d}/adam_conditioning.json")["cutoffs"]
     m = load(f"{root}/sign_linf/results/linf_bounds/step{step:06d}/muinf_rows.json")["cutoffs"]
     cut = [c["min_count"] for c in a]
     kap = {"gd": [c["kappa_2_lower_bound"] for c in a], "adam": [c["kappa_adam_lower_bound"] for c in a],
@@ -254,7 +254,7 @@ def fig_who_learns(root, out, step=918):
 
 
 def adam_runs(root):
-    runs = [load(p) for p in glob.glob(f"{root}/results/adam_conditioning/step*/adam_conditioning.json")]
+    runs = [load(p) for p in glob.glob(f"{root}/adam/results/adam_conditioning/step*/adam_conditioning.json")]
     runs = [a for a in runs if "partial" not in a]          # a run stopped during Lanczos leaves a partial file
     return sorted(runs, key=lambda a: a["config"]["step"])
 

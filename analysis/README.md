@@ -276,7 +276,7 @@ as λ_max is for gradient descent.
   | 100 | 516 | 8.07e-9 | 2,276 | 2.8e11 | 4.3e9 |
   | 1,000 | 44 | 6.18e-8 | 1,261 | 2.0e10 | 6.1e8 |
 
-### Adam's geometry of lm_head at step 918 (`results/adam_conditioning/step000918`)
+### Adam's geometry of lm_head at step 918 (`adam/results/adam_conditioning/step000918`)
 
 With a fixed denominator P = diag(√v̂′ + ε), Adam without momentum is gradient descent in y = P^½x, where the
 quadratic model has curvature G̃ = P^-½ G P^-½. So κ̃ = λ_max(G̃)/λ_min(G̃) is Adam's condition number, at the
@@ -388,7 +388,7 @@ block 11, final norm and lm_head from cached inputs, float32, 41–49 s on the V
 
 A side analysis: Adam's geometry is not one of the three norms above. The step-918 analyses of lm_head (μ and κ₂, one step on the quadratic with `--split`, Adam's geometry) at five
 more checkpoints, with the same data and settings (`scripts/run_geometry_sweep.sh`; `results/mu_structure/stepNNNNNN`,
-`results/direction_curvature/stepNNNNNN_*.json`, `results/adam_conditioning/stepNNNNNN`). lr is the learning
+`results/direction_curvature/stepNNNNNN_*.json`, `adam/results/adam_conditioning/stepNNNNNN`). lr is the learning
 rate of Adam's next update: 0.008 until step 930, then linear down to 0 at step 1530. Adam's threshold with
 momentum is (2 + 2β₁)/((1 − β₁)·lr), 2,250 at lr 0.008.
 
@@ -485,7 +485,7 @@ lower bound on λ_max of the full G. For `lm_head`, hidden states are cached onc
 | `sign_linf/linf_bounds.py` | two-sided bounds on L∞ of lm_head: structural bound, diagonal certificates with Lanczos, sign ascent from their Ritz vectors (`--mode small` checks them against brute force on a 20-coordinate block) |
 | `sign_linf/muinf_rows.py` | upper bounds on μ∞ (min of xᵀGx over ‖x‖∞ = 1) of lm_head from the closed form 1/max_i (G_jj⁻¹)_ii on row blocks, for all rows and for frequent tokens (`--mode small` checks the closed form against enumeration of active sets) |
 | `direction_curvature.py` | one step of GD, sign descent and Adam on the quadratic model of lm_head: best step size, predicted and actual loss decrease (needs the full checkpoint with the optimizer state) |
-| `adam_conditioning.py` | λ_max, μ and κ of lm_head in Adam's geometry, P^-½ G P^-½ with P Adam's denominator: Lanczos, row blocks, identical rows, per target count, ε = 0 |
+| `adam/adam_conditioning.py` | λ_max, μ and κ of lm_head in Adam's geometry, P^-½ G P^-½ with P Adam's denominator: Lanczos, row blocks, identical rows, per target count, ε = 0 |
 | `muon_op/opnorm_bounds.py` | Muon's smoothness L_op of the layer-11 matrices: synthetic tests, lower bounds by polar ascent (`full`), K-FAC and refit Kronecker models (`kfac`, `nkp`), upper bounds by Kronecker (`cert`) and eigenbasis-diagonal (`cert2`) certificates |
 | `compare.py` | tables and plots of one experiment from the index |
 | `make_figures.py` | the figures in `figures/`, from the result files |
