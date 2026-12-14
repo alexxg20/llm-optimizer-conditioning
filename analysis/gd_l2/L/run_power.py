@@ -18,7 +18,11 @@ p.add_argument("--step", type=int, required=True)             # sets the attenti
 p.add_argument("--shard", required=True)                      # a .bin file with the tokens
 p.add_argument("--S", type=int, default=4096)                 # window length
 p.add_argument("--W", type=int, default=128)                  # number of windows
-p.add_argument("--set", type=int, default=0, help="shift window starts by set*S tokens (disjoint window sets)")
+p.add_argument("--set", type=int, default=0, help="which window set (0 = the batch used everywhere)")
+p.add_argument("--K", type=int, default=0,
+               help="0: set j shifts the window starts by j*S tokens, keeping the last window fixed, so sets 0 and 1 "
+                    "share half their tokens (kept to reproduce gd_l2/L/results/data_*); K > 0: K disjoint sets, set j shifts "
+                    "every window by j/K of the spacing between windows (the last window is dropped for j > 0)")
 p.add_argument("--params", default="lm_head",                 # regex: which parameters to analyse
                help="e.g. 'lm_head' or 'transformer\\.h\\..*\\.weight$'")
 p.add_argument("--iters", type=int, default=300)
@@ -40,10 +44,19 @@ def load_shard(path):
 # attention window for this step, as in the training script
 attn_blocksize = int(64 * ((args.step / 1530 * (1792 - 64) + 64) // 64))
 
-# token windows: W windows of S tokens, evenly spread, shifted by set*S
+# token windows: W windows of S tokens, evenly spread; --set/--K choose which set
 tokens = load_shard(args.shard)
-starts = np.linspace(0, len(tokens) - args.S - 1 - args.set * args.S, args.W).astype(int) + args.set * args.S
+if args.K > 0:
+    assert 0 <= args.set < args.K, "--set must be in 0..K-1"
+    spacing = (len(tokens) - args.S - 1) / (args.W - 1)
+    assert spacing / args.K >= args.S, "sets would overlap: use a smaller --K"
+    starts = np.linspace(0, len(tokens) - args.S - 1, args.W).astype(int) + int(round(args.set * spacing / args.K))
+    if args.set > 0:
+        starts = starts[:-1]                                  # the last window would run past the shard
+else:
+    starts = np.linspace(0, len(tokens) - args.S - 1 - args.set * args.S, args.W).astype(int) + args.set * args.S
 assert np.all(np.diff(starts) >= args.S), "windows overlap: use fewer windows or a smaller --set"
+assert starts[-1] + args.S < len(tokens)
 windows = [torch.from_numpy(tokens[s : s + args.S].astype(np.int64)).cuda() for s in starts]
 
 # which parameters to analyse; all others stay fixed at the checkpoint
@@ -88,7 +101,8 @@ stamp = time.strftime("%Y%m%d-%H%M%S")
 out = Path(args.out) / args.exp
 out.mkdir(parents=True, exist_ok=True)
 params_tag = re.sub(r"[^A-Za-z0-9]+", "-", args.params).strip("-")
-tag = f"step{args.step:06d}_{params_tag}_S{args.S}_W{args.W}_seed{args.seed}_set{args.set}_{stamp}"
+set_tag = f"set{args.set}" + (f"of{args.K}" if args.K > 0 else "")
+tag = f"step{args.step:06d}_{params_tag}_S{args.S}_W{args.W}_seed{args.seed}_{set_tag}_{stamp}"
 
 try:
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip() or None

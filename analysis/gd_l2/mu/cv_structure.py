@@ -34,6 +34,8 @@ p.add_argument("--shard", required=True)
 p.add_argument("--param", default="attn.c_v.weight", help="parameter of the last block, relative to it")
 p.add_argument("--S", type=int, default=4096)
 p.add_argument("--W", type=int, default=128)
+p.add_argument("--set", type=int, default=0, help="window set, as in run_power.py --K (0 = the usual batch)")
+p.add_argument("--K", type=int, default=0, help="number of disjoint window sets (run_power.py --K); 0 = set 0 only")
 p.add_argument("--check_windows", type=int, default=2)
 p.add_argument("--check_S", type=int, default=1024, help="window length for the full-model check (memory)")
 p.add_argument("--power_tol", type=float, default=1e-3)
@@ -61,6 +63,16 @@ unit = lambda x: x / np.linalg.norm(x)
 attn_blocksize = int(64 * ((args.step / 1530 * (1792 - 64) + 64) // 64))
 tokens = load_shard(args.shard)
 starts = np.linspace(0, len(tokens) - args.S - 1, args.W).astype(int)
+if args.K > 0:                                    # disjoint set `set` of K, exactly as run_power.py --K
+    assert 0 <= args.set < args.K, "--set must be in 0..K-1"
+    spacing = (len(tokens) - args.S - 1) / (args.W - 1)
+    assert spacing / args.K >= args.S, "sets would overlap: use a smaller --K"
+    starts = starts + int(round(args.set * spacing / args.K))
+    if args.set > 0:
+        starts = starts[:-1]                      # the last window would run past the shard
+else:
+    assert args.set == 0, "--set > 0 needs --K"
+assert np.all(np.diff(starts) >= args.S) and starts[-1] + args.S < len(tokens)
 windows = [torch.from_numpy(tokens[s : s + args.S].astype(np.int64)).cuda() for s in starts]
 model = load_model(args.ckpt, bf16_embeddings=True)
 model.requires_grad_(False)
@@ -204,7 +216,7 @@ if not args.skip_lanczos:
     ritz_vec = y.astype(np.float32)
 
 tag = re.sub(r"[^A-Za-z0-9]+", "-", args.param.replace(".weight", "")).strip("-")
-outdir = Path(args.out) / f"step{args.step:06d}_L{layer}_{tag}"
+outdir = Path(args.out) / (f"step{args.step:06d}_L{layer}_{tag}" + (f"_set{args.set}of{args.K}" if args.K > 0 else ""))
 outdir.mkdir(parents=True, exist_ok=True)
 if not args.skip_lanczos:
     np.save(outdir / "ritz_vector.npy", ritz_vec)

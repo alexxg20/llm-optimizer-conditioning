@@ -1,0 +1,776 @@
+===== lm_head  step 1530  set 0 of 4  Sun Dec 13 22:49:28 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+analysing 1 tensors, 38.6M parameters:
+    lm_head.weight (50304, 768)
+using cached hidden states for lm_head
+peak GPU memory after first product: 7.11 GiB
+iter    1  lambda=9.91063e-06  rel_change=nan  rel_resid=3.10e+02
+iter    2  lambda=6.60833  rel_change=1.00e+00  rel_resid=5.50e-01
+iter    3  lambda=9.26752  rel_change=2.87e-01  rel_resid=1.82e-01
+iter    4  lambda=9.74969  rel_change=4.95e-02  rel_resid=1.07e-01
+iter    5  lambda=9.9339  rel_change=1.85e-02  rel_resid=7.09e-02
+iter    6  lambda=10.019  rel_change=8.50e-03  rel_resid=5.04e-02
+iter    7  lambda=10.0635  rel_change=4.41e-03  rel_resid=3.80e-02
+iter    8  lambda=10.0894  rel_change=2.57e-03  rel_resid=3.02e-02
+iter    9  lambda=10.1061  rel_change=1.65e-03  rel_resid=2.49e-02
+iter   10  lambda=10.1176  rel_change=1.14e-03  rel_resid=2.11e-02
+iter   11  lambda=10.126  rel_change=8.30e-04  rel_resid=1.83e-02
+iter   12  lambda=10.1324  rel_change=6.27e-04  rel_resid=1.60e-02
+iter   13  lambda=10.1373  rel_change=4.84e-04  rel_resid=1.42e-02
+iter   14  lambda=10.1411  rel_change=3.78e-04  rel_resid=1.26e-02
+iter   15  lambda=10.1442  rel_change=2.98e-04  rel_resid=1.12e-02
+iter   16  lambda=10.1466  rel_change=2.37e-04  rel_resid=1.00e-02
+iter   17  lambda=10.1485  rel_change=1.90e-04  rel_resid=8.95e-03
+iter   18  lambda=10.1501  rel_change=1.53e-04  rel_resid=8.01e-03
+iter   19  lambda=10.1513  rel_change=1.21e-04  rel_resid=7.17e-03
+iter   20  lambda=10.1523  rel_change=9.81e-05  rel_resid=6.41e-03
+iter   21  lambda=10.1531  rel_change=7.70e-05  rel_resid=5.74e-03
+iter   22  lambda=10.1537  rel_change=6.26e-05  rel_resid=5.14e-03
+iter   23  lambda=10.1542  rel_change=5.01e-05  rel_resid=4.60e-03
+iter   24  lambda=10.1546  rel_change=4.08e-05  rel_resid=4.12e-03
+iter   25  lambda=10.1549  rel_change=3.21e-05  rel_resid=3.68e-03
+iter   26  lambda=10.1552  rel_change=2.60e-05  rel_resid=3.30e-03
+iter   27  lambda=10.1554  rel_change=2.01e-05  rel_resid=2.95e-03
+iter   28  lambda=10.1556  rel_change=1.58e-05  rel_resid=2.64e-03
+iter   29  lambda=10.1557  rel_change=1.29e-05  rel_resid=2.36e-03
+iter   30  lambda=10.1558  rel_change=1.09e-05  rel_resid=2.11e-03
+iter   31  lambda=10.1559  rel_change=8.36e-06  rel_resid=1.89e-03
+iter   32  lambda=10.156  rel_change=6.57e-06  rel_resid=1.69e-03
+iter   33  lambda=10.156  rel_change=6.20e-06  rel_resid=1.51e-03
+iter   34  lambda=10.1561  rel_change=4.23e-06  rel_resid=1.36e-03
+iter   35  lambda=10.1561  rel_change=3.66e-06  rel_resid=1.21e-03
+iter   36  lambda=10.1561  rel_change=2.72e-06  rel_resid=1.09e-03
+iter   37  lambda=10.1562  rel_change=2.25e-06  rel_resid=9.71e-04
+converged after 37 iterations
+saved results/sampling_val/step001530_lm-head_S4096_W128_seed0_set0of4_20261213-230320.json results/sampling_val/step001530_lm-head_S4096_W128_seed0_set0of4_20261213-230320.png and results/sampling_val/step001530_lm-head_S4096_W128_seed0_set0of4_20261213-230320_eigvec.npy
+[W1213 23:03:23.024441084 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== lm_head  step 1530  set 1 of 4  Sun Dec 13 23:03:23 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+analysing 1 tensors, 38.6M parameters:
+    lm_head.weight (50304, 768)
+using cached hidden states for lm_head
+peak GPU memory after first product: 7.11 GiB
+iter    1  lambda=9.82708e-06  rel_change=nan  rel_resid=3.15e+02
+iter    2  lambda=6.71175  rel_change=1.00e+00  rel_resid=5.43e-01
+iter    3  lambda=9.33389  rel_change=2.81e-01  rel_resid=1.83e-01
+iter    4  lambda=9.83448  rel_change=5.09e-02  rel_resid=1.12e-01
+iter    5  lambda=10.0432  rel_change=2.08e-02  rel_resid=7.67e-02
+iter    6  lambda=10.1446  rel_change=9.99e-03  rel_resid=5.51e-02
+iter    7  lambda=10.1983  rel_change=5.27e-03  rel_resid=4.14e-02
+iter    8  lambda=10.2294  rel_change=3.03e-03  rel_resid=3.23e-02
+iter    9  lambda=10.2486  rel_change=1.88e-03  rel_resid=2.61e-02
+iter   10  lambda=10.2613  rel_change=1.24e-03  rel_resid=2.16e-02
+iter   11  lambda=10.2701  rel_change=8.54e-04  rel_resid=1.82e-02
+iter   12  lambda=10.2764  rel_change=6.10e-04  rel_resid=1.55e-02
+iter   13  lambda=10.281  rel_change=4.49e-04  rel_resid=1.34e-02
+iter   14  lambda=10.2844  rel_change=3.35e-04  rel_resid=1.17e-02
+iter   15  lambda=10.2871  rel_change=2.55e-04  rel_resid=1.02e-02
+iter   16  lambda=10.2891  rel_change=1.94e-04  rel_resid=8.93e-03
+iter   17  lambda=10.2906  rel_change=1.50e-04  rel_resid=7.84e-03
+iter   18  lambda=10.2918  rel_change=1.15e-04  rel_resid=6.90e-03
+iter   19  lambda=10.2927  rel_change=8.96e-05  rel_resid=6.08e-03
+iter   20  lambda=10.2934  rel_change=6.98e-05  rel_resid=5.36e-03
+iter   21  lambda=10.294  rel_change=5.34e-05  rel_resid=4.72e-03
+iter   22  lambda=10.2944  rel_change=4.22e-05  rel_resid=4.16e-03
+iter   23  lambda=10.2947  rel_change=3.24e-05  rel_resid=3.67e-03
+iter   24  lambda=10.295  rel_change=2.57e-05  rel_resid=3.24e-03
+iter   25  lambda=10.2952  rel_change=1.98e-05  rel_resid=2.86e-03
+iter   26  lambda=10.2954  rel_change=1.56e-05  rel_resid=2.52e-03
+iter   27  lambda=10.2955  rel_change=1.19e-05  rel_resid=2.22e-03
+iter   28  lambda=10.2956  rel_change=9.45e-06  rel_resid=1.96e-03
+iter   29  lambda=10.2957  rel_change=7.23e-06  rel_resid=1.73e-03
+iter   30  lambda=10.2957  rel_change=5.56e-06  rel_resid=1.53e-03
+iter   31  lambda=10.2958  rel_change=3.80e-06  rel_resid=1.35e-03
+iter   32  lambda=10.2958  rel_change=4.54e-06  rel_resid=1.19e-03
+iter   33  lambda=10.2958  rel_change=1.67e-06  rel_resid=1.05e-03
+iter   34  lambda=10.2958  rel_change=1.76e-06  rel_resid=9.25e-04
+converged after 34 iterations
+saved results/sampling_val/step001530_lm-head_S4096_W128_seed0_set1of4_20261213-231605.json results/sampling_val/step001530_lm-head_S4096_W128_seed0_set1of4_20261213-231605.png and results/sampling_val/step001530_lm-head_S4096_W128_seed0_set1of4_20261213-231605_eigvec.npy
+[W1213 23:16:07.496437440 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== lm_head  step 1530  set 2 of 4  Sun Dec 13 23:16:08 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+analysing 1 tensors, 38.6M parameters:
+    lm_head.weight (50304, 768)
+using cached hidden states for lm_head
+peak GPU memory after first product: 7.11 GiB
+iter    1  lambda=9.72832e-06  rel_change=nan  rel_resid=3.12e+02
+iter    2  lambda=6.53184  rel_change=1.00e+00  rel_resid=5.42e-01
+iter    3  lambda=9.06658  rel_change=2.80e-01  rel_resid=1.78e-01
+iter    4  lambda=9.52115  rel_change=4.77e-02  rel_resid=1.07e-01
+iter    5  lambda=9.70503  rel_change=1.89e-02  rel_resid=7.33e-02
+iter    6  lambda=9.79454  rel_change=9.14e-03  rel_resid=5.30e-02
+iter    7  lambda=9.84284  rel_change=4.91e-03  rel_resid=4.03e-02
+iter    8  lambda=9.8715  rel_change=2.90e-03  rel_resid=3.21e-02
+iter    9  lambda=9.89005  rel_change=1.88e-03  rel_resid=2.66e-02
+iter   10  lambda=9.90296  rel_change=1.30e-03  rel_resid=2.27e-02
+iter   11  lambda=9.91248  rel_change=9.61e-04  rel_resid=1.98e-02
+iter   12  lambda=9.91982  rel_change=7.39e-04  rel_resid=1.76e-02
+iter   13  lambda=9.92562  rel_change=5.85e-04  rel_resid=1.58e-02
+iter   14  lambda=9.93033  rel_change=4.74e-04  rel_resid=1.43e-02
+iter   15  lambda=9.93421  rel_change=3.90e-04  rel_resid=1.30e-02
+iter   16  lambda=9.93741  rel_change=3.22e-04  rel_resid=1.19e-02
+iter   17  lambda=9.94008  rel_change=2.69e-04  rel_resid=1.08e-02
+iter   18  lambda=9.94231  rel_change=2.24e-04  rel_resid=9.91e-03
+iter   19  lambda=9.94418  rel_change=1.88e-04  rel_resid=9.06e-03
+iter   20  lambda=9.94574  rel_change=1.57e-04  rel_resid=8.30e-03
+iter   21  lambda=9.94706  rel_change=1.33e-04  rel_resid=7.59e-03
+iter   22  lambda=9.94816  rel_change=1.11e-04  rel_resid=6.95e-03
+iter   23  lambda=9.94908  rel_change=9.26e-05  rel_resid=6.36e-03
+iter   24  lambda=9.94986  rel_change=7.78e-05  rel_resid=5.82e-03
+iter   25  lambda=9.9505  rel_change=6.45e-05  rel_resid=5.33e-03
+iter   26  lambda=9.95105  rel_change=5.49e-05  rel_resid=4.87e-03
+iter   27  lambda=9.95149  rel_change=4.50e-05  rel_resid=4.46e-03
+iter   28  lambda=9.95187  rel_change=3.78e-05  rel_resid=4.08e-03
+iter   29  lambda=9.95219  rel_change=3.20e-05  rel_resid=3.73e-03
+iter   30  lambda=9.95246  rel_change=2.72e-05  rel_resid=3.41e-03
+iter   31  lambda=9.95268  rel_change=2.19e-05  rel_resid=3.12e-03
+iter   32  lambda=9.95287  rel_change=1.90e-05  rel_resid=2.86e-03
+iter   33  lambda=9.95302  rel_change=1.53e-05  rel_resid=2.61e-03
+iter   34  lambda=9.95315  rel_change=1.36e-05  rel_resid=2.39e-03
+iter   35  lambda=9.95327  rel_change=1.16e-05  rel_resid=2.19e-03
+iter   36  lambda=9.95335  rel_change=8.05e-06  rel_resid=2.00e-03
+iter   37  lambda=9.95343  rel_change=7.67e-06  rel_resid=1.83e-03
+iter   38  lambda=9.9535  rel_change=7.19e-06  rel_resid=1.67e-03
+iter   39  lambda=9.95355  rel_change=4.79e-06  rel_resid=1.53e-03
+iter   40  lambda=9.9536  rel_change=4.98e-06  rel_resid=1.40e-03
+iter   41  lambda=9.95363  rel_change=3.55e-06  rel_resid=1.28e-03
+iter   42  lambda=9.95366  rel_change=3.45e-06  rel_resid=1.17e-03
+iter   43  lambda=9.95369  rel_change=2.87e-06  rel_resid=1.07e-03
+iter   44  lambda=9.95371  rel_change=1.92e-06  rel_resid=9.79e-04
+converged after 44 iterations
+saved results/sampling_val/step001530_lm-head_S4096_W128_seed0_set2of4_20261213-233222.json results/sampling_val/step001530_lm-head_S4096_W128_seed0_set2of4_20261213-233222.png and results/sampling_val/step001530_lm-head_S4096_W128_seed0_set2of4_20261213-233222_eigvec.npy
+[W1213 23:32:24.643693880 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== lm_head  step 1530  set 3 of 4  Sun Dec 13 23:32:25 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+analysing 1 tensors, 38.6M parameters:
+    lm_head.weight (50304, 768)
+using cached hidden states for lm_head
+peak GPU memory after first product: 7.11 GiB
+iter    1  lambda=9.83647e-06  rel_change=nan  rel_resid=3.16e+02
+iter    2  lambda=6.77949  rel_change=1.00e+00  rel_resid=5.47e-01
+iter    3  lambda=9.4561  rel_change=2.83e-01  rel_resid=1.80e-01
+iter    4  lambda=9.94002  rel_change=4.87e-02  rel_resid=1.08e-01
+iter    5  lambda=10.1334  rel_change=1.91e-02  rel_resid=7.29e-02
+iter    6  lambda=10.2256  rel_change=9.01e-03  rel_resid=5.22e-02
+iter    7  lambda=10.2743  rel_change=4.74e-03  rel_resid=3.94e-02
+iter    8  lambda=10.3027  rel_change=2.75e-03  rel_resid=3.09e-02
+iter    9  lambda=10.3205  rel_change=1.73e-03  rel_resid=2.51e-02
+iter   10  lambda=10.3324  rel_change=1.15e-03  rel_resid=2.09e-02
+iter   11  lambda=10.3408  rel_change=8.08e-04  rel_resid=1.77e-02
+iter   12  lambda=10.3468  rel_change=5.84e-04  rel_resid=1.52e-02
+iter   13  lambda=10.3513  rel_change=4.31e-04  rel_resid=1.31e-02
+iter   14  lambda=10.3546  rel_change=3.22e-04  rel_resid=1.14e-02
+iter   15  lambda=10.3571  rel_change=2.45e-04  rel_resid=9.96e-03
+iter   16  lambda=10.3591  rel_change=1.85e-04  rel_resid=8.70e-03
+iter   17  lambda=10.3605  rel_change=1.41e-04  rel_resid=7.62e-03
+iter   18  lambda=10.3616  rel_change=1.09e-04  rel_resid=6.67e-03
+iter   19  lambda=10.3625  rel_change=8.33e-05  rel_resid=5.85e-03
+iter   20  lambda=10.3632  rel_change=6.37e-05  rel_resid=5.12e-03
+iter   21  lambda=10.3637  rel_change=4.97e-05  rel_resid=4.49e-03
+iter   22  lambda=10.3641  rel_change=3.75e-05  rel_resid=3.94e-03
+iter   23  lambda=10.3644  rel_change=2.96e-05  rel_resid=3.46e-03
+iter   24  lambda=10.3646  rel_change=2.20e-05  rel_resid=3.03e-03
+iter   25  lambda=10.3648  rel_change=1.72e-05  rel_resid=2.66e-03
+iter   26  lambda=10.3649  rel_change=1.32e-05  rel_resid=2.33e-03
+iter   27  lambda=10.365  rel_change=1.00e-05  rel_resid=2.04e-03
+iter   28  lambda=10.3651  rel_change=8.28e-06  rel_resid=1.79e-03
+iter   29  lambda=10.3652  rel_change=6.35e-06  rel_resid=1.57e-03
+iter   30  lambda=10.3652  rel_change=4.69e-06  rel_resid=1.38e-03
+iter   31  lambda=10.3653  rel_change=3.13e-06  rel_resid=1.21e-03
+iter   32  lambda=10.3653  rel_change=2.76e-06  rel_resid=1.06e-03
+iter   33  lambda=10.3653  rel_change=2.39e-06  rel_resid=9.30e-04
+converged after 33 iterations
+saved results/sampling_val/step001530_lm-head_S4096_W128_seed0_set3of4_20261213-234445.json results/sampling_val/step001530_lm-head_S4096_W128_seed0_set3of4_20261213-234445.png and results/sampling_val/step001530_lm-head_S4096_W128_seed0_set3of4_20261213-234445_eigvec.npy
+[W1213 23:44:48.830502057 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== lm_head  step 765  set 0 of 4  Sun Dec 13 23:44:48 CET 2026 =====
+checkpoint step: 765
+loaded /home/ML_project/nano_gpt/weights/model_step000765.safetensors with 625.8M parameters
+analysing 1 tensors, 38.6M parameters:
+    lm_head.weight (50304, 768)
+using cached hidden states for lm_head
+peak GPU memory after first product: 7.11 GiB
+iter    1  lambda=1.12864e-05  rel_change=nan  rel_resid=3.26e+02
+iter    2  lambda=8.21319  rel_change=1.00e+00  rel_resid=5.66e-01
+iter    3  lambda=11.7834  rel_change=3.03e-01  rel_resid=1.98e-01
+iter    4  lambda=12.5132  rel_change=5.83e-02  rel_resid=1.17e-01
+iter    5  lambda=12.7955  rel_change=2.21e-02  rel_resid=7.65e-02
+iter    6  lambda=12.9216  rel_change=9.76e-03  rel_resid=5.27e-02
+iter    7  lambda=12.983  rel_change=4.73e-03  rel_resid=3.79e-02
+iter    8  lambda=13.0155  rel_change=2.49e-03  rel_resid=2.83e-02
+iter    9  lambda=13.0339  rel_change=1.41e-03  rel_resid=2.18e-02
+iter   10  lambda=13.045  rel_change=8.49e-04  rel_resid=1.72e-02
+iter   11  lambda=13.052  rel_change=5.33e-04  rel_resid=1.38e-02
+iter   12  lambda=13.0565  rel_change=3.46e-04  rel_resid=1.13e-02
+iter   13  lambda=13.0595  rel_change=2.33e-04  rel_resid=9.32e-03
+iter   14  lambda=13.0616  rel_change=1.58e-04  rel_resid=7.76e-03
+iter   15  lambda=13.063  rel_change=1.11e-04  rel_resid=6.51e-03
+iter   16  lambda=13.064  rel_change=7.69e-05  rel_resid=5.48e-03
+iter   17  lambda=13.0648  rel_change=5.60e-05  rel_resid=4.62e-03
+iter   18  lambda=13.0653  rel_change=3.91e-05  rel_resid=3.91e-03
+iter   19  lambda=13.0657  rel_change=2.83e-05  rel_resid=3.32e-03
+iter   20  lambda=13.0659  rel_change=2.01e-05  rel_resid=2.81e-03
+iter   21  lambda=13.0661  rel_change=1.53e-05  rel_resid=2.39e-03
+iter   22  lambda=13.0662  rel_change=1.04e-05  rel_resid=2.03e-03
+iter   23  lambda=13.0663  rel_change=7.44e-06  rel_resid=1.72e-03
+iter   24  lambda=13.0664  rel_change=5.55e-06  rel_resid=1.47e-03
+iter   25  lambda=13.0665  rel_change=3.94e-06  rel_resid=1.25e-03
+iter   26  lambda=13.0665  rel_change=2.77e-06  rel_resid=1.06e-03
+iter   27  lambda=13.0665  rel_change=2.48e-06  rel_resid=9.01e-04
+converged after 27 iterations
+saved results/sampling_val/step000765_lm-head_S4096_W128_seed0_set0of4_20261213-235515.json results/sampling_val/step000765_lm-head_S4096_W128_seed0_set0of4_20261213-235515.png and results/sampling_val/step000765_lm-head_S4096_W128_seed0_set0of4_20261213-235515_eigvec.npy
+[W1213 23:55:18.753571551 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== lm_head  step 765  set 1 of 4  Sun Dec 13 23:55:18 CET 2026 =====
+checkpoint step: 765
+loaded /home/ML_project/nano_gpt/weights/model_step000765.safetensors with 625.8M parameters
+analysing 1 tensors, 38.6M parameters:
+    lm_head.weight (50304, 768)
+using cached hidden states for lm_head
+peak GPU memory after first product: 7.11 GiB
+iter    1  lambda=1.12206e-05  rel_change=nan  rel_resid=3.31e+02
+iter    2  lambda=8.40164  rel_change=1.00e+00  rel_resid=5.57e-01
+iter    3  lambda=11.9211  rel_change=2.95e-01  rel_resid=1.97e-01
+iter    4  lambda=12.6642  rel_change=5.87e-02  rel_resid=1.21e-01
+iter    5  lambda=12.9761  rel_change=2.40e-02  rel_resid=8.17e-02
+iter    6  lambda=13.1232  rel_change=1.12e-02  rel_resid=5.72e-02
+iter    7  lambda=13.1971  rel_change=5.60e-03  rel_resid=4.14e-02
+iter    8  lambda=13.2364  rel_change=2.97e-03  rel_resid=3.08e-02
+iter    9  lambda=13.2584  rel_change=1.66e-03  rel_resid=2.34e-02
+iter   10  lambda=13.2712  rel_change=9.68e-04  rel_resid=1.81e-02
+iter   11  lambda=13.279  rel_change=5.86e-04  rel_resid=1.43e-02
+iter   12  lambda=13.2838  rel_change=3.65e-04  rel_resid=1.14e-02
+iter   13  lambda=13.2869  rel_change=2.33e-04  rel_resid=9.17e-03
+iter   14  lambda=13.289  rel_change=1.53e-04  rel_resid=7.46e-03
+iter   15  lambda=13.2903  rel_change=1.01e-04  rel_resid=6.12e-03
+iter   16  lambda=13.2912  rel_change=6.73e-05  rel_resid=5.05e-03
+iter   17  lambda=13.2918  rel_change=4.75e-05  rel_resid=4.18e-03
+iter   18  lambda=13.2923  rel_change=3.19e-05  rel_resid=3.48e-03
+iter   19  lambda=13.2925  rel_change=2.20e-05  rel_resid=2.90e-03
+iter   20  lambda=13.2928  rel_change=1.56e-05  rel_resid=2.42e-03
+iter   21  lambda=13.2929  rel_change=1.08e-05  rel_resid=2.02e-03
+iter   22  lambda=13.293  rel_change=7.53e-06  rel_resid=1.69e-03
+iter   23  lambda=13.2931  rel_change=5.45e-06  rel_resid=1.42e-03
+iter   24  lambda=13.2931  rel_change=3.66e-06  rel_resid=1.19e-03
+iter   25  lambda=13.2931  rel_change=2.30e-06  rel_resid=9.98e-04
+converged after 25 iterations
+saved results/sampling_val/step000765_lm-head_S4096_W128_seed0_set1of4_20261214-000447.json results/sampling_val/step000765_lm-head_S4096_W128_seed0_set1of4_20261214-000447.png and results/sampling_val/step000765_lm-head_S4096_W128_seed0_set1of4_20261214-000447_eigvec.npy
+[W1214 00:04:50.259432947 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== lm_head  step 765  set 2 of 4  Mon Dec 14 00:04:50 CET 2026 =====
+checkpoint step: 765
+loaded /home/ML_project/nano_gpt/weights/model_step000765.safetensors with 625.8M parameters
+analysing 1 tensors, 38.6M parameters:
+    lm_head.weight (50304, 768)
+using cached hidden states for lm_head
+peak GPU memory after first product: 7.11 GiB
+iter    1  lambda=1.11331e-05  rel_change=nan  rel_resid=3.27e+02
+iter    2  lambda=8.13131  rel_change=1.00e+00  rel_resid=5.58e-01
+iter    3  lambda=11.5342  rel_change=2.95e-01  rel_resid=1.93e-01
+iter    4  lambda=12.2231  rel_change=5.64e-02  rel_resid=1.18e-01
+iter    5  lambda=12.5122  rel_change=2.31e-02  rel_resid=8.13e-02
+iter    6  lambda=12.6541  rel_change=1.12e-02  rel_resid=5.85e-02
+iter    7  lambda=12.7296  rel_change=5.94e-03  rel_resid=4.38e-02
+iter    8  lambda=12.7728  rel_change=3.38e-03  rel_resid=3.38e-02
+iter    9  lambda=12.7988  rel_change=2.04e-03  rel_resid=2.68e-02
+iter   10  lambda=12.8154  rel_change=1.29e-03  rel_resid=2.17e-02
+iter   11  lambda=12.8264  rel_change=8.54e-04  rel_resid=1.79e-02
+iter   12  lambda=12.8339  rel_change=5.85e-04  rel_resid=1.49e-02
+iter   13  lambda=12.8391  rel_change=4.11e-04  rel_resid=1.26e-02
+iter   14  lambda=12.8429  rel_change=2.94e-04  rel_resid=1.08e-02
+iter   15  lambda=12.8457  rel_change=2.16e-04  rel_resid=9.25e-03
+iter   16  lambda=12.8478  rel_change=1.60e-04  rel_resid=7.99e-03
+iter   17  lambda=12.8493  rel_change=1.18e-04  rel_resid=6.92e-03
+iter   18  lambda=12.8504  rel_change=9.01e-05  rel_resid=6.01e-03
+iter   19  lambda=12.8513  rel_change=6.73e-05  rel_resid=5.23e-03
+iter   20  lambda=12.852  rel_change=5.16e-05  rel_resid=4.55e-03
+iter   21  lambda=12.8525  rel_change=3.87e-05  rel_resid=3.97e-03
+iter   22  lambda=12.8528  rel_change=3.01e-05  rel_resid=3.46e-03
+iter   23  lambda=12.8531  rel_change=2.18e-05  rel_resid=3.02e-03
+===== lm_head  step 1530  set 0 of 4: done before, skipped
+===== lm_head  step 1530  set 1 of 4: done before, skipped
+===== lm_head  step 1530  set 2 of 4: done before, skipped
+===== lm_head  step 1530  set 3 of 4: done before, skipped
+===== lm_head  step 765  set 0 of 4: done before, skipped
+===== lm_head  step 765  set 1 of 4: done before, skipped
+===== lm_head  step 765  set 2 of 4  Mon Dec 14 08:47:23 CET 2026 =====
+checkpoint step: 765
+loaded /home/ML_project/nano_gpt/weights/model_step000765.safetensors with 625.8M parameters
+analysing 1 tensors, 38.6M parameters:
+    lm_head.weight (50304, 768)
+using cached hidden states for lm_head
+peak GPU memory after first product: 7.11 GiB
+iter    1  lambda=1.11331e-05  rel_change=nan  rel_resid=3.27e+02
+iter    2  lambda=8.13131  rel_change=1.00e+00  rel_resid=5.58e-01
+iter    3  lambda=11.5342  rel_change=2.95e-01  rel_resid=1.93e-01
+iter    4  lambda=12.2231  rel_change=5.64e-02  rel_resid=1.18e-01
+iter    5  lambda=12.5122  rel_change=2.31e-02  rel_resid=8.13e-02
+iter    6  lambda=12.6541  rel_change=1.12e-02  rel_resid=5.85e-02
+iter    7  lambda=12.7296  rel_change=5.94e-03  rel_resid=4.38e-02
+iter    8  lambda=12.7728  rel_change=3.38e-03  rel_resid=3.38e-02
+iter    9  lambda=12.7988  rel_change=2.04e-03  rel_resid=2.68e-02
+iter   10  lambda=12.8154  rel_change=1.29e-03  rel_resid=2.17e-02
+iter   11  lambda=12.8264  rel_change=8.54e-04  rel_resid=1.79e-02
+iter   12  lambda=12.8339  rel_change=5.85e-04  rel_resid=1.49e-02
+iter   13  lambda=12.8391  rel_change=4.11e-04  rel_resid=1.26e-02
+iter   14  lambda=12.8429  rel_change=2.94e-04  rel_resid=1.08e-02
+iter   15  lambda=12.8457  rel_change=2.16e-04  rel_resid=9.25e-03
+iter   16  lambda=12.8478  rel_change=1.60e-04  rel_resid=7.99e-03
+iter   17  lambda=12.8493  rel_change=1.18e-04  rel_resid=6.92e-03
+iter   18  lambda=12.8504  rel_change=9.01e-05  rel_resid=6.01e-03
+iter   19  lambda=12.8513  rel_change=6.73e-05  rel_resid=5.23e-03
+iter   20  lambda=12.852  rel_change=5.16e-05  rel_resid=4.55e-03
+iter   21  lambda=12.8525  rel_change=3.87e-05  rel_resid=3.97e-03
+iter   22  lambda=12.8528  rel_change=3.01e-05  rel_resid=3.46e-03
+iter   23  lambda=12.8531  rel_change=2.18e-05  rel_resid=3.02e-03
+iter   24  lambda=12.8533  rel_change=1.72e-05  rel_resid=2.64e-03
+iter   25  lambda=12.8535  rel_change=1.28e-05  rel_resid=2.30e-03
+iter   26  lambda=12.8536  rel_change=1.05e-05  rel_resid=2.01e-03
+iter   27  lambda=12.8537  rel_change=7.49e-06  rel_resid=1.76e-03
+iter   28  lambda=12.8538  rel_change=5.64e-06  rel_resid=1.54e-03
+iter   29  lambda=12.8539  rel_change=4.23e-06  rel_resid=1.34e-03
+iter   30  lambda=12.8539  rel_change=3.71e-06  rel_resid=1.17e-03
+iter   31  lambda=12.8539  rel_change=2.23e-06  rel_resid=1.02e-03
+iter   32  lambda=12.854  rel_change=2.00e-06  rel_resid=8.94e-04
+converged after 32 iterations
+saved results/sampling_val/step000765_lm-head_S4096_W128_seed0_set2of4_20261214-090148.json results/sampling_val/step000765_lm-head_S4096_W128_seed0_set2of4_20261214-090148.png and results/sampling_val/step000765_lm-head_S4096_W128_seed0_set2of4_20261214-090148_eigvec.npy
+[W1214 09:01:52.763619153 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== lm_head  step 765  set 3 of 4  Mon Dec 14 09:01:53 CET 2026 =====
+checkpoint step: 765
+loaded /home/ML_project/nano_gpt/weights/model_step000765.safetensors with 625.8M parameters
+analysing 1 tensors, 38.6M parameters:
+    lm_head.weight (50304, 768)
+using cached hidden states for lm_head
+peak GPU memory after first product: 7.11 GiB
+iter    1  lambda=1.12361e-05  rel_change=nan  rel_resid=3.32e+02
+iter    2  lambda=8.45528  rel_change=1.00e+00  rel_resid=5.61e-01
+iter    3  lambda=12.0419  rel_change=2.98e-01  rel_resid=1.94e-01
+iter    4  lambda=12.7689  rel_change=5.69e-02  rel_resid=1.17e-01
+iter    5  lambda=13.0625  rel_change=2.25e-02  rel_resid=7.82e-02
+iter    6  lambda=13.1978  rel_change=1.03e-02  rel_resid=5.44e-02
+iter    7  lambda=13.2649  rel_change=5.06e-03  rel_resid=3.92e-02
+iter    8  lambda=13.3005  rel_change=2.67e-03  rel_resid=2.92e-02
+iter    9  lambda=13.3204  rel_change=1.49e-03  rel_resid=2.23e-02
+iter   10  lambda=13.3321  rel_change=8.79e-04  rel_resid=1.73e-02
+iter   11  lambda=13.3393  rel_change=5.38e-04  rel_resid=1.37e-02
+iter   12  lambda=13.3438  rel_change=3.40e-04  rel_resid=1.10e-02
+iter   13  lambda=13.3467  rel_change=2.21e-04  rel_resid=8.98e-03
+iter   14  lambda=13.3487  rel_change=1.46e-04  rel_resid=7.36e-03
+iter   15  lambda=13.35  rel_change=9.82e-05  rel_resid=6.08e-03
+iter   16  lambda=13.3509  rel_change=6.79e-05  rel_resid=5.05e-03
+iter   17  lambda=13.3515  rel_change=4.71e-05  rel_resid=4.20e-03
+iter   18  lambda=13.352  rel_change=3.19e-05  rel_resid=3.51e-03
+iter   19  lambda=13.3523  rel_change=2.25e-05  rel_resid=2.94e-03
+iter   20  lambda=13.3525  rel_change=1.60e-05  rel_resid=2.46e-03
+iter   21  lambda=13.3526  rel_change=1.13e-05  rel_resid=2.07e-03
+iter   22  lambda=13.3527  rel_change=8.00e-06  rel_resid=1.74e-03
+iter   23  lambda=13.3528  rel_change=6.00e-06  rel_resid=1.46e-03
+iter   24  lambda=13.3529  rel_change=3.50e-06  rel_resid=1.23e-03
+iter   25  lambda=13.3529  rel_change=3.36e-06  rel_resid=1.03e-03
+iter   26  lambda=13.3529  rel_change=1.86e-06  rel_resid=8.68e-04
+converged after 26 iterations
+saved results/sampling_val/step000765_lm-head_S4096_W128_seed0_set3of4_20261214-091406.json results/sampling_val/step000765_lm-head_S4096_W128_seed0_set3of4_20261214-091406.png and results/sampling_val/step000765_lm-head_S4096_W128_seed0_set3of4_20261214-091406_eigvec.npy
+[W1214 09:14:10.007429483 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== layer 11 attn.c_q.weight  step 1530  set 1 of 4  Mon Dec 14 09:14:10 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+[    53 s] block transformer.h.11.attn.c_q.weight: shape (768, 768), n = 589,824; 127 windows x 4096 tokens cached
+[    91 s] 1. cached vs full model 0.00e+00, symmetry 7.28e-08, float32 vs float64 9.29e-07; 37.8 s per product on all windows (Lanczos at most 600 products = 6.3 h)
+iter    1  lambda=2.59386e-06  rel_change=nan  rel_resid=9.45e+01
+iter    2  lambda=0.054782  rel_change=1.00e+00  rel_resid=4.46e-01
+iter    3  lambda=0.0724605  rel_change=2.44e-01  rel_resid=2.58e-01
+iter    4  lambda=0.0805275  rel_change=1.00e-01  rel_resid=1.59e-01
+iter    5  lambda=0.0837903  rel_change=3.89e-02  rel_resid=9.25e-02
+iter    6  lambda=0.0849206  rel_change=1.33e-02  rel_resid=5.28e-02
+iter    7  lambda=0.0852932  rel_change=4.37e-03  rel_resid=3.02e-02
+iter    8  lambda=0.0854156  rel_change=1.43e-03  rel_resid=1.74e-02
+iter    9  lambda=0.0854564  rel_change=4.77e-04  rel_resid=1.01e-02
+iter   10  lambda=0.0854702  rel_change=1.61e-04  rel_resid=5.92e-03
+iter   11  lambda=0.0854749  rel_change=5.56e-05  rel_resid=3.50e-03
+iter   12  lambda=0.0854766  rel_change=1.95e-05  rel_resid=2.08e-03
+iter   13  lambda=0.0854772  rel_change=6.85e-06  rel_resid=1.25e-03
+iter   14  lambda=0.0854774  rel_change=2.58e-06  rel_resid=7.51e-04
+iter   15  lambda=0.0854775  rel_change=8.49e-07  rel_resid=4.54e-04
+converged after 15 iterations
+[   673 s] 2. L = 0.0854775 after 15 products; float32 noise floor ~ 7.94e-08
+[   673 s] saved results/sampling_L11/step001530_L11_attn-c-q_set1of4/summary.json (16 products, 10 min in products)
+[W1214 09:25:32.900626516 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== layer 11 attn.c_v.weight  step 1530  set 1 of 4  Mon Dec 14 09:25:32 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+[    47 s] block transformer.h.11.attn.c_v.weight: shape (768, 768), n = 589,824; 127 windows x 4096 tokens cached
+[    88 s] 1. cached vs full model 0.00e+00, symmetry 4.98e-07, float32 vs float64 1.05e-06; 40.4 s per product on all windows (Lanczos at most 600 products = 6.7 h)
+iter    1  lambda=4.09877e-07  rel_change=nan  rel_resid=4.08e+01
+iter    2  lambda=0.000887804  rel_change=1.00e+00  rel_resid=3.50e-01
+iter    3  lambda=0.00107466  rel_change=1.74e-01  rel_resid=2.45e-01
+iter    4  lambda=0.00119927  rel_change=1.04e-01  rel_resid=2.24e-01
+iter    5  lambda=0.00132169  rel_change=9.26e-02  rel_resid=2.20e-01
+iter    6  lambda=0.00144977  rel_change=8.83e-02  rel_resid=2.05e-01
+iter    7  lambda=0.00156552  rel_change=7.39e-02  rel_resid=1.73e-01
+iter    8  lambda=0.00165116  rel_change=5.19e-02  rel_resid=1.36e-01
+iter    9  lambda=0.00170512  rel_change=3.16e-02  rel_resid=1.02e-01
+iter   10  lambda=0.001736  rel_change=1.78e-02  rel_resid=7.49e-02
+iter   11  lambda=0.00175294  rel_change=9.66e-03  rel_resid=5.49e-02
+iter   12  lambda=0.00176213  rel_change=5.22e-03  rel_resid=4.05e-02
+iter   13  lambda=0.00176715  rel_change=2.84e-03  rel_resid=3.00e-02
+iter   14  lambda=0.00176994  rel_change=1.58e-03  rel_resid=2.25e-02
+iter   15  lambda=0.00177152  rel_change=8.91e-04  rel_resid=1.71e-02
+iter   16  lambda=0.00177243  rel_change=5.15e-04  rel_resid=1.31e-02
+iter   17  lambda=0.00177297  rel_change=3.04e-04  rel_resid=1.01e-02
+iter   18  lambda=0.00177329  rel_change=1.83e-04  rel_resid=7.93e-03
+iter   19  lambda=0.00177349  rel_change=1.12e-04  rel_resid=6.26e-03
+iter   20  lambda=0.00177362  rel_change=7.04e-05  rel_resid=4.99e-03
+iter   21  lambda=0.00177369  rel_change=4.49e-05  rel_resid=4.01e-03
+iter   22  lambda=0.00177375  rel_change=2.91e-05  rel_resid=3.25e-03
+iter   23  lambda=0.00177378  rel_change=1.92e-05  rel_resid=2.65e-03
+iter   24  lambda=0.0017738  rel_change=1.28e-05  rel_resid=2.18e-03
+iter   25  lambda=0.00177382  rel_change=8.65e-06  rel_resid=1.80e-03
+iter   26  lambda=0.00177383  rel_change=5.94e-06  rel_resid=1.49e-03
+iter   27  lambda=0.00177384  rel_change=4.10e-06  rel_resid=1.25e-03
+iter   28  lambda=0.00177384  rel_change=2.82e-06  rel_resid=1.04e-03
+iter   29  lambda=0.00177384  rel_change=2.04e-06  rel_resid=8.75e-04
+converged after 29 iterations
+[  1618 s] 2. L = 0.00177384 after 29 products; float32 noise floor ~ 1.86e-09
+   head 0: second moment of z in [1.075e-03, 6.998e+02], top axis 97.4% of the trace; G along a b^T: bottom axis 5.648e-10, top axis 3.348e-04
+   head 1: second moment of z in [7.489e-04, 7.035e+02], top axis 97.9% of the trace; G along a b^T: bottom axis 2.438e-10, top axis 2.269e-04
+   head 2: second moment of z in [1.446e-03, 6.984e+02], top axis 97.2% of the trace; G along a b^T: bottom axis 1.058e-09, top axis 4.702e-04
+   head 3: second moment of z in [1.525e-03, 6.987e+02], top axis 97.2% of the trace; G along a b^T: bottom axis 7.762e-10, top axis 3.321e-04
+   head 4: second moment of z in [8.330e-04, 7.019e+02], top axis 97.6% of the trace; G along a b^T: bottom axis 3.036e-10, top axis 2.657e-04
+   head 5: second moment of z in [6.391e-04, 7.000e+02], top axis 97.6% of the trace; G along a b^T: bottom axis 4.260e-10, top axis 5.130e-04
+[  2590 s] 3. helper check 0.0e+00; input second moment in [1.505e-02, 7.068e+02]; Rayleigh-Ritz on 12 directions: mu <= 2.4332e-10 (mu/L <= 1.37e-07)
+[  2590 s] saved results/sampling_L11/step001530_L11_attn-c-v_set1of4/summary.json (42 products, 42 min in products)
+[W1214 10:08:51.405531345 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== layer 11 mlp.c_fc.weight  step 1530  set 1 of 4  Mon Dec 14 10:08:52 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+[    95 s] block transformer.h.11.mlp.c_fc.weight: shape (3072, 768), n = 2,359,296; 127 windows x 4096 tokens cached
+[   171 s] 1. cached vs full model 0.00e+00, symmetry 1.29e-05, float32 vs float64 3.68e-06; 74.3 s per product on all windows (Lanczos at most 600 products = 12.4 h)
+iter    1  lambda=9.12606e-06  rel_change=nan  rel_resid=6.13e+01
+iter    2  lambda=0.191329  rel_change=1.00e+00  rel_resid=7.28e-01
+iter    3  lambda=0.334999  rel_change=4.29e-01  rel_resid=2.74e-01
+iter    4  lambda=0.379848  rel_change=1.18e-01  rel_resid=2.15e-01
+iter    5  lambda=0.413255  rel_change=8.08e-02  rel_resid=1.82e-01
+iter    6  lambda=0.438351  rel_change=5.73e-02  rel_resid=1.42e-01
+iter    7  lambda=0.453867  rel_change=3.42e-02  rel_resid=1.03e-01
+iter    8  lambda=0.462097  rel_change=1.78e-02  rel_resid=7.16e-02
+iter    9  lambda=0.466094  rel_change=8.58e-03  rel_resid=4.87e-02
+iter   10  lambda=0.467951  rel_change=3.97e-03  rel_resid=3.29e-02
+iter   11  lambda=0.468795  rel_change=1.80e-03  rel_resid=2.20e-02
+iter   12  lambda=0.469176  rel_change=8.11e-04  rel_resid=1.48e-02
+iter   13  lambda=0.469346  rel_change=3.64e-04  rel_resid=9.88e-03
+iter   14  lambda=0.469423  rel_change=1.63e-04  rel_resid=6.61e-03
+iter   15  lambda=0.469457  rel_change=7.28e-05  rel_resid=4.42e-03
+iter   16  lambda=0.469472  rel_change=3.25e-05  rel_resid=2.95e-03
+iter   17  lambda=0.469479  rel_change=1.45e-05  rel_resid=1.98e-03
+iter   18  lambda=0.469482  rel_change=6.49e-06  rel_resid=1.32e-03
+iter   19  lambda=0.469483  rel_change=2.81e-06  rel_resid=8.83e-04
+converged after 19 iterations
+[  1599 s] 2. L = 0.469483 after 19 products; float32 noise floor ~ 1.73e-06
+[  1599 s] saved results/sampling_L11/step001530_L11_mlp-c-fc_set1of4/summary.json (20 products, 25 min in products)
+[W1214 10:35:40.869222806 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== layer 11 mlp.c_proj.weight  step 1530  set 1 of 4  Mon Dec 14 10:35:40 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+[    90 s] block transformer.h.11.mlp.c_proj.weight: shape (768, 3072), n = 2,359,296; 127 windows x 4096 tokens cached
+[   130 s] 1. cached vs full model 0.00e+00, symmetry 1.03e-07, float32 vs float64 8.23e-07; 38.0 s per product on all windows (Lanczos at most 600 products = 6.3 h)
+iter    1  lambda=8.02242e-06  rel_change=nan  rel_resid=6.03e+01
+iter    2  lambda=0.116912  rel_change=1.00e+00  rel_resid=6.26e-01
+iter    3  lambda=0.184496  rel_change=3.66e-01  rel_resid=2.59e-01
+iter    4  lambda=0.205148  rel_change=1.01e-01  rel_resid=1.79e-01
+iter    5  lambda=0.21759  rel_change=5.72e-02  rel_resid=1.62e-01
+iter    6  lambda=0.229139  rel_change=5.04e-02  rel_resid=1.61e-01
+iter    7  lambda=0.240938  rel_change=4.90e-02  rel_resid=1.54e-01
+iter    8  lambda=0.25192  rel_change=4.36e-02  rel_resid=1.37e-01
+iter    9  lambda=0.260764  rel_change=3.39e-02  rel_resid=1.15e-01
+iter   10  lambda=0.267005  rel_change=2.34e-02  rel_resid=9.15e-02
+iter   11  lambda=0.270995  rel_change=1.47e-02  rel_resid=7.07e-02
+iter   12  lambda=0.27339  rel_change=8.76e-03  rel_resid=5.37e-02
+iter   13  lambda=0.274774  rel_change=5.04e-03  rel_resid=4.04e-02
+iter   14  lambda=0.275558  rel_change=2.84e-03  rel_resid=3.02e-02
+iter   15  lambda=0.275998  rel_change=1.59e-03  rel_resid=2.26e-02
+iter   16  lambda=0.276244  rel_change=8.91e-04  rel_resid=1.69e-02
+iter   17  lambda=0.276381  rel_change=4.99e-04  rel_resid=1.26e-02
+iter   18  lambda=0.276459  rel_change=2.80e-04  rel_resid=9.50e-03
+iter   19  lambda=0.276503  rel_change=1.58e-04  rel_resid=7.15e-03
+iter   20  lambda=0.276527  rel_change=8.97e-05  rel_resid=5.40e-03
+iter   21  lambda=0.276542  rel_change=5.13e-05  rel_resid=4.09e-03
+iter   22  lambda=0.27655  rel_change=2.95e-05  rel_resid=3.11e-03
+iter   23  lambda=0.276554  rel_change=1.71e-05  rel_resid=2.38e-03
+iter   24  lambda=0.276557  rel_change=9.99e-06  rel_resid=1.82e-03
+iter   25  lambda=0.276559  rel_change=5.88e-06  rel_resid=1.40e-03
+iter   26  lambda=0.27656  rel_change=3.48e-06  rel_resid=1.08e-03
+iter   27  lambda=0.27656  rel_change=2.08e-06  rel_resid=8.39e-04
+converged after 27 iterations
+[  2075 s] 2. L = 0.27656 after 27 products; float32 noise floor ~ 2.28e-07
+[  2075 s] saved results/sampling_L11/step001530_L11_mlp-c-proj_set1of4/summary.json (28 products, 33 min in products)
+[W1214 11:10:24.003135658 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== layer 11 attn.c_q.weight  step 1530  set 2 of 4  Mon Dec 14 11:10:25 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+[    95 s] block transformer.h.11.attn.c_q.weight: shape (768, 768), n = 589,824; 127 windows x 4096 tokens cached
+[   185 s] 1. cached vs full model 0.00e+00, symmetry 5.68e-07, float32 vs float64 9.74e-07; 87.5 s per product on all windows (Lanczos at most 600 products = 14.6 h)
+iter    1  lambda=2.56577e-06  rel_change=nan  rel_resid=9.40e+01
+iter    2  lambda=0.053316  rel_change=1.00e+00  rel_resid=4.40e-01
+iter    3  lambda=0.070042  rel_change=2.39e-01  rel_resid=2.54e-01
+iter    4  lambda=0.077595  rel_change=9.73e-02  rel_resid=1.58e-01
+iter    5  lambda=0.0806912  rel_change=3.84e-02  rel_resid=9.28e-02
+iter    6  lambda=0.0817934  rel_change=1.35e-02  rel_resid=5.39e-02
+iter    7  lambda=0.0821697  rel_change=4.58e-03  rel_resid=3.14e-02
+iter    8  lambda=0.0822985  rel_change=1.56e-03  rel_resid=1.85e-02
+iter    9  lambda=0.0823434  rel_change=5.45e-04  rel_resid=1.10e-02
+iter   10  lambda=0.0823593  rel_change=1.94e-04  rel_resid=6.63e-03
+iter   11  lambda=0.0823652  rel_change=7.06e-05  rel_resid=4.03e-03
+iter   12  lambda=0.0823673  rel_change=2.62e-05  rel_resid=2.47e-03
+iter   13  lambda=0.0823681  rel_change=9.78e-06  rel_resid=1.52e-03
+iter   14  lambda=0.0823684  rel_change=3.72e-06  rel_resid=9.43e-04
+iter   15  lambda=0.0823686  rel_change=1.50e-06  rel_resid=5.87e-04
+converged after 15 iterations
+[  1496 s] 2. L = 0.0823686 after 15 products; float32 noise floor ~ 8.02e-08
+[  1496 s] saved results/sampling_L11/step001530_L11_attn-c-q_set2of4/summary.json (16 products, 23 min in products)
+[W1214 11:35:29.917985375 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== layer 11 attn.c_v.weight  step 1530  set 2 of 4  Mon Dec 14 11:35:29 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+[    94 s] block transformer.h.11.attn.c_v.weight: shape (768, 768), n = 589,824; 127 windows x 4096 tokens cached
+[   175 s] 1. cached vs full model 0.00e+00, symmetry 6.49e-07, float32 vs float64 1.07e-06; 78.4 s per product on all windows (Lanczos at most 600 products = 13.1 h)
+iter    1  lambda=4.06281e-07  rel_change=nan  rel_resid=4.09e+01
+iter    2  lambda=0.000884674  rel_change=1.00e+00  rel_resid=3.51e-01
+iter    3  lambda=0.00107234  rel_change=1.75e-01  rel_resid=2.47e-01
+iter    4  lambda=0.00119933  rel_change=1.06e-01  rel_resid=2.26e-01
+iter    5  lambda=0.00132385  rel_change=9.41e-02  rel_resid=2.19e-01
+iter    6  lambda=0.00144974  rel_change=8.68e-02  rel_resid=1.99e-01
+iter    7  lambda=0.00155809  rel_change=6.95e-02  rel_resid=1.65e-01
+iter    8  lambda=0.00163488  rel_change=4.70e-02  rel_resid=1.28e-01
+iter    9  lambda=0.00168187  rel_change=2.79e-02  rel_resid=9.51e-02
+iter   10  lambda=0.00170832  rel_change=1.55e-02  rel_resid=6.96e-02
+iter   11  lambda=0.00172268  rel_change=8.33e-03  rel_resid=5.09e-02
+iter   12  lambda=0.00173041  rel_change=4.47e-03  rel_resid=3.73e-02
+iter   13  lambda=0.00173459  rel_change=2.41e-03  rel_resid=2.76e-02
+iter   14  lambda=0.00173689  rel_change=1.32e-03  rel_resid=2.05e-02
+iter   15  lambda=0.00173817  rel_change=7.36e-04  rel_resid=1.54e-02
+iter   16  lambda=0.00173889  rel_change=4.16e-04  rel_resid=1.16e-02
+iter   17  lambda=0.00173931  rel_change=2.39e-04  rel_resid=8.87e-03
+iter   18  lambda=0.00173955  rel_change=1.39e-04  rel_resid=6.80e-03
+iter   19  lambda=0.00173969  rel_change=8.19e-05  rel_resid=5.25e-03
+iter   20  lambda=0.00173978  rel_change=4.90e-05  rel_resid=4.08e-03
+iter   21  lambda=0.00173983  rel_change=2.96e-05  rel_resid=3.19e-03
+iter   22  lambda=0.00173986  rel_change=1.82e-05  rel_resid=2.51e-03
+iter   23  lambda=0.00173988  rel_change=1.12e-05  rel_resid=1.99e-03
+iter   24  lambda=0.00173989  rel_change=7.09e-06  rel_resid=1.58e-03
+iter   25  lambda=0.0017399  rel_change=4.50e-06  rel_resid=1.27e-03
+iter   26  lambda=0.00173991  rel_change=2.88e-06  rel_resid=1.02e-03
+iter   27  lambda=0.00173991  rel_change=1.89e-06  rel_resid=8.26e-04
+converged after 27 iterations
+[  2358 s] 2. L = 0.00173991 after 27 products; float32 noise floor ~ 1.86e-09
+   head 0: second moment of z in [1.147e-03, 6.990e+02], top axis 97.3% of the trace; G along a b^T: bottom axis 6.020e-10, top axis 3.309e-04
+   head 1: second moment of z in [7.885e-04, 7.028e+02], top axis 97.9% of the trace; G along a b^T: bottom axis 2.575e-10, top axis 2.256e-04
+   head 2: second moment of z in [1.493e-03, 6.977e+02], top axis 97.2% of the trace; G along a b^T: bottom axis 1.120e-09, top axis 4.670e-04
+   head 3: second moment of z in [1.568e-03, 6.979e+02], top axis 97.2% of the trace; G along a b^T: bottom axis 7.930e-10, top axis 3.274e-04
+   head 4: second moment of z in [9.001e-04, 7.013e+02], top axis 97.6% of the trace; G along a b^T: bottom axis 3.310e-10, top axis 2.639e-04
+   head 5: second moment of z in [6.769e-04, 6.993e+02], top axis 97.6% of the trace; G along a b^T: bottom axis 4.551e-10, top axis 5.031e-04
+[  3346 s] 3. helper check 0.0e+00; input second moment in [1.536e-02, 7.061e+02]; Rayleigh-Ritz on 12 directions: mu <= 2.5740e-10 (mu/L <= 1.48e-07)
+[  3346 s] saved results/sampling_L11/step001530_L11_attn-c-v_set2of4/summary.json (40 products, 54 min in products)
+[W1214 12:31:25.692419560 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== layer 11 mlp.c_fc.weight  step 1530  set 2 of 4  Mon Dec 14 12:31:25 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+[    94 s] block transformer.h.11.mlp.c_fc.weight: shape (3072, 768), n = 2,359,296; 127 windows x 4096 tokens cached
+[   172 s] 1. cached vs full model 0.00e+00, symmetry 3.11e-06, float32 vs float64 3.54e-06; 75.6 s per product on all windows (Lanczos at most 600 products = 12.6 h)
+iter    1  lambda=9.20177e-06  rel_change=nan  rel_resid=6.18e+01
+iter    2  lambda=0.189248  rel_change=1.00e+00  rel_resid=7.15e-01
+iter    3  lambda=0.327099  rel_change=4.21e-01  rel_resid=2.78e-01
+iter    4  lambda=0.372508  rel_change=1.22e-01  rel_resid=2.21e-01
+iter    5  lambda=0.407348  rel_change=8.55e-02  rel_resid=1.89e-01
+iter    6  lambda=0.434068  rel_change=6.16e-02  rel_resid=1.48e-01
+iter    7  lambda=0.450808  rel_change=3.71e-02  rel_resid=1.08e-01
+iter    8  lambda=0.459722  rel_change=1.94e-02  rel_resid=7.47e-02
+iter    9  lambda=0.464039  rel_change=9.30e-03  rel_resid=5.07e-02
+iter   10  lambda=0.466033  rel_change=4.28e-03  rel_resid=3.40e-02
+iter   11  lambda=0.466933  rel_change=1.93e-03  rel_resid=2.27e-02
+iter   12  lambda=0.467334  rel_change=8.60e-04  rel_resid=1.52e-02
+iter   13  lambda=0.467513  rel_change=3.82e-04  rel_resid=1.01e-02
+iter   14  lambda=0.467592  rel_change=1.70e-04  rel_resid=6.72e-03
+iter   15  lambda=0.467628  rel_change=7.51e-05  rel_resid=4.47e-03
+iter   16  lambda=0.467643  rel_change=3.33e-05  rel_resid=2.98e-03
+iter   17  lambda=0.46765  rel_change=1.48e-05  rel_resid=1.98e-03
+iter   18  lambda=0.467653  rel_change=6.61e-06  rel_resid=1.32e-03
+iter   19  lambda=0.467654  rel_change=2.71e-06  rel_resid=8.78e-04
+converged after 19 iterations
+[  1602 s] 2. L = 0.467654 after 19 products; float32 noise floor ~ 1.66e-06
+[  1602 s] saved results/sampling_L11/step001530_L11_mlp-c-fc_set2of4/summary.json (20 products, 25 min in products)
+[W1214 12:58:16.633087215 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== layer 11 mlp.c_proj.weight  step 1530  set 2 of 4  Mon Dec 14 12:58:16 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+[    93 s] block transformer.h.11.mlp.c_proj.weight: shape (768, 3072), n = 2,359,296; 127 windows x 4096 tokens cached
+[   169 s] 1. cached vs full model 0.00e+00, symmetry 1.73e-07, float32 vs float64 1.14e-06; 74.2 s per product on all windows (Lanczos at most 600 products = 12.4 h)
+iter    1  lambda=8.15077e-06  rel_change=nan  rel_resid=6.07e+01
+iter    2  lambda=0.120676  rel_change=1.00e+00  rel_resid=6.10e-01
+iter    3  lambda=0.185967  rel_change=3.51e-01  rel_resid=2.51e-01
+iter    4  lambda=0.206034  rel_change=9.74e-02  rel_resid=1.86e-01
+iter    5  lambda=0.220065  rel_change=6.38e-02  rel_resid=1.79e-01
+iter    6  lambda=0.234301  rel_change=6.08e-02  rel_resid=1.76e-01
+iter    7  lambda=0.248607  rel_change=5.75e-02  rel_resid=1.62e-01
+iter    8  lambda=0.260857  rel_change=4.70e-02  rel_resid=1.36e-01
+iter    9  lambda=0.269656  rel_change=3.26e-02  rel_resid=1.07e-01
+iter   10  lambda=0.275163  rel_change=2.00e-02  rel_resid=8.10e-02
+iter   11  lambda=0.278314  rel_change=1.13e-02  rel_resid=5.96e-02
+iter   12  lambda=0.280023  rel_change=6.10e-03  rel_resid=4.32e-02
+iter   13  lambda=0.280925  rel_change=3.21e-03  rel_resid=3.11e-02
+iter   14  lambda=0.281393  rel_change=1.66e-03  rel_resid=2.24e-02
+iter   15  lambda=0.281635  rel_change=8.58e-04  rel_resid=1.60e-02
+iter   16  lambda=0.281759  rel_change=4.42e-04  rel_resid=1.15e-02
+iter   17  lambda=0.281823  rel_change=2.27e-04  rel_resid=8.25e-03
+iter   18  lambda=0.281856  rel_change=1.17e-04  rel_resid=5.93e-03
+iter   19  lambda=0.281873  rel_change=6.03e-05  rel_resid=4.26e-03
+iter   20  lambda=0.281882  rel_change=3.12e-05  rel_resid=3.07e-03
+iter   21  lambda=0.281887  rel_change=1.62e-05  rel_resid=2.21e-03
+iter   22  lambda=0.281889  rel_change=8.45e-06  rel_resid=1.60e-03
+iter   23  lambda=0.28189  rel_change=4.42e-06  rel_resid=1.16e-03
+iter   24  lambda=0.281891  rel_change=2.33e-06  rel_resid=8.45e-04
+converged after 24 iterations
+[  1941 s] 2. L = 0.281891 after 24 products; float32 noise floor ~ 3.20e-07
+[  1941 s] saved results/sampling_L11/step001530_L11_mlp-c-proj_set2of4/summary.json (25 products, 31 min in products)
+[W1214 13:30:46.363436755 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== layer 11 attn.c_q.weight  step 1530  set 3 of 4  Mon Dec 14 13:30:47 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+[    95 s] block transformer.h.11.attn.c_q.weight: shape (768, 768), n = 589,824; 127 windows x 4096 tokens cached
+[   184 s] 1. cached vs full model 0.00e+00, symmetry 6.07e-07, float32 vs float64 1.00e-06; 87.0 s per product on all windows (Lanczos at most 600 products = 14.5 h)
+iter    1  lambda=2.58239e-06  rel_change=nan  rel_resid=9.30e+01
+iter    2  lambda=0.0541197  rel_change=1.00e+00  rel_resid=4.72e-01
+iter    3  lambda=0.073663  rel_change=2.65e-01  rel_resid=2.61e-01
+iter    4  lambda=0.0818173  rel_change=9.97e-02  rel_resid=1.50e-01
+iter    5  lambda=0.0846829  rel_change=3.38e-02  rel_resid=8.17e-02
+iter    6  lambda=0.0855543  rel_change=1.02e-02  rel_resid=4.40e-02
+iter    7  lambda=0.0858088  rel_change=2.97e-03  rel_resid=2.37e-02
+iter    8  lambda=0.085883  rel_change=8.64e-04  rel_resid=1.28e-02
+iter    9  lambda=0.0859049  rel_change=2.55e-04  rel_resid=7.01e-03
+iter   10  lambda=0.0859114  rel_change=7.61e-05  rel_resid=3.86e-03
+iter   11  lambda=0.0859134  rel_change=2.31e-05  rel_resid=2.14e-03
+iter   12  lambda=0.085914  rel_change=7.14e-06  rel_resid=1.19e-03
+iter   13  lambda=0.0859142  rel_change=2.16e-06  rel_resid=6.70e-04
+iter   14  lambda=0.0859143  rel_change=7.52e-07  rel_resid=3.78e-04
+iter   15  lambda=0.0859143  rel_change=1.80e-07  rel_resid=2.15e-04
+converged after 15 iterations
+[  1485 s] 2. L = 0.0859143 after 15 products; float32 noise floor ~ 8.62e-08
+[  1485 s] saved results/sampling_L11/step001530_L11_attn-c-q_set3of4/summary.json (16 products, 23 min in products)
+[W1214 13:55:41.963925554 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== layer 11 attn.c_v.weight  step 1530  set 3 of 4  Mon Dec 14 13:55:41 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+[    93 s] block transformer.h.11.attn.c_v.weight: shape (768, 768), n = 589,824; 127 windows x 4096 tokens cached
+[   176 s] 1. cached vs full model 0.00e+00, symmetry 1.40e-06, float32 vs float64 1.39e-06; 81.2 s per product on all windows (Lanczos at most 600 products = 13.5 h)
+iter    1  lambda=4.00702e-07  rel_change=nan  rel_resid=4.09e+01
+iter    2  lambda=0.000872565  rel_change=1.00e+00  rel_resid=3.54e-01
+iter    3  lambda=0.0010615  rel_change=1.78e-01  rel_resid=2.50e-01
+iter    4  lambda=0.00118906  rel_change=1.07e-01  rel_resid=2.26e-01
+iter    5  lambda=0.0013106  rel_change=9.27e-02  rel_resid=2.16e-01
+iter    6  lambda=0.00143018  rel_change=8.36e-02  rel_resid=1.95e-01
+iter    7  lambda=0.001532  rel_change=6.65e-02  rel_resid=1.62e-01
+iter    8  lambda=0.00160469  rel_change=4.53e-02  rel_resid=1.26e-01
+iter    9  lambda=0.00165011  rel_change=2.75e-02  rel_resid=9.54e-02
+iter   10  lambda=0.00167643  rel_change=1.57e-02  rel_resid=7.10e-02
+iter   11  lambda=0.00169121  rel_change=8.74e-03  rel_resid=5.28e-02
+iter   12  lambda=0.00169946  rel_change=4.86e-03  rel_resid=3.95e-02
+iter   13  lambda=0.00170411  rel_change=2.73e-03  rel_resid=2.98e-02
+iter   14  lambda=0.00170677  rel_change=1.56e-03  rel_resid=2.27e-02
+iter   15  lambda=0.00170832  rel_change=9.07e-04  rel_resid=1.74e-02
+iter   16  lambda=0.00170924  rel_change=5.38e-04  rel_resid=1.35e-02
+iter   17  lambda=0.00170979  rel_change=3.24e-04  rel_resid=1.06e-02
+iter   18  lambda=0.00171013  rel_change=1.99e-04  rel_resid=8.33e-03
+iter   19  lambda=0.00171035  rel_change=1.24e-04  rel_resid=6.62e-03
+iter   20  lambda=0.00171048  rel_change=7.88e-05  rel_resid=5.30e-03
+iter   21  lambda=0.00171057  rel_change=5.07e-05  rel_resid=4.28e-03
+iter   22  lambda=0.00171062  rel_change=3.31e-05  rel_resid=3.47e-03
+iter   23  lambda=0.00171066  rel_change=2.19e-05  rel_resid=2.84e-03
+iter   24  lambda=0.00171069  rel_change=1.47e-05  rel_resid=2.34e-03
+iter   25  lambda=0.0017107  rel_change=1.00e-05  rel_resid=1.94e-03
+iter   26  lambda=0.00171072  rel_change=6.87e-06  rel_resid=1.61e-03
+iter   27  lambda=0.00171072  rel_change=4.76e-06  rel_resid=1.35e-03
+iter   28  lambda=0.00171073  rel_change=3.33e-06  rel_resid=1.13e-03
+iter   29  lambda=0.00171073  rel_change=2.35e-06  rel_resid=9.56e-04
+converged after 29 iterations
+[  2516 s] 2. L = 0.00171073 after 29 products; float32 noise floor ~ 2.38e-09
+   head 0: second moment of z in [1.110e-03, 6.991e+02], top axis 97.3% of the trace; G along a b^T: bottom axis 5.775e-10, top axis 3.236e-04
+   head 1: second moment of z in [7.526e-04, 7.030e+02], top axis 97.9% of the trace; G along a b^T: bottom axis 2.462e-10, top axis 2.232e-04
+   head 2: second moment of z in [1.438e-03, 6.978e+02], top axis 97.2% of the trace; G along a b^T: bottom axis 1.071e-09, top axis 4.652e-04
+   head 3: second moment of z in [1.537e-03, 6.981e+02], top axis 97.2% of the trace; G along a b^T: bottom axis 7.734e-10, top axis 3.257e-04
+   head 4: second moment of z in [8.247e-04, 7.015e+02], top axis 97.6% of the trace; G along a b^T: bottom axis 2.975e-10, top axis 2.621e-04
+   head 5: second moment of z in [6.399e-04, 6.993e+02], top axis 97.6% of the trace; G along a b^T: bottom axis 4.198e-10, top axis 4.972e-04
+[  3492 s] 3. helper check 0.0e+00; input second moment in [1.495e-02, 7.064e+02]; Rayleigh-Ritz on 12 directions: mu <= 2.4561e-10 (mu/L <= 1.44e-07)
+[  3492 s] saved results/sampling_L11/step001530_L11_attn-c-v_set3of4/summary.json (42 products, 56 min in products)
+[W1214 14:54:03.561360861 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== layer 11 mlp.c_fc.weight  step 1530  set 3 of 4  Mon Dec 14 14:54:03 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+[    96 s] block transformer.h.11.mlp.c_fc.weight: shape (3072, 768), n = 2,359,296; 127 windows x 4096 tokens cached
+[   176 s] 1. cached vs full model 0.00e+00, symmetry 1.52e-06, float32 vs float64 2.09e-06; 77.2 s per product on all windows (Lanczos at most 600 products = 12.9 h)
+iter    1  lambda=9.17326e-06  rel_change=nan  rel_resid=6.21e+01
+iter    2  lambda=0.188484  rel_change=1.00e+00  rel_resid=6.99e-01
+iter    3  lambda=0.320877  rel_change=4.13e-01  rel_resid=2.84e-01
+iter    4  lambda=0.367426  rel_change=1.27e-01  rel_resid=2.22e-01
+iter    5  lambda=0.401311  rel_change=8.44e-02  rel_resid=1.83e-01
+iter    6  lambda=0.425668  rel_change=5.72e-02  rel_resid=1.41e-01
+iter    7  lambda=0.440434  rel_change=3.35e-02  rel_resid=1.02e-01
+iter    8  lambda=0.448231  rel_change=1.74e-02  rel_resid=7.08e-02
+iter    9  lambda=0.452026  rel_change=8.40e-03  rel_resid=4.83e-02
+iter   10  lambda=0.453798  rel_change=3.90e-03  rel_resid=3.27e-02
+iter   11  lambda=0.454608  rel_change=1.78e-03  rel_resid=2.20e-02
+iter   12  lambda=0.454976  rel_change=8.07e-04  rel_resid=1.48e-02
+iter   13  lambda=0.455141  rel_change=3.64e-04  rel_resid=9.91e-03
+iter   14  lambda=0.455216  rel_change=1.64e-04  rel_resid=6.65e-03
+iter   15  lambda=0.455249  rel_change=7.38e-05  rel_resid=4.46e-03
+iter   16  lambda=0.455265  rel_change=3.33e-05  rel_resid=2.99e-03
+iter   17  lambda=0.455271  rel_change=1.49e-05  rel_resid=2.01e-03
+iter   18  lambda=0.455274  rel_change=6.77e-06  rel_resid=1.35e-03
+iter   19  lambda=0.455276  rel_change=3.00e-06  rel_resid=9.02e-04
+converged after 19 iterations
+[  1628 s] 2. L = 0.455276 after 19 products; float32 noise floor ~ 9.51e-07
+[  1628 s] saved results/sampling_L11/step001530_L11_mlp-c-fc_set3of4/summary.json (20 products, 25 min in products)
+[W1214 15:21:20.968780742 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== layer 11 mlp.c_proj.weight  step 1530  set 3 of 4  Mon Dec 14 15:21:20 CET 2026 =====
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+[    94 s] block transformer.h.11.mlp.c_proj.weight: shape (768, 3072), n = 2,359,296; 127 windows x 4096 tokens cached
+[   171 s] 1. cached vs full model 0.00e+00, symmetry 1.22e-07, float32 vs float64 9.80e-07; 73.7 s per product on all windows (Lanczos at most 600 products = 12.3 h)
+iter    1  lambda=8.04238e-06  rel_change=nan  rel_resid=6.12e+01
+iter    2  lambda=0.121175  rel_change=1.00e+00  rel_resid=6.08e-01
+iter    3  lambda=0.186867  rel_change=3.52e-01  rel_resid=2.51e-01
+iter    4  lambda=0.206748  rel_change=9.62e-02  rel_resid=1.77e-01
+iter    5  lambda=0.219079  rel_change=5.63e-02  rel_resid=1.62e-01
+iter    6  lambda=0.230694  rel_change=5.03e-02  rel_resid=1.60e-01
+iter    7  lambda=0.24242  rel_change=4.84e-02  rel_resid=1.51e-01
+iter    8  lambda=0.253076  rel_change=4.21e-02  rel_resid=1.34e-01
+iter    9  lambda=0.261443  rel_change=3.20e-02  rel_resid=1.11e-01
+iter   10  lambda=0.267219  rel_change=2.16e-02  rel_resid=8.74e-02
+iter   11  lambda=0.270848  rel_change=1.34e-02  rel_resid=6.71e-02
+iter   12  lambda=0.272993  rel_change=7.86e-03  rel_resid=5.06e-02
+iter   13  lambda=0.274216  rel_change=4.46e-03  rel_resid=3.78e-02
+iter   14  lambda=0.274899  rel_change=2.48e-03  rel_resid=2.81e-02
+iter   15  lambda=0.275276  rel_change=1.37e-03  rel_resid=2.08e-02
+iter   16  lambda=0.275482  rel_change=7.50e-04  rel_resid=1.54e-02
+iter   17  lambda=0.275595  rel_change=4.10e-04  rel_resid=1.13e-02
+iter   18  lambda=0.275657  rel_change=2.24e-04  rel_resid=8.38e-03
+iter   19  lambda=0.275691  rel_change=1.22e-04  rel_resid=6.19e-03
+iter   20  lambda=0.275709  rel_change=6.67e-05  rel_resid=4.58e-03
+iter   21  lambda=0.275719  rel_change=3.65e-05  rel_resid=3.39e-03
+iter   22  lambda=0.275725  rel_change=2.00e-05  rel_resid=2.51e-03
+iter   23  lambda=0.275728  rel_change=1.10e-05  rel_resid=1.86e-03
+iter   24  lambda=0.275729  rel_change=6.02e-06  rel_resid=1.38e-03
+iter   25  lambda=0.27573  rel_change=3.31e-06  rel_resid=1.02e-03
+iter   26  lambda=0.275731  rel_change=1.83e-06  rel_resid=7.62e-04
+converged after 26 iterations
+[  2076 s] 2. L = 0.275731 after 26 products; float32 noise floor ~ 2.70e-07
+[  2076 s] saved results/sampling_L11/step001530_L11_mlp-c-proj_set3of4/summary.json (27 products, 33 min in products)
+[W1214 15:56:05.367453940 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+block                        set 0       set 1       set 2       set 3   sd/mean
+L11 attn.c_q             0.0831046   0.0854775   0.0823686   0.0859143     2.07%
+L11 attn.c_v            0.00178831  0.00177384  0.00173991  0.00171073     1.99%
+L11 mlp.c_fc              0.495531    0.469483    0.467654    0.455276     3.58%
+L11 mlp.c_proj            0.279925     0.27656    0.281891    0.275731     1.04%
+lm_head step 1530          10.1562     10.2958     9.95371     10.3653     1.78%
+lm_head step 765           13.0665     13.2931      12.854     13.3529     1.74%
+fall of lm_head lambda_max from step 765 to 1530, per set: 22.3%, 22.5%, 22.6%, 22.4%
+===== done Mon Dec 14 15:56:06 CET 2026 =====
