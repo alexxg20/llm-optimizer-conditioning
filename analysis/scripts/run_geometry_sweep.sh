@@ -24,7 +24,7 @@ if [ -z "$RES" ]; then
   OUT_GROUPS=results/groups;                 LOG_GROUPS=logs
   OUT_MU=results/mu_structure;               LOG_MU=logs
   OUT_DC=results/direction_curvature;        LOG_DC=logs
-  OUT_ADAM=results/adam_conditioning;        LOG_ADAM=logs
+  OUT_ADAM=adam/results/adam_conditioning;   LOG_ADAM=adam/logs
 else
   OUT_GROUPS=$RES/groups;                    LOG_GROUPS=$RES/logs
   OUT_MU=$RES/mu_structure;                  LOG_MU=$RES/logs
@@ -102,7 +102,7 @@ for step in $STEPS; do
       --out $OUT_DC || continue
   dc=$(split_json)
   stage $LOG_ADAM "adam_conditioning_$step" "$OUT_ADAM/step$S6/adam_conditioning.json" \
-    python adam_conditioning.py $CK --full full/ckpt_step$S6.pt --dc_json $dc --mu_dir $OUT_MU \
+    python -m adam.adam_conditioning $CK --full full/ckpt_step$S6.pt --dc_json $dc --mu_dir $OUT_MU \
       --out $OUT_ADAM || continue
 done
 
