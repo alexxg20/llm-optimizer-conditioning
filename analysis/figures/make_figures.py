@@ -1,6 +1,6 @@
 """Figures of the analysis, from the result files: figures/fig*.png (200 dpi) and .pdf.
 
-Run from analysis/:  python make_figures.py [--root .] [--out figures]
+Run from analysis/:  python -m figures.make_figures [--root .] [--out figures]
 Checkpoints without a result are left out, so it can be rerun as results arrive; the figures over training need
 at least two checkpoints. Gradient descent (blue), Adam (orange) and sign descent (green) keep one colour in every
 figure; the three stay distinguishable under the common colour-vision deficiencies, and the green, low in contrast

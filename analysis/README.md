@@ -47,7 +47,7 @@ tokens of FineWeb-10B validation text (the data dependence also uses training sh
 
 ## Figures
 
-Made by `make_figures.py` from the results below (`figures/*.png`, and `.pdf` for print); it skips checkpoints
+Made by `figures/make_figures.py` from the results below (`figures/*.png`, and `.pdf` for print); it skips checkpoints
 without results, so rerunning it after new runs updates them.
 
 ![λ_max of lm_head over training](figures/fig1_smoothness_over_training.png)
@@ -488,7 +488,7 @@ lower bound on λ_max of the full G. For `lm_head`, hidden states are cached onc
 | `adam/adam_conditioning.py` | λ_max, μ and κ of lm_head in Adam's geometry, P^-½ G P^-½ with P Adam's denominator: Lanczos, row blocks, identical rows, per target count, ε = 0 |
 | `muon_op/opnorm_bounds.py` | Muon's smoothness L_op of the layer-11 matrices: synthetic tests, lower bounds by polar ascent (`full`), K-FAC and refit Kronecker models (`kfac`, `nkp`), upper bounds by Kronecker (`cert`) and eigenbasis-diagonal (`cert2`) certificates |
 | `gd_l2/L/compare.py` | tables and plots of one experiment from the index |
-| `make_figures.py` | the figures in `figures/`, from the result files |
+| `figures/make_figures.py` | the figures in `figures/`, from the result files |
 | `checks/val_check.py` | sanity check: validation loss of a checkpoint |
 | `env.sh`, `requirements.txt` | environment: venv, paths of weights and shards (`$W8`, `$D10`, `$VAL10`), pinned packages |
 | `data/download_shards.py`, `data/cached_fineweb100B.py` | FineWeb shard download (10B sample used for final results) |
