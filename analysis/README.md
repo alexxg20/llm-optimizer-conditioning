@@ -469,7 +469,7 @@ lower bound on λ_max of the full G. For `lm_head`, hidden states are cached onc
 |---|---|
 | `common/gpt_model.py` | model definition from the pinned `train_gpt2.py`; attention rewritten explicitly (needed for forward-mode autodiff), `forward(..., return_logits=True)` |
 | `common/load.py` | loads a `.safetensors` checkpoint (strict key match); Adam's lm_head state from a full checkpoint and its next update |
-| `linearize.py` | linearized model and its checks (exactness, adjoint test, finite differences) |
+| `checks/linearize.py` | linearized model and its checks (exactness, adjoint test, finite differences) |
 | `common/prox_hvp.py` | G·v for one window, average over windows, cached-hidden-state version for lm_head, cached-input version for parameters of the last block; loss and gradient of lm_head from the cached hidden states |
 | `common/power_method.py` | power iteration with convergence history and warm start; sign ascent and brute-force maximum over sign vectors (for L∞); Lanczos for the top eigenvalue with the Kuczyński–Woźniakowski bound; for L_op: polar ascent, Kronecker closed form and maximiser, nearest Kronecker product, whitened operators, maximum-weight matching for eigenbasis-diagonal models, exact 2 × 2 L_op |
 | `run_power.py` | driver for one checkpoint: data windows, parameter block, results + `results/index.csv` |
@@ -489,9 +489,9 @@ lower bound on λ_max of the full G. For `lm_head`, hidden states are cached onc
 | `opnorm_bounds.py` | Muon's smoothness L_op of the layer-11 matrices: synthetic tests, lower bounds by polar ascent (`full`), K-FAC and refit Kronecker models (`kfac`, `nkp`), upper bounds by Kronecker (`cert`) and eigenbasis-diagonal (`cert2`) certificates |
 | `compare.py` | tables and plots of one experiment from the index |
 | `make_figures.py` | the figures in `figures/`, from the result files |
-| `val_check.py` | sanity check: validation loss of a checkpoint |
+| `checks/val_check.py` | sanity check: validation loss of a checkpoint |
 | `env.sh`, `requirements.txt` | environment: venv, paths of weights and shards (`$W8`, `$D10`, `$VAL10`), pinned packages |
-| `download_shards.py`, `cached_fineweb100B.py` | FineWeb shard download (10B sample used for final results) |
+| `data/download_shards.py`, `data/cached_fineweb100B.py` | FineWeb shard download (10B sample used for final results) |
 | `scripts/` | `run_all.sh` (sweep), `run_resume.sh` (resume the sweep), `run_wstudy.sh` (window study), `run_check_now.sh` (random-start checks), `run_data.sh` (seen vs unseen data), `run_groups.sh` (single matrices of layer 11), `run_opnorm.sh` (Muon's L_op, `MODE=full`, `kfac`, `nkp`, `cert`, `cert2`), `run_geometry_sweep.sh` (missing layer-11 matrices, then the step-918 lm_head analyses at other checkpoints; time-limited, skips existing results) |
 | `results/<experiment>/` | `checkpoints` (main sweep), `W_study_918` (number of windows), `warm_check` (random starts): one `.json` per run, `summary.csv`, overview plots; `linf`, `direction_curvature`: one `.json` per run; `mu_structure/stepNNNNNN` (steps 153, 459, 765, 918, 1224, 1530): μ of lm_head; `last_block/step001530_L11_attn-c-v`: L and μ of attention c_v, layer 11; `linf_bounds/step000918`: L∞ and μ∞ of lm_head; `jacobian_nullspace/step001530`: rank of the lm_head Jacobian; `mu_block`: `mu_block.py`'s run; `adam_conditioning/stepNNNNNN` (the same steps): lm_head in Adam's geometry; `data_<source>` (`val`, `train01`, `train06`, `train08`, `train10`, `train11`): one `.json` per run at step 1530; `groups/step001530_L11_<matrix>`: L of one layer-11 matrix |
 | `results/index.csv` | one row per run, all experiments |
@@ -514,7 +514,7 @@ cd llm-optimizer-conditioning/analysis
 python -m venv --system-site-packages .venv   # reuses the image's PyTorch
 .venv/bin/pip install -r requirements.txt
 source env.sh                                 # venv, $W8 / $D10 / $VAL10, cd into analysis/
-python download_shards.py 1 2 10 11           # validation shard + some training shards -> fineweb10B/
+python -m data.download_shards 1 2 10 11         # validation shard + some training shards -> fineweb10B/
 hf auth login                                 # the weights repository is private (organization members)
 hf download epfl-optimizer-conditioning/modded-nanogpt-1gpu \
     weights/model_step000918.safetensors --local-dir .   # -> weights/
@@ -528,7 +528,7 @@ python compare.py --exp my_test --x step
 python linf_smooth.py --ckpt $W8/model_step000918.safetensors --step 918 --shard $VAL10 \
     --block lm_head --mode small
 setsid nohup bash scripts/run_all.sh > logs/run_all.txt 2>&1 < /dev/null &   # full sweep, ~4 h
-python download_shards.py 1 6 8 10 11         # for run_data.sh
+python -m data.download_shards 1 6 8 10 11       # for run_data.sh
 INIT_DIR=results/checkpoints STEPS=1530 setsid nohup bash scripts/run_data.sh \
     > logs/run_data_1530.txt 2>&1 < /dev/null &                                 # data dependence, ~85 min
 setsid nohup bash scripts/run_groups.sh > logs/run_groups.txt 2>&1 < /dev/null & # layer-11 matrices, ~75 min
@@ -544,7 +544,7 @@ points at the sweep's `*_eigvec.npy` (not in the repository) for warm starts, ot
   `W8=/scratch/weights`, and download there (`--local-dir /scratch` for `hf download`).
 - Without the Gnoto image, create the venv without `--system-site-packages` and install PyTorch first:
   `.venv/bin/pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cu128`.
-- `val_check.py` reads the FineWeb-100B validation shard: `python cached_fineweb100B.py 0`.
+- `checks/val_check.py` reads the FineWeb-100B validation shard: `python -m data.cached_fineweb100B 0`.
 
 What each result needs, how long it ran and where:
 

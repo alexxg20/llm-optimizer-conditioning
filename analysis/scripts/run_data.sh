@@ -3,7 +3,7 @@
 # Training read the shards in order, ~190.7 steps per 100M-token shard:
 #   seen: train01 (steps 0-191), train06 (~953-1144), train08 (~1335-1526, seen only at 1530)
 #   unseen: train10, train11, val
-# Needs:  python download_shards.py 1 6 8 10 11
+# Needs:  python -m data.download_shards 1 6 8 10 11
 # Launch: INIT_DIR=<folder with the main sweep's *_eigvec.npy> STEPS=1530 \
 #           setsid nohup bash scripts/run_data.sh > logs/run_data_1530.txt 2>&1 < /dev/null &
 source "$(dirname "${BASH_SOURCE[0]}")/../env.sh" || exit 1
@@ -19,7 +19,7 @@ SOURCES=(
   "train11     $D10/fineweb_train_000011.bin"
 )
 for src in "${SOURCES[@]}"; do
-  set -- $src; [ -f "$2" ] || { echo "missing shard $2 (run download_shards.py)"; exit 1; }
+  set -- $src; [ -f "$2" ] || { echo "missing shard $2 (run python -m data.download_shards)"; exit 1; }
 done
 
 while pgrep -f "python run_power.py" > /dev/null; do sleep 60; done

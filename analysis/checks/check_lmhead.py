@@ -24,9 +24,9 @@ expensive and correctness does not need the whole token set):
 float32 vs float64 for this path is already covered by mu_float64.py (6.4e-7), so it is
 not repeated here.
 
-    python check_lmhead.py --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10
+    python -m checks.check_lmhead --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10
 
-Runtime: a few minutes on a V100. Writes results/checks/lmhead_step<step>.json.
+Runtime: a few minutes on a V100. Writes checks/results/lmhead_step<step>.json.
 """
 import argparse, json, platform, subprocess, time
 from pathlib import Path
@@ -48,7 +48,7 @@ p.add_argument("--check_windows", type=int, default=2)
 p.add_argument("--check_S", type=int, default=1024, help="window length for the full-model check (memory)")
 p.add_argument("--tol", type=float, default=1e-5, help="pass threshold for both checks")
 p.add_argument("--seed", type=int, default=0)
-p.add_argument("--out", default="results/checks")
+p.add_argument("--out", default="checks/results")
 args = p.parse_args()
 
 
