@@ -7,16 +7,16 @@
 source "$(dirname "${BASH_SOURCE[0]}")/../env.sh" || exit 1
 STEPS=${STEPS:-"1530"}
 PARAMS=${PARAMS:-"attn.c_q.weight attn.c_v.weight mlp.c_fc.weight mlp.c_proj.weight"}
-OUT=results/groups      # not results/last_block: keeps the c_v Lanczos result there untouched
+OUT=results/groups      # not gd_l2/mu/results/last_block: keeps the c_v Lanczos result there untouched
 
-while pgrep -f "run_data.sh|run_power.py|cv_structure.py" > /dev/null; do sleep 60; done
+while pgrep -f "run_data.sh|run_power.py|gd_l2.mu.cv_structure" > /dev/null; do sleep 60; done
 
 for step in $STEPS; do
   s6=$(printf "%06d" $step)
   [ -f "$W8/model_step${s6}.safetensors" ] || { echo "missing weights for step $step"; exit 1; }
   for p in $PARAMS; do
     echo "===== step $step  layer 11 $p  $(date) ====="
-    python cv_structure.py --ckpt $W8/model_step${s6}.safetensors --step $step --shard $VAL10 \
+    python -m gd_l2.mu.cv_structure --ckpt $W8/model_step${s6}.safetensors --step $step --shard $VAL10 \
       --S 4096 --W 128 --param $p --skip_lanczos --out $OUT || echo "FAILED: step $step $p"
   done
 done
