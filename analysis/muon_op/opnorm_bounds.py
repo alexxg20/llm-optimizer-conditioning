@@ -55,14 +55,14 @@ not an ellipsoid, so L_op is not an eigenvalue: we bracket it.
   beats Phase 3's by more than --min_gain, and polar ascent from the new model's maximiser (lower bound). Reports
   the smaller of the two upper bounds (probability >= 1 - 2 --kw_delta). Results in cert2.json.
 
-  python opnorm_bounds.py --mode synthetic
-  python opnorm_bounds.py --mode small --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10
-  python opnorm_bounds.py --mode full  --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10
-  python opnorm_bounds.py --mode full  --ckpt ... --step 1530 --shard $VAL10 --recheck_grad   # only the gradient check
-  python opnorm_bounds.py --mode kfac  --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10
-  python opnorm_bounds.py --mode nkp   --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10
-  python opnorm_bounds.py --mode cert  --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10
-  python opnorm_bounds.py --mode cert2 --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10
+  python -m muon_op.opnorm_bounds --mode synthetic
+  python -m muon_op.opnorm_bounds --mode small --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10
+  python -m muon_op.opnorm_bounds --mode full  --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10
+  python -m muon_op.opnorm_bounds --mode full  --ckpt ... --step 1530 --shard $VAL10 --recheck_grad   # only the gradient check
+  python -m muon_op.opnorm_bounds --mode kfac  --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10
+  python -m muon_op.opnorm_bounds --mode nkp   --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10
+  python -m muon_op.opnorm_bounds --mode cert  --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10
+  python -m muon_op.opnorm_bounds --mode cert2 --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10
 """
 import argparse, json, re, sys, time
 from pathlib import Path
@@ -110,7 +110,7 @@ p.add_argument("--min_gain", type=float, default=0.05,
 p.add_argument("--no_model_start", action="store_true",
                help="cert2: skip polar ascent from the new model's maximiser (the new lower-bound start)")
 p.add_argument("--seed", type=int, default=0)
-p.add_argument("--out", default="results/opnorm")
+p.add_argument("--out", default="muon_op/results/opnorm")
 args = p.parse_args()
 FULL = args.mode in ("full", "kfac", "nkp", "cert", "cert2")
 args.S = args.S or (4096 if FULL else 1024)

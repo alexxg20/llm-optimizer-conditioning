@@ -330,7 +330,7 @@ Muon's step without momentum is −η s polar(g) (s = max(1, m/n)^½), so its no
 s² L_op). The ball is not an ellipsoid, so L_op is not an eigenvalue: λ_max ≤ L_op ≤ min(m, n) λ_max, and we
 bracket it. Same G and windows as above (validation, 128 windows × 4,096 tokens), one product = JVP + VJP through
 block 11, final norm and lm_head from cached inputs, float32, 41–49 s on the V100. Everything is in
-`opnorm_bounds.py`, one `--mode` per phase (`scripts/run_opnorm.sh`).
+`opnorm_bounds.py`, one `--mode` per phase (`muon_op/run_opnorm.sh`).
 
 - **Lower bounds** (Phase 1, `--mode full`): polar power iteration Q ← polar(GQ), the operator-norm analogue of
   sign ascent (⟨Q, GQ⟩ never decreases), from the top eigenvector, polar(g) and 2 random starts, until the duality
@@ -381,7 +381,7 @@ block 11, final norm and lm_head from cached inputs, float32, 41–49 s on the V
   above c at every known direction, and every upper bound is above the lower bound. Phase 1's one-step-size
   gradient check failed for c_q and c_k (2.6% and 3.5%, truncation error of the central difference);
   `--recheck_grad` at h₀, h₀/4, h₀/16 passes.
-- Results (`results/opnorm/step001530_L11_<matrix>/`: `full.json`, `kfac.json`, `nkp.json`, `cert.json`,
+- Results (`muon_op/results/opnorm/step001530_L11_<matrix>/`: `full.json`, `kfac.json`, `nkp.json`, `cert.json`,
   `cert2.json`) and logs are not yet in the repository.
 
 ## Adam over training (lm_head, steps 153–1530)
@@ -486,13 +486,13 @@ lower bound on λ_max of the full G. For `lm_head`, hidden states are cached onc
 | `sign_linf/muinf_rows.py` | upper bounds on μ∞ (min of xᵀGx over ‖x‖∞ = 1) of lm_head from the closed form 1/max_i (G_jj⁻¹)_ii on row blocks, for all rows and for frequent tokens (`--mode small` checks the closed form against enumeration of active sets) |
 | `direction_curvature.py` | one step of GD, sign descent and Adam on the quadratic model of lm_head: best step size, predicted and actual loss decrease (needs the full checkpoint with the optimizer state) |
 | `adam_conditioning.py` | λ_max, μ and κ of lm_head in Adam's geometry, P^-½ G P^-½ with P Adam's denominator: Lanczos, row blocks, identical rows, per target count, ε = 0 |
-| `opnorm_bounds.py` | Muon's smoothness L_op of the layer-11 matrices: synthetic tests, lower bounds by polar ascent (`full`), K-FAC and refit Kronecker models (`kfac`, `nkp`), upper bounds by Kronecker (`cert`) and eigenbasis-diagonal (`cert2`) certificates |
+| `muon_op/opnorm_bounds.py` | Muon's smoothness L_op of the layer-11 matrices: synthetic tests, lower bounds by polar ascent (`full`), K-FAC and refit Kronecker models (`kfac`, `nkp`), upper bounds by Kronecker (`cert`) and eigenbasis-diagonal (`cert2`) certificates |
 | `compare.py` | tables and plots of one experiment from the index |
 | `make_figures.py` | the figures in `figures/`, from the result files |
 | `checks/val_check.py` | sanity check: validation loss of a checkpoint |
 | `env.sh`, `requirements.txt` | environment: venv, paths of weights and shards (`$W8`, `$D10`, `$VAL10`), pinned packages |
 | `data/download_shards.py`, `data/cached_fineweb100B.py` | FineWeb shard download (10B sample used for final results) |
-| `scripts/` | `run_all.sh` (sweep), `run_resume.sh` (resume the sweep), `run_wstudy.sh` (window study), `run_check_now.sh` (random-start checks), `run_data.sh` (seen vs unseen data), `run_groups.sh` (single matrices of layer 11), `run_opnorm.sh` (Muon's L_op, `MODE=full`, `kfac`, `nkp`, `cert`, `cert2`), `run_geometry_sweep.sh` (missing layer-11 matrices, then the step-918 lm_head analyses at other checkpoints; time-limited, skips existing results) |
+| `scripts/` | `run_all.sh` (sweep), `run_resume.sh` (resume the sweep), `run_wstudy.sh` (window study), `run_check_now.sh` (random-start checks), `run_data.sh` (seen vs unseen data), `run_groups.sh` (single matrices of layer 11), `run_geometry_sweep.sh` (missing layer-11 matrices, then the step-918 lm_head analyses at other checkpoints; time-limited, skips existing results) |
 | `results/<experiment>/` | `checkpoints` (main sweep), `W_study_918` (number of windows), `warm_check` (random starts): one `.json` per run, `summary.csv`, overview plots; `linf`, `direction_curvature`: one `.json` per run; `mu_structure/stepNNNNNN` (steps 153, 459, 765, 918, 1224, 1530): μ of lm_head; `last_block/step001530_L11_attn-c-v`: L and μ of attention c_v, layer 11; `linf_bounds/step000918`: L∞ and μ∞ of lm_head; `jacobian_nullspace/step001530`: rank of the lm_head Jacobian; `mu_block`: `mu_block.py`'s run; `adam_conditioning/stepNNNNNN` (the same steps): lm_head in Adam's geometry; `data_<source>` (`val`, `train01`, `train06`, `train08`, `train10`, `train11`): one `.json` per run at step 1530; `groups/step001530_L11_<matrix>`: L of one layer-11 matrix |
 | `results/index.csv` | one row per run, all experiments |
 | `logs/` | raw logs of the runs |
@@ -532,7 +532,7 @@ python -m data.download_shards 1 6 8 10 11       # for run_data.sh
 INIT_DIR=results/checkpoints STEPS=1530 setsid nohup bash scripts/run_data.sh \
     > logs/run_data_1530.txt 2>&1 < /dev/null &                                 # data dependence, ~85 min
 setsid nohup bash scripts/run_groups.sh > logs/run_groups.txt 2>&1 < /dev/null & # layer-11 matrices, ~75 min
-MODE=full setsid nohup bash scripts/run_opnorm.sh > logs/opnorm_full_1530.txt 2>&1 < /dev/null &
+MODE=full setsid nohup bash muon_op/run_opnorm.sh > muon_op/logs/opnorm_full_1530.txt 2>&1 < /dev/null &
                                     # Muon's L_op; then MODE=kfac, nkp, cert, cert2 in this order, each after the last
 ```
 
@@ -560,7 +560,7 @@ What each result needs, how long it ran and where:
 | one step on the quadratic | `direction_curvature.py` (needs `full/`; `--split` for the split) | ≈ 4 min (10 min) | RTX 5070 Ti, 2.9.1 |
 | L∞ and μ∞ | `linf_smooth.py --mode full`, `linf_bounds.py --mode full` (424 products), then `mu_structure.py`, `mu_by_frequency.py`, `muinf_rows.py --mode full` at step 918 | ≈ 5.1 h + 4.3 h, then 6 + 3 + 7 min | RTX 5070 Ti, 2.9.1 |
 | Adam's geometry | `direction_curvature.py`, `mu_structure.py`, `mu_by_frequency.py` at step 918, then `adam_conditioning.py` (89 products) | ≈ 63 min | RTX 5070 Ti, 2.9.1 |
-| Muon's L_op | `scripts/run_opnorm.sh` with `MODE=full`, `kfac`, `nkp`, `cert`, `cert2` | ≈ 4.8 h, 42 min, 22 min, 9.0 h, 6.6 h | V100, 2.9.1 |
+| Muon's L_op | `muon_op/run_opnorm.sh` with `MODE=full`, `kfac`, `nkp`, `cert`, `cert2` | ≈ 4.8 h, 42 min, 22 min, 9.0 h, 6.6 h | V100, 2.9.1 |
 | layer-11 c_k and c_proj, then the four lm_head analyses above at steps 459, 1224, 153, 765, 1530 (μ at 1530 reused) | `scripts/run_geometry_sweep.sh` (download the checkpoints first: see its header) | 440 min: 24 + 32 min, then 79 min per checkpoint (70 at step 1530) | RTX 5070 Ti, 2.9.1 |
 | figures | `make_figures.py` | ≈ 10 s | none |
 
