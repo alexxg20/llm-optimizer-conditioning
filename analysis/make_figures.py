@@ -105,7 +105,7 @@ def load(path):
 
 
 def sweep(root):
-    with open(Path(root) / "results" / "checkpoints" / "summary.csv") as f:
+    with open(Path(root) / "gd_l2" / "L" / "results" / "checkpoints" / "summary.csv") as f:
         return dict(sorted((int(r["step"]), float(r["lambda_max"])) for r in csv.DictReader(f)))
 
 
@@ -119,7 +119,7 @@ def cooldown(ax, ytop, x=None, text="learning-rate cooldown"):
 def fig_smoothness(root, out):
     lam = sweep(root)
     steps, vals = np.array(list(lam)), np.array(list(lam.values()))
-    data = [c["lambda_max"] for c in (load(p)["config"] for p in glob.glob(f"{root}/results/data_*/*.json"))
+    data = [c["lambda_max"] for c in (load(p)["config"] for p in glob.glob(f"{root}/gd_l2/L/results/data_*/*.json"))
             if c["step"] == LAST]
     k = int(np.argmax(vals))
     fig, ax = figure(
@@ -149,7 +149,7 @@ def fig_blocks(root, out, step=1530):
     label = {"attn.c_q": "attention c_q", "attn.c_k": "attention c_k", "attn.c_v": "attention c_v",
              "attn.c_proj": "attention c_proj", "mlp.c_fc": "MLP c_fc", "mlp.c_proj": "MLP c_proj"}
     mats = []
-    for p in glob.glob(f"{root}/results/groups/step{step:06d}_L11_*/summary.json"):
+    for p in glob.glob(f"{root}/gd_l2/L/results/groups/step{step:06d}_L11_*/summary.json"):
         s = load(p)
         key = s["param"].replace(".weight", "").split("h.11.")[-1]
         mats.append((f"layer 11 {label.get(key, key)}", s["L"]["lambda_max"]))

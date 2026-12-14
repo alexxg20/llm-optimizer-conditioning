@@ -67,20 +67,20 @@ Curvature rises during the first half of training (progressive sharpening), peak
 afterwards. Step 0 is degenerate (lm_head is zero-initialized, so predictions are uniform).
 
 How we know the numbers are reliable:
-- **Number of windows** (`results/W_study_918`): at step 918, λ_max settles from W = 16 on
+- **Number of windows** (`gd_l2/L/results/W_study_918`): at step 918, λ_max settles from W = 16 on
   (11.71–11.88, sampling noise ≈ ±1%); W = 128 (one optimizer step of tokens) is used for the sweep.
-- **Warm starts** (`results/warm_check`, and seed 1 in `W_study_918`): independent random starts at
+- **Warm starts** (`gd_l2/L/results/warm_check`, and seed 1 in `W_study_918`): independent random starts at
   steps 765, 918 and 1530 reproduce the warm-started values exactly (13.0665, 11.7062, 10.1562).
 - **Pipeline checks** (development runs, not included here): two random starts agree, and the cached
   lm_head path matches the full-model computation.
 
-Each run in `results/<experiment>/` has a `.json` with its settings, window positions and full convergence
-history; `summary.csv` and the overview plots summarise each experiment; `results/index.csv` lists all runs.
+Each run in `gd_l2/L/results/<experiment>/` has a `.json` with its settings, window positions and full convergence
+history; `summary.csv` and the overview plots summarise each experiment; `gd_l2/L/results/index.csv` lists all runs.
 
-### Data dependence at step 1530 (lm_head, `results/data_*`)
+### Data dependence at step 1530 (lm_head, `gd_l2/L/results/data_*`)
 
 λ_max on text the model has and has not trained on, same settings as the sweep (128 windows × 4,096 tokens,
-`scripts/run_data.sh`). Training read the shards in order, ≈ 190.7 steps per shard, so train01 was read at
+`gd_l2/L/run_data.sh`). Training read the shards in order, ≈ 190.7 steps per shard, so train01 was read at
 steps 0–191, train06 at ≈ 953–1144 and train08 at ≈ 1335–1526 (just before the checkpoint); train10,
 train11 and the validation shard were never read. Each shard has two window sets (`--set 0/1`).
 
@@ -107,10 +107,10 @@ train11 and the validation shard were never read. Each shard has two window sets
 All 12 runs converge in 15 products (relative residual ≤ 4.7 × 10⁻⁴; warm starts chained from the
 sweep's step-1530 eigenvector), ≈ 6 min each on the V100.
 
-### L of single matrices of layer 11 at step 1530 (`results/groups`)
+### L of single matrices of layer 11 at step 1530 (`gd_l2/L/results/groups`)
 
 λ_max of G restricted to one weight matrix of the last block, validation data, 128 windows × 4,096 tokens
-(`scripts/run_groups.sh`: `cv_structure.py --skip_lanczos`, cached block inputs).
+(`gd_l2/L/run_groups.sh`: `gd_l2/mu/cv_structure.py --skip_lanczos`, cached block inputs).
 
 | block | parameters | λ_max | λ_max(lm_head) / λ_max | 2/λ_max |
 |---|---|---|---|---|
@@ -472,7 +472,7 @@ lower bound on λ_max of the full G. For `lm_head`, hidden states are cached onc
 | `checks/linearize.py` | linearized model and its checks (exactness, adjoint test, finite differences) |
 | `common/prox_hvp.py` | G·v for one window, average over windows, cached-hidden-state version for lm_head, cached-input version for parameters of the last block; loss and gradient of lm_head from the cached hidden states |
 | `common/power_method.py` | power iteration with convergence history and warm start; sign ascent and brute-force maximum over sign vectors (for L∞); Lanczos for the top eigenvalue with the Kuczyński–Woźniakowski bound; for L_op: polar ascent, Kronecker closed form and maximiser, nearest Kronecker product, whitened operators, maximum-weight matching for eigenbasis-diagonal models, exact 2 × 2 L_op |
-| `run_power.py` | driver for one checkpoint: data windows, parameter block, results + `results/index.csv` |
+| `gd_l2/L/run_power.py` | driver for one checkpoint: data windows, parameter block, results + `gd_l2/L/results/index.csv` |
 | `gd_l2/mu/superseded/mu_block.py` | μ (smallest, or smallest nonzero, eigenvalue of G) of one block by an iterative eigensolver; superseded by `mu_structure.py`, kept because its false convergence is part of the evidence (μ section) |
 | `gd_l2/mu/superseded/mu_float64.py` | μ of `lm_head` in float64, with a residual bound and a full-rank check; superseded by `mu_structure.py`. Its run was stopped after 230 products (`gd_l2/mu/superseded/logs/mu_float64_1530.txt`); only its float32-vs-float64 product check is used |
 | `gd_l2/mu/mu_structure.py` | μ of lm_head from the structure of G: full-rank certificate, row-block and identical-row bounds, Rayleigh–Ritz, shift directions |
@@ -487,14 +487,14 @@ lower bound on λ_max of the full G. For `lm_head`, hidden states are cached onc
 | `one_step/direction_curvature.py` | one step of GD, sign descent and Adam on the quadratic model of lm_head: best step size, predicted and actual loss decrease (needs the full checkpoint with the optimizer state) |
 | `adam/adam_conditioning.py` | λ_max, μ and κ of lm_head in Adam's geometry, P^-½ G P^-½ with P Adam's denominator: Lanczos, row blocks, identical rows, per target count, ε = 0 |
 | `muon_op/opnorm_bounds.py` | Muon's smoothness L_op of the layer-11 matrices: synthetic tests, lower bounds by polar ascent (`full`), K-FAC and refit Kronecker models (`kfac`, `nkp`), upper bounds by Kronecker (`cert`) and eigenbasis-diagonal (`cert2`) certificates |
-| `compare.py` | tables and plots of one experiment from the index |
+| `gd_l2/L/compare.py` | tables and plots of one experiment from the index |
 | `make_figures.py` | the figures in `figures/`, from the result files |
 | `checks/val_check.py` | sanity check: validation loss of a checkpoint |
 | `env.sh`, `requirements.txt` | environment: venv, paths of weights and shards (`$W8`, `$D10`, `$VAL10`), pinned packages |
 | `data/download_shards.py`, `data/cached_fineweb100B.py` | FineWeb shard download (10B sample used for final results) |
 | `scripts/` | `run_all.sh` (sweep), `run_resume.sh` (resume the sweep), `run_wstudy.sh` (window study), `run_check_now.sh` (random-start checks), `run_data.sh` (seen vs unseen data), `run_groups.sh` (single matrices of layer 11), `run_geometry_sweep.sh` (missing layer-11 matrices, then the step-918 lm_head analyses at other checkpoints; time-limited, skips existing results) |
 | `results/<experiment>/` | `checkpoints` (main sweep), `W_study_918` (number of windows), `warm_check` (random starts): one `.json` per run, `summary.csv`, overview plots; `linf`, `direction_curvature`: one `.json` per run; `mu_structure/stepNNNNNN` (steps 153, 459, 765, 918, 1224, 1530): μ of lm_head; `last_block/step001530_L11_attn-c-v`: L and μ of attention c_v, layer 11; `linf_bounds/step000918`: L∞ and μ∞ of lm_head; `jacobian_nullspace/step001530`: rank of the lm_head Jacobian; `mu_block`: `mu_block.py`'s run; `adam_conditioning/stepNNNNNN` (the same steps): lm_head in Adam's geometry; `data_<source>` (`val`, `train01`, `train06`, `train08`, `train10`, `train11`): one `.json` per run at step 1530; `groups/step001530_L11_<matrix>`: L of one layer-11 matrix |
-| `results/index.csv` | one row per run, all experiments |
+| `gd_l2/L/results/index.csv` | one row per run, all experiments |
 | `logs/` | raw logs of the runs |
 
 Eigenvectors (`*_eigvec.npy`, 154 MB each), `cv_structure.py`'s Ritz vector (`ritz_vector.npy`; without it
@@ -520,18 +520,18 @@ hf download epfl-optimizer-conditioning/modded-nanogpt-1gpu \
     weights/model_step000918.safetensors --local-dir .   # -> weights/
 hf download epfl-optimizer-conditioning/modded-nanogpt-1gpu \
     full/ckpt_step000918.pt --local-dir .   # with optimizer state: direction_curvature.py, adam_conditioning.py
-# all 11 checkpoints (~15.4 GiB), needed by scripts/run_all.sh:
+# all 11 checkpoints (~15.4 GiB), needed by gd_l2/L/run_all.sh:
 #   hf download epfl-optimizer-conditioning/modded-nanogpt-1gpu --include "weights/*" --local-dir .
-python run_power.py --ckpt $W8/model_step000918.safetensors --step 918 --shard $VAL10 \
+python -m gd_l2.L.run_power --ckpt $W8/model_step000918.safetensors --step 918 --shard $VAL10 \
     --S 4096 --W 128 --params lm_head --exp my_test
-python compare.py --exp my_test --x step
+python -m gd_l2.L.compare --exp my_test --x step
 python -m sign_linf.linf_smooth --ckpt $W8/model_step000918.safetensors --step 918 --shard $VAL10 \
     --block lm_head --mode small
-setsid nohup bash scripts/run_all.sh > logs/run_all.txt 2>&1 < /dev/null &   # full sweep, ~4 h
+setsid nohup bash gd_l2/L/run_all.sh > gd_l2/L/logs/run_all.txt 2>&1 < /dev/null &   # full sweep, ~4 h
 python -m data.download_shards 1 6 8 10 11       # for run_data.sh
-INIT_DIR=results/checkpoints STEPS=1530 setsid nohup bash scripts/run_data.sh \
-    > logs/run_data_1530.txt 2>&1 < /dev/null &                                 # data dependence, ~85 min
-setsid nohup bash scripts/run_groups.sh > logs/run_groups.txt 2>&1 < /dev/null & # layer-11 matrices, ~75 min
+INIT_DIR=gd_l2/L/results/checkpoints STEPS=1530 setsid nohup bash gd_l2/L/run_data.sh \
+    > gd_l2/L/logs/run_data_1530.txt 2>&1 < /dev/null &                                 # data dependence, ~85 min
+setsid nohup bash gd_l2/L/run_groups.sh > gd_l2/L/logs/run_groups.txt 2>&1 < /dev/null & # layer-11 matrices, ~75 min
 MODE=full setsid nohup bash muon_op/run_opnorm.sh > muon_op/logs/opnorm_full_1530.txt 2>&1 < /dev/null &
                                     # Muon's L_op; then MODE=kfac, nkp, cert, cert2 in this order, each after the last
 ```
@@ -550,9 +550,9 @@ What each result needs, how long it ran and where:
 
 | result | run, in order | time | GPU, PyTorch |
 |---|---|---|---|
-| λ_max over checkpoints, windows, random starts | `scripts/run_all.sh`, `run_wstudy.sh`, `run_check_now.sh`; the step-918 random start is one `run_power.py --seed 1` run (`logs/logs_w128_random.txt`) | ≈ 4 h (sweep) | V100, 2.5.1 |
-| data dependence | `scripts/run_data.sh` | ≈ 85 min | V100, 2.9.1 |
-| layer-11 matrices | `scripts/run_groups.sh` | ≈ 75 min | V100, 2.9.1 |
+| λ_max over checkpoints, windows, random starts | `gd_l2/L/run_all.sh`, `run_wstudy.sh`, `run_check_now.sh`; the step-918 random start is one `run_power.py --seed 1` run (`gd_l2/L/logs/logs_w128_random.txt`) | ≈ 4 h (sweep) | V100, 2.5.1 |
+| data dependence | `gd_l2/L/run_data.sh` | ≈ 85 min | V100, 2.9.1 |
+| layer-11 matrices | `gd_l2/L/run_groups.sh` | ≈ 75 min | V100, 2.9.1 |
 | μ of lm_head | `mu_structure.py` (writes `spectrum.npz`), then `mu_by_frequency.py`, `lanczos_feasibility.py` | ≈ 7 + 3 + 28 min | RTX 5070 Ti, 2.9.1 |
 | μ by iterative eigensolvers (superseded) | `mu_block.py` (971 products); `mu_float64.py` (stopped after 230) | ≈ 7 h (`mu_block.py`) | V100, not recorded |
 | Jacobian rank | `jacobian_nullspace.py` | ≈ 76 min | RTX 5070 Ti, 2.9.1 |

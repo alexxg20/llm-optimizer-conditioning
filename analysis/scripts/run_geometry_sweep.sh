@@ -1,6 +1,6 @@
 #!/bin/bash
 # Overnight run on one GPU. First L of the layer-11 matrices not measured yet (attention c_k and c_proj, step
-# 1530, as run_groups.sh), then the step-918 lm_head analyses at other checkpoints with the same settings:
+# 1530, as gd_l2/L/run_groups.sh), then the step-918 lm_head analyses at other checkpoints with the same settings:
 # mu_structure.py, mu_by_frequency.py, direction_curvature.py --split, adam_conditioning.py (80 Lanczos steps).
 # A stage whose output exists is skipped, so existing results are never overwritten; a failed stage skips the
 # rest of its checkpoint, and a rerun redoes it (adam_conditioning's file marked "partial" does not count as done).
@@ -21,7 +21,7 @@ MATRIX_STEP=1530
 W=${W:-128}
 RES=${RES:-}   # unset: each result and log goes to its folder of the repository; set (smoke test): all under $RES
 if [ -z "$RES" ]; then
-  OUT_GROUPS=results/groups;                 LOG_GROUPS=logs
+  OUT_GROUPS=gd_l2/L/results/groups;         LOG_GROUPS=gd_l2/L/logs
   OUT_MU=gd_l2/mu/results/mu_structure;      LOG_MU=gd_l2/mu/logs
   OUT_DC=one_step/results/direction_curvature; LOG_DC=one_step/logs
   OUT_ADAM=adam/results/adam_conditioning;   LOG_ADAM=adam/logs
@@ -32,7 +32,7 @@ else
   OUT_ADAM=$RES/adam_conditioning;           LOG_ADAM=$RES/logs
 fi
 START_LIMIT_H=${START_LIMIT_H:-7}
-SWEEP=results/checkpoints/summary.csv     # lambda_max of lm_head per step (run_all.sh)
+SWEEP=gd_l2/L/results/checkpoints/summary.csv     # lambda_max of lm_head per step (gd_l2/L/run_all.sh)
 T0=$(date +%s)
 s6() { printf "%06d" "$1"; }
 
