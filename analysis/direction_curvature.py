@@ -35,7 +35,7 @@ p.add_argument("--S", type=int, default=4096)
 p.add_argument("--W", type=int, default=128)
 p.add_argument("--chunk", type=int, default=1024, help="tokens per chunk")
 p.add_argument("--lam_max", type=float, required=True, help="lambda_max of lm_head at this step (run_power.py)")
-p.add_argument("--linf", type=float, default=None, help="L_inf lower bound at this step (linf_smooth.py)")
+p.add_argument("--linf", type=float, default=None, help="L_inf lower bound at this step (sign_linf/linf_smooth.py)")
 p.add_argument("--split", action="store_true",
                help="also split each best step over rows grouped by how often their token is a target")
 p.add_argument("--out", default="results/direction_curvature")

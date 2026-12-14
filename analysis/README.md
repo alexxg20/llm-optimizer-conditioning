@@ -213,7 +213,7 @@ tokens. Each product runs only the last block, the final norm and lm_head from c
 
 ## Sign descent and Adam at step 918 (lm_head)
 
-- **L∞ smoothness** (`results/linf`): max of xᵀGx over sign vectors x ∈ {±1}ⁿ is at least 4,963 (best of
+- **L∞ smoothness** (`sign_linf/results/linf`): max of xᵀGx over sign vectors x ∈ {±1}ⁿ is at least 4,963 (best of
   10 restarts of sign power iteration, `linf_smooth.py --mode full`). The trivial upper bound n·λ_max is 4.5 × 10⁸;
   the next section brings it down to 2.694 × 10⁴.
 - **One step on the quadratic** (`results/direction_curvature`): with the best step size for each direction,
@@ -229,7 +229,7 @@ tokens. Each product runs only the last block, the final norm and lm_head from c
   makes progress on frequent tokens and the per-coordinate methods on rare ones.
 - **Adam's geometry**: λ_max, μ and κ of P^-½ G P^-½ with P Adam's denominator, in the section after the next.
 
-### ℓ∞ geometry of lm_head at step 918 (`results/linf_bounds/step000918`)
+### ℓ∞ geometry of lm_head at step 918 (`sign_linf/results/linf_bounds/step000918`)
 
 L∞ = max of xᵀGx over x ∈ [−1, 1]ⁿ is the smoothness constant of sign descent (steepest descent in ℓ∞),
 as λ_max is for gradient descent.
@@ -481,9 +481,9 @@ lower bound on λ_max of the full G. For `lm_head`, hidden states are cached onc
 | `cv_structure.py` | L and μ of one matrix of the last block (default attention `c_v`, layer 11): operator checks, power method, per-head structure of `c_v`, Lanczos with full reorthogonalization |
 | `cv_float64_check.py` | float32 against float64 Rayleigh quotients of G along `cv_structure.py`'s flattest directions |
 | `jacobian_nullspace.py` | exact rank of the lm_head Jacobian (before the softmax) from the eigenvalues of its 768 × 768 row blocks, and its null vectors (none at step 1530) |
-| `linf_smooth.py` | L∞ smoothness of one block: max of xᵀGx over sign vectors, by sign power iteration (`--mode small` checks it against brute force) |
-| `linf_bounds.py` | two-sided bounds on L∞ of lm_head: structural bound, diagonal certificates with Lanczos, sign ascent from their Ritz vectors (`--mode small` checks them against brute force on a 20-coordinate block) |
-| `muinf_rows.py` | upper bounds on μ∞ (min of xᵀGx over ‖x‖∞ = 1) of lm_head from the closed form 1/max_i (G_jj⁻¹)_ii on row blocks, for all rows and for frequent tokens (`--mode small` checks the closed form against enumeration of active sets) |
+| `sign_linf/linf_smooth.py` | L∞ smoothness of one block: max of xᵀGx over sign vectors, by sign power iteration (`--mode small` checks it against brute force) |
+| `sign_linf/linf_bounds.py` | two-sided bounds on L∞ of lm_head: structural bound, diagonal certificates with Lanczos, sign ascent from their Ritz vectors (`--mode small` checks them against brute force on a 20-coordinate block) |
+| `sign_linf/muinf_rows.py` | upper bounds on μ∞ (min of xᵀGx over ‖x‖∞ = 1) of lm_head from the closed form 1/max_i (G_jj⁻¹)_ii on row blocks, for all rows and for frequent tokens (`--mode small` checks the closed form against enumeration of active sets) |
 | `direction_curvature.py` | one step of GD, sign descent and Adam on the quadratic model of lm_head: best step size, predicted and actual loss decrease (needs the full checkpoint with the optimizer state) |
 | `adam_conditioning.py` | λ_max, μ and κ of lm_head in Adam's geometry, P^-½ G P^-½ with P Adam's denominator: Lanczos, row blocks, identical rows, per target count, ε = 0 |
 | `opnorm_bounds.py` | Muon's smoothness L_op of the layer-11 matrices: synthetic tests, lower bounds by polar ascent (`full`), K-FAC and refit Kronecker models (`kfac`, `nkp`), upper bounds by Kronecker (`cert`) and eigenbasis-diagonal (`cert2`) certificates |
@@ -525,7 +525,7 @@ hf download epfl-optimizer-conditioning/modded-nanogpt-1gpu \
 python run_power.py --ckpt $W8/model_step000918.safetensors --step 918 --shard $VAL10 \
     --S 4096 --W 128 --params lm_head --exp my_test
 python compare.py --exp my_test --x step
-python linf_smooth.py --ckpt $W8/model_step000918.safetensors --step 918 --shard $VAL10 \
+python -m sign_linf.linf_smooth --ckpt $W8/model_step000918.safetensors --step 918 --shard $VAL10 \
     --block lm_head --mode small
 setsid nohup bash scripts/run_all.sh > logs/run_all.txt 2>&1 < /dev/null &   # full sweep, ~4 h
 python -m data.download_shards 1 6 8 10 11       # for run_data.sh

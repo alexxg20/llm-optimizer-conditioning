@@ -31,7 +31,7 @@ p.add_argument("--lam_max", type=float, default=None, help="lambda_max of the bl
 p.add_argument("--S", type=int, default=4096)
 p.add_argument("--W", type=int, default=128)
 p.add_argument("--seed", type=int, default=0)
-p.add_argument("--out", default="results")
+p.add_argument("--out", default="sign_linf/results")
 p.add_argument("--exp", default="linf")
 args = p.parse_args()
 

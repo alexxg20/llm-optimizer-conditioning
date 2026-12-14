@@ -15,7 +15,7 @@ Two diagonal entries of the closed-form G_jj are checked against the Gauss-Newto
   --mode full   needs results/mu_structure/stepNNNNNN/{spectrum.npz, summary.json, by_frequency.json} and
                 linf_bounds.py's linf_bounds.json and best_signs.npy for the same checkpoint and windows
 
-  python muinf_rows.py --mode full --ckpt $W8/model_step000918.safetensors --step 918 --shard $VAL10
+  python -m sign_linf.muinf_rows --mode full --ckpt $W8/model_step000918.safetensors --step 918 --shard $VAL10
 """
 import argparse, itertools, json, time
 from pathlib import Path
@@ -33,7 +33,7 @@ p.add_argument("--chunk", type=int, default=1024, help="tokens per chunk")
 p.add_argument("--per", type=int, default=16, help="candidate rows per cutoff")
 p.add_argument("--cutoffs", type=int, nargs="+", default=[0, 1, 10, 100, 1000], help="0: all rows")
 p.add_argument("--mu_dir", default="results/mu_structure", help="mu_structure.py / mu_by_frequency.py output")
-p.add_argument("--linf_dir", default="results/linf_bounds", help="linf_bounds.py output")
+p.add_argument("--linf_dir", default="sign_linf/results/linf_bounds", help="linf_bounds.py output")
 args = p.parse_args()
 
 t0 = time.time()
