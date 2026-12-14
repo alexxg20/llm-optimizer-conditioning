@@ -51,7 +51,7 @@ tokens of FineWeb-10B validation text (the data dependence also uses training sh
   bounds from the structure of G.
 - **Sign descent (ℓ∞ geometry)** (step 918): 4,963 ≤ L∞ ≤ 2.898 × 10⁴, so its guaranteed decrease for one step
   is at least 22× that of GD. κ∞ ≥ 7.0 × 10¹⁶: whether the ℓ∞ geometry also helps the conditioning is not
-  settled. At step 1530, 6,328 ≤ L∞ ≤ 29,479 (within 4.7×, L∞/λ_max between 623 and 2,903) and κ∞ ≥ 7.54 × 10¹⁶.
+  settled. At step 1530, 6,328 ≤ L∞ ≤ 29,480 (within 4.7×, L∞/λ_max between 623 and 2,903) and κ∞ ≥ 7.54 × 10¹⁶.
 - **Muon's smoothness** (step 1530, the six Muon matrices of layer 11): L_op = max ⟨D, GD⟩ over ‖D‖_op ≤ 1 is
   bracketed within 1.7× (c_q, c_fc) to 4.3× (c_v, mlp.c_proj), 11.7× for attention c_k, and is 1.25–2.7× λ_max,
   far below the trivial 768 λ_max. For the step-1530 gradient, Muon's guaranteed one-step decrease is at least

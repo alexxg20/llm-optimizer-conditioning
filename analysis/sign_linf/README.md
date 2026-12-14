@@ -10,18 +10,18 @@ as λ_max is for gradient descent.
 The same procedure as at step 918 (next section), on the same 128 windows × 4,096 validation tokens; λ_max = 10.16.
 The step-1530 result files and logs are on the GPU machine and not yet in the repository.
 
-- **L∞ ∈ [6,328, 29,479]**, a bracket of a factor 4.7 (4.25 with the probabilistic upper bound 26,892), so
-  L∞/λ_max is between 623 and 2,903, against n = 3.9 × 10⁷ (n·λ_max = 3.92 × 10⁸).
+- **L∞ ∈ [6,328, 29,480]**, a bracket of a factor 4.7 (4.25 with the probabilistic upper bound 26,892), so
+  L∞/λ_max is between 623 and 2,903, against n = 3.9 × 10⁷ (n·λ_max = 3.93 × 10⁸).
   - Lower bound: the best of 10 restarts of sign ascent from random sign vectors (`linf_smooth.py --mode full`,
     cap 100 steps). All reached a fixed point after 46 to 65 steps, at 5,843 to 6,328 (mean 6,177, standard
     deviation 140); each restart ends at a different local maximum. Sign ascent from the roundings of the three
     certificates (cap 60 steps) reached 5,580 and 6,015 (fixed points) and 5,482 (at the cap).
-  - Rigorous upper bound Σc = 29,479 from the structural certificate, with no eigensolver; ‖h_t‖₁/‖h_t‖₂ has
+  - Rigorous upper bound Σc = 29,479.1 (quoted as 29,480) from the structural certificate, with no eigensolver; ‖h_t‖₁/‖h_t‖₂ has
     median 7.92 per token, against 22.1 for a Gaussian vector in 768 dimensions.
   - Probabilistic upper bound: 80 Lanczos steps on C^-½ G C^-½ give θ = 0.90281 (unchanged in its seventh digit
-    from step 40 on), and the Kuczyński–Woźniakowski bound with ε = 0.0103 gives L∞ ≤ 29,480 × 0.90281/(1 − 0.0103)
-    = 26,892 with probability ≥ 99.9% (29,480 is Σc after the floor of 10⁻³ of the mean). The certificates
-    c = diag(G) and c = |Gx*| (Ritz values 760.7 and 164.9) give only 2.98 × 10⁵ and 1.05 × 10⁶.
+    from step 40 on), and the Kuczyński–Woźniakowski bound with ε = 0.0103 gives L∞ ≤ 29,479.5 × 0.90281/(1 − 0.0103)
+    = 26,892 with probability ≥ 99.9% (29,479.5 is Σc after the floor of 10⁻³ of the mean). The certificates
+    c = diag(G) and c = |Gx*| (Ritz values 760.7 and 164.9) give only 2.99 × 10⁵ and 1.06 × 10⁶.
   - For reference: tr G = 388.2 (the mean of xᵀGx over random sign vectors) and x = sign(g) gives 2,362, 2.7 times
     below x*.
 - **What the upper bound says about G**: for the top unit eigenvector v₁, ‖v₁‖₁² ≤ L∞/λ_max ≤ 2,903, so the
@@ -29,7 +29,7 @@ The step-1530 result files and logs are on the GPU machine and not yet in the re
   rows of tokens that are a target at least 1,000 times (0.09% of the rows), x* still gives 1,941, 31% of the full
   value.
 - **μ∞ and κ∞** (`muinf_rows.py`): the flattest row block is again row 36130, μ∞ ≤ 8.389 × 10⁻¹⁴, so
-  κ∞ ≥ 7.54 × 10¹⁶, against κ₂ ≥ 3.93 × 10¹⁴.
+  κ∞ ≥ 7.54 × 10¹⁶, against κ₂ ≥ 3.92 × 10¹⁴.
 - **Against step 918**: the upper bounds are within 2% of each other and the lower bound is 27% higher at step
   1530, with every restart above every restart at step 918; the brackets overlap almost entirely, so these runs do
   not show whether L∞ changed, while λ_max fell by 13%.
@@ -44,7 +44,7 @@ The step-1530 result files and logs are on the GPU machine and not yet in the re
 ## ℓ∞ geometry of lm_head at step 918 (`sign_linf/results/linf_bounds/step000918`)
 
 - **L∞ smoothness** (`sign_linf/results/linf`): max of xᵀGx over sign vectors x ∈ {±1}ⁿ is at least 4,963 (best of
-  10 restarts of sign power iteration, `linf_smooth.py --mode full`). The trivial upper bound n·λ_max is 4.5 × 10⁸;
+  10 restarts of sign power iteration, `linf_smooth.py --mode full`). The trivial upper bound n·λ_max is 4.53 × 10⁸;
   the bounds below bring it down to 2.694 × 10⁴.
 - **L∞ ∈ [4,963, 2.694 × 10⁴]** (`linf_bounds.py`, `linf_bounds.json`), within a factor of 5.5.
   - Rigorous upper bound 2.898 × 10⁴, with no eigensolver: xᵀGx = mean_t Var_p(u_t) ≤ mean_t Σ_k p_tk
