@@ -19,8 +19,18 @@ STEPS=${STEPS:-"459 1224 153 765 1530"}
 MATRICES=${MATRICES:-"attn.c_k.weight attn.c_proj.weight"}
 MATRIX_STEP=1530
 W=${W:-128}
-RES=${RES:-results}
-if [ "$RES" = results ]; then LOGS=${LOGS:-logs}; else LOGS=${LOGS:-$RES/logs}; fi
+RES=${RES:-}   # unset: each result and log goes to its folder of the repository; set (smoke test): all under $RES
+if [ -z "$RES" ]; then
+  OUT_GROUPS=results/groups;                 LOG_GROUPS=logs
+  OUT_MU=results/mu_structure;               LOG_MU=logs
+  OUT_DC=results/direction_curvature;        LOG_DC=logs
+  OUT_ADAM=results/adam_conditioning;        LOG_ADAM=logs
+else
+  OUT_GROUPS=$RES/groups;                    LOG_GROUPS=$RES/logs
+  OUT_MU=$RES/mu_structure;                  LOG_MU=$RES/logs
+  OUT_DC=$RES/direction_curvature;           LOG_DC=$RES/logs
+  OUT_ADAM=$RES/adam_conditioning;           LOG_ADAM=$RES/logs
+fi
 START_LIMIT_H=${START_LIMIT_H:-7}
 SWEEP=results/checkpoints/summary.csv     # lambda_max of lm_head per step (run_all.sh)
 T0=$(date +%s)
@@ -29,14 +39,13 @@ s6() { printf "%06d" "$1"; }
 # ---------------------------------------------------------------- preflight: everything before the GPU work
 fail=0
 [[ $START_LIMIT_H =~ ^[0-9]+$ ]] || { echo "START_LIMIT_H must be whole hours, got $START_LIMIT_H"; exit 1; }
-[ "$RES" = results ] || [ "$LOGS" != logs ] || { echo "RES is $RES but LOGS is the repo's logs/"; exit 1; }
-mkdir -p "$RES"
+[ -z "$RES" ] || mkdir -p "$RES"
 [ -f "$VAL10" ] || { echo "missing validation shard $VAL10"; fail=1; }
 python -c "import torch; assert torch.cuda.is_available()" 2> /dev/null || { echo "no CUDA in $(command -v python)"; fail=1; }
 busy=$(nvidia-smi --query-compute-apps=pid,process_name --format=csv,noheader)
 [ -z "$busy" ] || { echo "GPU in use: $busy"; fail=1; }
-avail=$(df --output=avail -BG "$RES" | tail -1 | tr -dc 0-9)
-[ "$avail" -ge 30 ] || { echo "only ${avail} GB free for $RES, need 30"; fail=1; }
+avail=$(df --output=avail -BG "${RES:-.}" | tail -1 | tr -dc 0-9)
+[ "$avail" -ge 30 ] || { echo "only ${avail} GB free for ${RES:-.}, need 30"; fail=1; }
 [ -f "$W8/model_step$(s6 $MATRIX_STEP).safetensors" ] || { echo "missing weights for step $MATRIX_STEP"; fail=1; }
 declare -A LAM
 for step in $STEPS; do
@@ -46,19 +55,19 @@ for step in $STEPS; do
   [ -n "${LAM[$step]}" ] || { echo "no lambda_max for step $step in $SWEEP"; fail=1; }
 done
 [ $fail -eq 0 ] || { echo "preflight failed, nothing run"; exit 1; }
-mkdir -p "$LOGS"
-echo "===== start $(date); steps: $STEPS; matrices: $MATRICES; W = $W; results in $RES ====="
+mkdir -p "$LOG_GROUPS" "$LOG_MU" "$LOG_DC" "$LOG_ADAM"
+echo "===== start $(date); steps: $STEPS; matrices: $MATRICES; W = $W; results in ${RES:-the repository} ====="
 
-stage() {  # stage <log name> <file that exists once the stage is done> <command ...>
-  local name=$1 done_file=$2; shift 2
+stage() {  # stage <log folder> <log name> <file that exists once the stage is done> <command ...>
+  local logs=$1 name=$2 done_file=$3; shift 3
   if [ -e "$done_file" ] && ! grep -q '"partial"' "$done_file"; then
     echo "   $name: $done_file exists, skipped"; return 0
   fi
   echo "   $name: start $(date +%T)"
-  if "$@" > "$LOGS/$name.txt" 2>&1; then
+  if "$@" > "$logs/$name.txt" 2>&1; then
     echo "   $name: done $(date +%T)"
   else
-    echo "   $name: FAILED, see $LOGS/$name.txt"; return 1
+    echo "   $name: FAILED, see $logs/$name.txt"; return 1
   fi
 }
 
@@ -66,9 +75,9 @@ stage() {  # stage <log name> <file that exists once the stage is done> <command
 for p in $MATRICES; do
   tag=$(echo "${p%.weight}" | sed 's/[^A-Za-z0-9]\+/-/g')
   echo "===== step $MATRIX_STEP  layer 11 $p  $(date +%T) ====="
-  stage "cv_structure_${MATRIX_STEP}_$tag" "$RES/groups/step$(s6 $MATRIX_STEP)_L11_$tag/summary.json" \
+  stage $LOG_GROUPS "cv_structure_${MATRIX_STEP}_$tag" "$OUT_GROUPS/step$(s6 $MATRIX_STEP)_L11_$tag/summary.json" \
     python cv_structure.py --ckpt $W8/model_step$(s6 $MATRIX_STEP).safetensors --step $MATRIX_STEP --shard $VAL10 \
-      --S 4096 --W $W --param $p --skip_lanczos --out $RES/groups
+      --S 4096 --W $W --param $p --skip_lanczos --out $OUT_GROUPS
 done
 
 # ---------------------------------------------------------------- 2. lm_head analyses per checkpoint
@@ -81,28 +90,27 @@ for step in $STEPS; do
   S6=$(s6 $step)
   CK="--ckpt $W8/model_step$S6.safetensors --step $step --shard $VAL10 --S 4096 --W $W"
   echo "===== step $step (lambda_max ${LAM[$step]})  $(date +%T) ====="
-  stage "mu_structure_$step" "$RES/mu_structure/step$S6/summary.json" \
-    python mu_structure.py $CK --lam_max ${LAM[$step]} --out $RES/mu_structure || continue
-  stage "mu_by_frequency_$step" "$RES/mu_structure/step$S6/by_frequency.json" \
-    python mu_by_frequency.py $CK --lam_max ${LAM[$step]} --out $RES/mu_structure || continue
+  stage $LOG_MU "mu_structure_$step" "$OUT_MU/step$S6/summary.json" \
+    python mu_structure.py $CK --lam_max ${LAM[$step]} --out $OUT_MU || continue
+  stage $LOG_MU "mu_by_frequency_$step" "$OUT_MU/step$S6/by_frequency.json" \
+    python mu_by_frequency.py $CK --lam_max ${LAM[$step]} --out $OUT_MU || continue
   # the newest result with the frequency split (file names end in their start time)
-  split_json() { grep -l '^  "split": \[' $RES/direction_curvature/step${S6}_*.json 2> /dev/null | sort | tail -1; }
+  split_json() { grep -l '^  "split": \[' $OUT_DC/step${S6}_*.json 2> /dev/null | sort | tail -1; }
   dc=$(split_json)
-  stage "direction_curvature_${step}_split" "${dc:-/nonexistent}" \
+  stage $LOG_DC "direction_curvature_${step}_split" "${dc:-/nonexistent}" \
     python direction_curvature.py $CK --full full/ckpt_step$S6.pt --lam_max ${LAM[$step]} --split \
-      --out $RES/direction_curvature || continue
+      --out $OUT_DC || continue
   dc=$(split_json)
-  stage "adam_conditioning_$step" "$RES/adam_conditioning/step$S6/adam_conditioning.json" \
-    python adam_conditioning.py $CK --full full/ckpt_step$S6.pt --dc_json $dc --mu_dir $RES/mu_structure \
-      --out $RES/adam_conditioning || continue
+  stage $LOG_ADAM "adam_conditioning_$step" "$OUT_ADAM/step$S6/adam_conditioning.json" \
+    python adam_conditioning.py $CK --full full/ckpt_step$S6.pt --dc_json $dc --mu_dir $OUT_MU \
+      --out $OUT_ADAM || continue
 done
 
 # ---------------------------------------------------------------- summary
-RES=$RES python - <<'EOF'
+OUT_ADAM=$OUT_ADAM OUT_GROUPS=$OUT_GROUPS python - <<'EOF'
 import glob, json, os
-res = os.environ["RES"]
 print(f"\n{'step':>5} {'lr':>8} {'lam_max(G~)':>12} {'x^T H x':>9} {'% limit':>8} {'kappa~ >=':>10} {'kappa_2 >=':>10}")
-for f in sorted(glob.glob(f"{res}/adam_conditioning/step*/adam_conditioning.json")):
+for f in sorted(glob.glob(f"{os.environ['OUT_ADAM']}/step*/adam_conditioning.json")):
     a = json.load(open(f))
     if "partial" in a:
         print(f"{a['config']['step']:>5} stopped during Lanczos")
@@ -113,7 +121,7 @@ for f in sorted(glob.glob(f"{res}/adam_conditioning/step*/adam_conditioning.json
     c0 = next(c for c in a["cutoffs"] if c["min_count"] == 0)
     print(f"{a['config']['step']:>5} {lr:8.5f} {a['lanczos']['ritz_rayleigh_quotient']:12.1f} {h:9.1f} {pct:>8} "
           f"{c0['kappa_adam_lower_bound']:10.2e} {c0['kappa_2_lower_bound']:10.2e}")
-for f in sorted(glob.glob(f"{res}/groups/*/summary.json")):
+for f in sorted(glob.glob(f"{os.environ['OUT_GROUPS']}/*/summary.json")):
     s = json.load(open(f))
     print(f"{s['param']:<32} lambda_max {s['L']['lambda_max']:.4e}")
 EOF
