@@ -150,6 +150,142 @@ def make_matvec_last_block(model, names, windows, cache, attn_blocksize, dtype=t
 
     return matvec, sum(sizes)
 
+
+def tail_context(model, layer, w, attn_blocksize):
+    """Everything block `layer` and the blocks after it read from earlier, for one window, as GPT.forward computes
+    it (no gradients): the block's input x (after the U-net skip connection if it is a decoder block), the skip
+    connections still on the stack, x0, the value embeddings vi and the attention mask. Recomputed per call instead
+    of cached: for layer 5 the stack holds 5 activations per window (~8 GB on the CPU for 128 x 4096 tokens), and
+    the forward through the earlier blocks costs ~10% of a Gauss-Newton product through the later ones."""
+    from .gpt_model import norm
+    h, ne = model.transformer.h, model.num_encoder_layers
+    with torch.no_grad():
+        mask = block_mask(w, attn_blocksize)
+        x = norm(model.transformer.wte(w[None]).float())
+        x0 = x
+        vi = model.transformer.vte(w[None]).float().chunk(len(h), dim=-1)
+        skips = []
+        for i in range(layer):
+            if i >= ne:
+                x = x + model.skip_weights[i - ne] * skips.pop()
+            x = h[i](x, vi[i], x0, mask)
+            if i < ne:
+                skips.append(x)
+        if layer >= ne:
+            x = x + model.skip_weights[layer - ne] * skips.pop()
+    return x, skips, x0, vi, mask
+
+
+def tail_body(model, layer, p, ctx, checkpoint=False):
+    """Residual stream after the last block (1 x S x d), before the final norm, as a function of the parameters p of
+    block `layer` (names relative to the block), from tail_context: block `layer` with p, then the later blocks with
+    their skip connections. checkpoint=True recomputes each later block in the backward pass instead of keeping its
+    activations (the explicit attention keeps ~0.4 GB per block at 4096 tokens); the values are unchanged."""
+    from torch.utils.checkpoint import checkpoint as ckpt
+    x, skips, x0, vi, mask = ctx
+    skips = list(skips)                                 # the caller's stack is reused for every product
+    h, ne = model.transformer.h, model.num_encoder_layers
+    for i in range(layer, len(h)):
+        if i > layer and i >= ne:
+            x = x + model.skip_weights[i - ne] * skips.pop()
+        if i == layer:
+            x = functional_call(h[i], p, (x, vi[i], x0, mask))
+        elif checkpoint:
+            x = ckpt(h[i], x, vi[i], x0, mask, use_reentrant=False)
+        else:
+            x = h[i](x, vi[i], x0, mask)
+        if i < ne:
+            skips.append(x)
+    return x
+
+
+def tail_head(model, x):
+    """Soft-capped logits of GPT.forward from the residual stream x (1 x s x d): token by token, so it can be chunked."""
+    from .gpt_model import norm
+    return 30 * torch.tanh(model.lm_head(norm(x)) / 30)
+
+
+def tail_logits(model, layer, p, ctx):
+    """Soft-capped logits (S x V) of GPT.forward as a function of the parameters p of block `layer`, from tail_context.
+    For the last block this is the function of make_matvec_last_block. Keeps all S x V logits: for tests."""
+    return tail_head(model, tail_body(model, layer, p, ctx))[0]
+
+
+def tail_loss_backward(model, layer, p, ctx, target_fn, scale, want_grad, chunk=1024):
+    """scale * (summed cross-entropy of the soft-capped logits over the window's tokens), with block `layer`'s
+    parameters p; the targets of tokens c0:c1 are target_fn(z, c0, c1), z their logits (detached). With want_grad,
+    backpropagates into p (grads accumulate in the leaves of p; hooks on block `layer` fire as usual). The logits
+    are formed `chunk` tokens at a time and the later blocks are checkpointed, so memory stays ~ one block plus one
+    chunk of logits. Returns the loss as a float."""
+    with torch.set_grad_enabled(want_grad):
+        xo = tail_body(model, layer, p, ctx, checkpoint=want_grad)
+    xd = xo.detach().requires_grad_(want_grad)
+    total = 0.0
+    for c0 in range(0, xd.shape[1], chunk):
+        c1 = min(c0 + chunk, xd.shape[1])
+        with torch.set_grad_enabled(want_grad):
+            z = tail_head(model, xd[:, c0:c1])[0].float()
+            loss = F.cross_entropy(z, target_fn(z.detach(), c0, c1), reduction="sum") * scale
+            if want_grad:
+                loss.backward()
+        total += loss.item()
+        del z, loss
+    if want_grad:
+        xo.backward(xd.grad)
+    return total
+
+
+def make_matvec_tail(model, layer, names, windows, attn_blocksize, chunk=1024):
+    """G v for parameters of block `layer` (names relative to it): the operator of make_matvec_windows on those
+    parameters, running per window the earlier blocks without gradients (tail_context) and the Gauss-Newton product
+    through block `layer` and everything after it. float32 only.
+
+    G = J_body^T (J_head^T H J_head) J_body, with body = block `layer` and the later blocks, head = final norm,
+    lm_head and soft cap. head acts token by token, so: (1) forward mode through the body gives the residual stream
+    and its tangent (S x d, small); (2) per chunk of tokens, forward mode through the head, u = H J_head (tangent) / S
+    and reverse mode back to the residual stream; (3) one reverse pass through the body with the later blocks
+    checkpointed. The full S x V logits never exist at once (they took ~0.8 GB per copy at 4096 tokens)."""
+    blk = model.transformer.h[layer]
+    dev = next(model.parameters()).device
+    params = dict(blk.named_parameters())
+    theta = {k: params[k].detach() for k in names}
+    shapes = [theta[k].shape for k in names]
+    sizes = [theta[k].numel() for k in names]
+    head = lambda xc: tail_head(model, xc)
+
+    def matvec(vec_np):
+        parts = np.split(np.asarray(vec_np), np.cumsum(sizes)[:-1])
+        v = {k: torch.from_numpy(np.ascontiguousarray(p)).to(dev, torch.float32).view(s)
+             for k, p, s in zip(names, parts, shapes)}
+        acc = {k: torch.zeros(s, device=dev) for k, s in zip(names, shapes)}
+        for w in windows:
+            ctx = tail_context(model, layer, w, attn_blocksize)
+            xo, xdot = jvp(lambda p: tail_body(model, layer, p, ctx), (theta,), (v,))
+            S = xo.shape[1]
+            xbar = torch.empty_like(xo)
+            for c0 in range(0, S, chunk):
+                xc, xdc = xo[:, c0 : c0 + chunk], xdot[:, c0 : c0 + chunk]
+                z, Jv = jvp(head, (xc,), (xdc,))
+                prob = torch.softmax(z, dim=-1)
+                u = (prob * Jv - prob * (prob * Jv).sum(-1, keepdim=True)) / S
+                del z, Jv, prob
+                _, vjp_fn = vjp(head, xc)
+                xbar[:, c0 : c0 + chunk] = vjp_fn(u)[0]
+                del u, vjp_fn
+            del xo, xdot
+            th = {k: theta[k].detach().requires_grad_(True) for k in names}
+            with torch.enable_grad():
+                xo = tail_body(model, layer, th, ctx, checkpoint=True)
+                Hv = torch.autograd.grad(xo, [th[k] for k in names], grad_outputs=xbar)
+            for k, g in zip(names, Hv):
+                acc[k] += g
+            del xo, xbar, Hv, th, ctx
+        out = torch.cat([acc[k].reshape(-1) for k in names]) / len(windows)
+        return out.double().cpu().numpy()
+
+    return matvec, sum(sizes)
+
+
 def lmhead_chunk_loss_grad(H, y, Wt, want_grad):
     """Cross-entropy of the soft-capped logits at each position of one chunk, and the chunk's summed gradient in W."""
     T = torch.tanh(H @ Wt.T / 30)

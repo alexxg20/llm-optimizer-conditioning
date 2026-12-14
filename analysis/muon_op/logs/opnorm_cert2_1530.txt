@@ -1,0 +1,271 @@
+===== cert2, step 1530  Fri Dec  4 16:00:40 CET 2026 =====
+[     0 s] a. flattening convention
+[     0 s]    PASS  tr(B D A D^T) = x^T kron(B, A) x: 3.380629844121e-01 vs 3.380629844121e-01
+[     0 s] b. pure Kronecker: closed form
+[     2 s] b. kron 7x5: lambda_max 1.000000e+00; L_op in [1.171951e+00, 1.171951e+00] (ratio 1.0000); nearest Kronecker error 0.000; best start 'U_B V_A^T'; 101/102 starts reach it; 2 distinct local maxima
+[     2 s]    certificate identity (trivial r lambda_max)   : c 1.0000e+00 x 5.0000e+00 = 5.000000e+00
+[     2 s]    certificate nearest Kronecker, damp 0         : c 1.0000e+00 x 1.1720e+00 = 1.171951e+00
+[     2 s]    certificate nearest Kronecker, damp 0.0001    : c 9.9980e-01 x 1.1723e+00 = 1.172045e+00
+[     2 s]    certificate nearest Kronecker, damp 0.001     : c 9.9800e-01 x 1.1752e+00 = 1.172893e+00
+[     2 s]    certificate nearest Kronecker, damp 0.01      : c 9.8030e-01 x 1.2053e+00 = 1.181540e+00
+[     2 s]    certificate nearest Kronecker, damp 0.1       : c 8.2645e-01 x 1.5503e+00 = 1.281271e+00
+[     2 s]    certificate nearest Kronecker, damp 1         : c 2.5000e-01 x 9.4558e+00 = 2.363955e+00
+[     2 s]    certificate nearest Kronecker, damp 10        : c 8.2645e-03 x 5.3401e+02 = 4.413311e+00
+[     2 s]    PASS  b. kron 7x5: polar ascent never decreases: largest relative drop 0.0e+00
+[     2 s]    PASS  b. kron 7x5: all runs at a fixed point: largest gap 9.8e-11
+[     2 s]    PASS  b. kron 7x5: lambda_max <= lower (eigenvector start): 1.000000e+00 vs 1.000000e+00
+[     2 s]    PASS  b. kron 7x5: lower <= every certificate: lower 1.171951e+00, smallest certificate 1.171951e+00
+[     2 s]    PASS  b. 7x5: value at U_B V_A^T = closed form: 1.1719507102e+00 vs 1.1719507102e+00
+[     2 s]    PASS  b. 7x5: 20000 random semi-orthogonal <= closed form: best 1.056316e+00 (0.9013 of it)
+[     2 s]    PASS  b. 7x5: polar ascent reaches, never exceeds, the closed form: 1.1719507102e+00
+[     2 s]    PASS  b. 7x5: nearest Kronecker certificate is exact (c = 1): 1.1719507102e+00
+[     4 s] b. kron 5x7: lambda_max 1.000000e+00; L_op in [1.171951e+00, 1.171951e+00] (ratio 1.0000); nearest Kronecker error 0.000; best start 'U_B V_A^T'; 101/102 starts reach it; 2 distinct local maxima
+[     4 s]    certificate identity (trivial r lambda_max)   : c 1.0000e+00 x 5.0000e+00 = 5.000000e+00
+[     4 s]    certificate nearest Kronecker, damp 0         : c 1.0000e+00 x 1.1720e+00 = 1.171951e+00
+[     4 s]    certificate nearest Kronecker, damp 0.0001    : c 9.9980e-01 x 1.1723e+00 = 1.172045e+00
+[     4 s]    certificate nearest Kronecker, damp 0.001     : c 9.9800e-01 x 1.1752e+00 = 1.172893e+00
+[     4 s]    certificate nearest Kronecker, damp 0.01      : c 9.8030e-01 x 1.2053e+00 = 1.181540e+00
+[     4 s]    certificate nearest Kronecker, damp 0.1       : c 8.2645e-01 x 1.5503e+00 = 1.281271e+00
+[     4 s]    certificate nearest Kronecker, damp 1         : c 2.5000e-01 x 9.4558e+00 = 2.363955e+00
+[     4 s]    certificate nearest Kronecker, damp 10        : c 8.2645e-03 x 5.3401e+02 = 4.413311e+00
+[     4 s]    PASS  b. kron 5x7: polar ascent never decreases: largest relative drop 0.0e+00
+[     4 s]    PASS  b. kron 5x7: all runs at a fixed point: largest gap 9.9e-11
+[     4 s]    PASS  b. kron 5x7: lambda_max <= lower (eigenvector start): 1.000000e+00 vs 1.000000e+00
+[     4 s]    PASS  b. kron 5x7: lower <= every certificate: lower 1.171951e+00, smallest certificate 1.171951e+00
+[     4 s]    PASS  b. 5x7: value at U_B V_A^T = closed form: 1.1719507102e+00 vs 1.1719507102e+00
+[     4 s]    PASS  b. 5x7: 20000 random semi-orthogonal <= closed form: best 1.085754e+00 (0.9264 of it)
+[     4 s]    PASS  b. 5x7: polar ascent reaches, never exceeds, the closed form: 1.1719507102e+00
+[     4 s]    PASS  b. 5x7: nearest Kronecker certificate is exact (c = 1): 1.1719507102e+00
+[     4 s] c. Kronecker + low rank + noise
+[     5 s] c. general 6x4: lambda_max 1.083802e+00; L_op in [2.007084e+00, 2.351262e+00] (ratio 1.1715); nearest Kronecker error 0.321; best start 'random 67'; 139/202 starts reach it; 2 distinct local maxima
+[     5 s]    certificate identity (trivial r lambda_max)   : c 1.0838e+00 x 4.0000e+00 = 4.335207e+00
+[     5 s]    certificate nearest Kronecker, damp 0         : c 2.1083e+01 x 1.2114e+00 = 2.553980e+01
+[     5 s]    certificate nearest Kronecker, damp 0.0001    : c 2.1015e+01 x 1.2117e+00 = 2.546539e+01
+[     5 s]    certificate nearest Kronecker, damp 0.001     : c 2.0427e+01 x 1.2148e+00 = 2.481416e+01
+[     5 s]    certificate nearest Kronecker, damp 0.01      : c 1.5842e+01 x 1.2455e+00 = 1.973041e+01
+[     5 s]    certificate nearest Kronecker, damp 0.1       : c 4.0554e+00 x 1.5904e+00 = 6.449857e+00
+[     5 s]    certificate nearest Kronecker, damp 1         : c 2.6598e-01 x 8.8398e+00 = 2.351262e+00
+[     5 s]    certificate nearest Kronecker, damp 10        : c 8.4216e-03 x 4.6130e+02 = 3.884877e+00
+[     5 s]    PASS  c. general 6x4: polar ascent never decreases: largest relative drop 0.0e+00
+[     5 s]    PASS  c. general 6x4: all runs at a fixed point: largest gap 1.0e-10
+[     5 s]    PASS  c. general 6x4: lambda_max <= lower (eigenvector start): 2.007084e+00 vs 1.083802e+00
+[     5 s]    PASS  c. general 6x4: lower <= every certificate: lower 2.007084e+00, smallest certificate 2.351262e+00
+[     5 s]    PASS  c. general 6x4: 2 x 2 polar ascent reaches the exact L_op: exact 5.08883564e-01, polar ascent 5.08883564e-01
+[     5 s]    PASS  c. general 6x4: 1 x n polar ascent = lambda_max: lambda_max 2.59639676e-01, polar ascent 2.59639676e-01
+[     5 s]    PASS  c. whitened operator = explicit kron form: relative difference 8.4e-16
+[     5 s] d. 2 x 2: exact formula against a scan of O(2) and polar ascent (20 random operators)
+[     6 s]    PASS  d. scan of O(2) matches the exact formula (scan never above): worst relative difference 2.2e-08
+[     6 s]    PASS  d. polar ascent (30 starts) reaches the exact 2 x 2 value: worst relative difference 3.2e-13
+[     6 s] e. m x 1: Euclidean ball, L_op = lambda_max
+[     6 s]    PASS  e. 6 x 1: polar ascent = lambda_max: 1.0000000000e+00 vs 1.0000000000e+00
+[     6 s] f. model diagonal in a Kronecker eigenbasis (Phase 3b): L_op = maximum weight matching
+[     6 s]    PASS  f. 2 x 2: matching = exact L_op (20 random models): worst relative difference 5.9e-16
+[     8 s]    PASS  f. 5x3: value at U P V^T = matching, ||U P V^T||_op = 1: 2.2217335543e+00 vs 2.2217335543e+00
+[     8 s]    PASS  f. 5x3: 20000 random semi-orthogonal and 50 polar-ascent runs <= matching: best random 0.8974, polar ascent 1.0000000000 of it
+[     8 s]    PASS  f. 5x3: W = lam_B lam_A^T gives the Kronecker closed form: 8.5003482765e-01
+[     8 s]    PASS  f. 5x3: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 2.6e-13
+[     9 s]    PASS  f. 3x5: value at U P V^T = matching, ||U P V^T||_op = 1: 9.0507092882e-01 vs 9.0507092882e-01
+[     9 s]    PASS  f. 3x5: 20000 random semi-orthogonal and 50 polar-ascent runs <= matching: best random 0.9362, polar ascent 1.0000000000 of it
+[     9 s]    PASS  f. 3x5: W = lam_B lam_A^T gives the Kronecker closed form: 7.6032822572e-01
+[     9 s]    PASS  f. 3x5: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 3.9e-15
+[    11 s]    PASS  f. 4x4: value at U P V^T = matching, ||U P V^T||_op = 1: 2.1792727387e+00 vs 2.1792727387e+00
+[    11 s]    PASS  f. 4x4: 20000 random semi-orthogonal and 50 polar-ascent runs <= matching: best random 0.9436, polar ascent 1.0000000000 of it
+[    11 s]    PASS  f. 4x4: W = lam_B lam_A^T gives the Kronecker closed form: 5.7399371484e-01
+[    11 s]    PASS  f. 4x4: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 5.3e-14
+[    11 s] synthetic: 0 failures; saved results/opnorm/synthetic.json
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+[    73 s] cert2: layer 11, 128 windows x 4096 tokens cached
+[    73 s] cert2: curvature of G along each basis direction u_i v_j^T, one pass, 4 sampled targets per window (attn-c-q token, attn-c-k window, attn-c-v window, attn-c-proj token, mlp-c-fc token, mlp-c-proj token)
+[    90 s]    diag pass: first window done (1 s)
+[   118 s]    diag pass: 32/128 windows (29 s)
+[   147 s]    diag pass: 64/128 windows (58 s)
+[   177 s]    diag pass: 96/128 windows (88 s)
+[   207 s]    diag pass: 128/128 windows (118 s)
+[   208 s] cert2: diagonals saved (2.0 min)
+[   210 s] attn.c_q.weight (768 x 768): refit basis; the diagonal E alone as a model, model / exact: top eigenvector 0.993, best Q 0.785, gradient 0.990, K-FAC maximiser 0.985, K-FAC top eigenvector 0.994, refit top eigenvector 0.994, refit maximiser 0.982
+[   210 s]    Phase 3: damp 0.03, upper 2.4682e-01 = 2.377 x lower; scouting t in 0.25, 0.5
+[   697 s]    scout t 0.25, damp 0.03: c ~ 2.1876e+00, model L_op 1.0574e-01, certificate ~ 2.3131e-01 = 2.228 x lower (Phase 3's best scout 2.344)
+[  1188 s]    scout t 0.25, damp 0.09: c ~ 1.0356e+00, model L_op 1.6476e-01, certificate ~ 1.7063e-01 = 1.643 x lower (Phase 3's best scout 2.344)
+[  1676 s]    scout t 0.5, damp 0.03: c ~ 4.9056e+00, model L_op 9.0591e-02, certificate ~ 4.4440e-01 = 4.280 x lower (Phase 3's best scout 2.344)
+[  2163 s]    scout t 0.5, damp 0.09: c ~ 2.4820e+00, model L_op 1.0184e-01, certificate ~ 2.5277e-01 = 2.434 x lower (Phase 3's best scout 2.344)
+[  2650 s]    scout t 0.25, damp 0.3: c ~ 6.9278e-01, model L_op 4.8040e-01, certificate ~ 3.3281e-01 = 3.205 x lower (Phase 3's best scout 2.344)
+[  2650 s]    best scout t 0.25, damp 0.09: 1.643 x lower, +29.9% against Phase 3's best scout
+[  2699 s]    t 0.25, damp 0.09: 60 Lanczos steps on the whitened operator, random start
+[  3185 s]    Lanczos  10: theta = 1.077311e+00
+[  3672 s]    Lanczos  20: theta = 1.077710e+00
+[  4158 s]    Lanczos  30: theta = 1.077710e+00
+[  4643 s]    Lanczos  40: theta = 1.077710e+00
+[  5128 s]    Lanczos  50: theta = 1.077710e+00
+[  5612 s]    Lanczos  60: theta = 1.077710e+00
+[  5612 s] attn.c_q.weight: polar ascent from the new model's maximiser U P V^T (model L_op 1.6476e-01)
+[  5710 s]    polar step    1: value 1.01573048e-01 (gap before the step 8.18e-02)
+[  5758 s]    polar step    2: value 1.02939465e-01 (gap before the step 4.20e-03)
+[  5807 s]    polar step    3: value 1.03417950e-01 (gap before the step 1.44e-03)
+[  5856 s]    polar step    4: value 1.03610044e-01 (gap before the step 5.45e-04)
+[  5905 s]    polar step    5: value 1.03743591e-01 (gap before the step 3.22e-04)
+[  5954 s]    polar step    6: value 1.03828271e-01 (gap before the step 2.47e-04)
+[  5954 s]    U P V^T: 8.507458e-02 -> 1.038283e-01 in 7 products, gap 8.0e-05
+[  5954 s]    PASS  attn-c-q: Phase 3 and 3b upper bounds >= new lower bound: uppers 2.468229e-01, 1.800741e-01; lower 1.038376e-01
+[  5954 s]    PASS  attn-c-q: whitened operator at the best Q = exact / model there: 6.60525898e-01 vs 6.60525899e-01
+[  5954 s]    PASS  attn-c-q: c upper bound >= c at every known direction: 1.092948e+00 vs 8.852583e-01
+[  5954 s]    PASS  attn-c-q: polar ascent never decreases (beyond float32 rounding): largest relative drop 0.0e+00
+[  5954 s] attn.c_q.weight: 1.0384e-01 <= L_op <= 1.8007e-01 (upper / lower 1.734, Phase 3 2.377; upper from Phase 3b, probability >= 0.998); Muon / GD guaranteed decrease in [10.0, 17.3]
+[  5956 s] attn.c_k.weight (768 x 768): refit basis; the diagonal E alone as a model, model / exact: top eigenvector 1.086, best Q 0.506, gradient 1.033, K-FAC maximiser 0.906, K-FAC top eigenvector 0.951, refit top eigenvector 1.252, refit maximiser 1.248
+[  5956 s]    Phase 3: damp 0.09, upper 5.0327e-01 = 11.670 x lower; scouting t in 0.25, 0.5
+[  6441 s]    scout t 0.25, damp 0.09: c ~ 2.5092e+01, model L_op 6.3097e-02, certificate ~ 1.5833e+00 = 36.713 x lower (Phase 3's best scout 11.507)
+[  6927 s]    scout t 0.25, damp 0.3: c ~ 8.8488e+00, model L_op 2.0607e-01, certificate ~ 1.8235e+00 = 42.283 x lower (Phase 3's best scout 11.507)
+[  7413 s]    scout t 0.5, damp 0.09: c ~ 2.4844e+03, model L_op 3.4924e-02, certificate ~ 8.6765e+01 = 2011.908 x lower (Phase 3's best scout 11.507)
+[  7897 s]    scout t 0.5, damp 0.3: c ~ 1.2968e+03, model L_op 5.2255e-02, certificate ~ 6.7766e+01 = 1571.357 x lower (Phase 3's best scout 11.507)
+[  8278 s]    scout t 0.25, damp 0.03: c ~ 6.0968e+01, model L_op 3.6288e-02, certificate ~ 2.2124e+00 = 51.302 x lower (Phase 3's best scout 11.507)
+[  8278 s]    best scout t 0.25, damp 0.09: 36.713 x lower, -219.1% against Phase 3's best scout
+[  8278 s]    gain below 5%: Phase 3's certificate stands, no final Lanczos
+[  8278 s] attn.c_k.weight: polar ascent from the new model's maximiser U P V^T (model L_op 6.3097e-02)
+[  8350 s]    polar step    1: value 3.88769663e-02 (gap before the step 3.09e-01)
+[  8387 s]    polar step    2: value 4.11107241e-02 (gap before the step 1.81e-02)
+[  8422 s]    polar step    3: value 4.19369683e-02 (gap before the step 5.99e-03)
+[  8459 s]    polar step    4: value 4.22893375e-02 (gap before the step 2.54e-03)
+[  8495 s]    polar step    5: value 4.24395593e-02 (gap before the step 1.06e-03)
+[  8531 s]    polar step    6: value 4.25096570e-02 (gap before the step 4.81e-04)
+[  8567 s]    polar step    7: value 4.25500082e-02 (gap before the step 2.61e-04)
+[  8603 s]    polar step    8: value 4.25753381e-02 (gap before the step 1.68e-04)
+[  8603 s]    U P V^T: 2.064639e-02 -> 4.257534e-02 in 9 products, gap 9.5e-05
+[  8603 s]    PASS  attn-c-k: Phase 3 and 3b upper bounds >= new lower bound: uppers 5.032729e-01; lower 4.312577e-02
+[  8603 s]    PASS  attn-c-k: polar ascent never decreases (beyond float32 rounding): largest relative drop 0.0e+00
+[  8603 s] attn.c_k.weight: 4.3126e-02 <= L_op <= 5.0327e-01 (upper / lower 11.670, Phase 3 11.670; upper from Phase 3, probability >= 0.999); Muon / GD guaranteed decrease in [2.2, 25.6]
+[  8605 s] attn.c_v.weight (768 x 768): kfac basis; the diagonal E alone as a model, model / exact: top eigenvector 0.479, best Q 0.375, gradient 0.712, K-FAC maximiser 1.173, K-FAC top eigenvector 1.169, refit top eigenvector 0.687, refit maximiser 0.702
+[  8605 s]    Phase 3: damp 0.003, upper 1.2243e-02 = 5.358 x lower; scouting t in 0.25, 0.5
+[  8928 s]    scout t 0.25, damp 0.003: c ~ 4.7908e+01, model L_op 2.4866e-04, certificate ~ 1.1913e-02 = 5.214 x lower (Phase 3's best scout 5.229)
+[  9252 s]    scout t 0.25, damp 0.009: c ~ 2.9914e+01, model L_op 3.0984e-04, certificate ~ 9.2686e-03 = 4.056 x lower (Phase 3's best scout 5.229)
+[  9574 s]    scout t 0.5, damp 0.003: c ~ 4.5960e+01, model L_op 4.0646e-04, certificate ~ 1.8681e-02 = 8.176 x lower (Phase 3's best scout 5.229)
+[  9898 s]    scout t 0.5, damp 0.009: c ~ 3.0023e+01, model L_op 4.3239e-04, certificate ~ 1.2982e-02 = 5.682 x lower (Phase 3's best scout 5.229)
+[ 10222 s]    scout t 0.25, damp 0.03: c ~ 2.2145e+01, model L_op 4.8219e-04, certificate ~ 1.0678e-02 = 4.673 x lower (Phase 3's best scout 5.229)
+[ 10222 s]    best scout t 0.25, damp 0.009: 4.056 x lower, +22.4% against Phase 3's best scout
+[ 10255 s]    t 0.25, damp 0.009: 60 Lanczos steps on the whitened operator, random start
+[ 10579 s]    Lanczos  10: theta = 3.015315e+01
+[ 10903 s]    Lanczos  20: theta = 3.157364e+01
+[ 11228 s]    Lanczos  30: theta = 3.157572e+01
+[ 11551 s]    Lanczos  40: theta = 3.157572e+01
+[ 11873 s]    Lanczos  50: theta = 3.157572e+01
+[ 12199 s]    Lanczos  60: theta = 3.157573e+01
+[ 12199 s] attn.c_v.weight: polar ascent from the new model's maximiser U P V^T (model L_op 3.0984e-04)
+[ 12265 s]    polar step    1: value 1.63224933e-03 (gap before the step 1.64e-01)
+[ 12298 s]    polar step    2: value 1.73492866e-03 (gap before the step 1.73e-02)
+[ 12331 s]    polar step    3: value 1.81644445e-03 (gap before the step 1.18e-02)
+[ 12363 s]    polar step    4: value 1.89793782e-03 (gap before the step 1.11e-02)
+[ 12396 s]    polar step    5: value 1.98019669e-03 (gap before the step 1.08e-02)
+[ 12429 s]    polar step    6: value 2.05695469e-03 (gap before the step 9.93e-03)
+[ 12461 s]    polar step    7: value 2.12169442e-03 (gap before the step 8.26e-03)
+[ 12493 s]    polar step    8: value 2.17162847e-03 (gap before the step 6.30e-03)
+[ 12526 s]    polar step    9: value 2.20781383e-03 (gap before the step 4.51e-03)
+[ 12559 s]    polar step   10: value 2.23320966e-03 (gap before the step 3.13e-03)
+[ 12591 s]    polar step   11: value 2.25064785e-03 (gap before the step 2.14e-03)
+[ 12624 s]    polar step   12: value 2.26240647e-03 (gap before the step 1.44e-03)
+[ 12657 s]    polar step   13: value 2.27025818e-03 (gap before the step 9.55e-04)
+[ 12690 s]    polar step   14: value 2.27548222e-03 (gap before the step 6.33e-04)
+[ 12723 s]    polar step   15: value 2.27896171e-03 (gap before the step 4.21e-04)
+[ 12756 s]    polar step   16: value 2.28128926e-03 (gap before the step 2.81e-04)
+[ 12788 s]    polar step   17: value 2.28285527e-03 (gap before the step 1.88e-04)
+[ 12821 s]    polar step   18: value 2.28391593e-03 (gap before the step 1.27e-04)
+[ 12822 s]    U P V^T: 1.124470e-03 -> 2.283916e-03 in 19 products, gap 8.7e-05
+[ 12822 s]    PASS  attn-c-v: Phase 3 and 3b upper bounds >= new lower bound: uppers 1.224344e-02, 9.921911e-03; lower 2.284925e-03
+[ 12822 s]    PASS  attn-c-v: whitened operator at the best Q = exact / model there: 1.03965785e+01 vs 1.03965785e+01
+[ 12822 s]    PASS  attn-c-v: c upper bound >= c at every known direction: 3.202218e+01 vs 1.334040e+01
+[ 12822 s]    PASS  attn-c-v: polar ascent never decreases (beyond float32 rounding): largest relative drop 0.0e+00
+[ 12822 s] attn.c_v.weight: 2.2849e-03 <= L_op <= 9.9219e-03 (upper / lower 4.342, Phase 3 5.358; upper from Phase 3b, probability >= 0.998); Muon / GD guaranteed decrease in [1.7, 7.2]
+[ 12823 s] attn.c_proj.weight (768 x 768): kfac basis; the diagonal E alone as a model, model / exact: top eigenvector 0.985, best Q 0.660, gradient 1.006, K-FAC maximiser 0.996, K-FAC top eigenvector 0.999, refit top eigenvector 0.986, refit maximiser 0.979
+[ 12823 s]    Phase 3: damp 0.03, upper 7.5043e-02 = 3.839 x lower; scouting t in 0.25, 0.5
+[ 13134 s]    scout t 0.25, damp 0.03: c ~ 3.2086e+00, model L_op 2.5267e-02, certificate ~ 8.1069e-02 = 4.147 x lower (Phase 3's best scout 3.785)
+[ 13444 s]    scout t 0.25, damp 0.09: c ~ 1.1187e+00, model L_op 4.9573e-02, certificate ~ 5.5457e-02 = 2.837 x lower (Phase 3's best scout 3.785)
+[ 13758 s]    scout t 0.5, damp 0.03: c ~ 7.0744e+00, model L_op 1.7619e-02, certificate ~ 1.2464e-01 = 6.376 x lower (Phase 3's best scout 3.785)
+[ 14070 s]    scout t 0.5, damp 0.09: c ~ 3.3805e+00, model L_op 2.2883e-02, certificate ~ 7.7356e-02 = 3.957 x lower (Phase 3's best scout 3.785)
+[ 14380 s]    scout t 0.25, damp 0.3: c ~ 6.6645e-01, model L_op 1.6755e-01, certificate ~ 1.1167e-01 = 5.712 x lower (Phase 3's best scout 3.785)
+[ 14380 s]    best scout t 0.25, damp 0.09: 2.837 x lower, +25.0% against Phase 3's best scout
+[ 14412 s]    t 0.25, damp 0.09: 60 Lanczos steps on the whitened operator, random start
+[ 14718 s]    Lanczos  10: theta = 1.127420e+00
+[ 15031 s]    Lanczos  20: theta = 1.127726e+00
+[ 15344 s]    Lanczos  30: theta = 1.127726e+00
+[ 15653 s]    Lanczos  40: theta = 1.127726e+00
+[ 15956 s]    Lanczos  50: theta = 1.127726e+00
+[ 16258 s]    Lanczos  60: theta = 1.127726e+00
+[ 16258 s] attn.c_proj.weight: polar ascent from the new model's maximiser U P V^T (model L_op 4.9573e-02)
+[ 16319 s]    polar step    1: value 1.87252651e-02 (gap before the step 1.27e-01)
+[ 16350 s]    polar step    2: value 1.93208127e-02 (gap before the step 1.09e-02)
+[ 16380 s]    polar step    3: value 1.94606574e-02 (gap before the step 2.29e-03)
+[ 16411 s]    polar step    4: value 1.95117297e-02 (gap before the step 7.86e-04)
+[ 16442 s]    polar step    5: value 1.95351978e-02 (gap before the step 3.50e-04)
+[ 16472 s]    polar step    6: value 1.95474455e-02 (gap before the step 1.80e-04)
+[ 16472 s]    U P V^T: 1.354954e-02 -> 1.954745e-02 in 7 products, gap 9.7e-05
+[ 16472 s]    PASS  attn-c-proj: Phase 3 and 3b upper bounds >= new lower bound: uppers 7.504260e-02, 5.669542e-02; lower 1.954825e-02
+[ 16473 s]    PASS  attn-c-proj: whitened operator at the best Q = exact / model there: 4.15259329e-01 vs 4.15259329e-01
+[ 16473 s]    PASS  attn-c-proj: c upper bound >= c at every known direction: 1.143671e+00 vs 8.611188e-01
+[ 16473 s]    PASS  attn-c-proj: polar ascent never decreases (beyond float32 rounding): largest relative drop 0.0e+00
+[ 16473 s] attn.c_proj.weight: 1.9548e-02 <= L_op <= 5.6695e-02 (upper / lower 2.900, Phase 3 3.839; upper from Phase 3b, probability >= 0.998); Muon / GD guaranteed decrease in [19.0, 55.1]
+[ 16511 s] mlp.c_fc.weight (3072 x 768): refit basis; the diagonal E alone as a model, model / exact: top eigenvector 0.998, best Q 0.638, gradient 1.002, K-FAC maximiser 1.023, K-FAC top eigenvector 1.002, refit top eigenvector 1.002, refit maximiser 0.980
+[ 16511 s]    Phase 3: damp 0.03, upper 1.8010e+00 = 2.341 x lower; scouting t in 0.25, 0.5
+[ 16823 s]    scout t 0.25, damp 0.03: c ~ 2.6085e+00, model L_op 6.7874e-01, certificate ~ 1.7705e+00 = 2.302 x lower (Phase 3's best scout 2.304)
+[ 17137 s]    scout t 0.25, damp 0.09: c ~ 1.1331e+00, model L_op 1.1221e+00, certificate ~ 1.2714e+00 = 1.653 x lower (Phase 3's best scout 2.304)
+[ 17450 s]    scout t 0.5, damp 0.03: c ~ 8.0157e+00, model L_op 5.5555e-01, certificate ~ 4.4531e+00 = 5.789 x lower (Phase 3's best scout 2.304)
+[ 17762 s]    scout t 0.5, damp 0.09: c ~ 3.6480e+00, model L_op 6.3662e-01, certificate ~ 2.3224e+00 = 3.019 x lower (Phase 3's best scout 2.304)
+[ 18075 s]    scout t 0.25, damp 0.3: c ~ 7.2153e-01, model L_op 3.4625e+00, certificate ~ 2.4983e+00 = 3.248 x lower (Phase 3's best scout 2.304)
+[ 18075 s]    best scout t 0.25, damp 0.09: 1.653 x lower, +28.3% against Phase 3's best scout
+[ 18108 s]    t 0.25, damp 0.09: 60 Lanczos steps on the whitened operator, random start
+[ 18412 s]    Lanczos  10: theta = 1.138267e+00
+[ 18715 s]    Lanczos  20: theta = 1.145742e+00
+[ 19024 s]    Lanczos  30: theta = 1.145746e+00
+[ 19336 s]    Lanczos  40: theta = 1.145746e+00
+[ 19646 s]    Lanczos  50: theta = 1.145746e+00
+[ 19958 s]    Lanczos  60: theta = 1.145746e+00
+[ 19958 s] mlp.c_fc.weight: polar ascent from the new model's maximiser U P V^T (model L_op 1.1221e+00)
+[ 20018 s]    polar step    1: value 7.52618697e-01 (gap before the step 1.86e-01)
+[ 20048 s]    polar step    2: value 7.65908437e-01 (gap before the step 6.28e-03)
+[ 20077 s]    polar step    3: value 7.68291045e-01 (gap before the step 1.05e-03)
+[ 20107 s]    polar step    4: value 7.68926460e-01 (gap before the step 2.64e-04)
+[ 20107 s]    U P V^T: 5.097412e-01 -> 7.689265e-01 in 5 products, gap 9.0e-05
+[ 20107 s]    PASS  mlp-c-fc: Phase 3 and 3b upper bounds >= new lower bound: uppers 1.800980e+00, 1.305694e+00; lower 7.692358e-01
+[ 20107 s]    PASS  mlp-c-fc: whitened operator at the best Q = exact / model there: 7.59087448e-01 vs 7.59087454e-01
+[ 20107 s]    PASS  mlp-c-fc: c upper bound >= c at every known direction: 1.163609e+00 vs 8.808849e-01
+[ 20107 s]    PASS  mlp-c-fc: polar ascent never decreases (beyond float32 rounding): largest relative drop 0.0e+00
+[ 20107 s] mlp.c_fc.weight: 7.6924e-01 <= L_op <= 1.3057e+00 (upper / lower 1.697, Phase 3 2.341; upper from Phase 3b, probability >= 0.998); Muon / GD guaranteed decrease in [11.4, 19.4]
+[ 20145 s] mlp.c_proj.weight (768 x 3072): refit basis; the diagonal E alone as a model, model / exact: top eigenvector 0.976, best Q 0.390, gradient 0.918, K-FAC maximiser 0.993, K-FAC top eigenvector 1.002, refit top eigenvector 1.000, refit maximiser 1.037
+[ 20145 s]    Phase 3: damp 0.03, upper 4.6982e+00 = 6.245 x lower; scouting t in 0.25, 0.5
+[ 20450 s]    scout t 0.25, damp 0.03: c ~ 8.4050e+00, model L_op 5.0322e-01, certificate ~ 4.2296e+00 = 5.622 x lower (Phase 3's best scout 5.556)
+[ 20765 s]    scout t 0.25, damp 0.09: c ~ 3.3565e+00, model L_op 9.4229e-01, certificate ~ 3.1628e+00 = 4.204 x lower (Phase 3's best scout 5.556)
+[ 21077 s]    scout t 0.5, damp 0.03: c ~ 1.7524e+01, model L_op 3.9169e-01, certificate ~ 6.8641e+00 = 9.124 x lower (Phase 3's best scout 5.556)
+[ 21388 s]    scout t 0.5, damp 0.09: c ~ 8.5181e+00, model L_op 4.9871e-01, certificate ~ 4.2480e+00 = 5.647 x lower (Phase 3's best scout 5.556)
+[ 21700 s]    scout t 0.25, damp 0.3: c ~ 1.1213e+00, model L_op 3.1911e+00, certificate ~ 3.5783e+00 = 4.757 x lower (Phase 3's best scout 5.556)
+[ 21700 s]    best scout t 0.25, damp 0.09: 4.204 x lower, +24.3% against Phase 3's best scout
+[ 21732 s]    t 0.25, damp 0.09: 60 Lanczos steps on the whitened operator, random start
+[ 22042 s]    Lanczos  10: theta = 3.342010e+00
+[ 22352 s]    Lanczos  20: theta = 3.359275e+00
+[ 22660 s]    Lanczos  30: theta = 3.359275e+00
+[ 22968 s]    Lanczos  40: theta = 3.359275e+00
+[ 23278 s]    Lanczos  50: theta = 3.359275e+00
+[ 23589 s]    Lanczos  60: theta = 3.359276e+00
+[ 23589 s] mlp.c_proj.weight: polar ascent from the new model's maximiser U P V^T (model L_op 9.4229e-01)
+[ 23650 s]    polar step    1: value 6.42112431e-01 (gap before the step 3.42e-01)
+[ 23680 s]    polar step    2: value 6.91739580e-01 (gap before the step 2.43e-02)
+[ 23711 s]    polar step    3: value 7.09010177e-01 (gap before the step 7.51e-03)
+[ 23741 s]    polar step    4: value 7.16115776e-01 (gap before the step 3.01e-03)
+[ 23772 s]    polar step    5: value 7.19136752e-01 (gap before the step 1.26e-03)
+[ 23803 s]    polar step    6: value 7.20496419e-01 (gap before the step 5.58e-04)
+[ 23833 s]    polar step    7: value 7.21141963e-01 (gap before the step 2.63e-04)
+[ 23864 s]    polar step    8: value 7.21464377e-01 (gap before the step 1.30e-04)
+[ 23865 s]    U P V^T: 3.035209e-01 -> 7.214644e-01 in 9 products, gap 7.0e-05
+[ 23865 s]    PASS  mlp-c-proj: Phase 3 and 3b upper bounds >= new lower bound: uppers 4.698246e+00, 3.214774e+00; lower 7.522831e-01
+[ 23865 s]    PASS  mlp-c-proj: whitened operator at the best Q = exact / model there: 8.80922851e-01 vs 8.80922850e-01
+[ 23865 s]    PASS  mlp-c-proj: c upper bound >= c at every known direction: 3.411650e+00 vs 9.005663e-01
+[ 23865 s]    PASS  mlp-c-proj: polar ascent never decreases (beyond float32 rounding): largest relative drop 0.0e+00
+[ 23865 s] mlp.c_proj.weight: 7.5228e-01 <= L_op <= 3.2148e+00 (upper / lower 4.273, Phase 3 6.245; upper from Phase 3b, probability >= 0.998); Muon / GD guaranteed decrease in [13.1, 56.2]
+
+matrix                   t   damp scout gain     L_op >= L_op <= (3) L_op <= (3b)   up/low 3 -> 3b  Muon/GD guaranteed products
+attn.c_q.weight       0.25   0.09      29.9%  1.0384e-01  2.4682e-01   1.8007e-01   2.377 ->  1.734     10.0 -   17.3      118
+attn.c_k.weight       0.25   0.09    -219.1%  4.3126e-02  5.0327e-01            -  11.670 -> 11.670      2.2 -   25.6       59
+attn.c_v.weight       0.25  0.009      22.4%  2.2849e-03  1.2243e-02   9.9219e-03   5.358 ->  4.342      1.7 -    7.2      130
+attn.c_proj.weight    0.25   0.09      25.0%  1.9548e-02  7.5043e-02   5.6695e-02   3.839 ->  2.900     19.0 -   55.1      118
+mlp.c_fc.weight       0.25   0.09      28.3%  7.6924e-01  1.8010e+00   1.3057e+00   2.341 ->  1.697     11.4 -   19.4      116
+mlp.c_proj.weight     0.25   0.09      24.3%  7.5228e-01  4.6982e+00   3.2148e+00   6.245 ->  4.273     13.1 -   56.2      120
+(upper: the smaller of Phase 3 and 3b; probability >= 0.998 where Phase 3b ran its final Lanczos, else 0.999; Kuczynski-Wozniakowski)
+[ 23865 s] ALL CHECKS PASSED
+[W1204 22:38:27.316252521 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== done (exit 0) Fri Dec  4 22:38:28 CET 2026 =====

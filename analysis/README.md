@@ -153,6 +153,7 @@ What each result needs, how long it ran and where:
 | L∞ and μ∞ | `linf_smooth.py --mode full`, `linf_bounds.py --mode full` (424 products), then `mu_structure.py`, `mu_by_frequency.py`, `muinf_rows.py --mode full` at step 918 | ≈ 5.1 h + 4.3 h, then 6 + 3 + 7 min | RTX 5070 Ti, 2.9.1 |
 | Adam's geometry | `direction_curvature.py`, `mu_structure.py`, `mu_by_frequency.py` at step 918, then `adam_conditioning.py` (89 products) | ≈ 63 min | RTX 5070 Ti, 2.9.1 |
 | Muon's L_op | `muon_op/run_opnorm.sh` with `MODE=full`, `kfac`, `nkp`, `cert`, `cert2` | ≈ 4.8 h, 42 min, 22 min, 9.0 h, 6.6 h | V100, 2.9.1 |
+| Muon's L_op, K-FAC only | `MODE=cert EXTRA="--cert_factors kfac"` (4 matrices of layer 11); `LAYER=5` with `MODE=full`, `kfac`, `cert` | ≈ 4.0 h; 27 h, 4.5 h, 31 h | V100, 2.9.1 |
 | layer-11 c_k and c_proj, then the four lm_head analyses above at steps 459, 1224, 153, 765, 1530 (μ at 1530 reused) | `scripts/run_geometry_sweep.sh` (download the checkpoints first: see its header) | 440 min: 24 + 32 min, then 79 min per checkpoint (70 at step 1530) | RTX 5070 Ti, 2.9.1 |
 | figures | `make_figures.py` | ≈ 10 s | none |
 
@@ -173,7 +174,7 @@ in the repository.
   blocks.
 - Muon's L_op for layer 11 at step 1530 only, without momentum. Five brackets are within 1.7–4.3×; attention c_k's
   is 11.7×, and a model diagonal in the Kronecker eigenbasis does not help it: a per-head model would be the next
-  step. Other layers and checkpoints are not covered.
+  step. Layer 5 has K-FAC-only brackets (`muon_op/README.md`); other layers and checkpoints are not covered.
 - Adam's geometry (side analysis) at 6 of the 10 checkpoints with an Adam state (step 0 has none); steps 306,
   612, 1071 and 1377 would take one more night with `scripts/run_geometry_sweep.sh`. The sharpness is a lower
   bound, for lm_head alone with P frozen; like μ, λ_min(G̃) has only upper bounds.

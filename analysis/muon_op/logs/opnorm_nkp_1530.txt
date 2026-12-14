@@ -1,0 +1,170 @@
+===== nkp, step 1530  Tue Dec  1 23:46:08 CET 2026 =====
+[     0 s] a. flattening convention
+[     0 s]    PASS  tr(B D A D^T) = x^T kron(B, A) x: 3.380629844121e-01 vs 3.380629844121e-01
+[     0 s] b. pure Kronecker: closed form
+[     2 s] b. kron 7x5: lambda_max 1.000000e+00; L_op in [1.171951e+00, 1.171951e+00] (ratio 1.0000); nearest Kronecker error 0.000; best start 'U_B V_A^T'; 101/102 starts reach it; 2 distinct local maxima
+[     2 s]    certificate identity (trivial r lambda_max)   : c 1.0000e+00 x 5.0000e+00 = 5.000000e+00
+[     2 s]    certificate nearest Kronecker, damp 0         : c 1.0000e+00 x 1.1720e+00 = 1.171951e+00
+[     2 s]    certificate nearest Kronecker, damp 0.0001    : c 9.9980e-01 x 1.1723e+00 = 1.172045e+00
+[     2 s]    certificate nearest Kronecker, damp 0.001     : c 9.9800e-01 x 1.1752e+00 = 1.172893e+00
+[     2 s]    certificate nearest Kronecker, damp 0.01      : c 9.8030e-01 x 1.2053e+00 = 1.181540e+00
+[     2 s]    certificate nearest Kronecker, damp 0.1       : c 8.2645e-01 x 1.5503e+00 = 1.281271e+00
+[     2 s]    certificate nearest Kronecker, damp 1         : c 2.5000e-01 x 9.4558e+00 = 2.363955e+00
+[     2 s]    certificate nearest Kronecker, damp 10        : c 8.2645e-03 x 5.3401e+02 = 4.413311e+00
+[     2 s]    PASS  b. kron 7x5: polar ascent never decreases: largest relative drop 0.0e+00
+[     2 s]    PASS  b. kron 7x5: all runs at a fixed point: largest gap 9.8e-11
+[     2 s]    PASS  b. kron 7x5: lambda_max <= lower (eigenvector start): 1.000000e+00 vs 1.000000e+00
+[     2 s]    PASS  b. kron 7x5: lower <= every certificate: lower 1.171951e+00, smallest certificate 1.171951e+00
+[     2 s]    PASS  b. 7x5: value at U_B V_A^T = closed form: 1.1719507102e+00 vs 1.1719507102e+00
+[     2 s]    PASS  b. 7x5: 20000 random semi-orthogonal <= closed form: best 1.056316e+00 (0.9013 of it)
+[     2 s]    PASS  b. 7x5: polar ascent reaches, never exceeds, the closed form: 1.1719507102e+00
+[     2 s]    PASS  b. 7x5: nearest Kronecker certificate is exact (c = 1): 1.1719507102e+00
+[     4 s] b. kron 5x7: lambda_max 1.000000e+00; L_op in [1.171951e+00, 1.171951e+00] (ratio 1.0000); nearest Kronecker error 0.000; best start 'U_B V_A^T'; 101/102 starts reach it; 2 distinct local maxima
+[     4 s]    certificate identity (trivial r lambda_max)   : c 1.0000e+00 x 5.0000e+00 = 5.000000e+00
+[     4 s]    certificate nearest Kronecker, damp 0         : c 1.0000e+00 x 1.1720e+00 = 1.171951e+00
+[     4 s]    certificate nearest Kronecker, damp 0.0001    : c 9.9980e-01 x 1.1723e+00 = 1.172045e+00
+[     4 s]    certificate nearest Kronecker, damp 0.001     : c 9.9800e-01 x 1.1752e+00 = 1.172893e+00
+[     4 s]    certificate nearest Kronecker, damp 0.01      : c 9.8030e-01 x 1.2053e+00 = 1.181540e+00
+[     4 s]    certificate nearest Kronecker, damp 0.1       : c 8.2645e-01 x 1.5503e+00 = 1.281271e+00
+[     4 s]    certificate nearest Kronecker, damp 1         : c 2.5000e-01 x 9.4558e+00 = 2.363955e+00
+[     4 s]    certificate nearest Kronecker, damp 10        : c 8.2645e-03 x 5.3401e+02 = 4.413311e+00
+[     4 s]    PASS  b. kron 5x7: polar ascent never decreases: largest relative drop 0.0e+00
+[     4 s]    PASS  b. kron 5x7: all runs at a fixed point: largest gap 9.9e-11
+[     4 s]    PASS  b. kron 5x7: lambda_max <= lower (eigenvector start): 1.000000e+00 vs 1.000000e+00
+[     4 s]    PASS  b. kron 5x7: lower <= every certificate: lower 1.171951e+00, smallest certificate 1.171951e+00
+[     4 s]    PASS  b. 5x7: value at U_B V_A^T = closed form: 1.1719507102e+00 vs 1.1719507102e+00
+[     4 s]    PASS  b. 5x7: 20000 random semi-orthogonal <= closed form: best 1.085754e+00 (0.9264 of it)
+[     4 s]    PASS  b. 5x7: polar ascent reaches, never exceeds, the closed form: 1.1719507102e+00
+[     4 s]    PASS  b. 5x7: nearest Kronecker certificate is exact (c = 1): 1.1719507102e+00
+[     4 s] c. Kronecker + low rank + noise
+[     5 s] c. general 6x4: lambda_max 1.083802e+00; L_op in [2.007084e+00, 2.351262e+00] (ratio 1.1715); nearest Kronecker error 0.321; best start 'random 67'; 139/202 starts reach it; 2 distinct local maxima
+[     5 s]    certificate identity (trivial r lambda_max)   : c 1.0838e+00 x 4.0000e+00 = 4.335207e+00
+[     5 s]    certificate nearest Kronecker, damp 0         : c 2.1083e+01 x 1.2114e+00 = 2.553980e+01
+[     5 s]    certificate nearest Kronecker, damp 0.0001    : c 2.1015e+01 x 1.2117e+00 = 2.546539e+01
+[     5 s]    certificate nearest Kronecker, damp 0.001     : c 2.0427e+01 x 1.2148e+00 = 2.481416e+01
+[     5 s]    certificate nearest Kronecker, damp 0.01      : c 1.5842e+01 x 1.2455e+00 = 1.973041e+01
+[     5 s]    certificate nearest Kronecker, damp 0.1       : c 4.0554e+00 x 1.5904e+00 = 6.449857e+00
+[     5 s]    certificate nearest Kronecker, damp 1         : c 2.6598e-01 x 8.8398e+00 = 2.351262e+00
+[     5 s]    certificate nearest Kronecker, damp 10        : c 8.4216e-03 x 4.6130e+02 = 3.884877e+00
+[     5 s]    PASS  c. general 6x4: polar ascent never decreases: largest relative drop 0.0e+00
+[     5 s]    PASS  c. general 6x4: all runs at a fixed point: largest gap 1.0e-10
+[     5 s]    PASS  c. general 6x4: lambda_max <= lower (eigenvector start): 2.007084e+00 vs 1.083802e+00
+[     5 s]    PASS  c. general 6x4: lower <= every certificate: lower 2.007084e+00, smallest certificate 2.351262e+00
+[     5 s]    PASS  c. general 6x4: 2 x 2 polar ascent reaches the exact L_op: exact 5.08883564e-01, polar ascent 5.08883564e-01
+[     5 s]    PASS  c. general 6x4: 1 x n polar ascent = lambda_max: lambda_max 2.59639676e-01, polar ascent 2.59639676e-01
+[     5 s]    PASS  c. whitened operator = explicit kron form: relative difference 8.4e-16
+[     5 s] d. 2 x 2: exact formula against a scan of O(2) and polar ascent (20 random operators)
+[     6 s]    PASS  d. scan of O(2) matches the exact formula (scan never above): worst relative difference 2.2e-08
+[     6 s]    PASS  d. polar ascent (30 starts) reaches the exact 2 x 2 value: worst relative difference 3.2e-13
+[     6 s] e. m x 1: Euclidean ball, L_op = lambda_max
+[     6 s]    PASS  e. 6 x 1: polar ascent = lambda_max: 1.0000000000e+00 vs 1.0000000000e+00
+[     6 s] synthetic: 0 failures; saved results/opnorm/synthetic.json
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+[    68 s] nkp: layer 11, 128 windows x 4096 tokens cached
+[    68 s] nkp: power iteration on the rearranged G for 6 matrices, 4 sampled targets per window (attn-c-q token, attn-c-k window, attn-c-v window, attn-c-proj token, mlp-c-fc token, mlp-c-proj token)
+[    69 s]    nkp pass 1: first window done (1 s)
+[   101 s]    nkp pass 1: 32/128 windows (32 s)
+[   133 s]    nkp pass 1: 64/128 windows (65 s)
+[   166 s]    nkp pass 1: 96/128 windows (98 s)
+[   200 s]    nkp pass 1: 128/128 windows (131 s)
+[   201 s]    attn.c_q.weight: iteration 1: change of B (x) A 4.26e-02, ||B (x) A||_F 1.3675e-01, lambda_max 8.2431e-02
+[   201 s]    attn.c_k.weight: iteration 1: change of B (x) A 6.33e+00, ||B (x) A||_F 2.5200e-02, lambda_max 1.2519e-02
+[   201 s]    attn.c_v.weight: iteration 1: change of B (x) A 9.46e-01, ||B (x) A||_F 1.3377e-02, lambda_max 2.0655e-03
+[   201 s]    attn.c_proj.weight: iteration 1: change of B (x) A 8.68e-02, ||B (x) A||_F 3.8656e-02, lambda_max 1.2463e-02
+[   202 s]    mlp.c_fc.weight: iteration 1: change of B (x) A 2.11e-02, ||B (x) A||_F 9.2220e-01, lambda_max 4.9498e-01
+[   202 s]    mlp.c_proj.weight: iteration 1: change of B (x) A 2.74e-01, ||B (x) A||_F 6.3683e-01, lambda_max 2.6793e-01
+[   203 s]    nkp pass 2: first window done (1 s)
+[   235 s]    nkp pass 2: 32/128 windows (33 s)
+[   269 s]    nkp pass 2: 64/128 windows (67 s)
+[   303 s]    nkp pass 2: 96/128 windows (101 s)
+[   338 s]    nkp pass 2: 128/128 windows (135 s)
+[   339 s]    attn.c_q.weight: iteration 2: change of B (x) A 1.30e-03, ||B (x) A||_F 1.3687e-01, lambda_max 8.2547e-02
+[   339 s]    attn.c_k.weight: iteration 2: change of B (x) A 5.06e-01, ||B (x) A||_F 5.0848e-02, lambda_max 2.5313e-02
+[   339 s]    attn.c_v.weight: iteration 2: change of B (x) A 3.24e-01, ||B (x) A||_F 1.9779e-02, lambda_max 3.0512e-03
+[   339 s]    attn.c_proj.weight: iteration 2: change of B (x) A 3.54e-03, ||B (x) A||_F 3.8729e-02, lambda_max 1.2485e-02
+[   340 s]    mlp.c_fc.weight: iteration 2: change of B (x) A 7.40e-04, ||B (x) A||_F 9.2239e-01, lambda_max 4.9532e-01  (converged)
+[   340 s]    mlp.c_proj.weight: iteration 2: change of B (x) A 3.59e-02, ||B (x) A||_F 6.5378e-01, lambda_max 2.7608e-01
+[   341 s]    nkp pass 3: first window done (1 s)
+[   369 s]    nkp pass 3: 32/128 windows (29 s)
+[   399 s]    nkp pass 3: 64/128 windows (59 s)
+[   428 s]    nkp pass 3: 96/128 windows (88 s)
+[   458 s]    nkp pass 3: 128/128 windows (118 s)
+[   459 s]    attn.c_q.weight: iteration 3: change of B (x) A 2.81e-05, ||B (x) A||_F 1.3687e-01, lambda_max 8.2547e-02  (converged)
+[   459 s]    attn.c_k.weight: iteration 3: change of B (x) A 3.56e-03, ||B (x) A||_F 5.0940e-02, lambda_max 2.5356e-02
+[   459 s]    attn.c_v.weight: iteration 3: change of B (x) A 7.69e-04, ||B (x) A||_F 1.9781e-02, lambda_max 3.0519e-03  (converged)
+[   459 s]    attn.c_proj.weight: iteration 3: change of B (x) A 1.81e-04, ||B (x) A||_F 3.8729e-02, lambda_max 1.2485e-02  (converged)
+[   459 s]    mlp.c_proj.weight: iteration 3: change of B (x) A 4.15e-03, ||B (x) A||_F 6.5398e-01, lambda_max 2.7633e-01
+[   460 s]    nkp pass 4: first window done (1 s)
+[   486 s]    nkp pass 4: 32/128 windows (27 s)
+[   513 s]    nkp pass 4: 64/128 windows (54 s)
+[   541 s]    nkp pass 4: 96/128 windows (81 s)
+[   568 s]    nkp pass 4: 128/128 windows (108 s)
+[   569 s]    attn.c_k.weight: iteration 4: change of B (x) A 1.78e-04, ||B (x) A||_F 5.0941e-02, lambda_max 2.5357e-02  (converged)
+[   569 s]    mlp.c_proj.weight: iteration 4: change of B (x) A 7.77e-04, ||B (x) A||_F 6.5399e-01, lambda_max 2.7635e-01  (converged)
+[   674 s]    PASS  attn-c-q: refit B and A are PSD: smallest eigenvalue / largest: B 1.1e-03, A 1.8e-05
+[   674 s]    PASS  attn-c-q: refit iteration converged (change < 0.001): last change 2.8e-05 after 3 iterations
+[   674 s] attn.c_q.weight (768 x 768), token estimator, 3 iterations
+[   674 s]    lambda_max / exact: K-FAC 0.984, refit 0.993; |cos| top eigenvectors: K-FAC 0.999, refit 1.000
+[   674 s]    model / exact <D, G D>:  top eigenvector 0.981 -> 0.993; best Q 0.774 -> 0.785; gradient 0.977 -> 0.990; K-FAC maximiser 0.976 -> 0.985; K-FAC top eigenvector 0.986 -> 0.994; refit top eigenvector 0.983 -> 0.994; refit maximiser 0.970 -> 0.981
+[   674 s]    model L_op / its lambda_max: K-FAC 1.011, refit 1.010; exact L_op >= 1.249 lambda_max
+[   674 s]    exact curvature at the refit's top eigenvector 0.999 lambda_max, at its maximiser U_B V_A^T 8.5032e-02 (L_op >= 1.0384e-01)
+[   674 s]    Phase 3 preview, K-FAC: certificate >= 1.03 (damp 0), 1.03 (damp 0.0001), 1.03 (damp 0.001), 1.02 (damp 0.01), 6.83 (damp 0.1)  x lower bound
+[   674 s]    Phase 3 preview, refit: certificate >= 1.02 (damp 0), 1.02 (damp 0.0001), 1.02 (damp 0.001), 1.02 (damp 0.01), 6.82 (damp 0.1)  x lower bound
+[   778 s]    PASS  attn-c-k: refit B and A are PSD: smallest eigenvalue / largest: B 1.0e-06, A 2.2e-05
+[   778 s]    PASS  attn-c-k: refit iteration converged (change < 0.001): last change 1.8e-04 after 4 iterations
+[   778 s] attn.c_k.weight (768 x 768), window estimator, 4 iterations
+[   778 s]    lambda_max / exact: K-FAC 4.067, refit 1.167; |cos| top eigenvectors: K-FAC 0.283, refit 0.955
+[   778 s]    model / exact <D, G D>:  top eigenvector 1.424 -> 1.086; best Q 0.696 -> 0.505; gradient 2.695 -> 1.033; K-FAC maximiser 8.893 -> 0.902; K-FAC top eigenvector 9.551 -> 0.951; refit top eigenvector 1.527 -> 1.252; refit maximiser 1.486 -> 1.244
+[   778 s]    model L_op / its lambda_max: K-FAC 1.013, refit 1.024; exact L_op >= 1.984 lambda_max
+[   778 s]    exact curvature at the refit's top eigenvector 0.932 lambda_max, at its maximiser U_B V_A^T 2.0864e-02 (L_op >= 4.3126e-02)
+[   778 s]    Phase 3 preview, K-FAC: certificate >= 2.98 (damp 0), 2.97 (damp 0.0001), 2.89 (damp 0.001), 2.18 (damp 0.01), 10.44 (damp 0.1)  x lower bound
+[   778 s]    Phase 3 preview, refit: certificate >= 1.19 (damp 0), 1.19 (damp 0.0001), 1.19 (damp 0.001), 1.14 (damp 0.01), 4.85 (damp 0.1)  x lower bound
+[   871 s]    PASS  attn-c-v: refit B and A are PSD: smallest eigenvalue / largest: B 1.3e-07, A 7.0e-07
+[   871 s]    PASS  attn-c-v: refit iteration converged (change < 0.001): last change 7.7e-04 after 3 iterations
+[   871 s] attn.c_v.weight (768 x 768), window estimator, 3 iterations
+[   871 s]    lambda_max / exact: K-FAC 0.059, refit 1.707; |cos| top eigenvectors: K-FAC 0.139, refit 0.478
+[   871 s]    model / exact <D, G D>:  top eigenvector 0.040 -> 1.102; best Q 0.032 -> 0.868; gradient 0.058 -> 1.075; K-FAC maximiser 0.099 -> 1.162; K-FAC top eigenvector 0.097 -> 1.172; refit top eigenvector 0.055 -> 2.508; refit maximiser 0.059 -> 2.516
+[   871 s]    model L_op / its lambda_max: K-FAC 1.052, refit 1.012; exact L_op >= 1.278 lambda_max
+[   871 s]    exact curvature at the refit's top eigenvector 0.681 lambda_max, at its maximiser U_B V_A^T 1.2272e-03 (L_op >= 2.2849e-03)
+[   871 s]    Phase 3 preview, K-FAC: certificate >= 1.53 (damp 0), 1.51 (damp 0.0001), 1.50 (damp 0.001), 3.94 (damp 0.01), 29.58 (damp 0.1)  x lower bound
+[   871 s]    Phase 3 preview, refit: certificate >= 1.56 (damp 0), 1.55 (damp 0.0001), 1.48 (damp 0.001), 2.43 (damp 0.01), 17.40 (damp 0.1)  x lower bound
+[   960 s]    PASS  attn-c-proj: refit B and A are PSD: smallest eigenvalue / largest: B 1.2e-03, A 1.5e-05
+[   960 s]    PASS  attn-c-proj: refit iteration converged (change < 0.001): last change 1.8e-04 after 3 iterations
+[   960 s] attn.c_proj.weight (768 x 768), token estimator, 3 iterations
+[   960 s]    lambda_max / exact: K-FAC 1.039, refit 0.998; |cos| top eigenvectors: K-FAC 0.970, refit 0.999
+[   960 s]    model / exact <D, G D>:  top eigenvector 1.032 -> 0.997; best Q 0.690 -> 0.662; gradient 1.056 -> 0.994; K-FAC maximiser 1.047 -> 1.002; K-FAC top eigenvector 1.048 -> 0.999; refit top eigenvector 1.034 -> 0.999; refit maximiser 1.028 -> 0.996
+[   960 s]    model L_op / its lambda_max: K-FAC 1.072, refit 1.075; exact L_op >= 1.563 lambda_max
+[   960 s]    exact curvature at the refit's top eigenvector 0.999 lambda_max, at its maximiser U_B V_A^T 1.3472e-02 (L_op >= 1.9547e-02)
+[   960 s]    Phase 3 preview, K-FAC: certificate >= 1.03 (damp 0), 1.03 (damp 0.0001), 1.03 (damp 0.001), 1.13 (damp 0.01), 8.08 (damp 0.1)  x lower bound
+[   960 s]    Phase 3 preview, refit: certificate >= 1.04 (damp 0), 1.04 (damp 0.0001), 1.04 (damp 0.001), 1.11 (damp 0.01), 7.91 (damp 0.1)  x lower bound
+[  1138 s]    PASS  mlp-c-fc: refit B and A are PSD: smallest eigenvalue / largest: B 1.7e-18, A 2.0e-05
+[  1138 s]    PASS  mlp-c-fc: refit iteration converged (change < 0.001): last change 7.4e-04 after 2 iterations
+[  1138 s] mlp.c_fc.weight (3072 x 768), token estimator, 2 iterations
+[  1138 s]    lambda_max / exact: K-FAC 0.995, refit 1.000; |cos| top eigenvectors: K-FAC 0.999, refit 0.999
+[  1138 s]    model / exact <D, G D>:  top eigenvector 0.992 -> 0.998; best Q 0.634 -> 0.637; gradient 0.997 -> 1.002; K-FAC maximiser 1.018 -> 1.022; K-FAC top eigenvector 0.998 -> 1.002; refit top eigenvector 0.997 -> 1.002; refit maximiser 0.975 -> 0.980
+[  1138 s]    model L_op / its lambda_max: K-FAC 1.012, refit 1.011; exact L_op >= 1.552 lambda_max
+[  1138 s]    exact curvature at the refit's top eigenvector 0.998 lambda_max, at its maximiser U_B V_A^T 5.1115e-01 (L_op >= 7.6923e-01)
+[  1138 s]    Phase 3 preview, K-FAC: certificate >= 1.02 (damp 0), 1.02 (damp 0.0001), 1.03 (damp 0.001), 1.06 (damp 0.01), 6.04 (damp 0.1)  x lower bound
+[  1138 s]    Phase 3 preview, refit: certificate >= 1.02 (damp 0), 1.02 (damp 0.0001), 1.03 (damp 0.001), 1.06 (damp 0.01), 6.04 (damp 0.1)  x lower bound
+[  1311 s]    PASS  mlp-c-proj: refit B and A are PSD: smallest eigenvalue / largest: B 4.7e-03, A 3.7e-19
+[  1311 s]    PASS  mlp-c-proj: refit iteration converged (change < 0.001): last change 7.8e-04 after 4 iterations
+[  1311 s] mlp.c_proj.weight (768 x 3072), token estimator, 4 iterations
+[  1311 s]    lambda_max / exact: K-FAC 1.063, refit 0.987; |cos| top eigenvectors: K-FAC 0.928, refit 0.994
+[  1311 s]    model / exact <D, G D>:  top eigenvector 1.016 -> 0.975; best Q 0.424 -> 0.385; gradient 1.061 -> 0.918; K-FAC maximiser 1.266 -> 1.008; K-FAC top eigenvector 1.122 -> 1.001; refit top eigenvector 1.046 -> 0.999; refit maximiser 1.206 -> 1.061
+[  1311 s]    model L_op / its lambda_max: K-FAC 1.293, refit 1.160; exact L_op >= 2.683 lambda_max
+[  1311 s]    exact curvature at the refit's top eigenvector 0.988 lambda_max, at its maximiser U_B V_A^T 3.0189e-01 (L_op >= 7.5115e-01)
+[  1311 s]    Phase 3 preview, K-FAC: certificate >= 1.21 (damp 0), 1.21 (damp 0.0001), 1.20 (damp 0.001), 1.14 (damp 0.01), 4.16 (damp 0.1)  x lower bound
+[  1311 s]    Phase 3 preview, refit: certificate >= 1.11 (damp 0), 1.11 (damp 0.0001), 1.10 (damp 0.001), 1.07 (damp 0.01), 3.98 (damp 0.1)  x lower bound
+
+matrix                  est  it       lam/exact       cos top    best Q m/e   Lop/lam model  exact   certificate >= x lower
+attn.c_q.weight       token   3  0.984 ->  0.993 0.999 -> 1.000 0.774 -> 0.785  1.011 ->  1.010  1.249    1.02 ->    1.02 (d 0.01)
+attn.c_k.weight      window   4  4.067 ->  1.167 0.283 -> 0.955 0.696 -> 0.505  1.013 ->  1.024  1.984    2.18 ->    1.14 (d 0.01)
+attn.c_v.weight      window   3  0.059 ->  1.707 0.139 -> 0.478 0.032 -> 0.868  1.052 ->  1.012  1.278    1.50 ->    1.48 (d 0.001)
+attn.c_proj.weight    token   3  1.039 ->  0.998 0.970 -> 0.999 0.690 -> 0.662  1.072 ->  1.075  1.563    1.03 ->    1.04 (d 0.001)
+mlp.c_fc.weight       token   2  0.995 ->  1.000 0.999 -> 0.999 0.634 -> 0.637  1.012 ->  1.011  1.552    1.02 ->    1.02 (d 0)
+mlp.c_proj.weight     token   4  1.063 ->  0.987 0.928 -> 0.994 0.424 -> 0.385  1.293 ->  1.160  2.683    1.14 ->    1.07 (d 0.01)
+(each pair: K-FAC -> refit; certificate >= x lower: smallest over the dampings, a floor for Phase 3)
+[  1311 s] ALL CHECKS PASSED
+[W1202 00:08:01.351796584 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== done (exit 0) Wed Dec  2 00:08:02 CET 2026 =====
