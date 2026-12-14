@@ -216,7 +216,7 @@ tokens. Each product runs only the last block, the final norm and lm_head from c
 - **L∞ smoothness** (`sign_linf/results/linf`): max of xᵀGx over sign vectors x ∈ {±1}ⁿ is at least 4,963 (best of
   10 restarts of sign power iteration, `linf_smooth.py --mode full`). The trivial upper bound n·λ_max is 4.5 × 10⁸;
   the next section brings it down to 2.694 × 10⁴.
-- **One step on the quadratic** (`results/direction_curvature`): with the best step size for each direction,
+- **One step on the quadratic** (`one_step/results/direction_curvature`): with the best step size for each direction,
   sign descent lowers the quadratic 86.5× more than gradient descent, Adam's next update 80× more and Adam
   without momentum 104× more (the actual loss: 92.9×, 83.0×, 108.9×). The quadratic predicts the actual loss
   change within 5.2% for every direction.
@@ -388,7 +388,7 @@ block 11, final norm and lm_head from cached inputs, float32, 41–49 s on the V
 
 A side analysis: Adam's geometry is not one of the three norms above. The step-918 analyses of lm_head (μ and κ₂, one step on the quadratic with `--split`, Adam's geometry) at five
 more checkpoints, with the same data and settings (`scripts/run_geometry_sweep.sh`; `results/mu_structure/stepNNNNNN`,
-`results/direction_curvature/stepNNNNNN_*.json`, `adam/results/adam_conditioning/stepNNNNNN`). lr is the learning
+`one_step/results/direction_curvature/stepNNNNNN_*.json`, `adam/results/adam_conditioning/stepNNNNNN`). lr is the learning
 rate of Adam's next update: 0.008 until step 930, then linear down to 0 at step 1530. Adam's threshold with
 momentum is (2 + 2β₁)/((1 − β₁)·lr), 2,250 at lr 0.008.
 
@@ -484,7 +484,7 @@ lower bound on λ_max of the full G. For `lm_head`, hidden states are cached onc
 | `sign_linf/linf_smooth.py` | L∞ smoothness of one block: max of xᵀGx over sign vectors, by sign power iteration (`--mode small` checks it against brute force) |
 | `sign_linf/linf_bounds.py` | two-sided bounds on L∞ of lm_head: structural bound, diagonal certificates with Lanczos, sign ascent from their Ritz vectors (`--mode small` checks them against brute force on a 20-coordinate block) |
 | `sign_linf/muinf_rows.py` | upper bounds on μ∞ (min of xᵀGx over ‖x‖∞ = 1) of lm_head from the closed form 1/max_i (G_jj⁻¹)_ii on row blocks, for all rows and for frequent tokens (`--mode small` checks the closed form against enumeration of active sets) |
-| `direction_curvature.py` | one step of GD, sign descent and Adam on the quadratic model of lm_head: best step size, predicted and actual loss decrease (needs the full checkpoint with the optimizer state) |
+| `one_step/direction_curvature.py` | one step of GD, sign descent and Adam on the quadratic model of lm_head: best step size, predicted and actual loss decrease (needs the full checkpoint with the optimizer state) |
 | `adam/adam_conditioning.py` | λ_max, μ and κ of lm_head in Adam's geometry, P^-½ G P^-½ with P Adam's denominator: Lanczos, row blocks, identical rows, per target count, ε = 0 |
 | `muon_op/opnorm_bounds.py` | Muon's smoothness L_op of the layer-11 matrices: synthetic tests, lower bounds by polar ascent (`full`), K-FAC and refit Kronecker models (`kfac`, `nkp`), upper bounds by Kronecker (`cert`) and eigenbasis-diagonal (`cert2`) certificates |
 | `compare.py` | tables and plots of one experiment from the index |

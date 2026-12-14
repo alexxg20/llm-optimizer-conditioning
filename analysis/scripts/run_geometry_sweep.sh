@@ -23,7 +23,7 @@ RES=${RES:-}   # unset: each result and log goes to its folder of the repository
 if [ -z "$RES" ]; then
   OUT_GROUPS=results/groups;                 LOG_GROUPS=logs
   OUT_MU=results/mu_structure;               LOG_MU=logs
-  OUT_DC=results/direction_curvature;        LOG_DC=logs
+  OUT_DC=one_step/results/direction_curvature; LOG_DC=one_step/logs
   OUT_ADAM=adam/results/adam_conditioning;   LOG_ADAM=adam/logs
 else
   OUT_GROUPS=$RES/groups;                    LOG_GROUPS=$RES/logs
@@ -98,7 +98,7 @@ for step in $STEPS; do
   split_json() { grep -l '^  "split": \[' $OUT_DC/step${S6}_*.json 2> /dev/null | sort | tail -1; }
   dc=$(split_json)
   stage $LOG_DC "direction_curvature_${step}_split" "${dc:-/nonexistent}" \
-    python direction_curvature.py $CK --full full/ckpt_step$S6.pt --lam_max ${LAM[$step]} --split \
+    python -m one_step.direction_curvature $CK --full full/ckpt_step$S6.pt --lam_max ${LAM[$step]} --split \
       --out $OUT_DC || continue
   dc=$(split_json)
   stage $LOG_ADAM "adam_conditioning_$step" "$OUT_ADAM/step$S6/adam_conditioning.json" \

@@ -211,7 +211,7 @@ def fig_kappa_918(root, out, step=918):
 
 
 def latest_split(root, step):
-    runs = [r for r in (load(p) for p in sorted(glob.glob(f"{root}/results/direction_curvature/step{step:06d}_*.json")))
+    runs = [r for r in (load(p) for p in sorted(glob.glob(f"{root}/one_step/results/direction_curvature/step{step:06d}_*.json")))
             if r.get("split")]
     return runs[-1] if runs else None
 
