@@ -29,8 +29,8 @@ import numpy as np
 import scipy.linalg as sla
 import torch
 
-from load import load_model
-from prox_hvp import cache_hidden
+from common.load import load_model
+from common.prox_hvp import cache_hidden
 
 p = argparse.ArgumentParser()
 p.add_argument("--ckpt", required=True)

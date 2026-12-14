@@ -5,7 +5,7 @@ numpy==2.5.3
 scipy==1.18.1
 matplotlib==3.11.1
 pandas==3.0.5
-# Not in the Gnoto image. load.py reads the checkpoints with safetensors; the hf CLI and
+# Not in the Gnoto image. common/load.py reads the checkpoints with safetensors; the hf CLI and
 # download_shards.py come with huggingface-hub (same pin as pretraining/requirements.txt).
 safetensors==0.8.0
 huggingface-hub==2.4.0

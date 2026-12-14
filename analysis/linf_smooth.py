@@ -13,9 +13,9 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from load import load_model
-from power_method import exact_max, sign_power
-from prox_hvp import cache_hidden, make_matvec_lmhead, make_matvec_windows
+from common.load import load_model
+from common.power_method import exact_max, sign_power
+from common.prox_hvp import cache_hidden, make_matvec_lmhead, make_matvec_windows
 
 p = argparse.ArgumentParser()
 p.add_argument("--ckpt", required=True)
@@ -78,7 +78,7 @@ def G(x):
 rng = np.random.default_rng(args.seed)
 
 
-# 3. run (the heuristic, sign_power, is in power_method.py)
+# 3. run (the heuristic, sign_power, is in common/power_method.py)
 out = Path(args.out) / args.exp
 out.mkdir(parents=True, exist_ok=True)
 stamp = time.strftime("%Y%m%d-%H%M%S")

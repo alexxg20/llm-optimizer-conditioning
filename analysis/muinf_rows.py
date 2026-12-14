@@ -98,8 +98,8 @@ if args.mode == "small":
 
 # ------------------------------------------------ full mode
 import torch
-from load import load_model
-from prox_hvp import cache_hidden, make_matvec_lmhead
+from common.load import load_model
+from common.prox_hvp import cache_hidden, make_matvec_lmhead
 
 
 def load_shard(path):

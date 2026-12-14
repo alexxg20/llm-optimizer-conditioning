@@ -22,10 +22,10 @@ import numpy as np
 import torch
 from scipy.linalg import eigh_tridiagonal
 
-from gpt_model import norm
-from load import load_model
-from power_method import power_iteration
-from prox_hvp import block_mask, cache_last_block, make_matvec_last_block, make_matvec_windows
+from common.gpt_model import norm
+from common.load import load_model
+from common.power_method import power_iteration
+from common.prox_hvp import block_mask, cache_last_block, make_matvec_last_block, make_matvec_windows
 
 p = argparse.ArgumentParser()
 p.add_argument("--ckpt", required=True)
