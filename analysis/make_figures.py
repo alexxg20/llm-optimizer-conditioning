@@ -1,6 +1,6 @@
 """Figures of the analysis, from the result files: figures/fig*.png (200 dpi) and .pdf.
 
-Run from analysis/:  python make_figures.py [--res results] [--out figures]
+Run from analysis/:  python make_figures.py [--root .] [--out figures]
 Checkpoints without a result are left out, so it can be rerun as results arrive; the figures over training need
 at least two checkpoints. Gradient descent (blue), Adam (orange) and sign descent (green) keep one colour in every
 figure; the three stay distinguishable under the common colour-vision deficiencies, and the green, low in contrast
@@ -104,8 +104,8 @@ def load(path):
     return json.loads(Path(path).read_text())
 
 
-def sweep(res):
-    with open(Path(res) / "checkpoints" / "summary.csv") as f:
+def sweep(root):
+    with open(Path(root) / "results" / "checkpoints" / "summary.csv") as f:
         return dict(sorted((int(r["step"]), float(r["lambda_max"])) for r in csv.DictReader(f)))
 
 
@@ -116,10 +116,10 @@ def cooldown(ax, ytop, x=None, text="learning-rate cooldown"):
 
 
 # ---------------------------------------------------------------- figures
-def fig_smoothness(res, out):
-    lam = sweep(res)
+def fig_smoothness(root, out):
+    lam = sweep(root)
     steps, vals = np.array(list(lam)), np.array(list(lam.values()))
-    data = [c["lambda_max"] for c in (load(p)["config"] for p in glob.glob(f"{res}/data_*/*.json"))
+    data = [c["lambda_max"] for c in (load(p)["config"] for p in glob.glob(f"{root}/results/data_*/*.json"))
             if c["step"] == LAST]
     k = int(np.argmax(vals))
     fig, ax = figure(
@@ -144,12 +144,12 @@ def fig_smoothness(res, out):
     save(fig, out, "fig1_smoothness_over_training")
 
 
-def fig_blocks(res, out, step=1530):
-    lm = sweep(res)[step]
+def fig_blocks(root, out, step=1530):
+    lm = sweep(root)[step]
     label = {"attn.c_q": "attention c_q", "attn.c_k": "attention c_k", "attn.c_v": "attention c_v",
              "attn.c_proj": "attention c_proj", "mlp.c_fc": "MLP c_fc", "mlp.c_proj": "MLP c_proj"}
     mats = []
-    for p in glob.glob(f"{res}/groups/step{step:06d}_L11_*/summary.json"):
+    for p in glob.glob(f"{root}/results/groups/step{step:06d}_L11_*/summary.json"):
         s = load(p)
         key = s["param"].replace(".weight", "").split("h.11.")[-1]
         mats.append((f"layer 11 {label.get(key, key)}", s["L"]["lambda_max"]))
@@ -181,12 +181,12 @@ def fig_blocks(res, out, step=1530):
     save(fig, out, "fig2_curvature_by_block")
 
 
-def fig_kappa_918(res, out, step=918):
-    if not Path(f"{res}/adam_conditioning/step{step:06d}/adam_conditioning.json").exists():
+def fig_kappa_918(root, out, step=918):
+    if not Path(f"{root}/results/adam_conditioning/step{step:06d}/adam_conditioning.json").exists():
         print(f"fig3 skipped: no Adam result at step {step}")
         return
-    a = load(f"{res}/adam_conditioning/step{step:06d}/adam_conditioning.json")["cutoffs"]
-    m = load(f"{res}/linf_bounds/step{step:06d}/muinf_rows.json")["cutoffs"]
+    a = load(f"{root}/results/adam_conditioning/step{step:06d}/adam_conditioning.json")["cutoffs"]
+    m = load(f"{root}/results/linf_bounds/step{step:06d}/muinf_rows.json")["cutoffs"]
     cut = [c["min_count"] for c in a]
     kap = {"gd": [c["kappa_2_lower_bound"] for c in a], "adam": [c["kappa_adam_lower_bound"] for c in a],
            "sign": [next(r["kappa_inf_lower_bound"] for r in m if r["min_count"] == c) for c in cut]}
@@ -210,14 +210,14 @@ def fig_kappa_918(res, out, step=918):
     save(fig, out, "fig3_condition_numbers_step918")
 
 
-def latest_split(res, step):
-    runs = [r for r in (load(p) for p in sorted(glob.glob(f"{res}/direction_curvature/step{step:06d}_*.json")))
+def latest_split(root, step):
+    runs = [r for r in (load(p) for p in sorted(glob.glob(f"{root}/results/direction_curvature/step{step:06d}_*.json")))
             if r.get("split")]
     return runs[-1] if runs else None
 
 
-def fig_who_learns(res, out, step=918):
-    r = latest_split(res, step)
+def fig_who_learns(root, out, step=918):
+    r = latest_split(root, step)
     if r is None:
         print(f"fig4 skipped: no direction_curvature --split result at step {step}")
         return
@@ -253,14 +253,14 @@ def fig_who_learns(res, out, step=918):
     save(fig, out, "fig4_who_learns_what_step918")
 
 
-def adam_runs(res):
-    runs = [load(p) for p in glob.glob(f"{res}/adam_conditioning/step*/adam_conditioning.json")]
+def adam_runs(root):
+    runs = [load(p) for p in glob.glob(f"{root}/results/adam_conditioning/step*/adam_conditioning.json")]
     runs = [a for a in runs if "partial" not in a]          # a run stopped during Lanczos leaves a partial file
     return sorted(runs, key=lambda a: a["config"]["step"])
 
 
-def fig_edge_of_stability(res, out):
-    runs = [a for a in adam_runs(res) if a["adam"]["lr"] > 0]
+def fig_edge_of_stability(root, out):
+    runs = [a for a in adam_runs(root) if a["adam"]["lr"] > 0]
     if len(runs) < 2:
         print("fig5 skipped: needs Adam results at two checkpoints with lr > 0")
         return
@@ -298,13 +298,13 @@ def fig_edge_of_stability(res, out):
     save(fig, out, "fig5_adam_stability_over_training")
 
 
-def fig_kappa_training(res, out):
+def fig_kappa_training(root, out):
     gd = {}
-    for p in glob.glob(f"{res}/mu_structure/step*/summary.json"):
+    for p in glob.glob(f"{root}/results/mu_structure/step*/summary.json"):
         s = load(p)
         gd[s["config"]["step"]] = s["kappa_lower_bound"]
     ad = {a["config"]["step"]: next(c["kappa_adam_lower_bound"] for c in a["cutoffs"] if c["min_count"] == 0)
-          for a in adam_runs(res)}
+          for a in adam_runs(root)}
     if len(ad) < 2:
         print("fig6 skipped: needs Adam results at two checkpoints")
         return
@@ -327,10 +327,10 @@ def fig_kappa_training(res, out):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--res", default="results")
+    p.add_argument("--root", default=".", help="the analysis/ folder; result paths are relative to it")
     p.add_argument("--out", default="figures")
     args = p.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     for f in (fig_smoothness, fig_blocks, fig_kappa_918, fig_who_learns, fig_edge_of_stability, fig_kappa_training):
-        f(args.res, out)
+        f(args.root, out)
