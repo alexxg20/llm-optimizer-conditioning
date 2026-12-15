@@ -7,8 +7,9 @@ import itertools
 import numpy as np
 import pytest
 
-from common.power_method import (exact_max, exact_opnorm_2x2, kron_certificate_dense, kron_maximiser,
-                                 kron_opnorm_max, kw_eps, lanczos_top, polar_ascent, power_iteration, sign_ascent)
+from common.power_method import (exact_max, exact_opnorm_2x2, jacobi_dominating, kron_certificate_dense,
+                                 kron_maximiser, kron_opnorm_max, kw_eps, lanczos_top, polar_ascent, power_iteration,
+                                 sign_ascent)
 
 
 def random_psd(n, rank=None, seed=0):
@@ -125,6 +126,58 @@ def test_structural_certificate_dominates_the_lm_head_gauss_newton_matrix(seed):
         c += np.outer(p * a ** 2, np.abs(h) * np.abs(h).sum()) / N
     assert np.linalg.eigvalsh(np.diag(c.reshape(-1)) - G)[0] >= -1e-12 * np.abs(G).max()
     assert c.sum() >= exact_max(G)[0] * (1 - 1e-12)
+
+
+@pytest.mark.parametrize("seed", range(10))
+def test_kronecker_of_dominating_diagonals_bounds_the_kronecker_model(seed):
+    """sign_linf.linf_block's kron certificate: diag(d_A) >= A and diag(d_B) >= B give diag(d_B (x) d_A) >= B (x) A,
+    so sum(d) bounds L_inf of the K-FAC model; for the true G, (16) holds for this d like for any positive d.
+    d_B (x) d_A is np.outer(d_B, d_A).ravel(), the flattening of the products (row-major, B on the output side)."""
+    B, A = random_psd(3, rank=2, seed=500 + seed), random_psd(4, rank=3, seed=600 + seed)
+    dB, dA = jacobi_dominating(B), jacobi_dominating(A)
+    for M, dm in ((B, dB), (A, dA)):
+        assert np.linalg.eigvalsh(np.diag(dm) - M)[0] >= -1e-12 * np.abs(M).max()
+    K = np.kron(B, A)
+    d = np.outer(dB, dA).ravel()
+    assert np.allclose(np.diag(np.kron(np.diag(dB), np.diag(dA))), d)
+    assert np.linalg.eigvalsh(np.diag(d) - K)[0] >= -1e-12 * np.abs(K).max()
+    assert d.sum() >= exact_max(K)[0] * (1 - 1e-12)
+    G = K + random_psd(12, rank=2, seed=700 + seed) * 0.3     # the true G differs from its Kronecker model
+    assert diagonal_certificate(G, d) >= exact_max(G)[0] * (1 - 1e-10)
+
+
+def test_kron_diagonal_has_the_layout_of_the_gradient():
+    """For one token the gradient of a linear layer (m x n) is delta x^T, flattened row-major as in the products:
+    its square is outer(diag(delta delta^T), diag(x x^T)).ravel(), i.e. np.outer(d_B, d_A) with B on the output side
+    (np.outer(d_A, d_B) would be the transpose, which a square matrix like c_q would not reject)."""
+    rng = np.random.default_rng(0)
+    delta, x = rng.standard_normal(3), rng.standard_normal(5)
+    g = np.outer(delta, x).ravel()
+    assert np.allclose(g * g, np.outer(np.diag(np.outer(delta, delta)), np.diag(np.outer(x, x))).ravel())
+    assert not np.allclose(g * g, np.outer(x * x, delta * delta).ravel())
+
+
+def test_sampled_target_gradient_squares_estimate_the_gauss_newton_diagonal():
+    """sign_linf.linf_block's diagonal certificate: per window, g = sum_t delta_t x_t^T is the gradient of the summed
+    cross-entropy at targets drawn from the model, delta_t = U^T (p_t - e_y). The y_t are independent with
+    E[p_t - e_y] = 0 and covariance diag(p_t) - p_t p_t^T, so E[g (.) g] / S = diag(G), G = (1/S) sum_t J_t^T H_t J_t
+    the Gauss-Newton matrix of the mean loss. Checked on a linear layer W (m x n) read out by U (V x m)."""
+    rng = np.random.default_rng(0)
+    V, m, n, S = 5, 3, 4, 6
+    U, W, X = rng.standard_normal((V, m)), rng.standard_normal((m, n)), rng.standard_normal((S, n))
+    Z = X @ W.T @ U.T
+    P = np.exp(Z - Z.max(1, keepdims=True))
+    P /= P.sum(1, keepdims=True)
+    G = np.zeros((m * n, m * n))
+    for x, p in zip(X, P):
+        J = U @ np.kron(np.eye(m), x[None, :])               # d logits / d W.reshape(-1), row-major W
+        G += J.T @ (np.diag(p) - np.outer(p, p)) @ J / S
+    K = 100_000
+    Y = np.minimum((P.cumsum(1)[None, :, :] < rng.random((K, S, 1))).sum(2), V - 1)   # K x S targets drawn from p_t
+    Delta = (P[None] - np.eye(V)[Y]) @ U                     # K x S x m
+    g = np.einsum("ksm,sn->kmn", Delta, X).reshape(K, -1)
+    est = (g * g).mean(0) / S
+    assert est == pytest.approx(np.diag(G), rel=0.03)
 
 
 # ---------------------------------------------------------------- L_op (Muon)

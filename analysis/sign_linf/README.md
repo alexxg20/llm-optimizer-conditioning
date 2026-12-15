@@ -5,6 +5,40 @@ Paths are relative to `analysis/`, where every command runs (`source env.sh` goe
 L∞ = max of xᵀGx over x ∈ [−1, 1]ⁿ is the smoothness constant of sign descent (steepest descent in ℓ∞),
 as λ_max is for gradient descent.
 
+## ℓ∞ geometry of layer-11 attention c_q at step 1530 (`sign_linf/results/linf_block/step001530_L11_attn-c-q`)
+
+One of the six layer-11 matrices of the Muon section (`muon_op/README.md`), so that one matrix has the smoothness
+constant of all three geometries: λ_max = 0.08310 (GD), L_op ∈ [0.1038, 0.1801] (Muon), and L∞ below. Same G as
+there: 128 windows × 4,096 validation tokens, cached inputs of the last block, float32. n = 768 × 768 = 589,824.
+`sign_linf/linf_block.py` (`run_linf_block.sbatch`, one L40S of SCITAS Kuma); results `linf_block.json`,
+`linf_block_small.json`; log `sign_linf/logs/linf_block_5337483.txt` (both modes).
+
+- **L∞ ∈ [245.9, 3,188]**, a bracket of a factor 12.96, the upper bound with probability ≥ 99.8%; L∞/λ_max is
+  between 2,959 and 38,361, against n = 589,824 (n·λ_max = 4.90 × 10⁴). Even the lower bound is 0.50% of the
+  trivial n·λ_max (the upper bound 6.5%), against at most 0.0069% for lm_head at the same step (its probabilistic
+  bound 26,892): relative to its trivial bound, the ℓ∞ geometry of c_q is far less favourable than that of lm_head.
+  n·λ_max/L∞ is the most by which sign descent's one-step guarantee can exceed GD's (reached by a gradient whose
+  entries have equal magnitudes): at most 200× for c_q, at least 14,590× for lm_head.
+  - Lower bound: the best of 10 restarts of sign ascent from random sign vectors (cap 100 steps). All reached a
+    fixed point after 20 to 31 steps, at 221.4 to 245.9 (mean 236.1, standard deviation 8.1). Sign ascent from the
+    roundings of both certificates (cap 60 steps) reached the same fixed point, 232.7, after 33 steps.
+  - Upper bound: lm_head's structural certificate rests on its per-token softmax and has no analogue here, so the
+    certificates come from one pass with targets sampled from the model (16 per window): d = the sampled estimate
+    of diag(G) (Σd = 1.341, ≈ tr G) and d = d_B ⊗ d_A, the diagonal certificate of the K-FAC model B ⊗ A
+    (Σd = 2,044). Any d > 0 gives a valid bound, so the sampling noise only loosens it. 80 Lanczos steps on
+    D^-½ G D^-½ give θ = 2,357.98 and 1.55388 (unchanged in their sixth digit from step 20 on), and with
+    ε = 0.0078, L∞ ≤ 3,187.96 (diagonal) and 3,201.53 (kron), within 0.43% of each other: the two choices of d
+    leave the same gap, which the best d (the SDP dual, within π/2 of L∞) could narrow.
+  - For reference: the sampled tr G = 1.341 (the mean of xᵀGx over random sign vectors), 183× below x*.
+- **Checks** (`--mode small`, 4 windows × 1,024 tokens, on the 20-coordinate block of the 2 rows and 10 columns
+  with the largest sampled diagonal sums, from 20 float64 products): the exact maximum is 0.054335 and sign ascent reaches it;
+  the certificates give 0.2171 (diagonal), 0.2159 (kron) and 0.054335 (|Gx*|); the sampled diagonal over the block
+  is 1.117 times the exact one (the block is chosen by the sampled values, which favours an overestimate); the hooks' gradient matches autograd's to 3.8 × 10⁻⁷; and diag(d_A) ⪰ A,
+  diag(d_B) ⪰ B hold to rounding. `tests/test_numerics.py` checks the sampled estimator and the Kronecker
+  certificate on small models with known answers.
+- **Cost**: 501 products for the restarts, the certificates and their roundings, ≈ 21 s each on an NVIDIA L40S
+  (PyTorch 2.9.1, CUDA 12.8): 3.0 h in all, peak GPU memory 6.9 GiB.
+
 ## ℓ∞ geometry of lm_head at step 1530 (`sign_linf/results/linf_bounds/step001530`)
 
 The same procedure as at step 918 (next section), on the same 128 windows × 4,096 validation tokens; λ_max = 10.16.
@@ -99,5 +133,7 @@ logs: `sign_linf/logs/linf_full_1530.txt`, `linf_bounds_1530.txt`, `linf_bounds_
 | `sign_linf/linf_smooth.py` | L∞ smoothness of one block: max of xᵀGx over sign vectors, by sign power iteration (`--mode small` checks it against brute force) |
 | `sign_linf/linf_bounds.py` | two-sided bounds on L∞ of lm_head: structural bound, diagonal certificates with Lanczos, sign ascent from their Ritz vectors (`--mode small` checks them against brute force on a 20-coordinate block) |
 | `sign_linf/muinf_rows.py` | upper bounds on μ∞ (min of xᵀGx over ‖x‖∞ = 1) of lm_head from the closed form 1/max_i (G_jj⁻¹)_ii on row blocks, for all rows and for frequent tokens (`--mode small` checks the closed form against enumeration of active sets) |
-| `sign_linf/results/` | `linf`: one `.json` per run of `linf_smooth.py`; `linf_bounds/step000918`, `linf_bounds/step001530`: L∞ and μ∞ of lm_head |
+| `sign_linf/linf_block.py` | two-sided bounds on L∞ of one matrix of the last block (default attention c_q): sign ascent, diagonal certificates from a sampled pass with Lanczos (`--mode small` checks them against brute force on a 20-coordinate block) |
+| `sign_linf/run_linf_block.sbatch` | Slurm job for `linf_block.py` on SCITAS Kuma: `--mode small`, then `--mode full` |
+| `sign_linf/results/` | `linf`: one `.json` per run of `linf_smooth.py`; `linf_bounds/step000918`, `linf_bounds/step001530`: L∞ and μ∞ of lm_head; `linf_block/step001530_L11_attn-c-q`: L∞ of layer-11 attention c_q |
 | `sign_linf/logs/` | raw logs of the runs |

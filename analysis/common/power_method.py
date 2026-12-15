@@ -109,6 +109,14 @@ def exact_max(Gs):
     return best, best_x
 
 
+def jacobi_dominating(A):
+    """d with diag(d) >= A for a small PSD matrix A: diag(A) scaled by lambda_max(D^-1/2 A D^-1/2), D = diag(A)
+    (floored at 1e-12 of its largest entry: any positive diagonal gives a valid d)."""
+    a = np.maximum(np.diag(A), 1e-12 * np.diag(A).max())
+    s = 1 / np.sqrt(a)
+    return a * np.linalg.eigvalsh(s[:, None] * A * s[None, :])[-1]
+
+
 def kw_eps(n, k, delta):
     """eps with 1.648 sqrt(n) exp(-sqrt(eps) (2k - 1)) = delta: after k Lanczos steps from a random start,
     lambda_max <= theta_k / (1 - eps) except with probability <= delta (Kuczynski & Wozniakowski 1992)."""
