@@ -1,7 +1,13 @@
 # llm-optimizer-conditioning
 
+[![tests](https://github.com/alexxg20/llm-optimizer-conditioning/actions/workflows/tests.yml/badge.svg)](https://github.com/alexxg20/llm-optimizer-conditioning/actions/workflows/tests.yml)
+
 Studying optimizer selection in LLM pretraining through local quadratic approximations and
 norm-dependent condition numbers.
+
+EPFL CS-433 Machine Learning, Project 2 (ML4Science), Fall 2026, hosted by EPFL's Theory of Machine
+Learning lab and mentored by Addison Kristanto Julistiono. Authors: Marc Sempere Ayala, Alex Garcia Silva
+and Berta Solé Claur. The report is submitted on mlcourse.epfl.ch.
 
 At checkpoints along one training run, the loss is approximated by a convex local quadratic model
 (following A. Meterez et al., ["A Defense of the Quadratic Model"](https://arxiv.org/abs/2607.21716),
@@ -34,3 +40,23 @@ Published on Hugging Face at
 - `weights/`: model weights at steps 0, 153, …, 1530 (safetensors, 1.40 GiB each).
 - `full/`: the same checkpoints with the state of all optimizers, e.g. Adam's second moments (3.87 GiB each).
 - `data/`: every token window consumed between consecutive checkpoints, in training order.
+
+## Reproducing the results
+
+1. **Without a GPU, in about a minute**: the tests, the figures from the committed results and the lint
+   ([Checking the code without a GPU](analysis/README.md#checking-the-code-without-a-gpu)). GitHub Actions
+   runs the same checks on every push.
+2. **The training run** ([`pretraining/`](pretraining/README.md)): 7.6 h on one RTX 5070 Ti Laptop GPU
+   (12 GB). Its checkpoints are on Hugging Face (above), so the analysis does not need it to be rerun.
+3. **The analysis** ([`analysis/`](analysis/README.md)): for every finding, the command, the results file,
+   the log and the test that checks it are in
+   [Where each finding comes from](analysis/README.md#where-each-finding-comes-from); the runtime and GPU
+   of every run are in [Running](analysis/README.md#running). The runs used a Tesla V100 (EPFL Gnoto) and
+   the same laptop GPU.
+
+Training and analysis together took about 150 GPU-hours.
+
+## License
+
+The model code copied from [modded-nanogpt](https://github.com/KellerJordan/modded-nanogpt) is under its MIT
+license ([`pretraining/upstream/LICENSE`](pretraining/upstream/LICENSE)); the FineWeb data is under ODC-By 1.0.
