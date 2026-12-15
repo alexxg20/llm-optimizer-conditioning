@@ -28,7 +28,8 @@ the geometry of each optimizer) is compared across gradient descent, Adam and Mu
 
 Published on Hugging Face at
 [`epfl-optimizer-conditioning/modded-nanogpt-1gpu`](https://huggingface.co/epfl-optimizer-conditioning/modded-nanogpt-1gpu)
-(private, organization members):
+(public; downloading needs no account, e.g.
+`hf download epfl-optimizer-conditioning/modded-nanogpt-1gpu weights/model_step001530.safetensors --local-dir .`):
 
 - `weights/`: model weights at steps 0, 153, …, 1530 (safetensors, 1.40 GiB each).
 - `full/`: the same checkpoints with the state of all optimizers, e.g. Adam's second moments (3.87 GiB each).

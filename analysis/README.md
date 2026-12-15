@@ -163,9 +163,8 @@ python -m venv --system-site-packages .venv   # reuses the image's PyTorch
 .venv/bin/pip install -r requirements.txt
 source env.sh                                 # venv, $W8 / $D10 / $VAL10, cd into analysis/
 python -m data.download_shards 1 2 10 11         # validation shard + some training shards -> fineweb10B/
-hf auth login                                 # the weights repository is private (organization members)
 hf download epfl-optimizer-conditioning/modded-nanogpt-1gpu \
-    weights/model_step000918.safetensors --local-dir .   # -> weights/
+    weights/model_step000918.safetensors --local-dir .   # -> weights/ (public: no login needed)
 hf download epfl-optimizer-conditioning/modded-nanogpt-1gpu \
     full/ckpt_step000918.pt --local-dir .   # with optimizer state: direction_curvature.py, adam_conditioning.py
 # all 11 checkpoints (~15.4 GiB), needed by gd_l2/L/run_all.sh:

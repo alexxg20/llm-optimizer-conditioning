@@ -12,7 +12,7 @@ measurement, checkpointing and safety hooks added.
 
 - Results of the run we did: [`RESULTS.md`](RESULTS.md).
 - Its checkpoints and data: [Hugging Face](https://huggingface.co/epfl-optimizer-conditioning/modded-nanogpt-1gpu)
-  (private, `epfl-optimizer-conditioning` members). The run was produced by the code at tag
+  (public). The run was produced by the code at tag
   `run-20261115-232515`.
 
 All commands run from `pretraining/`.
