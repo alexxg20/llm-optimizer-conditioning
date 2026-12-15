@@ -6,8 +6,8 @@ Shows that the shifted power-iteration route does not reach mu:
 
 Reads the live state file (works mid-run) or a finished results JSON.
 
-  python -m gd_l2.mu.superseded.plot_mu_power --state gd_l2/mu/superseded/results/mu_block/lm_head_step001530_W128_state.npz
-  python -m gd_l2.mu.superseded.plot_mu_power --json  'gd_l2/mu/superseded/results/mu_block/lm_head_step001530_W128_power_*.json'
+  python plot_mu_power.py --state results/mu_block/lm_head_step001530_W128_state.npz
+  python plot_mu_power.py --json  'results/mu_block/lm_head_step001530_W128_power_*.json'
 """
 import argparse, json, glob
 import numpy as np
@@ -21,7 +21,7 @@ p.add_argument("--json", default=None)
 p.add_argument("--bound", type=float, default=2.5855e-14, help="structural upper bound on mu")
 p.add_argument("--tol", type=float, default=1e-3, help="the convergence target that was used")
 p.add_argument("--secs", type=float, default=25.0, help="seconds per product, for the extrapolation")
-p.add_argument("--out", default="gd_l2/mu/superseded/mu_power_nonconvergence.png")
+p.add_argument("--out", default="mu_power_nonconvergence.png")
 p.add_argument("--title", default="Power iteration on $2\\lambda_{max}I-G$, lm_head, step 1530")
 args = p.parse_args()
 
@@ -67,11 +67,11 @@ if (~pos).any():
     ax[0].semilogy(it[~pos], np.abs(mu[~pos]), "x", color="tab:red", ms=5,
                    label="estimate went negative (rounding)")
 ax[0].axhline(args.bound, color="tab:green", ls="--", label=f"structural bound = {args.bound:.3g}")
-ax[0].axhline(1.19e-7 * lam_max, color="tab:gray", ls=":",
-              label=r"float32 floor $\approx \epsilon\,\lambda_{max}$")
+ax[0].axhline(1.19e-7 * c, color="tab:gray", ls=":",
+              label=r"float32 floor $\approx \epsilon\,c$")
 ax[0].set_xlabel("power iteration")
 ax[0].set_ylabel(r"estimate of $\mu=\lambda_{\min}(G)$")
-ax[0].set_title("the estimate stalls far above the true value")
+ax[0].set_title("the estimate stalls far above the structural bound")
 ax[0].legend(fontsize=8)
 ax[0].grid(alpha=.3)
 
