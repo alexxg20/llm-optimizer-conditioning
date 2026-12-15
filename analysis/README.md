@@ -217,6 +217,7 @@ What each result needs, how long it ran and where:
 | attention c_v | `cv_structure.py` (`--skip_lanczos` stops after the structure step), then `cv_float64_check.py` | ≈ 8 h (30 min), 2 min | RTX 5070 Ti, 2.9.1 |
 | one step on the quadratic | `direction_curvature.py` (needs `full/`; `--split` for the split) | ≈ 4 min (10 min) | RTX 5070 Ti, 2.9.1 |
 | L∞ and μ∞ | `linf_smooth.py --mode full`, `linf_bounds.py --mode full` (424 products), then `mu_structure.py`, `mu_by_frequency.py`, `muinf_rows.py --mode full` at step 918 | ≈ 5.1 h + 4.3 h, then 6 + 3 + 7 min | RTX 5070 Ti, 2.9.1 |
+| L∞ and μ∞ at step 1530 | `linf_smooth.py --mode full`, `linf_bounds.py --mode full` (417 products), then `muinf_rows.py --mode full` | ≈ 5.4 h + 4.2 h, then 7 min | RTX 5070 Ti, 2.9.1 |
 | Adam's geometry | `direction_curvature.py`, `mu_structure.py`, `mu_by_frequency.py` at step 918, then `adam_conditioning.py` (89 products) | ≈ 63 min | RTX 5070 Ti, 2.9.1 |
 | Muon's L_op | `muon_op/run_opnorm.sh` with `MODE=full`, `kfac`, `nkp`, `cert`, `cert2` | ≈ 4.8 h, 42 min, 22 min, 9.0 h, 6.6 h | V100, 2.9.1 |
 | Muon's L_op, K-FAC only | `MODE=cert EXTRA="--cert_factors kfac"` (4 matrices of layer 11); `LAYER=5` with `MODE=full`, `kfac`, `cert` | ≈ 4.0 h; 27 h, 4.5 h, 31 h | V100, 2.9.1 |
@@ -227,8 +228,8 @@ The sweep, window study and random starts used Python 3.12 and CUDA 12.1; the `m
 runs recorded no versions; the other runs used Python 3.13 and CUDA 12.8. `direction_curvature.py`,
 `mu_structure.py` and `mu_by_frequency.py` take the sweep's λ_max at their step (`--lam_max`), and
 `direction_curvature.py --linf` takes `linf_smooth.py`'s value. `linf_bounds.py` and `adam_conditioning.py` keep a
-12.4 GB Lanczos basis on disk while they run; `linf_bounds.py` reads `linf_smooth.py`'s sign vector, which is not
-in the repository.
+12.4 GB Lanczos basis on disk while they run; `linf_bounds.py` reads `linf_smooth.py`'s sign vector, which is on
+Hugging Face (see [Not in the repository](#not-in-the-repository)).
 
 ## Open points
 
