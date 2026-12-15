@@ -79,13 +79,51 @@ block 11, final norm and lm_head from cached inputs, float32, 41–49 s on the V
 - Logs: `muon_op/logs/opnorm_{full,kfac,nkp,cert,cert2,cert_kfac}_1530.txt` (layer 11) and
   `muon_op/logs/opnorm_{full,kfac,cert}_L5_1530.txt` (layer 5). Results
   (`muon_op/results/opnorm/step001530_L<layer>_<matrix>/`: `full.json`, `kfac.json`, `nkp.json`, `cert.json`,
-  `cert_kfac.json`, `cert2.json`) are not yet in the repository.
+  `cert_kfac.json`, `cert2.json`; `small.json` for the two step-size checks, `synthetic.json` for the CPU tests) are in
+  the repository; the `.npy` arrays (top eigenvectors, maximisers) are not (`.gitignore`).
+
+## Muon on the unembedding (a counterfactual; `--mode lmhead`)
+
+This run trains lm_head (50,304 × 768) with Adam, not Muon. `muon_op/run_lmhead.sh` asks what Muon's geometry would
+give there, on the same block, checkpoint, windows and gradient as GD and sign descent (Adam without averaging), at
+step 918 (where sign descent was compared with GD) and 1530.
+
+- **Lower bound on L_op**: polar ascent from the top eigenvector, polar(g) and 2 random starts.
+- **Rigorous upper bound** (no eigensolver): per token uᵀH_t u ≤ min(max_k p_tk, ½)‖u‖² (H_t ⪯ diag(p_t), and
+  Popoviciu's inequality bounds the variance of a unit vector by ½), and the soft cap's slope is at most 1, so
+  G ⪯ I ⊗ A_c with A_c = mean c_t h_t h_tᵀ and **L_op ≤ tr(A_c)**: one pass over the tokens.
+- **Probabilistic upper bound**: a Lanczos certificate as in `--mode cert`, on I ⊗ A_c or on (diag(b) + d) ⊗ (A + d),
+  b_k = mean p_tk (1 − T_tk²)², A = mean h_t h_tᵀ, at the best of a scout; Kuczyński–Woźniakowski, probability ≥ 99.9%.
+- **Comparison**: the guaranteed one-step decrease ‖g‖²/(2L) in each geometry's dual norm (GD: Frobenius, λ_max;
+  sign: ℓ1, L∞ from `sign_linf`; Muon: nuclear, L_op) over the brackets, and the best one-step decrease along g,
+  sign(g) and polar(g). The script prints whether Muon's guarantee is below or above sign descent's over both
+  brackets, or that they overlap.
+- Checks: the CPU tests of the bound and the certificate on explicit lm_head operators (`--mode lmhead_check`,
+  all pass), product symmetry and `<X, GX>` against `prox_hvp.lmhead_quadratic_forms`, λ_max against the
+  `gd_l2/L` sweep, the gradient against central differences, and the whitened operator at the best Q.
+- What it does and does not show: one step on the quadratic model at one checkpoint. A lower guarantee for Muon here
+  is evidence about the geometry, consistent with Muon's authors keeping Adam for the embedding and the output
+  layer; it is not a training comparison.
+- **Results** (`muon_op/logs/opnorm_lmhead.txt`, `muon_op/results/opnorm/step00{0918,1530}_lm-head/lmhead.json`;
+  128 windows × 4,096 validation tokens; all checks pass). The diagonal models scored worse than I ⊗ A_c at every
+  damping in the scout at both steps, so the certificate is on I ⊗ A_c.
+
+  | step | λ_max | L_op lower | L_op upper (99.9%) | tr(A_c) (rigorous) | ρ_M | L_op/λ_max | Muon/GD, guaranteed | Muon/GD, best step | sign/GD, best step |
+  |---|---|---|---|---|---|---|---|---|---|
+  | 918 | 11.706 | 14.745 | 72.77 | 229.8 | ≤ 0.3167 | 1.26–6.22 | 1.26–6.23 | 5.61 | 86.5 |
+  | 1530 | 10.156 | 13.044 | 65.26 | 238.2 | ≤ 0.2740 | 1.28–6.43 | 6.9–34.6 | 32.3 | 491 |
+
+  Muon's guaranteed decrease is below sign descent's over both brackets at both steps, also with the rigorous upper
+  bounds (Muon/sign ≤ 0.28 at 918 and ≤ 0.17 at 1530), and its best step is 0.065–0.066 of sign descent's. Runtime on
+  the V100: 3.6 h at step 918, 1.9 h at step 1530. `lmhead_synthetic.json`: the CPU tests (`--mode lmhead_check`).
+  The `.npy` arrays and `factors.npz` stay on the cluster (`factors.npz` is recomputed in one pass).
 
 ## Files
 
 | file | role |
 |---|---|
-| `muon_op/opnorm_bounds.py` | Muon's smoothness L_op of the matrices of one block (`--layer`, default 11): synthetic tests, lower bounds by polar ascent (`full`), K-FAC and refit Kronecker models (`kfac`, `nkp`), upper bounds by Kronecker (`cert`) and eigenbasis-diagonal (`cert2`) certificates |
+| `muon_op/opnorm_bounds.py` | Muon's smoothness L_op of the matrices of one block (`--layer`, default 11): synthetic tests, lower bounds by polar ascent (`full`), K-FAC and refit Kronecker models (`kfac`, `nkp`), upper bounds by Kronecker (`cert`) and eigenbasis-diagonal (`cert2`) certificates; the unembedding (`lmhead`, `lmhead_check`) |
+| `muon_op/run_lmhead.sh` | `--mode lmhead` at steps 918 and 1530 (`SMOKE=1`: a few-minute test on 2 windows); launch lines in its header |
 | `muon_op/run_opnorm.sh` | runs one phase (`MODE=full`, `kfac`, `nkp`, `cert`, `cert2`) for the six matrices of a block (`LAYER`, default 11; `EXTRA` passes further arguments); launch lines in its header |
-| `muon_op/logs/` | logs of every phase, layers 11 and 5 |
-| `muon_op/results/opnorm/` | results (not in the repository yet) |
+| `muon_op/logs/` | logs of every phase, layers 11 and 5, and of the unembedding (`opnorm_lmhead.txt`) |
+| `muon_op/results/opnorm/` | results: `step001530_L<layer>_<matrix>/` (layers 11 and 5), `step00{0918,1530}_lm-head/lmhead.json`, CPU tests |

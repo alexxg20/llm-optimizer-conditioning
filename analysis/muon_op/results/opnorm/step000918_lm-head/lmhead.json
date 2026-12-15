@@ -1,0 +1,414 @@
+{
+  "config": {
+    "mode": "lmhead",
+    "ckpt": "/home/ML_project/nano_gpt/weights/model_step000918.safetensors",
+    "step": 918,
+    "shard": "/home/ML_project/analysis/fineweb10B/fineweb_val_000000.bin",
+    "params": [
+      "attn.c_q.weight",
+      "attn.c_k.weight",
+      "attn.c_v.weight",
+      "attn.c_proj.weight",
+      "mlp.c_fc.weight",
+      "mlp.c_proj.weight"
+    ],
+    "S": 4096,
+    "W": 128,
+    "sub": [
+      16,
+      12
+    ],
+    "restarts": 50,
+    "random": 2,
+    "iters": 30,
+    "tol": 0.0001,
+    "power_tol": 0.001,
+    "recheck_grad": false,
+    "samples": 4,
+    "nkp_iters": 15,
+    "nkp_tol": 0.001,
+    "nkp_samples": null,
+    "nkp_estimator": "auto",
+    "cert_factors": "auto",
+    "scout_steps": 10,
+    "scout_floor": 3.0,
+    "lanczos_steps": 60,
+    "kw_delta": 0.001,
+    "blend": [
+      0.25,
+      0.5
+    ],
+    "min_gain": 0.05,
+    "no_model_start": false,
+    "layer": -1,
+    "init": null,
+    "linf": [
+      4963.94,
+      26931.56
+    ],
+    "linf_rigorous": 28973.87,
+    "lm_dampings": [
+      1.0,
+      0.1,
+      0.01,
+      0.001
+    ],
+    "chunk": 1024,
+    "seed": 0,
+    "out": "muon_op/results/opnorm"
+  },
+  "shape": [
+    50304,
+    768
+  ],
+  "product_checks": {
+    "symmetry": 7.196761789967172e-07,
+    "quadratic_form_vs_separate_code": 8.73508946101782e-07,
+    "uGu": 443.29514907527187,
+    "uGu_separate": 443.2955362978886
+  },
+  "checks": [
+    {
+      "name": "lm_head: product symmetric",
+      "passed": true,
+      "detail": "relative asymmetry 7.2e-07"
+    },
+    {
+      "name": "lm_head: <X, G X> = lmhead_quadratic_forms",
+      "passed": true,
+      "detail": "4.43295149e+02 vs 4.43295536e+02"
+    },
+    {
+      "name": "lm_head: lambda_max = gd_l2/L sweep",
+      "passed": true,
+      "detail": "1.170622e+01 vs 1.170624e+01 (step000918_lm-head_S4096_W128_seed0_set0_20261118-023653.json)"
+    },
+    {
+      "name": "lm_head: gradient vs central difference",
+      "passed": true,
+      "detail": "relative errors 9.6e-03, 6.1e-04"
+    },
+    {
+      "name": "lm_head: eigenvector start >= lambda_max",
+      "passed": true,
+      "detail": "1.171123e+01 vs 1.170622e+01"
+    },
+    {
+      "name": "lm_head: polar ascent never decreases (beyond float32 rounding)",
+      "passed": true,
+      "detail": "largest relative drop 0.0e+00"
+    },
+    {
+      "name": "lm_head: lambda_max <= lambda_max(A_c) (from G <= I (x) A_c)",
+      "passed": true,
+      "detail": "1.170622e+01 vs 2.034930e+02"
+    },
+    {
+      "name": "lm_head: lower <= tr(A_c)",
+      "passed": true,
+      "detail": "1.474478e+01 vs 2.297657e+02"
+    },
+    {
+      "name": "lm_head: whitened operator at the best Q = exact / model there",
+      "passed": true,
+      "detail": "6.41731090e-02 vs 6.41731092e-02"
+    },
+    {
+      "name": "lm_head: c upper bound >= c at the best Q",
+      "passed": true,
+      "detail": "3.167316e-01 vs 6.417311e-02"
+    },
+    {
+      "name": "lm_head: probabilistic upper >= lower",
+      "passed": true,
+      "detail": "7.277407e+01 vs 1.474478e+01"
+    }
+  ],
+  "power": {
+    "lambda_max": 11.706221580505371,
+    "iterations": 53,
+    "rel_resid": 0.0009882867907313915,
+    "init": null
+  },
+  "gradient": {
+    "loss": 3.5580321796505814,
+    "fro": 0.12891568561799455,
+    "l1": 30.30816658522578,
+    "nuclear": 0.36104071232782753,
+    "op": 0.12764704079101358,
+    "stable_rank": 1.019976164824341,
+    "fd": [
+      0.12767192043874426,
+      0.1288366869788293
+    ],
+    "fd_rel_errors": [
+      0.009647896400565546,
+      0.0006127930731356896
+    ],
+    "phi_n": 55272.334236457034,
+    "phi_r": 7.84333616725919,
+    "curvature": {
+      "gd": 0.0650151302949791,
+      "sign": 2499.386739606541,
+      "muon": 5.472554022175862
+    },
+    "dual_sq": {
+      "gd": 0.016619253998357605,
+      "sign": 918.5849617577966,
+      "muon": 0.13035039595818512
+    },
+    "best_decrease": {
+      "gd": 0.0021241178953943837,
+      "sign": 0.18376206995128777,
+      "muon": 0.011909466350627127
+    }
+  },
+  "runs": {
+    "top eigenvector": {
+      "value": 14.720171090123635,
+      "start_value": 11.711231081349611,
+      "products": 11,
+      "gap": 8.204629214525943e-05,
+      "converged": true,
+      "max_rel_drop": 0.0,
+      "values": [
+        11.711231081349611,
+        13.409957156053686,
+        13.987830993131706,
+        14.32137280464432,
+        14.511150978332656,
+        14.60930588015839,
+        14.660283776245256,
+        14.688229887795673,
+        14.704213602859177,
+        14.713839379358719,
+        14.720171090123635
+      ],
+      "minutes": 13.145351886749268
+    },
+    "polar(g)": {
+      "value": 14.636860483260492,
+      "start_value": 5.4725540221754345,
+      "products": 10,
+      "gap": 6.453574857335106e-05,
+      "converged": true,
+      "max_rel_drop": 0.0,
+      "values": [
+        5.4725540221754345,
+        10.565274108518864,
+        13.211045205117703,
+        14.165286218112707,
+        14.451581566998955,
+        14.554466867816112,
+        14.598168525628045,
+        14.620014919588176,
+        14.631259636189444,
+        14.636860483260492
+      ],
+      "minutes": 12.120360064506531
+    },
+    "random 0": {
+      "value": 14.744780220134194,
+      "start_value": 0.007156968786786234,
+      "products": 17,
+      "gap": 8.366024120549184e-05,
+      "converged": true,
+      "max_rel_drop": 0.0,
+      "values": [
+        0.007156968786786234,
+        7.029364411018599,
+        10.634800678674328,
+        12.000392736863445,
+        12.846497089178227,
+        13.433281310528884,
+        13.892585001076894,
+        14.240655931881989,
+        14.453420020695662,
+        14.571737638084262,
+        14.640793369081969,
+        14.67877673612668,
+        14.701666525336131,
+        14.716118508073132,
+        14.727515720820241,
+        14.737672188461238,
+        14.744780220134194
+      ],
+      "minutes": 20.067535603046416
+    },
+    "random 1": {
+      "value": 14.003467974981781,
+      "start_value": 0.006393701486299317,
+      "products": 12,
+      "gap": 8.962974659576135e-05,
+      "converged": true,
+      "max_rel_drop": 0.0,
+      "values": [
+        0.006393701486299317,
+        7.196837504016158,
+        11.47685710207109,
+        12.846275204617339,
+        13.486430569209816,
+        13.771916375690655,
+        13.887967859742096,
+        13.938077125483339,
+        13.965640313557245,
+        13.984486134057851,
+        13.996483031823393,
+        14.003467974981781
+      ],
+      "minutes": 14.607437364260356
+    }
+  },
+  "best_start": "random 0",
+  "rigorous_upper": {
+    "trace_Ac": 229.76571449516,
+    "trace_A": 767.999992068318,
+    "c_mean": 0.299174110493591,
+    "lambda_max_Ac": 203.49302263454913
+  },
+  "scout": {
+    "identity": {
+      "theta": 0.3108965804090802,
+      "model_L_op": 229.76571472492608,
+      "estimate": 71.43337500322777,
+      "floor": 14.744780309917147,
+      "minutes": 10.58509258031845
+    },
+    "diag 1": {
+      "theta": 0.19054692760512468,
+      "model_L_op": 12394.161996960582,
+      "estimate": 2361.6694887610356,
+      "floor": 14.780932517811314,
+      "minutes": 10.003335090478261
+    },
+    "diag 0.1": {
+      "theta": 0.8742206717881259,
+      "model_L_op": 166.02484533199936,
+      "estimate": 145.14235181966018,
+      "floor": 15.105647465834867,
+      "minutes": 9.886101297537486
+    },
+    "diag 0.01": {
+      "theta": 8.525902166072886,
+      "model_L_op": 20.34964433673535,
+      "estimate": 173.49907672938474,
+      "floor": 15.77703543323536,
+      "minutes": 10.17021859884262
+    },
+    "diag 0.001": {
+      "theta": 22.72866688381766,
+      "model_L_op": 16.55350937888488,
+      "estimate": 376.2392004308258,
+      "floor": 15.761640444525595,
+      "minutes": 9.97169527610143
+    }
+  },
+  "final": {
+    "model": "identity",
+    "steps": 60,
+    "theta": 0.3109036490871983,
+    "track": [
+      {
+        "k": 10,
+        "theta": 0.31089349774946434
+      },
+      {
+        "k": 20,
+        "theta": 0.3109036458171765
+      },
+      {
+        "k": 30,
+        "theta": 0.31090364581742663
+      },
+      {
+        "k": 40,
+        "theta": 0.310903646785229
+      },
+      {
+        "k": 50,
+        "theta": 0.3109036485038507
+      },
+      {
+        "k": 60,
+        "theta": 0.3109036490871983
+      }
+    ],
+    "kw_eps": 0.018400426673950192,
+    "kw_delta": 0.001,
+    "c_upper": 0.31673164652438984,
+    "model_L_op": 229.76571472492608,
+    "upper": 72.77407313967909,
+    "whitening_rayleigh": 0.06417310899399957,
+    "exact_over_model": 0.06417310923681323,
+    "minutes": 49.8496236205101
+  },
+  "comparison": {
+    "linf_source": "--linf",
+    "methods": {
+      "gd": {
+        "L_lower": 11.706221580505371,
+        "L_upper": 11.706221580505371,
+        "L_upper_rigorous": 11.706221580505371,
+        "dual_sq": 0.016619253998357605,
+        "guaranteed": [
+          0.0007098470622678975,
+          0.0007098470622678975
+        ],
+        "guaranteed_rigorous_low": 0.0007098470622678975,
+        "guaranteed_over_gd": [
+          1.0,
+          1.0
+        ],
+        "best_decrease": 0.0021241178953943837,
+        "best_over_gd": 1.0
+      },
+      "sign": {
+        "L_lower": 4963.94,
+        "L_upper": 26931.56,
+        "L_upper_rigorous": 28973.87,
+        "dual_sq": 918.5849617577966,
+        "guaranteed": [
+          0.017054061512920094,
+          0.09252579218904708
+        ],
+        "guaranteed_rigorous_low": 0.015851954912440014,
+        "guaranteed_over_gd": [
+          24.02498005476546,
+          130.346094401568
+        ],
+        "best_decrease": 0.18376206995128777,
+        "best_over_gd": 86.5121801147336
+      },
+      "muon": {
+        "L_lower": 14.744780220134194,
+        "L_upper": 72.77407313967909,
+        "L_upper_rigorous": 229.76571449516,
+        "dual_sq": 0.13035039595818512,
+        "guaranteed": [
+          0.0008955826596925308,
+          0.004420221733118474
+        ],
+        "guaranteed_rigorous_low": 0.00028365937068676743,
+        "guaranteed_over_gd": [
+          1.261655795026079,
+          6.227005742612025
+        ],
+        "best_decrease": 0.011909466350627127,
+        "best_over_gd": 5.606782173649502
+      }
+    },
+    "muon_over_sign_guaranteed": [
+      0.009679275783585748,
+      0.25918879967506453
+    ],
+    "muon_over_sign_best": 0.0648091652090343,
+    "verdict_guaranteed": "Muon's guaranteed decrease is below sign descent's for every value in both brackets"
+  },
+  "lower": 14.744780220134194,
+  "upper": 72.77407313967909,
+  "upper_rigorous": 229.76571449516,
+  "lambda_max": 11.706221580505371,
+  "products": 219,
+  "product_minutes": 197.46840781768162,
+  "done": true
+}

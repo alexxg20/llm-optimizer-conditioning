@@ -1,0 +1,216 @@
+[     0 s] a. flattening convention
+[     0 s]    PASS  tr(B D A D^T) = x^T kron(B, A) x: 3.380629844121e-01 vs 3.380629844121e-01
+[     0 s] b. pure Kronecker: closed form
+[     2 s] b. kron 7x5: lambda_max 1.000000e+00; L_op in [1.171951e+00, 1.171951e+00] (ratio 1.0000); nearest Kronecker error 0.000; best start 'U_B V_A^T'; 101/102 starts reach it; 2 distinct local maxima
+[     2 s]    certificate identity (trivial r lambda_max)   : c 1.0000e+00 x 5.0000e+00 = 5.000000e+00
+[     2 s]    certificate nearest Kronecker, damp 0         : c 1.0000e+00 x 1.1720e+00 = 1.171951e+00
+[     2 s]    certificate nearest Kronecker, damp 0.0001    : c 9.9980e-01 x 1.1723e+00 = 1.172045e+00
+[     2 s]    certificate nearest Kronecker, damp 0.001     : c 9.9800e-01 x 1.1752e+00 = 1.172893e+00
+[     2 s]    certificate nearest Kronecker, damp 0.01      : c 9.8030e-01 x 1.2053e+00 = 1.181540e+00
+[     2 s]    certificate nearest Kronecker, damp 0.1       : c 8.2645e-01 x 1.5503e+00 = 1.281271e+00
+[     2 s]    certificate nearest Kronecker, damp 1         : c 2.5000e-01 x 9.4558e+00 = 2.363955e+00
+[     2 s]    certificate nearest Kronecker, damp 10        : c 8.2645e-03 x 5.3401e+02 = 4.413311e+00
+[     2 s]    PASS  b. kron 7x5: polar ascent never decreases: largest relative drop 0.0e+00
+[     2 s]    PASS  b. kron 7x5: all runs at a fixed point: largest gap 9.8e-11
+[     2 s]    PASS  b. kron 7x5: lambda_max <= lower (eigenvector start): 1.000000e+00 vs 1.000000e+00
+[     2 s]    PASS  b. kron 7x5: lower <= every certificate: lower 1.171951e+00, smallest certificate 1.171951e+00
+[     2 s]    PASS  b. 7x5: value at U_B V_A^T = closed form: 1.1719507102e+00 vs 1.1719507102e+00
+[     2 s]    PASS  b. 7x5: 20000 random semi-orthogonal <= closed form: best 1.056316e+00 (0.9013 of it)
+[     2 s]    PASS  b. 7x5: polar ascent reaches, never exceeds, the closed form: 1.1719507102e+00
+[     2 s]    PASS  b. 7x5: nearest Kronecker certificate is exact (c = 1): 1.1719507102e+00
+[     4 s] b. kron 5x7: lambda_max 1.000000e+00; L_op in [1.171951e+00, 1.171951e+00] (ratio 1.0000); nearest Kronecker error 0.000; best start 'U_B V_A^T'; 101/102 starts reach it; 2 distinct local maxima
+[     4 s]    certificate identity (trivial r lambda_max)   : c 1.0000e+00 x 5.0000e+00 = 5.000000e+00
+[     4 s]    certificate nearest Kronecker, damp 0         : c 1.0000e+00 x 1.1720e+00 = 1.171951e+00
+[     4 s]    certificate nearest Kronecker, damp 0.0001    : c 9.9980e-01 x 1.1723e+00 = 1.172045e+00
+[     4 s]    certificate nearest Kronecker, damp 0.001     : c 9.9800e-01 x 1.1752e+00 = 1.172893e+00
+[     4 s]    certificate nearest Kronecker, damp 0.01      : c 9.8030e-01 x 1.2053e+00 = 1.181540e+00
+[     4 s]    certificate nearest Kronecker, damp 0.1       : c 8.2645e-01 x 1.5503e+00 = 1.281271e+00
+[     4 s]    certificate nearest Kronecker, damp 1         : c 2.5000e-01 x 9.4558e+00 = 2.363955e+00
+[     4 s]    certificate nearest Kronecker, damp 10        : c 8.2645e-03 x 5.3401e+02 = 4.413311e+00
+[     4 s]    PASS  b. kron 5x7: polar ascent never decreases: largest relative drop 0.0e+00
+[     4 s]    PASS  b. kron 5x7: all runs at a fixed point: largest gap 9.9e-11
+[     4 s]    PASS  b. kron 5x7: lambda_max <= lower (eigenvector start): 1.000000e+00 vs 1.000000e+00
+[     4 s]    PASS  b. kron 5x7: lower <= every certificate: lower 1.171951e+00, smallest certificate 1.171951e+00
+[     4 s]    PASS  b. 5x7: value at U_B V_A^T = closed form: 1.1719507102e+00 vs 1.1719507102e+00
+[     4 s]    PASS  b. 5x7: 20000 random semi-orthogonal <= closed form: best 1.085754e+00 (0.9264 of it)
+[     4 s]    PASS  b. 5x7: polar ascent reaches, never exceeds, the closed form: 1.1719507102e+00
+[     4 s]    PASS  b. 5x7: nearest Kronecker certificate is exact (c = 1): 1.1719507102e+00
+[     4 s] c. Kronecker + low rank + noise
+[     5 s] c. general 6x4: lambda_max 1.083802e+00; L_op in [2.007084e+00, 2.351262e+00] (ratio 1.1715); nearest Kronecker error 0.321; best start 'random 67'; 139/202 starts reach it; 2 distinct local maxima
+[     5 s]    certificate identity (trivial r lambda_max)   : c 1.0838e+00 x 4.0000e+00 = 4.335207e+00
+[     5 s]    certificate nearest Kronecker, damp 0         : c 2.1083e+01 x 1.2114e+00 = 2.553980e+01
+[     5 s]    certificate nearest Kronecker, damp 0.0001    : c 2.1015e+01 x 1.2117e+00 = 2.546539e+01
+[     5 s]    certificate nearest Kronecker, damp 0.001     : c 2.0427e+01 x 1.2148e+00 = 2.481416e+01
+[     5 s]    certificate nearest Kronecker, damp 0.01      : c 1.5842e+01 x 1.2455e+00 = 1.973041e+01
+[     5 s]    certificate nearest Kronecker, damp 0.1       : c 4.0554e+00 x 1.5904e+00 = 6.449857e+00
+[     5 s]    certificate nearest Kronecker, damp 1         : c 2.6598e-01 x 8.8398e+00 = 2.351262e+00
+[     5 s]    certificate nearest Kronecker, damp 10        : c 8.4216e-03 x 4.6130e+02 = 3.884877e+00
+[     5 s]    PASS  c. general 6x4: polar ascent never decreases: largest relative drop 0.0e+00
+[     5 s]    PASS  c. general 6x4: all runs at a fixed point: largest gap 1.0e-10
+[     5 s]    PASS  c. general 6x4: lambda_max <= lower (eigenvector start): 2.007084e+00 vs 1.083802e+00
+[     5 s]    PASS  c. general 6x4: lower <= every certificate: lower 2.007084e+00, smallest certificate 2.351262e+00
+[     5 s]    PASS  c. general 6x4: 2 x 2 polar ascent reaches the exact L_op: exact 5.08883564e-01, polar ascent 5.08883564e-01
+[     5 s]    PASS  c. general 6x4: 1 x n polar ascent = lambda_max: lambda_max 2.59639676e-01, polar ascent 2.59639676e-01
+[     5 s]    PASS  c. whitened operator = explicit kron form: relative difference 8.4e-16
+[     5 s] d. 2 x 2: exact formula against a scan of O(2) and polar ascent (20 random operators)
+[     6 s]    PASS  d. scan of O(2) matches the exact formula (scan never above): worst relative difference 2.2e-08
+[     6 s]    PASS  d. polar ascent (30 starts) reaches the exact 2 x 2 value: worst relative difference 3.2e-13
+[     6 s] e. m x 1: Euclidean ball, L_op = lambda_max
+[     6 s]    PASS  e. 6 x 1: polar ascent = lambda_max: 1.0000000000e+00 vs 1.0000000000e+00
+[     6 s] synthetic: 0 failures; saved results/opnorm/synthetic.json
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+[    27 s] real sub-blocks: layer 11, 4 windows x 1024 tokens, sub-block 16 x 12
+[    27 s] attn.c_q.weight (768 x 768): top eigenvector of G on these windows (float32 power method)
+iter    1  lambda=2.72806e-06  rel_change=nan  rel_resid=9.40e+01
+iter    2  lambda=0.0498308  rel_change=1.00e+00  rel_resid=3.19e-01
+iter    3  lambda=0.0564999  rel_change=1.18e-01  rel_resid=1.26e-01
+iter    4  lambda=0.0580949  rel_change=2.75e-02  rel_resid=1.03e-01
+iter    5  lambda=0.0593031  rel_change=2.04e-02  rel_resid=9.73e-02
+iter    6  lambda=0.0604029  rel_change=1.82e-02  rel_resid=9.24e-02
+iter    7  lambda=0.0614105  rel_change=1.64e-02  rel_resid=8.73e-02
+iter    8  lambda=0.0623225  rel_change=1.46e-02  rel_resid=8.22e-02
+iter    9  lambda=0.063143  rel_change=1.30e-02  rel_resid=7.75e-02
+iter   10  lambda=0.063884  rel_change=1.16e-02  rel_resid=7.35e-02
+iter   11  lambda=0.0645606  rel_change=1.05e-02  rel_resid=7.02e-02
+iter   12  lambda=0.0651864  rel_change=9.60e-03  rel_resid=6.75e-02
+iter   13  lambda=0.0657713  rel_change=8.89e-03  rel_resid=6.51e-02
+iter   14  lambda=0.0663206  rel_change=8.28e-03  rel_resid=6.28e-02
+iter   15  lambda=0.0668356  rel_change=7.70e-03  rel_resid=6.04e-02
+iter   16  lambda=0.0673146  rel_change=7.12e-03  rel_resid=5.78e-02
+iter   17  lambda=0.0677549  rel_change=6.50e-03  rel_resid=5.50e-02
+iter   18  lambda=0.0681538  rel_change=5.85e-03  rel_resid=5.19e-02
+iter   19  lambda=0.0685096  rel_change=5.19e-03  rel_resid=4.86e-02
+iter   20  lambda=0.068822  rel_change=4.54e-03  rel_resid=4.51e-02
+iter   21  lambda=0.0690923  rel_change=3.91e-03  rel_resid=4.17e-02
+iter   22  lambda=0.0693231  rel_change=3.33e-03  rel_resid=3.83e-02
+iter   23  lambda=0.0695177  rel_change=2.80e-03  rel_resid=3.50e-02
+iter   24  lambda=0.0696802  rel_change=2.33e-03  rel_resid=3.18e-02
+iter   25  lambda=0.0698146  rel_change=1.93e-03  rel_resid=2.88e-02
+iter   26  lambda=0.069925  rel_change=1.58e-03  rel_resid=2.60e-02
+iter   27  lambda=0.0700152  rel_change=1.29e-03  rel_resid=2.35e-02
+iter   28  lambda=0.0700884  rel_change=1.04e-03  rel_resid=2.11e-02
+iter   29  lambda=0.0701476  rel_change=8.44e-04  rel_resid=1.89e-02
+iter   30  lambda=0.0701953  rel_change=6.80e-04  rel_resid=1.70e-02
+iter   31  lambda=0.0702336  rel_change=5.46e-04  rel_resid=1.52e-02
+iter   32  lambda=0.0702644  rel_change=4.37e-04  rel_resid=1.36e-02
+iter   33  lambda=0.070289  rel_change=3.50e-04  rel_resid=1.22e-02
+iter   34  lambda=0.0703087  rel_change=2.80e-04  rel_resid=1.09e-02
+iter   35  lambda=0.0703244  rel_change=2.23e-04  rel_resid=9.70e-03
+iter   36  lambda=0.0703369  rel_change=1.78e-04  rel_resid=8.66e-03
+iter   37  lambda=0.0703469  rel_change=1.42e-04  rel_resid=7.73e-03
+iter   38  lambda=0.0703548  rel_change=1.13e-04  rel_resid=6.90e-03
+iter   39  lambda=0.0703612  rel_change=9.01e-05  rel_resid=6.15e-03
+iter   40  lambda=0.0703662  rel_change=7.16e-05  rel_resid=5.49e-03
+iter   41  lambda=0.0703702  rel_change=5.70e-05  rel_resid=4.89e-03
+iter   42  lambda=0.0703734  rel_change=4.54e-05  rel_resid=4.37e-03
+iter   43  lambda=0.0703759  rel_change=3.60e-05  rel_resid=3.89e-03
+iter   44  lambda=0.070378  rel_change=2.85e-05  rel_resid=3.47e-03
+iter   45  lambda=0.0703796  rel_change=2.29e-05  rel_resid=3.09e-03
+iter   46  lambda=0.0703808  rel_change=1.81e-05  rel_resid=2.76e-03
+iter   47  lambda=0.0703819  rel_change=1.44e-05  rel_resid=2.46e-03
+iter   48  lambda=0.0703827  rel_change=1.14e-05  rel_resid=2.19e-03
+iter   49  lambda=0.0703833  rel_change=9.21e-06  rel_resid=1.96e-03
+iter   50  lambda=0.0703838  rel_change=7.19e-06  rel_resid=1.74e-03
+iter   51  lambda=0.0703842  rel_change=5.76e-06  rel_resid=1.55e-03
+iter   52  lambda=0.0703845  rel_change=4.43e-06  rel_resid=1.39e-03
+iter   53  lambda=0.0703848  rel_change=3.58e-06  rel_resid=1.24e-03
+iter   54  lambda=0.070385  rel_change=2.91e-06  rel_resid=1.10e-03
+iter   55  lambda=0.0703851  rel_change=2.24e-06  rel_resid=9.82e-04
+converged after 55 iterations
+[   130 s]    explicit 192 x 192 sub-block from 192 float64 products (89 s)
+[   131 s]    PASS  attn-c-q 16x12: sub-block symmetric: relative asymmetry 2.0e-16
+[   131 s]    PASS  attn-c-q 16x12: sub-block PSD: smallest eigenvalue 4.075e-08
+[   131 s] attn-c-q 16x12: lambda_max 4.950745e-02; L_op in [5.073829e-02, 5.323473e-02] (ratio 1.0492); nearest Kronecker error 0.015; best start 'random 3'; 52/52 starts reach it; 1 distinct local maxima
+[   131 s]    certificate identity (trivial r lambda_max)   : c 4.9507e-02 x 1.2000e+01 = 5.940894e-01
+[   131 s]    certificate nearest Kronecker, damp 0         : c 6.2489e+00 x 4.9548e-02 = 3.096206e-01
+[   131 s]    certificate nearest Kronecker, damp 0.0001    : c 4.0053e+00 x 4.9561e-02 = 1.985065e-01
+[   131 s]    certificate nearest Kronecker, damp 0.001     : c 2.0814e+00 x 4.9679e-02 = 1.034031e-01
+[   131 s]    certificate nearest Kronecker, damp 0.01      : c 1.0458e+00 x 5.0905e-02 = 5.323473e-02
+[   131 s]    certificate nearest Kronecker, damp 0.1       : c 8.2835e-01 x 6.8462e-02 = 5.670997e-02
+[   131 s]    certificate nearest Kronecker, damp 1         : c 2.5004e-01 x 7.7334e-01 = 1.933639e-01
+[   131 s]    certificate nearest Kronecker, damp 10        : c 8.2649e-03 x 6.0753e+01 = 5.021183e-01
+[   131 s]    PASS  attn-c-q 16x12: polar ascent never decreases: largest relative drop 0.0e+00
+[   131 s]    PASS  attn-c-q 16x12: all runs at a fixed point: largest gap 8.8e-11
+[   131 s]    PASS  attn-c-q 16x12: lambda_max <= lower (eigenvector start): 5.073829e-02 vs 4.950745e-02
+[   131 s]    PASS  attn-c-q 16x12: lower <= every certificate: lower 5.073829e-02, smallest certificate 5.323473e-02
+[   131 s]    PASS  attn-c-q 16x12: 2 x 2 polar ascent reaches the exact L_op: exact 1.22475578e-02, polar ascent 1.22475578e-02
+[   131 s]    PASS  attn-c-q 16x12: 1 x n polar ascent = lambda_max: lambda_max 7.55753950e-03, polar ascent 7.55753950e-03
+[   131 s]    saved results/opnorm/step001530_L11_attn-c-q/small.json
+[   131 s] mlp.c_fc.weight (3072 x 768): top eigenvector of G on these windows (float32 power method)
+iter    1  lambda=9.79401e-06  rel_change=nan  rel_resid=6.67e+01
+iter    2  lambda=0.19454  rel_change=1.00e+00  rel_resid=6.88e-01
+iter    3  lambda=0.337937  rel_change=4.24e-01  rel_resid=3.61e-01
+iter    4  lambda=0.422992  rel_change=2.01e-01  rel_resid=2.94e-01
+iter    5  lambda=0.489398  rel_change=1.36e-01  rel_resid=2.15e-01
+iter    6  lambda=0.527909  rel_change=7.30e-02  rel_resid=1.42e-01
+iter    7  lambda=0.545377  rel_change=3.20e-02  rel_resid=8.88e-02
+iter    8  lambda=0.552331  rel_change=1.26e-02  rel_resid=5.43e-02
+iter    9  lambda=0.554949  rel_change=4.72e-03  rel_resid=3.29e-02
+iter   10  lambda=0.555914  rel_change=1.74e-03  rel_resid=1.99e-02
+iter   11  lambda=0.556267  rel_change=6.34e-04  rel_resid=1.20e-02
+iter   12  lambda=0.556396  rel_change=2.31e-04  rel_resid=7.25e-03
+iter   13  lambda=0.556442  rel_change=8.40e-05  rel_resid=4.37e-03
+iter   14  lambda=0.55646  rel_change=3.08e-05  rel_resid=2.64e-03
+iter   15  lambda=0.556466  rel_change=1.12e-05  rel_resid=1.59e-03
+iter   16  lambda=0.556468  rel_change=3.93e-06  rel_resid=9.61e-04
+converged after 16 iterations
+[   223 s]    explicit 192 x 192 sub-block from 192 float64 products (88 s)
+[   223 s]    PASS  mlp-c-fc 16x12: sub-block symmetric: relative asymmetry 2.3e-16
+[   223 s]    PASS  mlp-c-fc 16x12: sub-block PSD: smallest eigenvalue 5.141e-07
+[   223 s] mlp-c-fc 16x12: lambda_max 4.907605e-01; L_op in [5.095992e-01, 5.963652e-01] (ratio 1.1703); nearest Kronecker error 0.029; best start 'random 42'; 52/52 starts reach it; 1 distinct local maxima
+[   223 s]    certificate identity (trivial r lambda_max)   : c 4.9076e-01 x 1.2000e+01 = 5.889127e+00
+[   223 s]    certificate nearest Kronecker, damp 0         : c 2.7928e+00 x 4.9217e-01 = 1.374544e+00
+[   223 s]    certificate nearest Kronecker, damp 0.0001    : c 2.4850e+00 x 4.9235e-01 = 1.223508e+00
+[   223 s]    certificate nearest Kronecker, damp 0.001     : c 1.7986e+00 x 4.9396e-01 = 8.884212e-01
+[   223 s]    certificate nearest Kronecker, damp 0.01      : c 1.1681e+00 x 5.1053e-01 = 5.963652e-01
+[   223 s]    certificate nearest Kronecker, damp 0.1       : c 8.3334e-01 x 7.2878e-01 = 6.073224e-01
+[   223 s]    certificate nearest Kronecker, damp 1         : c 2.5018e-01 x 8.1572e+00 = 2.040759e+00
+[   223 s]    certificate nearest Kronecker, damp 10        : c 8.2668e-03 x 6.0704e+02 = 5.018234e+00
+[   223 s]    PASS  mlp-c-fc 16x12: polar ascent never decreases: largest relative drop 0.0e+00
+[   223 s]    PASS  mlp-c-fc 16x12: all runs at a fixed point: largest gap 1.0e-10
+[   223 s]    PASS  mlp-c-fc 16x12: lambda_max <= lower (eigenvector start): 5.095992e-01 vs 4.907605e-01
+[   223 s]    PASS  mlp-c-fc 16x12: lower <= every certificate: lower 5.095992e-01, smallest certificate 5.963652e-01
+[   223 s]    PASS  mlp-c-fc 16x12: 2 x 2 polar ascent reaches the exact L_op: exact 2.13673204e-01, polar ascent 2.13673204e-01
+[   223 s]    PASS  mlp-c-fc 16x12: 1 x n polar ascent = lambda_max: lambda_max 1.54246620e-01, polar ascent 1.54246620e-01
+[   223 s]    saved results/opnorm/step001530_L11_mlp-c-fc/small.json
+[   223 s] mlp.c_proj.weight (768 x 3072): top eigenvector of G on these windows (float32 power method)
+iter    1  lambda=8.09539e-06  rel_change=nan  rel_resid=5.66e+01
+iter    2  lambda=0.105716  rel_change=1.00e+00  rel_resid=6.32e-01
+iter    3  lambda=0.167154  rel_change=3.68e-01  rel_resid=2.83e-01
+iter    4  lambda=0.193937  rel_change=1.38e-01  rel_resid=2.75e-01
+iter    5  lambda=0.224052  rel_change=1.34e-01  rel_resid=2.55e-01
+iter    6  lambda=0.250824  rel_change=1.07e-01  rel_resid=1.92e-01
+iter    7  lambda=0.266582  rel_change=5.91e-02  rel_resid=1.27e-01
+iter    8  lambda=0.273596  rel_change=2.56e-02  rel_resid=7.87e-02
+iter    9  lambda=0.276331  rel_change=9.90e-03  rel_resid=4.78e-02
+iter   10  lambda=0.277345  rel_change=3.66e-03  rel_resid=2.89e-02
+iter   11  lambda=0.277715  rel_change=1.33e-03  rel_resid=1.74e-02
+iter   12  lambda=0.27785  rel_change=4.87e-04  rel_resid=1.06e-02
+iter   13  lambda=0.2779  rel_change=1.79e-04  rel_resid=6.42e-03
+iter   14  lambda=0.277919  rel_change=6.65e-05  rel_resid=3.93e-03
+iter   15  lambda=0.277926  rel_change=2.50e-05  rel_resid=2.42e-03
+iter   16  lambda=0.277928  rel_change=9.51e-06  rel_resid=1.50e-03
+iter   17  lambda=0.277929  rel_change=3.66e-06  rel_resid=9.40e-04
+converged after 17 iterations
+[   315 s]    explicit 192 x 192 sub-block from 192 float64 products (87 s)
+[   315 s]    PASS  mlp-c-proj 16x12: sub-block symmetric: relative asymmetry 3.0e-16
+[   315 s]    PASS  mlp-c-proj 16x12: sub-block PSD: smallest eigenvalue 2.891e-06
+[   316 s] mlp-c-proj 16x12: lambda_max 4.067028e-02; L_op in [4.634909e-02, 5.814983e-02] (ratio 1.2546); nearest Kronecker error 0.078; best start 'U_B V_A^T'; 52/52 starts reach it; 1 distinct local maxima
+[   316 s]    certificate identity (trivial r lambda_max)   : c 4.0670e-02 x 1.2000e+01 = 4.880434e-01
+[   316 s]    certificate nearest Kronecker, damp 0         : c 2.5136e+00 x 4.2310e-02 = 1.063496e-01
+[   316 s]    certificate nearest Kronecker, damp 0.0001    : c 2.4655e+00 x 4.2331e-02 = 1.043658e-01
+[   316 s]    certificate nearest Kronecker, damp 0.001     : c 2.2255e+00 x 4.2516e-02 = 9.462179e-02
+[   316 s]    certificate nearest Kronecker, damp 0.01      : c 1.6730e+00 x 4.4415e-02 = 7.430853e-02
+[   316 s]    certificate nearest Kronecker, damp 0.1       : c 8.5840e-01 x 6.7742e-02 = 5.814983e-02
+[   316 s]    certificate nearest Kronecker, damp 1         : c 2.5119e-01 x 7.3499e-01 = 1.846240e-01
+[   316 s]    certificate nearest Kronecker, damp 10        : c 8.2831e-03 x 5.0805e+01 = 4.208242e-01
+[   316 s]    PASS  mlp-c-proj 16x12: polar ascent never decreases: largest relative drop 0.0e+00
+[   316 s]    PASS  mlp-c-proj 16x12: all runs at a fixed point: largest gap 9.9e-11
+[   316 s]    PASS  mlp-c-proj 16x12: lambda_max <= lower (eigenvector start): 4.634909e-02 vs 4.067028e-02
+[   316 s]    PASS  mlp-c-proj 16x12: lower <= every certificate: lower 4.634909e-02, smallest certificate 5.814983e-02
+[   316 s]    PASS  mlp-c-proj 16x12: 2 x 2 polar ascent reaches the exact L_op: exact 8.03810046e-03, polar ascent 8.03810046e-03
+[   316 s]    PASS  mlp-c-proj 16x12: 1 x n polar ascent = lambda_max: lambda_max 1.10478433e-02, polar ascent 1.10478433e-02
+[   316 s]    saved results/opnorm/step001530_L11_mlp-c-proj/small.json
+[   316 s] ALL CHECKS PASSED
+[W1130 18:56:28.179592461 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

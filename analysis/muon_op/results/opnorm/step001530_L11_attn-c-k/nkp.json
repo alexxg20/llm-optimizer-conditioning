@@ -1,0 +1,176 @@
+{
+  "iterations": [
+    {
+      "change": 6.329147705825961,
+      "sigma": 0.025200436594462975,
+      "lambda_max_model": 0.012519058232156072,
+      "minutes": 2.212846990426381
+    },
+    {
+      "change": 0.5061830190409925,
+      "sigma": 0.05084777735408352,
+      "lambda_max_model": 0.02531304628657203,
+      "minutes": 2.277227210998535
+    },
+    {
+      "change": 0.0035584794154461504,
+      "sigma": 0.05094035732372196,
+      "lambda_max_model": 0.025356418369591127,
+      "minutes": 1.9786729137102763
+    },
+    {
+      "change": 0.0001775580855530234,
+      "sigma": 0.05094059546646693,
+      "lambda_max_model": 0.025356635786644148,
+      "minutes": 1.819621447722117
+    }
+  ],
+  "estimator": "window",
+  "samples": 4,
+  "fit_done": true,
+  "converged": true,
+  "exact": {
+    "refit top eigenvector": 0.02025975120006455,
+    "refit maximiser": 0.020864225175171468
+  },
+  "kfac": {
+    "lambda_max": 0.08840418688607626,
+    "lambda_max_over_exact": 4.067407553233789,
+    "L_op": 0.08952351398027818,
+    "min_eig_A_rel": 2.1452455416863147e-05,
+    "min_eig_B_rel": 0.000956309512124606,
+    "stable_rank_A": 1.0870642548376475,
+    "stable_rank_B": 14.3986284303187,
+    "cos_top_eigvec": 0.28309312321904967,
+    "L_op_over_lambda_max": 1.0126614715165512,
+    "model_over_exact": {
+      "top eigenvector": 1.4241299980530848,
+      "best Q": 0.6962300046931902,
+      "gradient": 2.6948916095825917,
+      "K-FAC maximiser": 8.893157005369257,
+      "K-FAC top eigenvector": 9.550966697596166,
+      "refit top eigenvector": 1.5271134370139214,
+      "refit maximiser": 1.4864013042860347
+    },
+    "certificate_preview": {
+      "0": {
+        "c_at_least": 1.4363069578431529,
+        "model_L_op": 0.08952351398027818,
+        "certificate_at_least": 0.12858324602044233,
+        "over_lower": 2.9815874007424172
+      },
+      "0.0001": {
+        "c_at_least": 1.4297557065820607,
+        "model_L_op": 0.08966109293145338,
+        "certificate_at_least": 0.12819345927712994,
+        "over_lower": 2.9725490284909353
+      },
+      "0.001": {
+        "c_at_least": 1.3707104059225403,
+        "model_L_op": 0.09096040846600542,
+        "certificate_at_least": 0.12468037841131836,
+        "over_lower": 2.891087734181817
+      },
+      "0.01": {
+        "c_at_least": 0.8538928189841383,
+        "model_L_op": 0.11000295623511758,
+        "certificate_at_least": 0.09393073439619334,
+        "over_lower": 2.1780652058950802
+      },
+      "0.1": {
+        "c_at_least": 0.4971091115031359,
+        "model_L_op": 0.9053676762852354,
+        "certificate_at_least": 0.45006652114181217,
+        "over_lower": 10.436139314130077
+      }
+    },
+    "best_preview": {
+      "damping": 0.01,
+      "c_at_least": 0.8538928189841383,
+      "model_L_op": 0.11000295623511758,
+      "certificate_at_least": 0.09393073439619334,
+      "over_lower": 2.1780652058950802
+    }
+  },
+  "refit": {
+    "lambda_max": 0.02535663578664418,
+    "lambda_max_over_exact": 1.1666389970432351,
+    "L_op": 0.02595305397009442,
+    "min_eig_A_rel": 2.2357968395731625e-05,
+    "min_eig_B_rel": 1.0391948640237717e-06,
+    "stable_rank_A": 1.1365988412502899,
+    "stable_rank_B": 21.009544295083916,
+    "cos_top_eigvec": 0.9550431448067878,
+    "L_op_over_lambda_max": 1.023521187450442,
+    "model_over_exact": {
+      "top eigenvector": 1.0861295261260793,
+      "best Q": 0.504519933298797,
+      "gradient": 1.0326628685041783,
+      "K-FAC maximiser": 0.9015131577301922,
+      "K-FAC top eigenvector": 0.9506067008447211,
+      "refit top eigenvector": 1.2515768597673302,
+      "refit maximiser": 1.2439021220389568
+    },
+    "certificate_preview": {
+      "0": {
+        "c_at_least": 1.982082240956295,
+        "model_L_op": 0.02595305397009442,
+        "certificate_at_least": 0.05144108737270442,
+        "over_lower": 1.1928155707514292
+      },
+      "0.0001": {
+        "c_at_least": 1.9769621651036038,
+        "model_L_op": 0.026009403877615935,
+        "certificate_at_least": 0.05141960740294567,
+        "over_lower": 1.1923174933643423
+      },
+      "0.001": {
+        "c_at_least": 1.9305289490465658,
+        "model_L_op": 0.026534079551965396,
+        "certificate_at_least": 0.05122480871137373,
+        "over_lower": 1.1878005026797265
+      },
+      "0.01": {
+        "c_at_least": 1.4708292883303324,
+        "model_L_op": 0.03351596045437783,
+        "certificate_at_least": 0.04929625626282011,
+        "over_lower": 1.1430812421209733
+      },
+      "0.1": {
+        "c_at_least": 0.7562615455427997,
+        "model_L_op": 0.27684718537021347,
+        "certificate_at_least": 0.2093688802872516,
+        "over_lower": 4.85484411766034
+      }
+    },
+    "best_preview": {
+      "damping": 0.01,
+      "c_at_least": 1.4708292883303324,
+      "model_L_op": 0.03351596045437783,
+      "certificate_at_least": 0.04929625626282011,
+      "over_lower": 1.1430812421209733
+    }
+  },
+  "exact_known": {
+    "top eigenvector": 0.021734774725436744,
+    "best Q": 0.043125767833746886,
+    "gradient": 7.110957708222612e-09,
+    "K-FAC maximiser": 0.010066561731253369,
+    "K-FAC top eigenvector": 0.009256045977872182,
+    "refit top eigenvector": 0.02025975120006455,
+    "refit maximiser": 0.020864225175171468
+  },
+  "checks": {
+    "psd": {
+      "name": "attn-c-k: refit B and A are PSD",
+      "passed": true,
+      "detail": "smallest eigenvalue / largest: B 1.0e-06, A 2.2e-05"
+    },
+    "fit": {
+      "name": "attn-c-k: refit iteration converged (change < 0.001)",
+      "passed": true,
+      "detail": "last change 1.8e-04 after 4 iterations"
+    }
+  },
+  "done": true
+}

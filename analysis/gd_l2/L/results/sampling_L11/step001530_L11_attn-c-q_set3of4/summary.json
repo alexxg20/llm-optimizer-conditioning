@@ -1,0 +1,36 @@
+{
+  "param": "transformer.h.11.attn.c_q.weight",
+  "n": 589824,
+  "config": {
+    "ckpt": "/home/ML_project/nano_gpt/weights/model_step001530.safetensors",
+    "step": 1530,
+    "shard": "/home/ML_project/analysis/fineweb10B/fineweb_val_000000.bin",
+    "param": "attn.c_q.weight",
+    "S": 4096,
+    "W": 128,
+    "set": 3,
+    "K": 4,
+    "check_windows": 2,
+    "check_S": 1024,
+    "power_tol": 0.001,
+    "kmax": 600,
+    "check_every": 25,
+    "ritz_tol": 0.05,
+    "skip_lanczos": true,
+    "seed": 0,
+    "out": "results/sampling_L11"
+  },
+  "checks": {
+    "cached_vs_full": 0.0,
+    "symmetry": 6.065711269336654e-07,
+    "float32_vs_float64": 1.0036869524340907e-06,
+    "seconds_per_product": 87.00312399864197
+  },
+  "L": {
+    "lambda_max": 0.0859142671278471,
+    "iterations": 15,
+    "rel_resid": 0.00021486824292789438
+  },
+  "products": 16,
+  "seconds": 1485.2325189113617
+}

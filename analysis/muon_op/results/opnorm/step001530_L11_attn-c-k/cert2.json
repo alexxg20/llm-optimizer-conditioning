@@ -1,0 +1,103 @@
+{
+  "estimator": "window",
+  "samples": 4,
+  "basis": "refit",
+  "diag_pass_minutes": 1.9768889784812926,
+  "model_over_exact_E": {
+    "top eigenvector": 1.0861686230395335,
+    "best Q": 0.5058700471841873,
+    "gradient": 1.032678505439007,
+    "K-FAC maximiser": 0.9055346540016617,
+    "K-FAC top eigenvector": 0.9505795740036258,
+    "refit top eigenvector": 1.2516250761001806,
+    "refit maximiser": 1.2481017107904895
+  },
+  "scout": {
+    "0.25 0.09": {
+      "t": 0.25,
+      "damping": 0.09,
+      "theta": 25.092390171102878,
+      "model_L_op": 0.06309743020909955,
+      "estimate": 1.5832653376006594,
+      "over_lower": 36.71274546819126,
+      "floor_over_lower": 1.233113978243802,
+      "minutes": 8.089808348814646
+    },
+    "0.25 0.3": {
+      "t": 0.25,
+      "damping": 0.3,
+      "theta": 8.848788620652213,
+      "model_L_op": 0.20607111079919652,
+      "estimate": 1.8234797002850915,
+      "over_lower": 42.282834413864684,
+      "floor_over_lower": 2.943860369387912,
+      "minutes": 8.097526629765829
+    },
+    "0.5 0.09": {
+      "t": 0.5,
+      "damping": 0.09,
+      "theta": 2484.3692601302146,
+      "model_L_op": 0.03492439033862305,
+      "estimate": 86.76508178606377,
+      "over_lower": 2011.9081037710391,
+      "floor_over_lower": 1.221079311377222,
+      "minutes": 8.094782157739003
+    },
+    "0.5 0.3": {
+      "t": 0.5,
+      "damping": 0.3,
+      "theta": 1296.835164443705,
+      "model_L_op": 0.05225488812032469,
+      "estimate": 67.76597642850868,
+      "over_lower": 1571.3569829006099,
+      "floor_over_lower": 1.2275880317153074,
+      "minutes": 8.04857462644577
+    },
+    "0.25 0.03": {
+      "t": 0.25,
+      "damping": 0.03,
+      "theta": 60.96785392844558,
+      "model_L_op": 0.03628848482520484,
+      "estimate": 2.2124310421077027,
+      "over_lower": 51.301835381500744,
+      "floor_over_lower": 1.187706264270079,
+      "minutes": 6.344922244548798
+    }
+  },
+  "products": 59,
+  "blend": 0.25,
+  "damping": 0.09,
+  "scout_gain": -2.1905809906280203,
+  "polar": {
+    "value": 0.04257533807575603,
+    "start_value": 0.020646392942032035,
+    "products": 9,
+    "gap": 9.477545372688367e-05,
+    "converged": true,
+    "max_rel_drop": 0.0,
+    "minutes": 5.419969248771667
+  },
+  "checks": {
+    "bracket": {
+      "name": "attn-c-k: Phase 3 and 3b upper bounds >= new lower bound",
+      "passed": true,
+      "detail": "uppers 5.032729e-01; lower 4.312577e-02"
+    },
+    "drop": {
+      "name": "attn-c-k: polar ascent never decreases (beyond float32 rounding)",
+      "passed": true,
+      "detail": "largest relative drop 0.0e+00"
+    }
+  },
+  "lower": 0.043125767833746886,
+  "upper": 0.5032729085176052,
+  "upper_from": "3",
+  "upper_over_lower": 11.66988864888761,
+  "upper_over_lambda_max": 23.155193227220913,
+  "probability": 0.999,
+  "muon_over_gd_guaranteed": [
+    2.191061232980695,
+    25.569440611779108
+  ],
+  "done": true
+}

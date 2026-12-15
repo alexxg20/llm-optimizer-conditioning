@@ -1,0 +1,541 @@
+===== lm_head, step 918   Tue Dec 15 11:17:05 CET 2026 =====
+[     3 s]    PASS  lm. lambda_max(diag(p) - p p^T) <= min(max p, 1/2): largest excess over 113 distributions 1.7e-16 (two-point (1/2, 1/2): equality)
+[     3 s]    PASS  lm 9x4: lmhead_factors = explicit formulas (chunks across windows): largest relative difference 2.8e-16
+[     3 s]    PASS  lm 9x4: G <= I (x) A_c: smallest eigenvalue 5.32e-01
+[     3 s]    PASS  lm 9x4: lambda_max <= polar ascent <= tr(A_c): 3.364073e-01 <= 6.948418e-01 <= 5.690343e+00
+[     3 s]    PASS  lm 9x4 identity: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 2.2e-16
+[     3 s]    PASS  lm 9x4 identity: L_op(M) closed form attained and not exceeded by polar ascent on M: 5.690343e+00
+[     3 s]    PASS  lm 9x4 identity: certificate c L_op(M) >= lower bound: 1.516783e+00 (c = 0.2666) vs 6.948418e-01
+[     3 s]    PASS  lm 9x4: identity model has c <= 1: c = 0.266554
+[     3 s]    PASS  lm 9x4 diag 1: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 1.6e-16
+[     3 s]    PASS  lm 9x4 diag 1: L_op(M) closed form attained and not exceeded by polar ascent on M: 1.457368e+01
+[     3 s]    PASS  lm 9x4 diag 1: certificate c L_op(M) >= lower bound: 1.343386e+00 (c = 0.0922) vs 6.948418e-01
+[     3 s]    PASS  lm 9x4 diag 0.01: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 1.5e-16
+[     3 s]    PASS  lm 9x4 diag 0.01: L_op(M) closed form attained and not exceeded by polar ascent on M: 2.470833e+00
+[     3 s]    PASS  lm 9x4 diag 0.01: certificate c L_op(M) >= lower bound: 2.852165e+00 (c = 1.1543) vs 6.948418e-01
+[     3 s]    PASS  lm 6x6: lmhead_factors = explicit formulas (chunks across windows): largest relative difference 5.4e-16
+[     3 s]    PASS  lm 6x6: G <= I (x) A_c: smallest eigenvalue 3.94e-01
+[     3 s]    PASS  lm 6x6: lambda_max <= polar ascent <= tr(A_c): 6.709725e-02 <= 1.393562e-01 <= 8.889636e+00
+[     3 s]    PASS  lm 6x6 identity: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 2.4e-16
+[     3 s]    PASS  lm 6x6 identity: L_op(M) closed form attained and not exceeded by polar ascent on M: 8.889636e+00
+[     3 s]    PASS  lm 6x6 identity: certificate c L_op(M) >= lower bound: 5.059100e-01 (c = 0.0569) vs 1.393562e-01
+[     3 s]    PASS  lm 6x6: identity model has c <= 1: c = 0.056910
+[     3 s]    PASS  lm 6x6 diag 1: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 1.9e-16
+[     3 s]    PASS  lm 6x6 diag 1: L_op(M) closed form attained and not exceeded by polar ascent on M: 9.713939e+00
+[     3 s]    PASS  lm 6x6 diag 1: certificate c L_op(M) >= lower bound: 3.282641e-01 (c = 0.0338) vs 1.393562e-01
+[     3 s]    PASS  lm 6x6 diag 0.01: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 2.0e-16
+[     3 s]    PASS  lm 6x6 diag 0.01: L_op(M) closed form attained and not exceeded by polar ascent on M: 1.514833e+00
+[     3 s]    PASS  lm 6x6 diag 0.01: certificate c L_op(M) >= lower bound: 1.121460e+00 (c = 0.7403) vs 1.393562e-01
+[     3 s]    PASS  lm 11x3: lmhead_factors = explicit formulas (chunks across windows): largest relative difference 4.4e-16
+[     3 s]    PASS  lm 11x3: G <= I (x) A_c: smallest eigenvalue 3.30e-01
+[     3 s]    PASS  lm 11x3: lambda_max <= polar ascent <= tr(A_c): 1.118110e+00 <= 2.371976e+00 <= 4.021821e+00
+[     3 s]    PASS  lm 11x3 identity: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 1.8e-16
+[     3 s]    PASS  lm 11x3 identity: L_op(M) closed form attained and not exceeded by polar ascent on M: 4.021821e+00
+[     3 s]    PASS  lm 11x3 identity: certificate c L_op(M) >= lower bound: 2.837556e+00 (c = 0.7055) vs 2.371976e+00
+[     3 s]    PASS  lm 11x3: identity model has c <= 1: c = 0.705540
+[     3 s]    PASS  lm 11x3 diag 1: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 1.8e-16
+[     3 s]    PASS  lm 11x3 diag 1: L_op(M) closed form attained and not exceeded by polar ascent on M: 6.972720e+00
+[     3 s]    PASS  lm 11x3 diag 1: certificate c L_op(M) >= lower bound: 3.155162e+00 (c = 0.4525) vs 2.371976e+00
+[     3 s]    PASS  lm 11x3 diag 0.01: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 2.0e-16
+[     3 s]    PASS  lm 11x3 diag 0.01: L_op(M) closed form attained and not exceeded by polar ascent on M: 1.497769e+00
+[     3 s]    PASS  lm 11x3 diag 0.01: certificate c L_op(M) >= lower bound: 3.490866e+00 (c = 2.3307) vs 2.371976e+00
+[     3 s] lmhead tests: 0 failures; saved muon_op/results/opnorm/lmhead_synthetic.json
+[     3 s] a. flattening convention
+[     3 s]    PASS  tr(B D A D^T) = x^T kron(B, A) x: 8.483504635162e-01 vs 8.483504635162e-01
+[     3 s] b. pure Kronecker: closed form
+[     5 s] b. kron 7x5: lambda_max 1.000000e+00; L_op in [1.171951e+00, 1.171951e+00] (ratio 1.0000); nearest Kronecker error 0.000; best start 'U_B V_A^T'; 101/102 starts reach it; 2 distinct local maxima
+[     5 s]    certificate identity (trivial r lambda_max)   : c 1.0000e+00 x 5.0000e+00 = 5.000000e+00
+[     5 s]    certificate nearest Kronecker, damp 0         : c 1.0000e+00 x 1.1720e+00 = 1.171951e+00
+[     5 s]    certificate nearest Kronecker, damp 0.0001    : c 9.9980e-01 x 1.1723e+00 = 1.172045e+00
+[     5 s]    certificate nearest Kronecker, damp 0.001     : c 9.9800e-01 x 1.1752e+00 = 1.172893e+00
+[     5 s]    certificate nearest Kronecker, damp 0.01      : c 9.8030e-01 x 1.2053e+00 = 1.181540e+00
+[     5 s]    certificate nearest Kronecker, damp 0.1       : c 8.2645e-01 x 1.5503e+00 = 1.281271e+00
+[     5 s]    certificate nearest Kronecker, damp 1         : c 2.5000e-01 x 9.4558e+00 = 2.363955e+00
+[     5 s]    certificate nearest Kronecker, damp 10        : c 8.2645e-03 x 5.3401e+02 = 4.413311e+00
+[     5 s]    PASS  b. kron 7x5: polar ascent never decreases: largest relative drop 0.0e+00
+[     5 s]    PASS  b. kron 7x5: all runs at a fixed point: largest gap 9.9e-11
+[     5 s]    PASS  b. kron 7x5: lambda_max <= lower (eigenvector start): 1.000000e+00 vs 1.000000e+00
+[     5 s]    PASS  b. kron 7x5: lower <= every certificate: lower 1.171951e+00, smallest certificate 1.171951e+00
+[     5 s]    PASS  b. 7x5: value at U_B V_A^T = closed form: 1.1719507102e+00 vs 1.1719507102e+00
+[     5 s]    PASS  b. 7x5: 20000 random semi-orthogonal <= closed form: best 1.041076e+00 (0.8883 of it)
+[     5 s]    PASS  b. 7x5: polar ascent reaches, never exceeds, the closed form: 1.1719507102e+00
+[     5 s]    PASS  b. 7x5: nearest Kronecker certificate is exact (c = 1): 1.1719507102e+00
+[     7 s] b. kron 5x7: lambda_max 1.000000e+00; L_op in [1.171951e+00, 1.171951e+00] (ratio 1.0000); nearest Kronecker error 0.000; best start 'U_B V_A^T'; 101/102 starts reach it; 2 distinct local maxima
+[     7 s]    certificate identity (trivial r lambda_max)   : c 1.0000e+00 x 5.0000e+00 = 5.000000e+00
+[     7 s]    certificate nearest Kronecker, damp 0         : c 1.0000e+00 x 1.1720e+00 = 1.171951e+00
+[     7 s]    certificate nearest Kronecker, damp 0.0001    : c 9.9980e-01 x 1.1723e+00 = 1.172045e+00
+[     7 s]    certificate nearest Kronecker, damp 0.001     : c 9.9800e-01 x 1.1752e+00 = 1.172893e+00
+[     7 s]    certificate nearest Kronecker, damp 0.01      : c 9.8030e-01 x 1.2053e+00 = 1.181540e+00
+[     7 s]    certificate nearest Kronecker, damp 0.1       : c 8.2645e-01 x 1.5503e+00 = 1.281271e+00
+[     7 s]    certificate nearest Kronecker, damp 1         : c 2.5000e-01 x 9.4558e+00 = 2.363955e+00
+[     7 s]    certificate nearest Kronecker, damp 10        : c 8.2645e-03 x 5.3401e+02 = 4.413311e+00
+[     7 s]    PASS  b. kron 5x7: polar ascent never decreases: largest relative drop 0.0e+00
+[     7 s]    PASS  b. kron 5x7: all runs at a fixed point: largest gap 1.0e-10
+[     7 s]    PASS  b. kron 5x7: lambda_max <= lower (eigenvector start): 1.000000e+00 vs 1.000000e+00
+[     7 s]    PASS  b. kron 5x7: lower <= every certificate: lower 1.171951e+00, smallest certificate 1.171951e+00
+[     7 s]    PASS  b. 5x7: value at U_B V_A^T = closed form: 1.1719507102e+00 vs 1.1719507102e+00
+[     7 s]    PASS  b. 5x7: 20000 random semi-orthogonal <= closed form: best 1.030630e+00 (0.8794 of it)
+[     7 s]    PASS  b. 5x7: polar ascent reaches, never exceeds, the closed form: 1.1719507102e+00
+[     7 s]    PASS  b. 5x7: nearest Kronecker certificate is exact (c = 1): 1.1719507102e+00
+[     7 s] c. Kronecker + low rank + noise
+[     8 s] c. general 6x4: lambda_max 1.046778e+00; L_op in [2.104316e+00, 2.307974e+00] (ratio 1.0968); nearest Kronecker error 0.352; best start 'random 173'; 142/202 starts reach it; 3 distinct local maxima
+[     8 s]    certificate identity (trivial r lambda_max)   : c 1.0468e+00 x 4.0000e+00 = 4.187114e+00
+[     8 s]    certificate nearest Kronecker, damp 0         : c 2.0045e+01 x 1.1606e+00 = 2.326439e+01
+[     8 s]    certificate nearest Kronecker, damp 0.0001    : c 1.9987e+01 x 1.1609e+00 = 2.320368e+01
+[     8 s]    certificate nearest Kronecker, damp 0.001     : c 1.9479e+01 x 1.1639e+00 = 2.267081e+01
+[     8 s]    certificate nearest Kronecker, damp 0.01      : c 1.5435e+01 x 1.1934e+00 = 1.842134e+01
+[     8 s]    certificate nearest Kronecker, damp 0.1       : c 4.4529e+00 x 1.5260e+00 = 6.795170e+00
+[     8 s]    certificate nearest Kronecker, damp 1         : c 2.7113e-01 x 8.5125e+00 = 2.307974e+00
+[     8 s]    certificate nearest Kronecker, damp 10        : c 8.4383e-03 x 4.4447e+02 = 3.750605e+00
+[     8 s]    PASS  c. general 6x4: polar ascent never decreases: largest relative drop 0.0e+00
+[     8 s]    PASS  c. general 6x4: all runs at a fixed point: largest gap 1.0e-10
+[     8 s]    PASS  c. general 6x4: lambda_max <= lower (eigenvector start): 2.104316e+00 vs 1.046778e+00
+[     8 s]    PASS  c. general 6x4: lower <= every certificate: lower 2.104316e+00, smallest certificate 2.307974e+00
+[     8 s]    PASS  c. general 6x4: 2 x 2 polar ascent reaches the exact L_op: exact 1.80596912e-01, polar ascent 1.80596912e-01
+[     8 s]    PASS  c. general 6x4: 1 x n polar ascent = lambda_max: lambda_max 3.97619675e-01, polar ascent 3.97619675e-01
+[     8 s]    PASS  c. whitened operator = explicit kron form: relative difference 2.7e-16
+[     8 s] d. 2 x 2: exact formula against a scan of O(2) and polar ascent (20 random operators)
+[     8 s]    PASS  d. scan of O(2) matches the exact formula (scan never above): worst relative difference 2.1e-08
+[     8 s]    PASS  d. polar ascent (30 starts) reaches the exact 2 x 2 value: worst relative difference 2.3e-13
+[     8 s] e. m x 1: Euclidean ball, L_op = lambda_max
+[     8 s]    PASS  e. 6 x 1: polar ascent = lambda_max: 1.0000000000e+00 vs 1.0000000000e+00
+[     8 s] f. model diagonal in a Kronecker eigenbasis (Phase 3b): L_op = maximum weight matching
+[     9 s]    PASS  f. 2 x 2: matching = exact L_op (20 random models): worst relative difference 7.1e-16
+[    10 s]    PASS  f. 5x3: value at U P V^T = matching, ||U P V^T||_op = 1: 2.0172854724e+00 vs 2.0172854724e+00
+[    10 s]    PASS  f. 5x3: 20000 random semi-orthogonal and 50 polar-ascent runs <= matching: best random 0.9039, polar ascent 1.0000000000 of it
+[    10 s]    PASS  f. 5x3: W = lam_B lam_A^T gives the Kronecker closed form: 2.7584061349e-01
+[    10 s]    PASS  f. 5x3: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 1.7e-12
+[    12 s]    PASS  f. 3x5: value at U P V^T = matching, ||U P V^T||_op = 1: 1.4189437194e+00 vs 1.4189437194e+00
+[    12 s]    PASS  f. 3x5: 20000 random semi-orthogonal and 50 polar-ascent runs <= matching: best random 0.9572, polar ascent 1.0000000000 of it
+[    12 s]    PASS  f. 3x5: W = lam_B lam_A^T gives the Kronecker closed form: 1.6597507744e-01
+[    12 s]    PASS  f. 3x5: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 4.2e-15
+[    13 s]    PASS  f. 4x4: value at U P V^T = matching, ||U P V^T||_op = 1: 2.2897229189e+00 vs 2.2897229189e+00
+[    13 s]    PASS  f. 4x4: 20000 random semi-orthogonal and 50 polar-ascent runs <= matching: best random 0.9606, polar ascent 1.0000000000 of it
+[    13 s]    PASS  f. 4x4: W = lam_B lam_A^T gives the Kronecker closed form: 5.7387753320e-01
+[    13 s]    PASS  f. 4x4: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 4.1e-11
+[    13 s] synthetic: 0 failures; saved muon_op/results/opnorm/synthetic.json
+checkpoint step: 918
+loaded /home/ML_project/nano_gpt/weights/model_step000918.safetensors with 625.8M parameters
+[    66 s] lmhead: lm_head 50304 x 768 (n = 38,633,472, r = 768); 128 windows x 4096 tokens cached
+[    97 s]    first product: 29 s; peak GPU memory 5.8 GiB
+[   141 s]    PASS  lm_head: product symmetric: relative asymmetry 7.2e-07
+[   141 s]    PASS  lm_head: <X, G X> = lmhead_quadratic_forms: 4.43295149e+02 vs 4.43295536e+02
+[   141 s] lm_head: 1. top eigenvector of G (power method)
+iter    1  lambda=1.10128e-05  rel_change=nan  rel_resid=3.03e+02
+iter    2  lambda=7.14524  rel_change=1.00e+00  rel_resid=5.87e-01
+iter    3  lambda=10.5257  rel_change=3.21e-01  rel_resid=2.07e-01
+iter    4  lambda=11.2353  rel_change=6.32e-02  rel_resid=1.18e-01
+iter    5  lambda=11.4918  rel_change=2.23e-02  rel_resid=7.45e-02
+iter    6  lambda=11.5976  rel_change=9.12e-03  rel_resid=4.95e-02
+iter    7  lambda=11.6456  rel_change=4.12e-03  rel_resid=3.45e-02
+iter    8  lambda=11.6695  rel_change=2.05e-03  rel_resid=2.50e-02
+iter    9  lambda=11.6823  rel_change=1.09e-03  rel_resid=1.87e-02
+iter   10  lambda=11.6894  rel_change=6.14e-04  rel_resid=1.43e-02
+iter   11  lambda=11.6937  rel_change=3.63e-04  rel_resid=1.12e-02
+iter   12  lambda=11.6963  rel_change=2.23e-04  rel_resid=8.94e-03
+iter   13  lambda=11.698  rel_change=1.45e-04  rel_resid=7.36e-03
+iter   14  lambda=11.6992  rel_change=1.01e-04  rel_resid=6.25e-03
+iter   15  lambda=11.7  rel_change=7.24e-05  rel_resid=5.47e-03
+iter   16  lambda=11.7007  rel_change=5.66e-05  rel_resid=4.91e-03
+iter   17  lambda=11.7012  rel_change=4.65e-05  rel_resid=4.51e-03
+iter   18  lambda=11.7017  rel_change=3.90e-05  rel_resid=4.20e-03
+iter   19  lambda=11.7021  rel_change=3.40e-05  rel_resid=3.96e-03
+iter   20  lambda=11.7024  rel_change=3.02e-05  rel_resid=3.76e-03
+iter   21  lambda=11.7027  rel_change=2.84e-05  rel_resid=3.58e-03
+iter   22  lambda=11.703  rel_change=2.46e-05  rel_resid=3.43e-03
+iter   23  lambda=11.7033  rel_change=2.46e-05  rel_resid=3.28e-03
+iter   24  lambda=11.7036  rel_change=2.07e-05  rel_resid=3.15e-03
+iter   25  lambda=11.7038  rel_change=1.85e-05  rel_resid=3.02e-03
+iter   26  lambda=11.704  rel_change=1.80e-05  rel_resid=2.91e-03
+iter   27  lambda=11.7042  rel_change=1.64e-05  rel_resid=2.79e-03
+iter   28  lambda=11.7044  rel_change=1.52e-05  rel_resid=2.68e-03
+iter   29  lambda=11.7045  rel_change=1.43e-05  rel_resid=2.58e-03
+iter   30  lambda=11.7047  rel_change=1.30e-05  rel_resid=2.48e-03
+iter   31  lambda=11.7048  rel_change=1.12e-05  rel_resid=2.38e-03
+iter   32  lambda=11.7049  rel_change=1.07e-05  rel_resid=2.29e-03
+iter   33  lambda=11.7051  rel_change=1.06e-05  rel_resid=2.20e-03
+iter   34  lambda=11.7052  rel_change=1.03e-05  rel_resid=2.11e-03
+iter   35  lambda=11.7053  rel_change=8.39e-06  rel_resid=2.03e-03
+iter   36  lambda=11.7054  rel_change=8.07e-06  rel_resid=1.95e-03
+iter   37  lambda=11.7055  rel_change=8.15e-06  rel_resid=1.87e-03
+iter   38  lambda=11.7055  rel_change=5.95e-06  rel_resid=1.80e-03
+iter   39  lambda=11.7056  rel_change=6.84e-06  rel_resid=1.73e-03
+iter   40  lambda=11.7057  rel_change=7.41e-06  rel_resid=1.66e-03
+iter   41  lambda=11.7058  rel_change=4.40e-06  rel_resid=1.60e-03
+iter   42  lambda=11.7058  rel_change=4.73e-06  rel_resid=1.53e-03
+iter   43  lambda=11.7059  rel_change=4.32e-06  rel_resid=1.47e-03
+iter   44  lambda=11.7059  rel_change=4.81e-06  rel_resid=1.42e-03
+iter   45  lambda=11.706  rel_change=3.34e-06  rel_resid=1.36e-03
+iter   46  lambda=11.706  rel_change=3.42e-06  rel_resid=1.31e-03
+iter   47  lambda=11.706  rel_change=3.99e-06  rel_resid=1.26e-03
+iter   48  lambda=11.7061  rel_change=3.34e-06  rel_resid=1.21e-03
+iter   49  lambda=11.7061  rel_change=2.69e-06  rel_resid=1.16e-03
+iter   50  lambda=11.7061  rel_change=2.20e-06  rel_resid=1.11e-03
+iter   51  lambda=11.7062  rel_change=2.77e-06  rel_resid=1.07e-03
+iter   52  lambda=11.7062  rel_change=1.71e-06  rel_resid=1.03e-03
+iter   53  lambda=11.7062  rel_change=2.20e-06  rel_resid=9.88e-04
+converged after 53 iterations
+[  3108 s] lm_head: lambda_max = 1.170622e+01; so 1.170622e+01 <= L_op <= 8.990378e+03 (r = 768)
+[  3108 s]    PASS  lm_head: lambda_max = gd_l2/L sweep: 1.170622e+01 vs 1.170624e+01 (step000918_lm-head_S4096_W128_seed0_set0_20261118-023653.json)
+[  3108 s] lm_head: 2. gradient on all windows
+[  3338 s]    PASS  lm_head: gradient vs central difference: relative errors 9.6e-03, 6.1e-04
+[  3338 s] lm_head: loss 3.558032; |g|_F 1.2892e-01, |g|_1 3.0308e+01, |g|_* 3.6104e-01; phi n = 5.5272e+04, phi r = 7.8433e+00
+[  3352 s] lm_head: 3. polar ascent from top eigenvector
+[  3481 s]    polar step    1: value 1.34099572e+01 (gap before the step 5.13e-02)
+[  3551 s]    polar step    2: value 1.39878310e+01 (gap before the step 1.16e-02)
+[  3622 s]    polar step    3: value 1.43213728e+01 (gap before the step 6.52e-03)
+[  3696 s]    polar step    4: value 1.45111510e+01 (gap before the step 3.80e-03)
+[  3769 s]    polar step    5: value 1.46093059e+01 (gap before the step 1.96e-03)
+[  3839 s]    polar step    6: value 1.46602838e+01 (gap before the step 1.01e-03)
+[  3914 s]    polar step    7: value 1.46882299e+01 (gap before the step 5.44e-04)
+[  3988 s]    polar step    8: value 1.47042136e+01 (gap before the step 3.08e-04)
+[  4060 s]    polar step    9: value 1.47138394e+01 (gap before the step 1.82e-04)
+[  4130 s]    polar step   10: value 1.47201711e+01 (gap before the step 1.17e-04)
+[  4141 s]    top eigenvector: 1.171123e+01 -> 1.472017e+01 in 11 products, gap 8.2e-05
+[  4141 s] lm_head: 3. polar ascent from polar(g)
+[  4282 s]    polar step    1: value 1.05652741e+01 (gap before the step 2.54e-01)
+[  4353 s]    polar step    2: value 1.32110452e+01 (gap before the step 7.20e-02)
+[  4424 s]    polar step    3: value 1.41652862e+01 (gap before the step 2.31e-02)
+[  4498 s]    polar step    4: value 1.44515816e+01 (gap before the step 6.42e-03)
+[  4571 s]    polar step    5: value 1.45544669e+01 (gap before the step 2.16e-03)
+[  4641 s]    polar step    6: value 1.45981685e+01 (gap before the step 8.91e-04)
+[  4712 s]    polar step    7: value 1.46200149e+01 (gap before the step 4.24e-04)
+[  4785 s]    polar step    8: value 1.46312596e+01 (gap before the step 2.26e-04)
+[  4858 s]    polar step    9: value 1.46368605e+01 (gap before the step 1.08e-04)
+[  4868 s]    polar(g): 5.472554e+00 -> 1.463686e+01 in 10 products, gap 6.5e-05
+[  4868 s] lm_head: 3. polar ascent from random 0
+[  5004 s]    polar step    1: value 7.02936441e+00 (gap before the step 1.59e+01)
+[  5080 s]    polar step    2: value 1.06348007e+01 (gap before the step 1.56e-01)
+[  5153 s]    polar step    3: value 1.20003927e+01 (gap before the step 3.59e-02)
+[  5223 s]    polar step    4: value 1.28464971e+01 (gap before the step 1.91e-02)
+[  5296 s]    polar step    5: value 1.34332813e+01 (gap before the step 1.23e-02)
+[  5370 s]    polar step    6: value 1.38925850e+01 (gap before the step 8.83e-03)
+[  5442 s]    polar step    7: value 1.42406559e+01 (gap before the step 6.80e-03)
+[  5512 s]    polar step    8: value 1.44534200e+01 (gap before the step 4.25e-03)
+[  5585 s]    polar step    9: value 1.45717376e+01 (gap before the step 2.33e-03)
+[  5660 s]    polar step   10: value 1.46407934e+01 (gap before the step 1.34e-03)
+[  5731 s]    polar step   11: value 1.46787767e+01 (gap before the step 7.36e-04)
+[  5800 s]    polar step   12: value 1.47016665e+01 (gap before the step 4.35e-04)
+[  5863 s]    polar step   13: value 1.47161185e+01 (gap before the step 2.69e-04)
+[  5926 s]    polar step   14: value 1.47275157e+01 (gap before the step 1.96e-04)
+[  5990 s]    polar step   15: value 1.47376722e+01 (gap before the step 1.79e-04)
+[  6062 s]    polar step   16: value 1.47447802e+01 (gap before the step 1.33e-04)
+[  6072 s]    random 0: 7.156969e-03 -> 1.474478e+01 in 17 products, gap 8.4e-05
+[  6072 s] lm_head: 3. polar ascent from random 1
+[  6216 s]    polar step    1: value 7.19683750e+00 (gap before the step 1.44e+01)
+[  6285 s]    polar step    2: value 1.14768571e+01 (gap before the step 1.87e-01)
+[  6357 s]    polar step    3: value 1.28462752e+01 (gap before the step 3.46e-02)
+[  6432 s]    polar step    4: value 1.34864306e+01 (gap before the step 1.47e-02)
+[  6504 s]    polar step    5: value 1.37719164e+01 (gap before the step 6.37e-03)
+[  6574 s]    polar step    6: value 1.38879679e+01 (gap before the step 2.57e-03)
+[  6647 s]    polar step    7: value 1.39380771e+01 (gap before the step 1.07e-03)
+[  6721 s]    polar step    8: value 1.39656403e+01 (gap before the step 5.45e-04)
+[  6793 s]    polar step    9: value 1.39844861e+01 (gap before the step 3.65e-04)
+[  6864 s]    polar step   10: value 1.39964830e+01 (gap before the step 2.41e-04)
+[  6939 s]    polar step   11: value 1.40034680e+01 (gap before the step 1.39e-04)
+[  6949 s]    random 1: 6.393701e-03 -> 1.400347e+01 in 12 products, gap 9.0e-05
+[  6949 s]    PASS  lm_head: eigenvector start >= lambda_max: 1.171123e+01 vs 1.170622e+01
+[  6949 s]    PASS  lm_head: polar ascent never decreases (beyond float32 rounding): largest relative drop 0.0e+00
+[  6949 s] lm_head: L_op >= 1.474478e+01 = 1.260 lambda_max (best start 'random 0')
+[  6949 s] lm_head: 4. factors A, A_c, b (one pass over the tokens)
+[  6967 s]    PASS  lm_head: lambda_max <= lambda_max(A_c) (from G <= I (x) A_c): 1.170622e+01 vs 2.034930e+02
+[  6967 s]    PASS  lm_head: lower <= tr(A_c): 1.474478e+01 vs 2.297657e+02
+[  6967 s] lm_head: L_op <= tr(A_c) = 2.297657e+02 = 19.63 lambda_max (rigorous; mean c_t 0.299, tr A = 7.6800e+02)
+[  7604 s]    scout identity: c ~ 3.1090e-01 after 10 steps, model L_op 2.2977e+02, certificate ~ 7.1433e+01 = 4.845 x lower (floor 1.000)
+[  8206 s]    scout diag 1: c ~ 1.9055e-01 after 10 steps, model L_op 1.2394e+04, certificate ~ 2.3617e+03 = 160.170 x lower (floor 1.002)
+[  8801 s]    scout diag 0.1: c ~ 8.7422e-01 after 10 steps, model L_op 1.6602e+02, certificate ~ 1.4514e+02 = 9.844 x lower (floor 1.024)
+[  9413 s]    scout diag 0.01: c ~ 8.5259e+00 after 10 steps, model L_op 2.0350e+01, certificate ~ 1.7350e+02 = 11.767 x lower (floor 1.070)
+[ 10013 s]    scout diag 0.001: c ~ 2.2729e+01 after 10 steps, model L_op 1.6554e+01, certificate ~ 3.7624e+02 = 25.517 x lower (floor 1.069)
+[ 10074 s] lm_head: 5. 60 Lanczos steps on the whitened operator of model 'identity'
+[ 10681 s]    Lanczos  10: theta = 3.108935e-01
+[ 11278 s]    Lanczos  20: theta = 3.109036e-01
+[ 11872 s]    Lanczos  30: theta = 3.109036e-01
+[ 12481 s]    Lanczos  40: theta = 3.109036e-01
+[ 12775 s]    Lanczos  50: theta = 3.109036e-01
+[ 13064 s]    Lanczos  60: theta = 3.109036e-01
+[ 13065 s]    PASS  lm_head: whitened operator at the best Q = exact / model there: 6.41731090e-02 vs 6.41731092e-02
+[ 13065 s]    PASS  lm_head: c upper bound >= c at the best Q: 3.167316e-01 vs 6.417311e-02
+[ 13065 s]    PASS  lm_head: probabilistic upper >= lower: 7.277407e+01 vs 1.474478e+01
+[ 13065 s] lm_head: 1.4745e+01 <= L_op <= 7.2774e+01 (probability >= 0.999; model 'identity', c <= 3.1673e-01); rigorous L_op <= 2.2977e+02
+
+lm_head, step 918: one step on the quadratic model, same block, same gradient (L_inf from --linf)
+method                 norm                     constant L    L / lambda_max  dual^2 / |g|_F^2   guaranteed / GD  best step / GD
+GD                     l2                       1.1706e+01                 1                 1                 1               1
+sign descent (Adam)    l_inf      [4.9639e+03, 2.6932e+04]    424.0 - 2300.6         5.527e+04          24 - 130            86.5
+Muon                   operator   [1.4745e+01, 7.2774e+01]         1.3 - 6.2             7.843       1.26 - 6.23            5.61
+Muon / sign descent: guaranteed decrease 0.00968 - 0.259, best step 0.0648
+-> Muon's guaranteed decrease is below sign descent's for every value in both brackets
+(upper ends of L hold with probability >= 0.999; rigorous: L_op <= 2.2977e+02, L_inf <= 2.8974e+04)
+[ 13065 s] ALL CHECKS PASSED
+[W1215 14:54:52.254559790 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== lm_head, step 1530   Tue Dec 15 14:54:53 CET 2026 =====
+[     2 s]    PASS  lm. lambda_max(diag(p) - p p^T) <= min(max p, 1/2): largest excess over 113 distributions 1.7e-16 (two-point (1/2, 1/2): equality)
+[     3 s]    PASS  lm 9x4: lmhead_factors = explicit formulas (chunks across windows): largest relative difference 2.8e-16
+[     3 s]    PASS  lm 9x4: G <= I (x) A_c: smallest eigenvalue 5.32e-01
+[     3 s]    PASS  lm 9x4: lambda_max <= polar ascent <= tr(A_c): 3.364073e-01 <= 6.948418e-01 <= 5.690343e+00
+[     3 s]    PASS  lm 9x4 identity: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 2.2e-16
+[     3 s]    PASS  lm 9x4 identity: L_op(M) closed form attained and not exceeded by polar ascent on M: 5.690343e+00
+[     3 s]    PASS  lm 9x4 identity: certificate c L_op(M) >= lower bound: 1.516783e+00 (c = 0.2666) vs 6.948418e-01
+[     3 s]    PASS  lm 9x4: identity model has c <= 1: c = 0.266554
+[     3 s]    PASS  lm 9x4 diag 1: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 1.6e-16
+[     3 s]    PASS  lm 9x4 diag 1: L_op(M) closed form attained and not exceeded by polar ascent on M: 1.457368e+01
+[     3 s]    PASS  lm 9x4 diag 1: certificate c L_op(M) >= lower bound: 1.343386e+00 (c = 0.0922) vs 6.948418e-01
+[     3 s]    PASS  lm 9x4 diag 0.01: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 1.5e-16
+[     3 s]    PASS  lm 9x4 diag 0.01: L_op(M) closed form attained and not exceeded by polar ascent on M: 2.470833e+00
+[     3 s]    PASS  lm 9x4 diag 0.01: certificate c L_op(M) >= lower bound: 2.852165e+00 (c = 1.1543) vs 6.948418e-01
+[     3 s]    PASS  lm 6x6: lmhead_factors = explicit formulas (chunks across windows): largest relative difference 5.4e-16
+[     3 s]    PASS  lm 6x6: G <= I (x) A_c: smallest eigenvalue 3.94e-01
+[     3 s]    PASS  lm 6x6: lambda_max <= polar ascent <= tr(A_c): 6.709725e-02 <= 1.393562e-01 <= 8.889636e+00
+[     3 s]    PASS  lm 6x6 identity: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 2.4e-16
+[     3 s]    PASS  lm 6x6 identity: L_op(M) closed form attained and not exceeded by polar ascent on M: 8.889636e+00
+[     3 s]    PASS  lm 6x6 identity: certificate c L_op(M) >= lower bound: 5.059100e-01 (c = 0.0569) vs 1.393562e-01
+[     3 s]    PASS  lm 6x6: identity model has c <= 1: c = 0.056910
+[     3 s]    PASS  lm 6x6 diag 1: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 1.9e-16
+[     3 s]    PASS  lm 6x6 diag 1: L_op(M) closed form attained and not exceeded by polar ascent on M: 9.713939e+00
+[     3 s]    PASS  lm 6x6 diag 1: certificate c L_op(M) >= lower bound: 3.282641e-01 (c = 0.0338) vs 1.393562e-01
+[     3 s]    PASS  lm 6x6 diag 0.01: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 2.0e-16
+[     3 s]    PASS  lm 6x6 diag 0.01: L_op(M) closed form attained and not exceeded by polar ascent on M: 1.514833e+00
+[     3 s]    PASS  lm 6x6 diag 0.01: certificate c L_op(M) >= lower bound: 1.121460e+00 (c = 0.7403) vs 1.393562e-01
+[     3 s]    PASS  lm 11x3: lmhead_factors = explicit formulas (chunks across windows): largest relative difference 4.4e-16
+[     3 s]    PASS  lm 11x3: G <= I (x) A_c: smallest eigenvalue 3.30e-01
+[     3 s]    PASS  lm 11x3: lambda_max <= polar ascent <= tr(A_c): 1.118110e+00 <= 2.371976e+00 <= 4.021821e+00
+[     3 s]    PASS  lm 11x3 identity: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 1.8e-16
+[     3 s]    PASS  lm 11x3 identity: L_op(M) closed form attained and not exceeded by polar ascent on M: 4.021821e+00
+[     3 s]    PASS  lm 11x3 identity: certificate c L_op(M) >= lower bound: 2.837556e+00 (c = 0.7055) vs 2.371976e+00
+[     3 s]    PASS  lm 11x3: identity model has c <= 1: c = 0.705540
+[     3 s]    PASS  lm 11x3 diag 1: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 1.8e-16
+[     3 s]    PASS  lm 11x3 diag 1: L_op(M) closed form attained and not exceeded by polar ascent on M: 6.972720e+00
+[     3 s]    PASS  lm 11x3 diag 1: certificate c L_op(M) >= lower bound: 3.155162e+00 (c = 0.4525) vs 2.371976e+00
+[     3 s]    PASS  lm 11x3 diag 0.01: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 2.0e-16
+[     3 s]    PASS  lm 11x3 diag 0.01: L_op(M) closed form attained and not exceeded by polar ascent on M: 1.497769e+00
+[     3 s]    PASS  lm 11x3 diag 0.01: certificate c L_op(M) >= lower bound: 3.490866e+00 (c = 2.3307) vs 2.371976e+00
+[     3 s] lmhead tests: 0 failures; saved muon_op/results/opnorm/lmhead_synthetic.json
+[     3 s] a. flattening convention
+[     3 s]    PASS  tr(B D A D^T) = x^T kron(B, A) x: 8.483504635162e-01 vs 8.483504635162e-01
+[     3 s] b. pure Kronecker: closed form
+[     5 s] b. kron 7x5: lambda_max 1.000000e+00; L_op in [1.171951e+00, 1.171951e+00] (ratio 1.0000); nearest Kronecker error 0.000; best start 'U_B V_A^T'; 101/102 starts reach it; 2 distinct local maxima
+[     5 s]    certificate identity (trivial r lambda_max)   : c 1.0000e+00 x 5.0000e+00 = 5.000000e+00
+[     5 s]    certificate nearest Kronecker, damp 0         : c 1.0000e+00 x 1.1720e+00 = 1.171951e+00
+[     5 s]    certificate nearest Kronecker, damp 0.0001    : c 9.9980e-01 x 1.1723e+00 = 1.172045e+00
+[     5 s]    certificate nearest Kronecker, damp 0.001     : c 9.9800e-01 x 1.1752e+00 = 1.172893e+00
+[     5 s]    certificate nearest Kronecker, damp 0.01      : c 9.8030e-01 x 1.2053e+00 = 1.181540e+00
+[     5 s]    certificate nearest Kronecker, damp 0.1       : c 8.2645e-01 x 1.5503e+00 = 1.281271e+00
+[     5 s]    certificate nearest Kronecker, damp 1         : c 2.5000e-01 x 9.4558e+00 = 2.363955e+00
+[     5 s]    certificate nearest Kronecker, damp 10        : c 8.2645e-03 x 5.3401e+02 = 4.413311e+00
+[     5 s]    PASS  b. kron 7x5: polar ascent never decreases: largest relative drop 0.0e+00
+[     5 s]    PASS  b. kron 7x5: all runs at a fixed point: largest gap 9.9e-11
+[     5 s]    PASS  b. kron 7x5: lambda_max <= lower (eigenvector start): 1.000000e+00 vs 1.000000e+00
+[     5 s]    PASS  b. kron 7x5: lower <= every certificate: lower 1.171951e+00, smallest certificate 1.171951e+00
+[     5 s]    PASS  b. 7x5: value at U_B V_A^T = closed form: 1.1719507102e+00 vs 1.1719507102e+00
+[     5 s]    PASS  b. 7x5: 20000 random semi-orthogonal <= closed form: best 1.041076e+00 (0.8883 of it)
+[     5 s]    PASS  b. 7x5: polar ascent reaches, never exceeds, the closed form: 1.1719507102e+00
+[     5 s]    PASS  b. 7x5: nearest Kronecker certificate is exact (c = 1): 1.1719507102e+00
+[     7 s] b. kron 5x7: lambda_max 1.000000e+00; L_op in [1.171951e+00, 1.171951e+00] (ratio 1.0000); nearest Kronecker error 0.000; best start 'U_B V_A^T'; 101/102 starts reach it; 2 distinct local maxima
+[     7 s]    certificate identity (trivial r lambda_max)   : c 1.0000e+00 x 5.0000e+00 = 5.000000e+00
+[     7 s]    certificate nearest Kronecker, damp 0         : c 1.0000e+00 x 1.1720e+00 = 1.171951e+00
+[     7 s]    certificate nearest Kronecker, damp 0.0001    : c 9.9980e-01 x 1.1723e+00 = 1.172045e+00
+[     7 s]    certificate nearest Kronecker, damp 0.001     : c 9.9800e-01 x 1.1752e+00 = 1.172893e+00
+[     7 s]    certificate nearest Kronecker, damp 0.01      : c 9.8030e-01 x 1.2053e+00 = 1.181540e+00
+[     7 s]    certificate nearest Kronecker, damp 0.1       : c 8.2645e-01 x 1.5503e+00 = 1.281271e+00
+[     7 s]    certificate nearest Kronecker, damp 1         : c 2.5000e-01 x 9.4558e+00 = 2.363955e+00
+[     7 s]    certificate nearest Kronecker, damp 10        : c 8.2645e-03 x 5.3401e+02 = 4.413311e+00
+[     7 s]    PASS  b. kron 5x7: polar ascent never decreases: largest relative drop 0.0e+00
+[     7 s]    PASS  b. kron 5x7: all runs at a fixed point: largest gap 1.0e-10
+[     7 s]    PASS  b. kron 5x7: lambda_max <= lower (eigenvector start): 1.000000e+00 vs 1.000000e+00
+[     7 s]    PASS  b. kron 5x7: lower <= every certificate: lower 1.171951e+00, smallest certificate 1.171951e+00
+[     7 s]    PASS  b. 5x7: value at U_B V_A^T = closed form: 1.1719507102e+00 vs 1.1719507102e+00
+[     7 s]    PASS  b. 5x7: 20000 random semi-orthogonal <= closed form: best 1.030630e+00 (0.8794 of it)
+[     7 s]    PASS  b. 5x7: polar ascent reaches, never exceeds, the closed form: 1.1719507102e+00
+[     7 s]    PASS  b. 5x7: nearest Kronecker certificate is exact (c = 1): 1.1719507102e+00
+[     7 s] c. Kronecker + low rank + noise
+[     8 s] c. general 6x4: lambda_max 1.046778e+00; L_op in [2.104316e+00, 2.307974e+00] (ratio 1.0968); nearest Kronecker error 0.352; best start 'random 173'; 142/202 starts reach it; 3 distinct local maxima
+[     8 s]    certificate identity (trivial r lambda_max)   : c 1.0468e+00 x 4.0000e+00 = 4.187114e+00
+[     8 s]    certificate nearest Kronecker, damp 0         : c 2.0045e+01 x 1.1606e+00 = 2.326439e+01
+[     8 s]    certificate nearest Kronecker, damp 0.0001    : c 1.9987e+01 x 1.1609e+00 = 2.320368e+01
+[     8 s]    certificate nearest Kronecker, damp 0.001     : c 1.9479e+01 x 1.1639e+00 = 2.267081e+01
+[     8 s]    certificate nearest Kronecker, damp 0.01      : c 1.5435e+01 x 1.1934e+00 = 1.842134e+01
+[     8 s]    certificate nearest Kronecker, damp 0.1       : c 4.4529e+00 x 1.5260e+00 = 6.795170e+00
+[     8 s]    certificate nearest Kronecker, damp 1         : c 2.7113e-01 x 8.5125e+00 = 2.307974e+00
+[     8 s]    certificate nearest Kronecker, damp 10        : c 8.4383e-03 x 4.4447e+02 = 3.750605e+00
+[     8 s]    PASS  c. general 6x4: polar ascent never decreases: largest relative drop 0.0e+00
+[     8 s]    PASS  c. general 6x4: all runs at a fixed point: largest gap 1.0e-10
+[     8 s]    PASS  c. general 6x4: lambda_max <= lower (eigenvector start): 2.104316e+00 vs 1.046778e+00
+[     8 s]    PASS  c. general 6x4: lower <= every certificate: lower 2.104316e+00, smallest certificate 2.307974e+00
+[     8 s]    PASS  c. general 6x4: 2 x 2 polar ascent reaches the exact L_op: exact 1.80596912e-01, polar ascent 1.80596912e-01
+[     8 s]    PASS  c. general 6x4: 1 x n polar ascent = lambda_max: lambda_max 3.97619675e-01, polar ascent 3.97619675e-01
+[     8 s]    PASS  c. whitened operator = explicit kron form: relative difference 2.7e-16
+[     8 s] d. 2 x 2: exact formula against a scan of O(2) and polar ascent (20 random operators)
+[     8 s]    PASS  d. scan of O(2) matches the exact formula (scan never above): worst relative difference 2.1e-08
+[     8 s]    PASS  d. polar ascent (30 starts) reaches the exact 2 x 2 value: worst relative difference 2.3e-13
+[     8 s] e. m x 1: Euclidean ball, L_op = lambda_max
+[     8 s]    PASS  e. 6 x 1: polar ascent = lambda_max: 1.0000000000e+00 vs 1.0000000000e+00
+[     8 s] f. model diagonal in a Kronecker eigenbasis (Phase 3b): L_op = maximum weight matching
+[     9 s]    PASS  f. 2 x 2: matching = exact L_op (20 random models): worst relative difference 7.1e-16
+[    10 s]    PASS  f. 5x3: value at U P V^T = matching, ||U P V^T||_op = 1: 2.0172854724e+00 vs 2.0172854724e+00
+[    10 s]    PASS  f. 5x3: 20000 random semi-orthogonal and 50 polar-ascent runs <= matching: best random 0.9039, polar ascent 1.0000000000 of it
+[    10 s]    PASS  f. 5x3: W = lam_B lam_A^T gives the Kronecker closed form: 2.7584061349e-01
+[    10 s]    PASS  f. 5x3: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 1.7e-12
+[    12 s]    PASS  f. 3x5: value at U P V^T = matching, ||U P V^T||_op = 1: 1.4189437194e+00 vs 1.4189437194e+00
+[    12 s]    PASS  f. 3x5: 20000 random semi-orthogonal and 50 polar-ascent runs <= matching: best random 0.9572, polar ascent 1.0000000000 of it
+[    12 s]    PASS  f. 3x5: W = lam_B lam_A^T gives the Kronecker closed form: 1.6597507744e-01
+[    12 s]    PASS  f. 3x5: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 4.2e-15
+[    13 s]    PASS  f. 4x4: value at U P V^T = matching, ||U P V^T||_op = 1: 2.2897229189e+00 vs 2.2897229189e+00
+[    13 s]    PASS  f. 4x4: 20000 random semi-orthogonal and 50 polar-ascent runs <= matching: best random 0.9606, polar ascent 1.0000000000 of it
+[    13 s]    PASS  f. 4x4: W = lam_B lam_A^T gives the Kronecker closed form: 5.7387753320e-01
+[    13 s]    PASS  f. 4x4: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 4.1e-11
+[    13 s] synthetic: 0 failures; saved muon_op/results/opnorm/synthetic.json
+checkpoint step: 1530
+loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
+[    60 s] lmhead: lm_head 50304 x 768 (n = 38,633,472, r = 768); 128 windows x 4096 tokens cached
+[    88 s]    first product: 25 s; peak GPU memory 5.8 GiB
+[   129 s]    PASS  lm_head: product symmetric: relative asymmetry 2.2e-06
+[   129 s]    PASS  lm_head: <X, G X> = lmhead_quadratic_forms: 3.88091510e+02 vs 3.88092089e+02
+[   129 s] lm_head: 1. top eigenvector of G (power method)
+iter    1  lambda=9.91063e-06  rel_change=nan  rel_resid=3.10e+02
+iter    2  lambda=6.60833  rel_change=1.00e+00  rel_resid=5.50e-01
+iter    3  lambda=9.26752  rel_change=2.87e-01  rel_resid=1.82e-01
+iter    4  lambda=9.74969  rel_change=4.95e-02  rel_resid=1.07e-01
+iter    5  lambda=9.9339  rel_change=1.85e-02  rel_resid=7.09e-02
+iter    6  lambda=10.019  rel_change=8.50e-03  rel_resid=5.04e-02
+iter    7  lambda=10.0635  rel_change=4.41e-03  rel_resid=3.80e-02
+iter    8  lambda=10.0894  rel_change=2.57e-03  rel_resid=3.02e-02
+iter    9  lambda=10.1061  rel_change=1.65e-03  rel_resid=2.49e-02
+iter   10  lambda=10.1176  rel_change=1.14e-03  rel_resid=2.11e-02
+iter   11  lambda=10.126  rel_change=8.30e-04  rel_resid=1.83e-02
+iter   12  lambda=10.1324  rel_change=6.27e-04  rel_resid=1.60e-02
+iter   13  lambda=10.1373  rel_change=4.84e-04  rel_resid=1.42e-02
+iter   14  lambda=10.1411  rel_change=3.78e-04  rel_resid=1.26e-02
+iter   15  lambda=10.1442  rel_change=2.98e-04  rel_resid=1.12e-02
+iter   16  lambda=10.1466  rel_change=2.37e-04  rel_resid=1.00e-02
+iter   17  lambda=10.1485  rel_change=1.90e-04  rel_resid=8.95e-03
+iter   18  lambda=10.1501  rel_change=1.53e-04  rel_resid=8.01e-03
+iter   19  lambda=10.1513  rel_change=1.21e-04  rel_resid=7.17e-03
+iter   20  lambda=10.1523  rel_change=9.81e-05  rel_resid=6.41e-03
+iter   21  lambda=10.1531  rel_change=7.70e-05  rel_resid=5.74e-03
+iter   22  lambda=10.1537  rel_change=6.26e-05  rel_resid=5.14e-03
+iter   23  lambda=10.1542  rel_change=5.01e-05  rel_resid=4.60e-03
+iter   24  lambda=10.1546  rel_change=4.08e-05  rel_resid=4.12e-03
+iter   25  lambda=10.1549  rel_change=3.21e-05  rel_resid=3.68e-03
+iter   26  lambda=10.1552  rel_change=2.60e-05  rel_resid=3.30e-03
+iter   27  lambda=10.1554  rel_change=2.01e-05  rel_resid=2.95e-03
+iter   28  lambda=10.1556  rel_change=1.58e-05  rel_resid=2.64e-03
+iter   29  lambda=10.1557  rel_change=1.29e-05  rel_resid=2.36e-03
+iter   30  lambda=10.1558  rel_change=1.09e-05  rel_resid=2.11e-03
+iter   31  lambda=10.1559  rel_change=8.36e-06  rel_resid=1.89e-03
+iter   32  lambda=10.156  rel_change=6.57e-06  rel_resid=1.69e-03
+iter   33  lambda=10.156  rel_change=6.20e-06  rel_resid=1.51e-03
+iter   34  lambda=10.1561  rel_change=4.23e-06  rel_resid=1.36e-03
+iter   35  lambda=10.1561  rel_change=3.66e-06  rel_resid=1.21e-03
+iter   36  lambda=10.1561  rel_change=2.72e-06  rel_resid=1.09e-03
+iter   37  lambda=10.1562  rel_change=2.25e-06  rel_resid=9.71e-04
+converged after 37 iterations
+[  1086 s] lm_head: lambda_max = 1.015616e+01; so 1.015616e+01 <= L_op <= 7.799928e+03 (r = 768)
+[  1086 s]    PASS  lm_head: lambda_max = gd_l2/L sweep: 1.015616e+01 vs 1.015625e+01 (step001530_lm-head_S4096_W128_seed0_set0_20261118-040803.json)
+[  1086 s] lm_head: 2. gradient on all windows
+[  1215 s]    PASS  lm_head: gradient vs central difference: relative errors 1.4e-02, 8.9e-04
+[  1215 s] lm_head: loss 3.330686; |g|_F 3.3909e-02, |g|_1 2.6407e+01, |g|_* 2.2618e-01; phi n = 6.0646e+05, phi r = 4.4490e+01
+[  1229 s] lm_head: 3. polar ascent from top eigenvector
+[  1295 s]    polar step    1: value 1.15289135e+01 (gap before the step 4.06e-02)
+[  1332 s]    polar step    2: value 1.22519672e+01 (gap before the step 1.70e-02)
+[  1368 s]    polar step    3: value 1.25861863e+01 (gap before the step 8.04e-03)
+[  1404 s]    polar step    4: value 1.27590227e+01 (gap before the step 3.79e-03)
+[  1441 s]    polar step    5: value 1.28707454e+01 (gap before the step 2.43e-03)
+[  1478 s]    polar step    6: value 1.29315176e+01 (gap before the step 1.36e-03)
+[  1514 s]    polar step    7: value 1.29650355e+01 (gap before the step 7.30e-04)
+[  1550 s]    polar step    8: value 1.29848974e+01 (gap before the step 4.31e-04)
+[  1585 s]    polar step    9: value 1.29962232e+01 (gap before the step 2.50e-04)
+[  1620 s]    polar step   10: value 1.30023840e+01 (gap before the step 1.36e-04)
+[  1631 s]    top eigenvector: 1.015734e+01 -> 1.300238e+01 in 11 products, gap 7.6e-05
+[  1631 s] lm_head: 3. polar ascent from polar(g)
+[  1695 s]    polar step    1: value 9.75642050e+00 (gap before the step 8.06e-01)
+[  1730 s]    polar step    2: value 1.07290112e+01 (gap before the step 2.84e-02)
+[  1767 s]    polar step    3: value 1.13315487e+01 (gap before the step 1.50e-02)
+[  1803 s]    polar step    4: value 1.18135521e+01 (gap before the step 1.10e-02)
+[  1839 s]    polar step    5: value 1.22129767e+01 (gap before the step 8.91e-03)
+[  1876 s]    polar step    6: value 1.25038226e+01 (gap before the step 6.50e-03)
+[  1912 s]    polar step    7: value 1.26943600e+01 (gap before the step 4.22e-03)
+[  1949 s]    polar step    8: value 1.28231875e+01 (gap before the step 2.74e-03)
+[  1985 s]    polar step    9: value 1.29218873e+01 (gap before the step 2.03e-03)
+[  2022 s]    polar step   10: value 1.29888845e+01 (gap before the step 1.46e-03)
+[  2059 s]    polar step   11: value 1.30230983e+01 (gap before the step 7.81e-04)
+[  2096 s]    polar step   12: value 1.30379674e+01 (gap before the step 3.45e-04)
+[  2133 s]    polar step   13: value 1.30443799e+01 (gap before the step 1.47e-04)
+[  2143 s]    polar(g): 2.637186e+00 -> 1.304438e+01 in 14 products, gap 6.9e-05
+[  2143 s] lm_head: 3. polar ascent from random 0
+[  2210 s]    polar step    1: value 5.99483230e+00 (gap before the step 1.60e+01)
+[  2246 s]    polar step    2: value 8.76217690e+00 (gap before the step 1.43e-01)
+[  2283 s]    polar step    3: value 9.78555921e+00 (gap before the step 3.27e-02)
+[  2319 s]    polar step    4: value 1.04909042e+01 (gap before the step 1.86e-02)
+[  2356 s]    polar step    5: value 1.11430491e+01 (gap before the step 1.55e-02)
+[  2392 s]    polar step    6: value 1.17562772e+01 (gap before the step 1.40e-02)
+[  2429 s]    polar step    7: value 1.22406437e+01 (gap before the step 1.11e-02)
+[  2466 s]    polar step    8: value 1.25384866e+01 (gap before the step 6.92e-03)
+[  2502 s]    polar step    9: value 1.27106409e+01 (gap before the step 3.85e-03)
+[  2539 s]    polar step   10: value 1.28275867e+01 (gap before the step 2.45e-03)
+[  2575 s]    polar step   11: value 1.29069213e+01 (gap before the step 1.72e-03)
+[  2612 s]    polar step   12: value 1.29490338e+01 (gap before the step 9.62e-04)
+[  2649 s]    polar step   13: value 1.29689479e+01 (gap before the step 4.52e-04)
+[  2685 s]    polar step   14: value 1.29795773e+01 (gap before the step 2.31e-04)
+[  2722 s]    polar step   15: value 1.29862772e+01 (gap before the step 1.41e-04)
+[  2732 s]    random 0: 6.379118e-03 -> 1.298628e+01 in 16 products, gap 9.5e-05
+[  2732 s] lm_head: 3. polar ascent from random 1
+[  2799 s]    polar step    1: value 6.80698297e+00 (gap before the step 1.52e+01)
+[  2835 s]    polar step    2: value 1.04751306e+01 (gap before the step 1.70e-01)
+[  2871 s]    polar step    3: value 1.16423864e+01 (gap before the step 3.27e-02)
+[  2908 s]    polar step    4: value 1.21576219e+01 (gap before the step 1.32e-02)
+[  2945 s]    polar step    5: value 1.23784725e+01 (gap before the step 5.46e-03)
+[  2982 s]    polar step    6: value 1.24698990e+01 (gap before the step 2.25e-03)
+[  3019 s]    polar step    7: value 1.25086142e+01 (gap before the step 9.24e-04)
+[  3055 s]    polar step    8: value 1.25283355e+01 (gap before the step 4.46e-04)
+[  3092 s]    polar step    9: value 1.25415411e+01 (gap before the step 2.79e-04)
+[  3129 s]    polar step   10: value 1.25536763e+01 (gap before the step 2.38e-04)
+[  3165 s]    polar step   11: value 1.25684984e+01 (gap before the step 2.73e-04)
+[  3202 s]    polar step   12: value 1.25902718e+01 (gap before the step 3.85e-04)
+[  3238 s]    polar step   13: value 1.26250151e+01 (gap before the step 6.07e-04)
+[  3274 s]    polar step   14: value 1.26774784e+01 (gap before the step 9.43e-04)
+[  3310 s]    polar step   15: value 1.27426860e+01 (gap before the step 1.25e-03)
+[  3346 s]    polar step   16: value 1.28065554e+01 (gap before the step 1.29e-03)
+[  3382 s]    polar step   17: value 1.28595921e+01 (gap before the step 1.09e-03)
+[  3419 s]    polar step   18: value 1.29005617e+01 (gap before the step 8.51e-04)
+[  3455 s]    polar step   19: value 1.29310354e+01 (gap before the step 6.36e-04)
+[  3492 s]    polar step   20: value 1.29531191e+01 (gap before the step 4.62e-04)
+[  3528 s]    polar step   21: value 1.29690224e+01 (gap before the step 3.31e-04)
+[  3565 s]    polar step   22: value 1.29805491e+01 (gap before the step 2.40e-04)
+[  3601 s]    polar step   23: value 1.29887853e+01 (gap before the step 1.72e-04)
+[  3638 s]    polar step   24: value 1.29946017e+01 (gap before the step 1.21e-04)
+[  3648 s]    random 1: 5.725485e-03 -> 1.299460e+01 in 25 products, gap 8.7e-05
+[  3648 s]    PASS  lm_head: eigenvector start >= lambda_max: 1.015734e+01 vs 1.015616e+01
+[  3648 s]    PASS  lm_head: polar ascent never decreases (beyond float32 rounding): largest relative drop 0.0e+00
+[  3648 s] lm_head: L_op >= 1.304438e+01 = 1.284 lambda_max (best start 'polar(g)')
+[  3648 s] lm_head: 4. factors A, A_c, b (one pass over the tokens)
+[  3656 s]    PASS  lm_head: lambda_max <= lambda_max(A_c) (from G <= I (x) A_c): 1.015616e+01 vs 2.048557e+02
+[  3656 s]    PASS  lm_head: lower <= tr(A_c): 1.304438e+01 vs 2.381935e+02
+[  3656 s] lm_head: L_op <= tr(A_c) = 2.381935e+02 = 23.45 lambda_max (rigorous; mean c_t 0.310, tr A = 7.6800e+02)
+[  3947 s]    scout identity: c ~ 2.6892e-01 after 10 steps, model L_op 2.3819e+02, certificate ~ 6.4055e+01 = 4.911 x lower (floor 1.000)
+[  4239 s]    scout diag 1: c ~ 1.9381e-01 after 10 steps, model L_op 1.0626e+04, certificate ~ 2.0593e+03 = 157.872 x lower (floor 1.002)
+[  4531 s]    scout diag 0.1: c ~ 1.0661e+00 after 10 steps, model L_op 1.4236e+02, certificate ~ 1.5178e+02 = 11.636 x lower (floor 1.027)
+[  4823 s]    scout diag 0.01: c ~ 9.5011e+00 after 10 steps, model L_op 1.7623e+01, certificate ~ 1.6744e+02 = 12.836 x lower (floor 1.097)
+[  5115 s]    scout diag 0.001: c ~ 2.5260e+01 after 10 steps, model L_op 1.4385e+01, certificate ~ 3.6337e+02 = 27.856 x lower (floor 1.103)
+[  5145 s] lm_head: 5. 60 Lanczos steps on the whitened operator of model 'identity'
+[  5436 s]    Lanczos  10: theta = 2.689284e-01
+[  5726 s]    Lanczos  20: theta = 2.689296e-01
+[  6009 s]    Lanczos  30: theta = 2.689296e-01
+[  6302 s]    Lanczos  40: theta = 2.689296e-01
+[  6599 s]    Lanczos  50: theta = 2.689296e-01
+[  6881 s]    Lanczos  60: theta = 2.689296e-01
+[  6882 s]    PASS  lm_head: whitened operator at the best Q = exact / model there: 5.47637899e-02 vs 5.47637911e-02
+[  6882 s]    PASS  lm_head: c upper bound >= c at the best Q: 2.739708e-01 vs 5.476379e-02
+[  6882 s]    PASS  lm_head: probabilistic upper >= lower: 6.525807e+01 vs 1.304438e+01
+[  6882 s] lm_head: 1.3044e+01 <= L_op <= 6.5258e+01 (probability >= 0.999; model 'identity', c <= 2.7397e-01); rigorous L_op <= 2.3819e+02
+
+lm_head, step 1530: one step on the quadratic model, same block, same gradient (L_inf from --linf)
+method                 norm                     constant L    L / lambda_max  dual^2 / |g|_F^2   guaranteed / GD  best step / GD
+GD                     l2                       1.0156e+01                 1                 1                 1               1
+sign descent (Adam)    l_inf      [6.3280e+03, 2.6892e+04]    623.1 - 2647.9         6.065e+05         229 - 973             491
+Muon                   operator   [1.3044e+01, 6.5258e+01]         1.3 - 6.4             44.49       6.92 - 34.6            32.3
+Muon / sign descent: guaranteed decrease 0.00711 - 0.151, best step 0.0657
+-> Muon's guaranteed decrease is below sign descent's for every value in both brackets
+(upper ends of L hold with probability >= 0.999; rigorous: L_op <= 2.3819e+02, L_inf <= 2.9480e+04)
+[  6882 s] ALL CHECKS PASSED
+[W1215 16:49:36.337824898 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== done Tue Dec 15 16:49:37 CET 2026 =====

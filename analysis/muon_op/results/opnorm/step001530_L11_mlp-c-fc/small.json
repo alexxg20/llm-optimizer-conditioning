@@ -1,0 +1,491 @@
+{
+  "config": {
+    "mode": "small",
+    "ckpt": "/home/ML_project/nano_gpt/weights/model_step001530.safetensors",
+    "step": 1530,
+    "shard": "/home/ML_project/analysis/fineweb10B/fineweb_val_000000.bin",
+    "params": [
+      "attn.c_q.weight",
+      "mlp.c_fc.weight",
+      "mlp.c_proj.weight"
+    ],
+    "S": 1024,
+    "W": 4,
+    "sub": [
+      16,
+      12
+    ],
+    "restarts": 50,
+    "seed": 0,
+    "out": "results/opnorm"
+  },
+  "param": "transformer.h.11.mlp.c_fc.weight",
+  "shape": [
+    3072,
+    768
+  ],
+  "full_lambda_max_small_windows": 0.55646796368007,
+  "power_iterations": 16,
+  "rows": [
+    492,
+    606,
+    1765,
+    1601,
+    723,
+    1648,
+    1277,
+    2120,
+    1222,
+    830,
+    2476,
+    268,
+    2759,
+    1790,
+    999,
+    551
+  ],
+  "cols": [
+    256,
+    235,
+    49,
+    207,
+    83,
+    141,
+    620,
+    21,
+    56,
+    652,
+    461,
+    264
+  ],
+  "asymmetry": 2.333707455123005e-16,
+  "smallest_eigenvalue": 5.140908025228968e-07,
+  "checks": [
+    {
+      "name": "mlp-c-fc 16x12: sub-block symmetric",
+      "passed": true,
+      "detail": "relative asymmetry 2.3e-16"
+    },
+    {
+      "name": "mlp-c-fc 16x12: sub-block PSD",
+      "passed": true,
+      "detail": "smallest eigenvalue 5.141e-07"
+    }
+  ],
+  "analysis": {
+    "m": 16,
+    "n": 12,
+    "lambda_max": 0.4907605432230726,
+    "trivial_upper": 5.889126518676871,
+    "lower": 0.5095992142353439,
+    "upper": 0.5963652314758736,
+    "ratio": 1.1702632476989245,
+    "best_start": "random 42",
+    "nearest_kronecker_error": 0.02865461992706409,
+    "local_maxima": [
+      {
+        "value": 0.5095992142353439,
+        "starts": 52
+      }
+    ],
+    "runs": {
+      "top eigenvector": {
+        "value": 0.5095992142337259,
+        "products": 13,
+        "gap": 3.398037138993978e-11,
+        "max_rel_drop": 0.0
+      },
+      "U_B V_A^T": {
+        "value": 0.5095992141652834,
+        "products": 14,
+        "gap": 6.268630384188244e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 0": {
+        "value": 0.5095992142020573,
+        "products": 20,
+        "gap": 4.726298162357117e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 1": {
+        "value": 0.509599214155865,
+        "products": 22,
+        "gap": 6.66365775725343e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 2": {
+        "value": 0.50959921421707,
+        "products": 23,
+        "gap": 4.0966552047814524e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 3": {
+        "value": 0.5095992141717571,
+        "products": 19,
+        "gap": 5.997217908262081e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 4": {
+        "value": 0.5095992140989969,
+        "products": 21,
+        "gap": 9.048810901352368e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 5": {
+        "value": 0.5095992141967047,
+        "products": 18,
+        "gap": 4.9508267364906734e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 6": {
+        "value": 0.509599214152072,
+        "products": 21,
+        "gap": 6.82284951850765e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 7": {
+        "value": 0.5095992141919774,
+        "products": 17,
+        "gap": 5.1491029399866915e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 8": {
+        "value": 0.5095992140949104,
+        "products": 20,
+        "gap": 9.220355437878442e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 9": {
+        "value": 0.5095992140772736,
+        "products": 18,
+        "gap": 9.959996918105889e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 10": {
+        "value": 0.5095992142167431,
+        "products": 19,
+        "gap": 4.110380510593056e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 11": {
+        "value": 0.5095992140763261,
+        "products": 18,
+        "gap": 9.999669587783187e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 12": {
+        "value": 0.5095992141946989,
+        "products": 19,
+        "gap": 5.0349214673433946e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 13": {
+        "value": 0.5095992141060013,
+        "products": 13,
+        "gap": 8.755459722247012e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 14": {
+        "value": 0.5095992142160815,
+        "products": 20,
+        "gap": 4.1381143428124384e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 15": {
+        "value": 0.509599214164056,
+        "products": 24,
+        "gap": 6.32017653269127e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 16": {
+        "value": 0.5095992142040726,
+        "products": 20,
+        "gap": 4.6417894937124896e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 17": {
+        "value": 0.509599214204933,
+        "products": 20,
+        "gap": 4.6057115470059376e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 18": {
+        "value": 0.5095992141169762,
+        "products": 23,
+        "gap": 8.294746956980306e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 19": {
+        "value": 0.5095992142058511,
+        "products": 15,
+        "gap": 4.567215332132595e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 20": {
+        "value": 0.5095992141974995,
+        "products": 20,
+        "gap": 4.917515637145307e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 21": {
+        "value": 0.5095992142313941,
+        "products": 22,
+        "gap": 3.495857175645287e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 22": {
+        "value": 0.5095992141599608,
+        "products": 21,
+        "gap": 6.491938931170665e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 23": {
+        "value": 0.5095992141624534,
+        "products": 26,
+        "gap": 6.387452317381991e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 24": {
+        "value": 0.5095992141112644,
+        "products": 22,
+        "gap": 8.534351581388131e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 25": {
+        "value": 0.5095992140888628,
+        "products": 21,
+        "gap": 9.473990374921503e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 26": {
+        "value": 0.509599214207318,
+        "products": 22,
+        "gap": 4.5057128903742815e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 27": {
+        "value": 0.5095992141995884,
+        "products": 14,
+        "gap": 4.8298915419417236e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 28": {
+        "value": 0.5095992142019877,
+        "products": 19,
+        "gap": 4.729217513117217e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 29": {
+        "value": 0.5095992141868644,
+        "products": 26,
+        "gap": 5.363588076065796e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 30": {
+        "value": 0.5095992142173219,
+        "products": 21,
+        "gap": 4.086088897926498e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 31": {
+        "value": 0.5095992141623117,
+        "products": 23,
+        "gap": 6.393334591302527e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 32": {
+        "value": 0.5095992142186359,
+        "products": 25,
+        "gap": 4.030969812683296e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 33": {
+        "value": 0.5095992142342999,
+        "products": 13,
+        "gap": 3.3740941055242067e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 34": {
+        "value": 0.5095992142297582,
+        "products": 21,
+        "gap": 3.5644837046996344e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 35": {
+        "value": 0.5095992140996304,
+        "products": 19,
+        "gap": 9.022384241102844e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 36": {
+        "value": 0.5095992141483678,
+        "products": 22,
+        "gap": 6.978185122416175e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 37": {
+        "value": 0.5095992141820211,
+        "products": 18,
+        "gap": 5.5667008159037536e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 38": {
+        "value": 0.5095992141454815,
+        "products": 19,
+        "gap": 7.099207461788273e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 39": {
+        "value": 0.5095992141490251,
+        "products": 20,
+        "gap": 6.950647365986777e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 40": {
+        "value": 0.5095992142131718,
+        "products": 19,
+        "gap": 4.260204205937714e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 41": {
+        "value": 0.509599214195959,
+        "products": 24,
+        "gap": 4.982089933064082e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 42": {
+        "value": 0.5095992142353439,
+        "products": 19,
+        "gap": 3.330260271728959e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 43": {
+        "value": 0.5095992141840191,
+        "products": 21,
+        "gap": 5.4829110918427064e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 44": {
+        "value": 0.5095992142000425,
+        "products": 23,
+        "gap": 4.810785044802712e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 45": {
+        "value": 0.5095992142074478,
+        "products": 14,
+        "gap": 4.500266340448838e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 46": {
+        "value": 0.5095992141613539,
+        "products": 20,
+        "gap": 6.433508343559784e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 47": {
+        "value": 0.5095992141167359,
+        "products": 18,
+        "gap": 8.304877539845211e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 48": {
+        "value": 0.5095992141476986,
+        "products": 19,
+        "gap": 7.006223961438903e-11,
+        "max_rel_drop": 0.0
+      },
+      "random 49": {
+        "value": 0.50959921423306,
+        "products": 19,
+        "gap": 3.425988833208501e-11,
+        "max_rel_drop": 0.0
+      }
+    },
+    "certificates": {
+      "identity (trivial r lambda_max)": {
+        "c": 0.4907605432230726,
+        "kron_max": 12.0,
+        "upper_bound": 5.889126518676871
+      },
+      "nearest Kronecker, damp 0": {
+        "c": 2.7928131362412763,
+        "kron_max": 0.49217201996672505,
+        "upper_bound": 1.3745444826534734
+      },
+      "nearest Kronecker, damp 0.0001": {
+        "c": 2.4850384609951925,
+        "kron_max": 0.49234981143044654,
+        "upper_bound": 1.22350821766839
+      },
+      "nearest Kronecker, damp 0.001": {
+        "c": 1.7985865100131304,
+        "kron_max": 0.4939552335417788,
+        "upper_bound": 0.8884212195986286
+      },
+      "nearest Kronecker, damp 0.01": {
+        "c": 1.168120386991957,
+        "kron_max": 0.5105340495011665,
+        "upper_bound": 0.5963652314758736
+      },
+      "nearest Kronecker, damp 0.1": {
+        "c": 0.8333392540989054,
+        "kron_max": 0.7287816937016239,
+        "upper_bound": 0.6073223930302483
+      },
+      "nearest Kronecker, damp 1": {
+        "c": 0.25017865306095133,
+        "kron_max": 8.157206596364045,
+        "upper_bound": 2.040758959018264
+      },
+      "nearest Kronecker, damp 10": {
+        "c": 0.008266777914765669,
+        "kron_max": 607.0363016887728,
+        "upper_bound": 5.018234292261777
+      }
+    },
+    "checks": [
+      {
+        "name": "mlp-c-fc 16x12: polar ascent never decreases",
+        "passed": true,
+        "detail": "largest relative drop 0.0e+00"
+      },
+      {
+        "name": "mlp-c-fc 16x12: all runs at a fixed point",
+        "passed": true,
+        "detail": "largest gap 1.0e-10"
+      },
+      {
+        "name": "mlp-c-fc 16x12: lambda_max <= lower (eigenvector start)",
+        "passed": true,
+        "detail": "5.095992e-01 vs 4.907605e-01"
+      },
+      {
+        "name": "mlp-c-fc 16x12: lower <= every certificate",
+        "passed": true,
+        "detail": "lower 5.095992e-01, smallest certificate 5.963652e-01"
+      }
+    ]
+  },
+  "corners": {
+    "2x2": {
+      "exact": 0.2136732038089108,
+      "polar_ascent_best": 0.2136732038088314,
+      "check": {
+        "name": "mlp-c-fc 16x12: 2 x 2 polar ascent reaches the exact L_op",
+        "passed": true,
+        "detail": "exact 2.13673204e-01, polar ascent 2.13673204e-01"
+      }
+    },
+    "1xn": {
+      "lambda_max": 0.15424662035913617,
+      "polar_ascent": 0.15424662035913572,
+      "check": {
+        "name": "mlp-c-fc 16x12: 1 x n polar ascent = lambda_max",
+        "passed": true,
+        "detail": "lambda_max 1.54246620e-01, polar ascent 1.54246620e-01"
+      }
+    }
+  },
+  "failures": []
+}

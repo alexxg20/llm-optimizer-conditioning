@@ -102,6 +102,7 @@ logs are in the repository unless marked. "Test" names the test in `tests/` that
 | number of windows (±1.5% from W = 16 on) | `gd_l2/L/run_wstudy.sh` | `gd_l2/L/results/W_study_918/` | `gd_l2/L/logs/logs_wstudy.txt` | `test_results` |
 | random starts (same value) | `gd_l2/L/run_check_now.sh` (steps 765, 1530); one `gd_l2.L.run_power --seed 1` run at step 918 | `gd_l2/L/results/warm_check/` | `gd_l2/L/logs/logs_w128_random.txt`, `logs_warm_check.txt` | `test_results` |
 | evaluation data (10.01–10.50 at step 1530) | `gd_l2/L/run_data.sh` | `gd_l2/L/results/data_*/` | `gd_l2/L/logs/run_data_1530.txt` | `test_results` |
+| sampling error of λ_max (±1.8% for lm_head, 1–4% for layer 11; 4 disjoint window sets) | `gd_l2/L/run_sampling.sh` | `gd_l2/L/results/sampling_val/`, `gd_l2/L/results/sampling_L11/` | `gd_l2/L/logs/run_sampling.txt` | |
 | lm_head caps GD's step (the six layer-11 matrices) | `gd_l2/L/run_groups.sh`; c_k and c_proj by `scripts/run_geometry_sweep.sh` | `gd_l2/L/results/groups/` | `gd_l2/L/logs/run_groups.txt`, `cv_structure_1530_attn-c-{k,proj}.txt` | |
 | μ and κ₂ of lm_head over training | `gd_l2.mu.mu_structure`, `gd_l2.mu.mu_by_frequency` | `gd_l2/mu/results/mu_structure/stepNNNNNN/` | `gd_l2/mu/logs/mu_structure_*.txt`, `mu_by_frequency_*.txt` | |
 | G of lm_head is full rank | `gd_l2.mu.jacobian_nullspace` | `gd_l2/mu/results/jacobian_nullspace/step001530/` | `gd_l2/mu/logs/jacobian_nullspace_1530.txt` | |
@@ -111,7 +112,8 @@ logs are in the repository unless marked. "Test" names the test in `tests/` that
 | κ∞ ≥ 7.0 × 10¹⁶ at step 918 | `sign_linf.muinf_rows --mode full` | `sign_linf/results/linf_bounds/step000918/muinf_rows.json` | `sign_linf/logs/muinf_rows_918.txt` | |
 | L∞ at step 1530: [6,328, 29,480] | `sign_linf.linf_smooth --mode full`, then `sign_linf.linf_bounds --mode full` | `sign_linf/results/linf/full_lm_head_20261211-175028.json`, `sign_linf/results/linf_bounds/step001530/linf_bounds.json` | `sign_linf/logs/linf_full_1530.txt`, `linf_bounds_1530.txt` | `test_results` |
 | κ∞ ≥ 7.54 × 10¹⁶ at step 1530 | `sign_linf.muinf_rows --mode full` | `sign_linf/results/linf_bounds/step001530/muinf_rows.json` | `sign_linf/logs/muinf_rows_1530.txt` | |
-| Muon's L_op, layers 11 and 5 | `muon_op/run_opnorm.sh` (`MODE=full`, `kfac`, `nkp`, `cert`, `cert2`; `LAYER=5`) | `muon_op/results/opnorm/` (not yet in the repository) | `muon_op/logs/opnorm_*.txt` | |
+| Muon's L_op, layers 11 and 5 | `muon_op/run_opnorm.sh` (`MODE=full`, `kfac`, `nkp`, `cert`, `cert2`; `LAYER=5`) | `muon_op/results/opnorm/step001530_L<layer>_<matrix>/` | `muon_op/logs/opnorm_*_1530.txt` | |
+| Muon's L_op of the unembedding: [13.04, 65.26] at step 1530, [14.74, 72.77] at 918 | `muon_op/run_lmhead.sh` | `muon_op/results/opnorm/step00{0918,1530}_lm-head/lmhead.json` | `muon_op/logs/opnorm_lmhead.txt` | |
 | Adam's geometry (κ̃, sharpness) | `adam.adam_conditioning` | `adam/results/adam_conditioning/stepNNNNNN/` | `adam/logs/adam_conditioning_*.txt` | |
 | one step on the quadratic (74–331×) | `one_step.direction_curvature` | `one_step/results/direction_curvature/` | `one_step/logs/direction_curvature_*.txt` | `test_results` |
 | the six figures | `figures.make_figures` | `figures/*.png` | | `test_self_checks` |

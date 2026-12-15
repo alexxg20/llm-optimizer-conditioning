@@ -1,0 +1,187 @@
+{
+  "config": {
+    "mode": "full",
+    "ckpt": "/home/ML_project/nano_gpt/weights/model_step001530.safetensors",
+    "step": 1530,
+    "shard": "/home/ML_project/analysis/fineweb10B/fineweb_val_000000.bin",
+    "params": [
+      "attn.c_q.weight",
+      "attn.c_k.weight",
+      "attn.c_v.weight",
+      "attn.c_proj.weight",
+      "mlp.c_fc.weight",
+      "mlp.c_proj.weight"
+    ],
+    "S": 4096,
+    "W": 128,
+    "sub": [
+      16,
+      12
+    ],
+    "restarts": 50,
+    "random": 2,
+    "iters": 30,
+    "tol": 0.0001,
+    "power_tol": 0.001,
+    "seed": 0,
+    "out": "results/opnorm"
+  },
+  "param": "transformer.h.11.mlp.c_fc.weight",
+  "shape": [
+    3072,
+    768
+  ],
+  "runs": {
+    "top eigenvector": {
+      "value": 0.7692315077541783,
+      "start_value": 0.495999189528954,
+      "products": 6,
+      "gap": 4.412042612058918e-05,
+      "converged": true,
+      "max_rel_drop": 0.0,
+      "values": [
+        0.495999189528954,
+        0.7550527182776169,
+        0.7663179337064026,
+        0.7683455130421625,
+        0.7689748651871877,
+        0.7692315077541783
+      ],
+      "minutes": 3.1290464480717977
+    },
+    "polar(g)": {
+      "value": 0.7689408058170896,
+      "start_value": 0.19395654399726084,
+      "products": 11,
+      "gap": 5.245829028253297e-05,
+      "converged": true,
+      "max_rel_drop": 0.0,
+      "values": [
+        0.19395654399726084,
+        0.6814202601568244,
+        0.736712553718196,
+        0.7539085617355379,
+        0.7604217734325042,
+        0.7633013956321961,
+        0.7649123548347478,
+        0.7665521238161894,
+        0.7678220586717152,
+        0.7685930770189959,
+        0.7689408058170896
+      ],
+      "minutes": 5.714166164398193
+    },
+    "random 0": {
+      "value": 0.7663166257108405,
+      "start_value": 0.003464538829967668,
+      "products": 14,
+      "gap": 8.637187751827878e-05,
+      "converged": true,
+      "max_rel_drop": 0.0,
+      "values": [
+        0.003464538829967668,
+        0.24462225912722543,
+        0.38853085388564707,
+        0.5197638558650656,
+        0.6373777694406788,
+        0.71083486960273,
+        0.7425517355169404,
+        0.7551804453922035,
+        0.7606479097239173,
+        0.7626531199380373,
+        0.763654682516369,
+        0.7649016271069972,
+        0.7659032835594847,
+        0.7663166257108405
+      ],
+      "minutes": 7.338897450764974
+    },
+    "random 1": {
+      "value": 0.7680498385611474,
+      "start_value": 0.0031356776504522345,
+      "products": 13,
+      "gap": 9.790962971012381e-05,
+      "converged": true,
+      "max_rel_drop": 0.0,
+      "values": [
+        0.0031356776504522345,
+        0.3629351805433611,
+        0.6331743771967846,
+        0.7095861019366863,
+        0.7411611947419738,
+        0.7539885466506419,
+        0.7591847133949287,
+        0.7616944352038217,
+        0.7631529321395386,
+        0.7646513893441392,
+        0.7664289600074303,
+        0.7675249800526605,
+        0.7680498385611474
+      ],
+      "minutes": 6.777163481712341
+    }
+  },
+  "power": {
+    "lambda_max": 0.49553140608612256,
+    "iterations": 18,
+    "rel_resid": 0.0008933850042945834
+  },
+  "gradient": {
+    "loss": 3.330686429515481,
+    "fro": 0.009325319620137724,
+    "nuclear": 0.051212043186067896,
+    "op": 0.009119783529727967,
+    "stable_rank": 1.0455827077329678,
+    "fd_check": {
+      "name": "mlp-c-fc: gradient vs central difference (4 windows)",
+      "passed": true,
+      "detail": "|g4| = 4.027322e-02; central differences at h0 = 7.45e-02, h0/4, h0/16: 4.028271e-02, 4.027510e-02, 4.025110e-02; relative errors 2.4e-04, 4.7e-05, 5.5e-04",
+      "g4_norm": 0.04027322173856811,
+      "h0": 0.0744911847250357,
+      "fd": [
+        0.04028270519963112,
+        0.04027510370789144,
+        0.04025109899713456
+      ],
+      "rel_errors": [
+        0.00023547808329249818,
+        4.6730041503727845e-05,
+        0.0005493164062501568
+      ]
+    },
+    "gd_curvature_along_g": 0.17411895462283883,
+    "gd_best_decrease": 0.0002497188953554601,
+    "gd_guaranteed_decrease": 8.774578659360676e-05
+  },
+  "best_start": "top eigenvector",
+  "muon_step": {
+    "curvature_along_polar_g": 0.19395654399726084,
+    "best_decrease": 0.00676098190151481,
+    "guaranteed_decrease_at_most": 0.001704736052055869
+  },
+  "lower": 0.7692315077541783,
+  "lower_over_lambda_max": 1.5523365387268453,
+  "trivial_upper": 380.5681198741421,
+  "agreeing_starts": 2,
+  "starts": 4,
+  "checks": [
+    {
+      "name": "mlp-c-fc: eigenvector start >= lambda_max",
+      "passed": true,
+      "detail": "4.959992e-01 vs 4.955314e-01"
+    },
+    {
+      "name": "mlp-c-fc: lower <= r lambda_max",
+      "passed": true,
+      "detail": "7.692315e-01 vs 3.805681e+02"
+    },
+    {
+      "name": "mlp-c-fc: polar ascent never decreases (beyond float32 rounding)",
+      "passed": true,
+      "detail": "largest relative drop 0.0e+00"
+    }
+  ],
+  "products": 63,
+  "product_minutes": 32.1226238767306,
+  "done": true
+}

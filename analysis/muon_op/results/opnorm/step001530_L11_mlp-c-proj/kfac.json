@@ -1,0 +1,113 @@
+{
+  "factors": {
+    "samples": 4,
+    "windows": 128,
+    "tokens": 524288,
+    "minutes": 1.3421153942743937
+  },
+  "mc_check": {
+    "top eigenvector": {
+      "truth": 0.27992524943715136,
+      "mc": 0.3059842066286577,
+      "se": 0.018147426127790304,
+      "ratio": 1.0930925568304517,
+      "z": 1.435958852126177
+    },
+    "best Q": {
+      "truth": 0.7511545712210976,
+      "mc": 0.8106771260762808,
+      "se": 0.05001433989594016,
+      "ratio": 1.079241419989526,
+      "z": 1.1901097760967323
+    },
+    "gradient": {
+      "truth": 2.7217096188021255e-06,
+      "mc": 3.077407926809132e-06,
+      "se": 2.2542691748755718e-07,
+      "ratio": 1.1306892937989308,
+      "z": 1.5778874677938142
+    }
+  },
+  "checks": {
+    "mc top eigenvector": {
+      "name": "mlp-c-proj: sampled-target estimate of <D, G D> at the top eigenvector (unbiased for the exact G)",
+      "passed": true,
+      "detail": "3.0598e-01 +- 1.8e-02 vs exact 2.7993e-01 (ratio 1.093, +1.4 standard errors)"
+    },
+    "mc best Q": {
+      "name": "mlp-c-proj: sampled-target estimate of <D, G D> at the best Q (unbiased for the exact G)",
+      "passed": true,
+      "detail": "8.1068e-01 +- 5.0e-02 vs exact 7.5115e-01 (ratio 1.079, +1.2 standard errors)"
+    },
+    "mc gradient": {
+      "name": "mlp-c-proj: sampled-target estimate of <D, G D> at the gradient (unbiased for the exact G)",
+      "passed": true,
+      "detail": "3.0774e-06 +- 2.3e-07 vs exact 2.7217e-06 (ratio 1.131, +1.6 standard errors)"
+    },
+    "drop": {
+      "name": "mlp-c-proj: polar ascent never decreases (beyond float32 rounding)",
+      "passed": true,
+      "detail": "largest relative drop 0.0e+00"
+    }
+  },
+  "model": {
+    "lambda_max_A": 80041.71294484002,
+    "lambda_max_B": 3.718985112097761e-06,
+    "stable_rank_A": 2.013055384142028,
+    "stable_rank_B": 37.996288867654805,
+    "kfac_lambda_max": 0.29767393878866266,
+    "kfac_lambda_max_over_exact": 1.0634051032809608,
+    "kfac_L_op": 0.38496967282883254,
+    "kfac_L_op_over_lambda_max": 1.293259579240985,
+    "exact_L_op_lower_over_lambda_max": 2.6834112775873273,
+    "cos_top_eigvec": 0.9281073442777338,
+    "at_phase1_vectors": {
+      "top eigenvector": {
+        "exact": 0.27992524943715136,
+        "kfac": 0.2843158152479485,
+        "kfac_over_exact": 1.0156847794889003
+      },
+      "best Q": {
+        "exact": 0.7511545712210976,
+        "kfac": 0.31855902264851077,
+        "kfac_over_exact": 0.4240925035317996
+      },
+      "gradient": {
+        "exact": 2.7217096188021255e-06,
+        "kfac": 2.888231647088333e-06,
+        "kfac_over_exact": 1.0611828782673358
+      }
+    }
+  },
+  "kfac_top_direction": {
+    "exact_curvature": 0.2652429339437579,
+    "over_lambda_max": 0.9475491563447195
+  },
+  "runs": {
+    "kfac": {
+      "value": 0.7522831114379457,
+      "start_value": 0.30399397212733625,
+      "products": 10,
+      "gap": 7.283871391093533e-05,
+      "converged": true,
+      "max_rel_drop": 0.0,
+      "values": [
+        0.30399397212733625,
+        0.695605335897151,
+        0.7348442046754957,
+        0.7441090820573204,
+        0.7476902092724378,
+        0.7495675398979071,
+        0.7507179871105218,
+        0.7514758663499452,
+        0.7519785461307189,
+        0.7522831114379457
+      ],
+      "minutes": 5.732830019791921
+    }
+  },
+  "products": 11,
+  "lower": 0.7522831114379457,
+  "improves_phase1": true,
+  "done": true
+}

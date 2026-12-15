@@ -1,0 +1,156 @@
+{
+  "estimator": "token",
+  "samples": 4,
+  "basis": "kfac",
+  "diag_pass_minutes": 1.9776482820510863,
+  "model_over_exact_E": {
+    "top eigenvector": 0.9845902119900202,
+    "best Q": 0.659727073216937,
+    "gradient": 1.0055946431496394,
+    "K-FAC maximiser": 0.9961122350204762,
+    "K-FAC top eigenvector": 0.9994899722779642,
+    "refit top eigenvector": 0.9862957525320528,
+    "refit maximiser": 0.9785603256951957
+  },
+  "scout": {
+    "0.25 0.03": {
+      "t": 0.25,
+      "damping": 0.03,
+      "theta": 3.2085540681354736,
+      "model_L_op": 0.02526662084906847,
+      "estimate": 0.0810693191133152,
+      "over_lower": 4.147140004566946,
+      "floor_over_lower": 1.2119776513338,
+      "minutes": 5.180483945210775
+    },
+    "0.25 0.09": {
+      "t": 0.25,
+      "damping": 0.09,
+      "theta": 1.1186917062169581,
+      "model_L_op": 0.049573185282526314,
+      "estimate": 0.05545711122631876,
+      "over_lower": 2.8369351934844467,
+      "floor_over_lower": 2.1837456510755477,
+      "minutes": 5.152229309082031
+    },
+    "0.5 0.03": {
+      "t": 0.5,
+      "damping": 0.03,
+      "theta": 7.0744398793728696,
+      "model_L_op": 0.01761903196765478,
+      "estimate": 0.12464478238792241,
+      "over_lower": 6.376263783330496,
+      "floor_over_lower": 1.055117859860201,
+      "minutes": 5.225779020786286
+    },
+    "0.5 0.09": {
+      "t": 0.5,
+      "damping": 0.09,
+      "theta": 3.380537548756385,
+      "model_L_op": 0.022882687124652242,
+      "estimate": 0.07735578304133119,
+      "over_lower": 3.9571722810068026,
+      "floor_over_lower": 1.071195000220525,
+      "minutes": 5.188679428895314
+    },
+    "0.25 0.3": {
+      "t": 0.25,
+      "damping": 0.3,
+      "theta": 0.666450959837648,
+      "model_L_op": 0.16755318656686286,
+      "estimate": 0.11166598201134226,
+      "over_lower": 5.712327008707165,
+      "floor_over_lower": 5.662880428264568,
+      "minutes": 5.16669143040975
+    }
+  },
+  "products": 118,
+  "blend": 0.25,
+  "damping": 0.09,
+  "scout_gain": 0.2504262073525845,
+  "whitening_check": {
+    "rayleigh": 0.41525932884507694,
+    "exact_over_model": 0.4152593288903898
+  },
+  "final": {
+    "blend": 0.25,
+    "damping": 0.09,
+    "steps": 60,
+    "theta": 1.1277258777239105,
+    "track": [
+      {
+        "k": 10,
+        "theta": 1.127419747258709
+      },
+      {
+        "k": 20,
+        "theta": 1.1277258018686112
+      },
+      {
+        "k": 30,
+        "theta": 1.1277258097485259
+      },
+      {
+        "k": 40,
+        "theta": 1.1277258619630668
+      },
+      {
+        "k": 50,
+        "theta": 1.1277258629091176
+      },
+      {
+        "k": 60,
+        "theta": 1.1277258777239105
+      }
+    ],
+    "kw_eps": 0.013942067678276363,
+    "kw_delta": 0.001,
+    "c_upper": 1.143671016436755,
+    "model_L_op": 0.049573185282526314,
+    "upper": 0.05669541520007445,
+    "estimate": 0.05590496388430703,
+    "minutes": 30.777977708975474
+  },
+  "polar": {
+    "value": 0.019547445472035668,
+    "start_value": 0.013549544988542458,
+    "products": 7,
+    "gap": 9.698512526270274e-05,
+    "converged": true,
+    "max_rel_drop": 0.0,
+    "minutes": 3.5683279514312742
+  },
+  "checks": {
+    "bracket": {
+      "name": "attn-c-proj: Phase 3 and 3b upper bounds >= new lower bound",
+      "passed": true,
+      "detail": "uppers 7.504260e-02, 5.669542e-02; lower 1.954825e-02"
+    },
+    "whitening": {
+      "name": "attn-c-proj: whitened operator at the best Q = exact / model there",
+      "passed": true,
+      "detail": "4.15259329e-01 vs 4.15259329e-01"
+    },
+    "c": {
+      "name": "attn-c-proj: c upper bound >= c at every known direction",
+      "passed": true,
+      "detail": "1.143671e+00 vs 8.611188e-01"
+    },
+    "drop": {
+      "name": "attn-c-proj: polar ascent never decreases (beyond float32 rounding)",
+      "passed": true,
+      "detail": "largest relative drop 0.0e+00"
+    }
+  },
+  "lower": 0.01954824747272564,
+  "upper": 0.05669541520007445,
+  "upper_from": "3b",
+  "upper_over_lower": 2.900281228748396,
+  "upper_over_lambda_max": 4.532663304142043,
+  "probability": 0.998,
+  "muon_over_gd_guaranteed": [
+    19.00639318436698,
+    55.123885378831
+  ],
+  "done": true
+}

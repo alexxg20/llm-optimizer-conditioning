@@ -64,6 +64,31 @@ not an ellipsoid, so L_op is not an eigenvalue: we bracket it.
   python -m muon_op.opnorm_bounds --mode cert  --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10
   python -m muon_op.opnorm_bounds --mode cert2 --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10
 
+--mode lmhead: the same question for the unembedding (lm_head, V x d = 50,304 x 768, r = 768), which this run trains
+  with Adam, not Muon: what would Muon's geometry give there, against GD and sign descent (Adam without averaging) on
+  the same block and the same gradient? On the windows of run_power.py, from cached hidden states
+  (prox_hvp.make_matvec_lmhead). In order, each saved to <out>/stepNNNNNN_lm-head/lmhead.json and skipped on a rerun:
+  0. checks of the product: symmetry, and <X, G X> against prox_hvp.lmhead_quadratic_forms (separate code)
+  1. lambda_max (power method; --init: warm start from an eigenvector of gd_l2/L/run_power.py)
+  2. gradient g of the mean loss (central-difference check) and the best one-step decrease along g, sign(g) and
+     polar(g) on the quadratic model, (g^T s)^2 / (2 s^T G s): 3 products
+  3. polar ascent from the top eigenvector, polar(g) and --random random starts: lower bound on L_op
+  4. rigorous upper bound, no eigensolver: u^T H_t u <= min(max_k p_tk, 1/2) ||u||^2 (H_t <= diag(p_t); and
+     Popoviciu: Var_p(u) <= (max u - min u)^2 / 4 <= 1/2 for a unit u), and the soft cap's slope is <= 1, so
+     G <= I (x) A_c with A_c = mean_t c_t h_t h_t^T, c_t = min(max_k p_tk, 1/2) max_k (1 - T_tk^2)^2, and
+     L_op <= L_op(I (x) A_c) = tr(A_c). One pass over the tokens (also b and A of step 5).
+  5. certificate as in --mode cert: Lanczos scout over the models I (x) A_c and (diag(b) + d max b I) (x) (A + d
+     lambda_max(A) I), b_k = mean_t p_tk (1 - T_tk^2)^2, A = mean_t h_t h_t^T, then --lanczos_steps steps at the best
+     and Kuczynski-Wozniakowski: L_op <= c L_op(M) with probability >= 1 - --kw_delta
+  6. comparison: guaranteed decrease ||g||^2 / (2 L) in each geometry's dual norm (GD: Frobenius and lambda_max;
+     sign: l1 and L_inf; Muon: nuclear and L_op), over the brackets, and the best one-step decreases of step 2.
+     L_inf comes from --linf LO HI, else sign_linf/results/linf_bounds/stepNNNNNN/linf_bounds.json.
+  This compares one step on the quadratic model at one checkpoint, not training runs.
+  python -m muon_op.opnorm_bounds --mode lmhead --ckpt $W8/model_step000918.safetensors --step 918 --shard $VAL10
+  python -m muon_op.opnorm_bounds --mode lmhead --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10 \
+      --linf 6328 26892 --linf_rigorous 29480
+  python -m muon_op.opnorm_bounds --mode lmhead_check     # only the CPU tests of steps 4 and 5, on small explicit G
+
 --layer L (default -1, the last block): the matrices of block L. For the last block the products run only that
   block and lm_head, from cached inputs. For an earlier block every product runs block L, all later blocks (with
   the U-net skip connections) and lm_head, and the earlier blocks are recomputed per window without gradients
@@ -85,7 +110,8 @@ from common.power_method import (diag_basis_maximiser, diag_basis_opnorm_max, di
                           kw_eps, lanczos_top, nearest_kronecker, polar, polar_ascent)
 
 p = argparse.ArgumentParser()
-p.add_argument("--mode", choices=["synthetic", "small", "full", "kfac", "nkp", "cert", "cert2"], default="synthetic")
+p.add_argument("--mode", choices=["synthetic", "small", "full", "kfac", "nkp", "cert", "cert2", "lmhead", "lmhead_check"],
+               default="synthetic")
 p.add_argument("--ckpt", help="weights (.safetensors), --mode small / full")
 p.add_argument("--step", type=int)
 p.add_argument("--shard")
@@ -123,10 +149,17 @@ p.add_argument("--no_model_start", action="store_true",
                help="cert2: skip polar ascent from the new model's maximiser (the new lower-bound start)")
 p.add_argument("--layer", type=int, default=-1,
                help="block whose matrices are analysed (default -1: the last, 11); results in ..._L<layer>_...")
+p.add_argument("--init", default=None, help="lmhead: warm start of the power method (an *_eigvec.npy of run_power.py)")
+p.add_argument("--linf", type=float, nargs=2, default=None, metavar=("LO", "HI"),
+               help="lmhead: bracket on L_inf of lm_head at this step (default: from sign_linf/results/linf_bounds)")
+p.add_argument("--linf_rigorous", type=float, default=None, help="lmhead: rigorous upper bound on L_inf, if HI is not")
+p.add_argument("--lm_dampings", type=float, nargs="+", default=[1.0, 0.1, 0.01, 0.001],
+               help="lmhead: dampings d of the model (diag(b) + d max b I) (x) (A + d lambda_max(A) I) to scout")
+p.add_argument("--chunk", type=int, default=1024, help="lmhead: tokens per chunk in the passes over the hidden states")
 p.add_argument("--seed", type=int, default=0)
 p.add_argument("--out", default="muon_op/results/opnorm")
 args = p.parse_args()
-FULL = args.mode in ("full", "kfac", "nkp", "cert", "cert2")
+FULL = args.mode in ("full", "kfac", "nkp", "cert", "cert2", "lmhead")
 args.S = args.S or (4096 if FULL else 1024)
 args.W = args.W or (128 if FULL else 4)
 args.params = args.params or (["attn.c_q.weight", "attn.c_k.weight", "attn.c_v.weight", "attn.c_proj.weight",
@@ -355,8 +388,156 @@ def strip(o):
     return o
 
 
+# ------------------------------------------------ the unembedding (--mode lmhead)
+# lm_head maps the final hidden state h_t (d) to logits z_t = 30 tanh(W h_t / 30) (V). For a direction X (V x d),
+# J_t X = D_t (X h_t) with D_t = diag(1 - T_t^2), T_t = tanh(W h_t / 30), and <X, G X> = mean_t u_t^T H_t u_t,
+# u_t = D_t X h_t, H_t = diag(p_t) - p_t p_t^T. Flattened row-major, J_t = diag(D_t) (x) h_t^T.
+
+
+def lmhead_factors(Wt, hs, chunk=1024):
+    """One pass over the hidden states hs (list of S x d tensors) for lm_head weights Wt (V x d):
+    A = mean h h^T; A_c = mean c_t h h^T with c_t = min(max_k p_tk, 1/2) max_k (1 - T_tk^2)^2, so that
+    G <= I (x) A_c; b_k = mean p_tk (1 - T_tk^2)^2, the output factor of the product model diag(b) (x) A.
+    Runs on Wt's device (CPU in the tests)."""
+    import torch
+    dev, (V, d) = Wt.device, Wt.shape
+    A = torch.zeros(d, d, dtype=torch.float64, device=dev)
+    Ac = torch.zeros(d, d, dtype=torch.float64, device=dev)
+    b = torch.zeros(V, dtype=torch.float64, device=dev)
+    N, c_sum = 0, 0.0
+    for h_all in hs:
+        for c0 in range(0, len(h_all), chunk):
+            H = h_all[c0 : c0 + chunk].to(dev, Wt.dtype)
+            T = torch.tanh(H @ Wt.T / 30)
+            P = torch.softmax(30 * T, dim=1)
+            D2 = (1 - T * T) ** 2
+            c = torch.clamp(P.max(1).values, max=0.5) * D2.max(1).values
+            H64 = H.double()
+            A += H64.T @ H64
+            Ac += (H64 * c.double()[:, None]).T @ H64
+            b += (P * D2).sum(0, dtype=torch.float64)
+            N += len(H)
+            c_sum += float(c.double().sum())
+            del T, P, D2
+    return {"A": (A / N).cpu().numpy(), "Ac": (Ac / N).cpu().numpy(), "b": (b / N).cpu().numpy(), "N": N,
+            "c_mean": c_sum / N}
+
+
+def diag_kron_whitened_op(Gop, sb, Am, shape):
+    """x -> M^-1/2 G M^-1/2 x for M = diag(1 / sb^2) (x) Am^-2, i.e. D -> diag(sb) G(diag(sb) D Am) Am."""
+    def op(x):
+        D = (sb[:, None] * np.asarray(x, dtype=np.float64).reshape(shape)) @ Am
+        Y = np.asarray(Gop(D.reshape(-1)), dtype=np.float64).reshape(shape)
+        return ((sb[:, None] * Y) @ Am).reshape(-1)
+    return op
+
+
+def lm_models(fac, dampings):
+    """The candidate models M = B (x) A for the certificate: name -> (diag of B, A (d x d)); B is diagonal."""
+    V = len(fac["b"])
+    models = {"identity": (np.ones(V), fac["Ac"])}
+    lamA = np.linalg.eigvalsh(fac["A"])[-1]
+    for dmp in dampings:
+        models[f"diag {dmp:g}"] = (fac["b"] + dmp * fac["b"].max(), fac["A"] + dmp * lamA * np.eye(len(fac["A"])))
+    return models
+
+
+def lm_model_parts(bd, Ad):
+    """(sb, Am, L_op(M)) of M = diag(bd) (x) Ad: M^-1/2 = diag(sb) (x) Am, L_op(M) = sum_i lambda_i(B) lambda_i(A)."""
+    lam, Vm = np.linalg.eigh((Ad + Ad.T) / 2)
+    assert lam.min() > 0 and bd.min() > 0, "singular model"
+    return 1 / np.sqrt(bd), (Vm / np.sqrt(lam)) @ Vm.T, kron_opnorm_max(bd, lam)
+
+
+def lmhead_explicit(W, Hs):
+    """Explicit G (V d x V d), float64, for small W (V x d) and hidden states Hs (N x d): the tests' reference."""
+    V, d = W.shape
+    G = np.zeros((V * d, V * d))
+    Hts = []
+    for h in Hs:
+        T = np.tanh(W @ h / 30)
+        p_ = np.exp(30 * T - (30 * T).max())
+        p_ /= p_.sum()
+        Ht = np.diag(p_) - np.outer(p_, p_)
+        J = np.kron(np.diag(1 - T * T), h[None, :])
+        G += J.T @ Ht @ J
+        Hts.append((p_, Ht))
+    return G / len(Hs), Hts
+
+
+def lmhead_synthetic():
+    """CPU tests of steps 4 and 5 of --mode lmhead on small explicit operators."""
+    import torch
+    res = []
+    # the bound on the softmax Hessian, on the cases that make it tight
+    worst = 0.0
+    cases = [np.array([0.5, 0.5]), np.array([0.9, 0.1]), np.array([1.0, 0.0, 0.0])] + \
+            [np.ones(k) / k for k in range(2, 12)] + [rng.dirichlet(np.full(20, a)) for a in (0.01, 0.1, 1, 10) for _ in range(25)]
+    for p_ in cases:
+        lm = np.linalg.eigvalsh(np.diag(p_) - np.outer(p_, p_))[-1]
+        worst = max(worst, lm - min(p_.max(), 0.5))
+    res.append(check("lm. lambda_max(diag(p) - p p^T) <= min(max p, 1/2)", worst <= 1e-12,
+                     f"largest excess over {len(cases)} distributions {worst:.1e} (two-point (1/2, 1/2): equality)"))
+    for (V, d, N, scale) in [(9, 4, 40, 3.0), (6, 6, 30, 20.0), (11, 3, 25, 0.5)]:
+        lab = f"lm {V}x{d}"
+        W = scale * rng.standard_normal((V, d)) / np.sqrt(d)
+        Hs = rng.standard_normal((N, d)) * rng.uniform(0.3, 3, (N, 1))
+        G, Hts = lmhead_explicit(W, Hs)
+        hs = [torch.from_numpy(Hs[: N // 2]), torch.from_numpy(Hs[N // 2 :])]          # two "windows"
+        fac = lmhead_factors(torch.from_numpy(W), hs, chunk=7)
+        T = np.tanh(Hs @ W.T / 30)
+        P = np.exp(30 * T - (30 * T).max(1, keepdims=True))
+        P /= P.sum(1, keepdims=True)
+        c = np.minimum(P.max(1), 0.5) * ((1 - T * T) ** 2).max(1)
+        ref = {"A": Hs.T @ Hs / N, "Ac": (Hs * c[:, None]).T @ Hs / N, "b": (P * (1 - T * T) ** 2).mean(0)}
+        err = max(np.abs(fac[k] - v).max() / np.abs(v).max() for k, v in ref.items())
+        res.append(check(f"{lab}: lmhead_factors = explicit formulas (chunks across windows)", err < 1e-12,
+                         f"largest relative difference {err:.1e}"))
+        Mid = np.kron(np.eye(V), fac["Ac"])
+        lmin = float(np.linalg.eigvalsh(Mid - G)[0])
+        res.append(check(f"{lab}: G <= I (x) A_c", lmin >= -1e-12 * np.abs(G).max(), f"smallest eigenvalue {lmin:.2e}"))
+        Gop = lambda x, G=G: G @ x
+        ev, evec = np.linalg.eigh(G)
+        lmax = float(ev[-1])
+        lower = max(polar_ascent(Gop, Q0, (V, d), iters=500, tol=1e-12)["value"]
+                    for Q0 in [evec[:, -1].reshape(V, d)] + [rng.standard_normal((V, d)) for _ in range(40)])
+        tr = float(np.trace(fac["Ac"]))
+        res.append(check(f"{lab}: lambda_max <= polar ascent <= tr(A_c)", lmax <= lower * (1 + 1e-10) and lower <= tr,
+                         f"{lmax:.6e} <= {lower:.6e} <= {tr:.6e}"))
+        for mname, (bd, Ad) in lm_models(fac, [1.0, 0.01]).items():
+            Ad = Ad + (1e-9 * np.trace(Ad) / d * np.eye(d) if mname == "identity" else 0)
+            sb, Am, Lm = lm_model_parts(bd, Ad)
+            Wh = np.kron(np.diag(sb), Am)
+            e1 = np.stack([diag_kron_whitened_op(Gop, sb, Am, (V, d))(np.eye(V * d)[i]) for i in range(V * d)], 1)
+            e2 = Wh @ G @ Wh
+            cexact = float(np.linalg.eigvalsh(e2)[-1])
+            M = np.kron(np.diag(bd), Ad)
+            Dm = kron_maximiser(np.diag(bd), Ad)
+            res += [check(f"{lab} {mname}: whitened operator = explicit M^-1/2 G M^-1/2",
+                          np.linalg.norm(e1 - e2) <= 1e-10 * np.linalg.norm(e2),
+                          f"relative difference {np.linalg.norm(e1 - e2) / np.linalg.norm(e2):.1e}"),
+                    check(f"{lab} {mname}: L_op(M) closed form attained and not exceeded by polar ascent on M",
+                          abs(Dm.reshape(-1) @ M @ Dm.reshape(-1) - Lm) <= 1e-9 * Lm and
+                          polar_ascent(lambda x: M @ x, rng.standard_normal((V, d)), (V, d), iters=300,
+                                       tol=1e-12)["value"] <= Lm * (1 + 1e-9),
+                          f"{Lm:.6e}"),
+                    check(f"{lab} {mname}: certificate c L_op(M) >= lower bound", cexact * Lm >= lower * (1 - 1e-10),
+                          f"{cexact * Lm:.6e} (c = {cexact:.4f}) vs {lower:.6e}")]
+            if mname == "identity":
+                res.append(check(f"{lab}: identity model has c <= 1", cexact <= 1 + 1e-6, f"c = {cexact:.6f}"))
+    return res
+
+
 out_root = Path(args.out)
 out_root.mkdir(parents=True, exist_ok=True)
+if args.mode in ("lmhead", "lmhead_check"):
+    lm_syn = lmhead_synthetic()
+    (out_root / "lmhead_synthetic.json").write_text(json.dumps(strip({"results": lm_syn, "failures": list(failures)}),
+                                                               indent=2))
+    log(f"lmhead tests: {len(failures)} failures; saved {out_root / 'lmhead_synthetic.json'}")
+    if args.mode == "lmhead" and failures:
+        log("not running on the checkpoint: the tests failed")
+        sys.exit(1)
 syn = synthetic()
 (out_root / "synthetic.json").write_text(json.dumps(strip({"config": vars(args), "results": syn,
                                                            "failures": list(failures)}), indent=2))
@@ -1478,6 +1659,274 @@ if args.mode == "cert2":
               f"{rec['muon_over_gd_guaranteed'][0]:8.1f} - {rec['muon_over_gd_guaranteed'][1]:6.1f} {rec['products']:>8}")
     print(f"(upper: the smaller of Phase 3 and 3b; probability >= {1 - 2 * args.kw_delta:g} where Phase 3b ran its "
           f"final Lanczos, else {1 - args.kw_delta:g}; Kuczynski-Wozniakowski)")
+
+if args.mode == "lmhead":
+    import torch
+    from common.load import load_model
+    from common.power_method import power_iteration
+    from common.prox_hvp import cache_hidden, lmhead_loss_grad, lmhead_quadratic_forms, make_matvec_lmhead
+
+    assert args.ckpt and args.step is not None and args.shard, "--mode lmhead needs --ckpt, --step, --shard"
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.set_float32_matmul_precision("highest")
+    header = np.fromfile(args.shard, dtype=np.int32, count=256)
+    assert header[0] == 20240520 and header[1] == 1, "not a valid shard"
+    tokens = np.fromfile(args.shard, dtype=np.uint16, count=int(header[2]), offset=256 * 4)
+    attn_blocksize = int(64 * ((args.step / 1530 * (1792 - 64) + 64) // 64))
+    starts = np.linspace(0, len(tokens) - args.S - 1, args.W).astype(int)     # same windows as run_power.py
+    windows = [torch.from_numpy(tokens[s : s + args.S].astype(np.int64)).cuda() for s in starts]
+    targets = [torch.from_numpy(tokens[s + 1 : s + args.S + 1].astype(np.int64)).cuda() for s in starts]
+    model = load_model(args.ckpt, bf16_embeddings=True)
+    model.requires_grad_(False)
+    Wt = model.lm_head.weight.detach().float()           # stored in bf16 by the checkpoint: float() is exact
+    m, n = Wt.shape
+    nn, r = m * n, min(m, n)
+    hs = cache_hidden(model, windows, attn_blocksize)
+    del model
+    torch.cuda.empty_cache()
+    log(f"lmhead: lm_head {m} x {n} (n = {nn:,}, r = {r}); {len(hs)} windows x {args.S} tokens cached")
+    outdir = out_root / f"step{args.step:06d}_lm-head"
+    outdir.mkdir(parents=True, exist_ok=True)
+    fjson = outdir / "lmhead.json"
+    rec = json.loads(fjson.read_text()) if fjson.exists() else {}
+    rec |= {"config": vars(args), "shape": [int(m), int(n)]}
+    save = lambda: fjson.write_text(json.dumps(strip(rec), indent=2))
+    nprod = {"k": 0, "sec": 0.0}
+    mv_raw, _ = make_matvec_lmhead(Wt, hs)
+
+    def mv(x):
+        """G x in float64 numpy; the product itself runs in float32 on the GPU."""
+        ts = time.time()
+        y = mv_raw(np.asarray(x, dtype=np.float32)).astype(np.float64)
+        nprod["k"] += 1
+        nprod["sec"] += time.time() - ts
+        if nprod["k"] == 1:
+            log(f"   first product: {time.time() - ts:.0f} s; peak GPU memory {torch.cuda.max_memory_allocated() / 2**30:.1f} GiB")
+        return y
+
+    def quad(X):
+        """<X, G X> by prox_hvp.lmhead_quadratic_forms: the Gauss-Newton form from the logits, no jvp/vjp."""
+        return lmhead_quadratic_forms(Wt, hs, targets, torch.from_numpy(np.asarray(X, dtype=np.float32)).cuda(),
+                                      args.chunk)[0]
+
+    # 0. the product against separate code
+    if "product_checks" not in rec:
+        rng0 = np.random.default_rng([args.seed, 7])
+        U_, V_ = rng0.standard_normal((2, m, n))
+        GU, GV = mv(U_.reshape(-1)), mv(V_.reshape(-1))
+        uGu, vGu, uGv = float(U_.reshape(-1) @ GU), float(V_.reshape(-1) @ GU), float(U_.reshape(-1) @ GV)
+        q_u = quad(U_)
+        rec["product_checks"] = {"symmetry": abs(vGu - uGv) / abs(uGv), "quadratic_form_vs_separate_code":
+                                 abs(uGu - q_u) / abs(q_u), "uGu": uGu, "uGu_separate": q_u}
+        save()
+    pc = rec["product_checks"]
+    rec["checks"] = [check("lm_head: product symmetric", pc["symmetry"] < 1e-5, f"relative asymmetry {pc['symmetry']:.1e}"),
+                     check("lm_head: <X, G X> = lmhead_quadratic_forms", pc["quadratic_form_vs_separate_code"] < 1e-5,
+                           f"{pc['uGu']:.8e} vs {pc['uGu_separate']:.8e}")]
+
+    # 1. lambda_max
+    if "power" in rec and (outdir / "top_eigvec.npy").exists():
+        v = np.load(outdir / "top_eigvec.npy").astype(np.float64)
+    else:
+        log("lm_head: 1. top eigenvector of G (power method)")
+        v0 = np.load(args.init).astype(np.float32).reshape(-1) if args.init else None
+        hist, v = power_iteration(lambda x: mv(x).astype(np.float32), nn, iters=100, tol=args.power_tol,
+                                  seed=args.seed, v0=v0)
+        np.save(outdir / "top_eigvec.npy", v.astype(np.float32))
+        rec["power"] = {"lambda_max": hist["lambda"][-1], "iterations": len(hist["lambda"]),
+                        "rel_resid": hist["rel_resid"][-1], "init": args.init}
+        save()
+    lmax = rec["power"]["lambda_max"]
+    log(f"lm_head: lambda_max = {lmax:.6e}; so {lmax:.6e} <= L_op <= {r * lmax:.6e} (r = {r})")
+    sweep = sorted(f for d_ in ("gd_l2/L/results/checkpoints", "results/checkpoints")      # new layout, old flat one
+                   for f in Path(d_).glob(f"step{args.step:06d}_lm-head_*.json"))
+    if sweep and (args.S, args.W) == (4096, 128):                       # the sweep's windows
+        ref = json.loads(sweep[-1].read_text())["config"]["lambda_max"]
+        rec["checks"].append(check("lm_head: lambda_max = gd_l2/L sweep", abs(lmax - ref) <= 2e-3 * ref,
+                                   f"{lmax:.6e} vs {ref:.6e} ({sweep[-1].name})"))
+
+    # 2. gradient and the best one-step decrease along g, sign(g), polar(g)
+    if "gradient" in rec and (outdir / "grad.npy").exists():
+        g = np.load(outdir / "grad.npy").astype(np.float64)
+    else:
+        log("lm_head: 2. gradient on all windows")
+        loss, gt = lmhead_loss_grad(Wt, hs, targets, args.chunk, want_grad=True)
+        g = gt.double().cpu().numpy()
+        ng = float(np.linalg.norm(g))
+        u = torch.from_numpy((g / ng).astype(np.float32)).cuda()
+        h0 = 3e-3 / ng
+        fds = []
+        for h in (h0, h0 / 4):
+            lp = lmhead_loss_grad(Wt + h * u, hs, targets, args.chunk)[0]
+            lm_ = lmhead_loss_grad(Wt - h * u, hs, targets, args.chunk)[0]
+            fds.append((lp - lm_) / (2 * h))
+        sv = np.linalg.svd(g, compute_uv=False)
+        dirs = {"gd": g, "sign": np.sign(g), "muon": polar(g)}
+        dual = {"gd": ng ** 2, "sign": float(np.abs(g).sum()) ** 2, "muon": float(sv.sum()) ** 2}
+        curv = {k: float(D.reshape(-1) @ mv(D.reshape(-1))) for k, D in dirs.items()}
+        rec["gradient"] = {"loss": loss, "fro": ng, "l1": float(np.abs(g).sum()), "nuclear": float(sv.sum()),
+                           "op": float(sv[0]), "stable_rank": ng ** 2 / sv[0] ** 2,
+                           "fd": fds, "fd_rel_errors": [abs(f - ng) / ng for f in fds],
+                           "phi_n": dual["sign"] / ng ** 2, "phi_r": dual["muon"] / ng ** 2,
+                           "curvature": curv, "dual_sq": dual,
+                           "best_decrease": {k: dual[k] ** 2 / (2 * curv[k]) if k == "gd" else dual[k] / (2 * curv[k])
+                                             for k in dirs}}
+        # gd: (g^T g)^2 / (2 g^T G g); sign: (g^T sign g)^2 / (2 sign^T G sign) = ||g||_1^2 / (2 ...); muon: ||g||_*^2 / (2 ...)
+        np.save(outdir / "grad.npy", g.astype(np.float32))
+        save()
+    gr = rec["gradient"]
+    rec["checks"].append(check("lm_head: gradient vs central difference", min(gr["fd_rel_errors"]) <= 1e-2,
+                               "relative errors " + ", ".join(f"{e:.1e}" for e in gr["fd_rel_errors"])))
+    log(f"lm_head: loss {gr['loss']:.6f}; |g|_F {gr['fro']:.4e}, |g|_1 {gr['l1']:.4e}, |g|_* {gr['nuclear']:.4e}; "
+        f"phi n = {gr['phi_n']:.4e}, phi r = {gr['phi_r']:.4e}")
+
+    # 3. polar ascent: lower bound on L_op
+    rec.setdefault("runs", {})
+    rng_p = np.random.default_rng([args.seed, 11])
+    starts_ = {"top eigenvector": v.reshape(m, n), "polar(g)": polar(g)}
+    starts_ |= {f"random {i}": rng_p.standard_normal((m, n)) for i in range(args.random)}
+    for sname, Q0 in starts_.items():
+        if sname in rec["runs"]:
+            continue
+        log(f"lm_head: 3. polar ascent from {sname}")
+        ts = time.time()
+        res = polar_ascent(mv, Q0, (m, n), iters=args.iters, tol=args.tol, log=log)
+        best_before = max((r_["value"] for r_ in rec["runs"].values()), default=-np.inf)
+        rec["runs"][sname] = {"value": res["value"], "start_value": res["values"][0], "products": res["products"],
+                              "gap": res["gap"], "converged": bool(res["gap"] < args.tol),
+                              "max_rel_drop": res["max_rel_drop"], "values": res["values"],
+                              "minutes": (time.time() - ts) / 60}
+        if res["value"] > best_before:
+            np.save(outdir / "best_Q.npy", res["Q"].astype(np.float32))
+            rec["best_start"] = sname
+        save()
+        log(f"   {sname}: {res['values'][0]:.6e} -> {res['value']:.6e} in {res['products']} products, gap {res['gap']:.1e}")
+    lower = max(r_["value"] for r_ in rec["runs"].values())
+    drop = max(r_["max_rel_drop"] for r_ in rec["runs"].values())
+    rec["checks"] += [check("lm_head: eigenvector start >= lambda_max",
+                            rec["runs"]["top eigenvector"]["start_value"] >= lmax * (1 - 1e-4),
+                            f"{rec['runs']['top eigenvector']['start_value']:.6e} vs {lmax:.6e}"),
+                      check("lm_head: polar ascent never decreases (beyond float32 rounding)", drop < 1e-5,
+                            f"largest relative drop {drop:.1e}")]
+    log(f"lm_head: L_op >= {lower:.6e} = {lower / lmax:.3f} lambda_max (best start '{rec['best_start']}')")
+
+    # 4. rigorous upper bound G <= I (x) A_c, and the factors of step 5
+    ffac = outdir / "factors.npz"
+    if ffac.exists():
+        fac = dict(np.load(ffac))
+    else:
+        log("lm_head: 4. factors A, A_c, b (one pass over the tokens)")
+        fac = lmhead_factors(Wt, hs, args.chunk)
+        np.savez(ffac, A=fac["A"], Ac=fac["Ac"], b=fac["b"], N=fac["N"], c_mean=fac["c_mean"])
+    upper0 = float(np.trace(fac["Ac"]))
+    rec["rigorous_upper"] = {"trace_Ac": upper0, "trace_A": float(np.trace(fac["A"])), "c_mean": float(fac["c_mean"]),
+                             "lambda_max_Ac": float(np.linalg.eigvalsh(fac["Ac"])[-1])}
+    save()
+    rec["checks"] += [check("lm_head: lambda_max <= lambda_max(A_c) (from G <= I (x) A_c)",
+                            lmax <= rec["rigorous_upper"]["lambda_max_Ac"] * (1 + 1e-5),
+                            f"{lmax:.6e} vs {rec['rigorous_upper']['lambda_max_Ac']:.6e}"),
+                      check("lm_head: lower <= tr(A_c)", lower <= upper0 * (1 + 1e-5), f"{lower:.6e} vs {upper0:.6e}")]
+    log(f"lm_head: L_op <= tr(A_c) = {upper0:.6e} = {upper0 / lmax:.2f} lambda_max (rigorous; mean c_t "
+        f"{float(fac['c_mean']):.3f}, tr A = {np.trace(fac['A']):.4e})")
+
+    # 5. certificate: Lanczos on M^-1/2 G M^-1/2 for the best of the candidate models
+    models = lm_models(fac, args.lm_dampings)
+    Ad_id = models["identity"][1] + 1e-9 * np.trace(models["identity"][1]) / n * np.eye(n)
+    models["identity"] = (models["identity"][0], Ad_id)
+    Qb = np.load(outdir / "best_Q.npy").astype(np.float64)
+    tq = lower
+    rec.setdefault("scout", {})
+    for mi, (mname, (bd, Ad)) in enumerate(models.items()):
+        if mname in rec["scout"]:
+            continue
+        sb, Am, Lm = lm_model_parts(bd, Ad)
+        floor = tq / float(np.sum((bd[:, None] * Qb) * (Qb @ Ad)))          # c >= exact / model at the best Q
+        ts = time.time()
+        th, _, _ = lanczos_top(diag_kron_whitened_op(mv, sb, Am, (m, n)), nn, args.scout_steps,
+                               np.random.default_rng([args.seed, 21, mi]), log=lambda s_: None)
+        rec["scout"][mname] = {"theta": th, "model_L_op": Lm, "estimate": th * Lm, "floor": floor * Lm,
+                               "minutes": (time.time() - ts) / 60}
+        save()
+        log(f"   scout {mname}: c ~ {th:.4e} after {args.scout_steps} steps, model L_op {Lm:.4e}, certificate ~ "
+            f"{th * Lm:.4e} = {th * Lm / lower:.3f} x lower (floor {floor * Lm / lower:.3f})")
+    best_m = min(rec["scout"], key=lambda k: rec["scout"][k]["estimate"])
+    if "final" not in rec or rec["final"]["model"] != best_m:
+        bd, Ad = models[best_m]
+        sb, Am, Lm = lm_model_parts(bd, Ad)
+        op = diag_kron_whitened_op(mv, sb, Am, (m, n))
+        Y = (Qb / sb[:, None]) @ np.linalg.inv(Am)                          # M^1/2 Q: <Y, op Y> / <Y, Y> = exact / model
+        ry = float(Y.reshape(-1) @ op(Y.reshape(-1))) / float(np.sum(Y * Y))
+        k = args.lanczos_steps
+        log(f"lm_head: 5. {k} Lanczos steps on the whitened operator of model '{best_m}'")
+        ts = time.time()
+        th, track, _ = lanczos_top(op, nn, k, np.random.default_rng([args.seed, 999]), log=log)
+        eps = kw_eps(nn, k, args.kw_delta)
+        rec["final"] = {"model": best_m, "steps": k, "theta": th, "track": track, "kw_eps": eps,
+                        "kw_delta": args.kw_delta, "c_upper": th / (1 - eps), "model_L_op": Lm,
+                        "upper": th / (1 - eps) * Lm, "whitening_rayleigh": ry,
+                        "exact_over_model": tq / float(np.sum((bd[:, None] * Qb) * (Qb @ Ad))),
+                        "minutes": (time.time() - ts) / 60}
+        save()
+    fin = rec["final"]
+    upper_p = min(fin["upper"], upper0)
+    rec["checks"] += [check("lm_head: whitened operator at the best Q = exact / model there",
+                            abs(fin["whitening_rayleigh"] - fin["exact_over_model"]) <= 1e-4 * fin["exact_over_model"],
+                            f"{fin['whitening_rayleigh']:.8e} vs {fin['exact_over_model']:.8e}"),
+                      check("lm_head: c upper bound >= c at the best Q", fin["c_upper"] >= fin["exact_over_model"],
+                            f"{fin['c_upper']:.6e} vs {fin['exact_over_model']:.6e}"),
+                      check("lm_head: probabilistic upper >= lower", upper_p >= lower, f"{upper_p:.6e} vs {lower:.6e}")]
+    log(f"lm_head: {lower:.4e} <= L_op <= {upper_p:.4e} (probability >= {1 - args.kw_delta:g}; model '{fin['model']}', "
+        f"c <= {fin['c_upper']:.4e}); rigorous L_op <= {upper0:.4e}")
+
+    # 6. comparison on this block and this gradient
+    if args.linf:
+        lin_lo, lin_hi = args.linf
+        lin_rig, lin_src = args.linf_rigorous or lin_hi, "--linf"
+    else:
+        cand = [Path(d_) / f"step{args.step:06d}" / "linf_bounds.json"
+                for d_ in ("sign_linf/results/linf_bounds", "results/linf_bounds")]            # new layout, old flat one
+        fl = next((f for f in cand if f.exists()), cand[0])
+        assert fl.exists(), f"no L_inf bracket for step {args.step}: pass --linf LO HI (no {' or '.join(map(str, cand))})"
+        jl = json.loads(fl.read_text())
+        lin_lo, lin_hi, lin_rig, lin_src = jl["lower_bound"]["value"], jl["upper_bound"], jl["structural_bound"], str(fl)
+    brk = {"gd": (lmax, lmax, lmax), "sign": (lin_lo, lin_hi, lin_rig), "muon": (lower, upper_p, upper0)}
+    dual = gr["dual_sq"]
+    gd_g = dual["gd"] / (2 * lmax)
+    cmp_ = {}
+    for k_, (lo, hi, rig) in brk.items():
+        cmp_[k_] = {"L_lower": lo, "L_upper": hi, "L_upper_rigorous": rig, "dual_sq": dual[k_],
+                    "guaranteed": [dual[k_] / (2 * hi), dual[k_] / (2 * lo)],
+                    "guaranteed_rigorous_low": dual[k_] / (2 * rig),
+                    "guaranteed_over_gd": [dual[k_] / (2 * hi) / gd_g, dual[k_] / (2 * lo) / gd_g],
+                    "best_decrease": gr["best_decrease"][k_],
+                    "best_over_gd": gr["best_decrease"][k_] / gr["best_decrease"]["gd"]}
+    ms, sg = cmp_["muon"], cmp_["sign"]
+    ratio_g = [ms["guaranteed"][0] / sg["guaranteed"][1], ms["guaranteed"][1] / sg["guaranteed"][0]]
+    ratio_b = ms["best_decrease"] / sg["best_decrease"]
+    verdict = ("Muon's guaranteed decrease is below sign descent's for every value in both brackets" if ratio_g[1] < 1
+               else "Muon's guaranteed decrease is above sign descent's for every value in both brackets" if ratio_g[0] > 1
+               else "the brackets overlap: the guarantees do not decide between Muon and sign descent")
+    rec["comparison"] = {"linf_source": lin_src, "methods": cmp_, "muon_over_sign_guaranteed": ratio_g,
+                         "muon_over_sign_best": ratio_b, "verdict_guaranteed": verdict}
+    rec |= {"lower": lower, "upper": upper_p, "upper_rigorous": upper0, "lambda_max": lmax,
+            "products": rec.get("products", 0) + nprod["k"],
+            "product_minutes": rec.get("product_minutes", 0) + nprod["sec"] / 60, "done": True}
+    save()
+    print(f"\nlm_head, step {args.step}: one step on the quadratic model, same block, same gradient "
+          f"(L_inf from {lin_src})")
+    print(f"{'method':<22} {'norm':<10} {'constant L':>24} {'L / lambda_max':>17} {'dual^2 / |g|_F^2':>17} "
+          f"{'guaranteed / GD':>17} {'best step / GD':>15}")
+    names = {"gd": ("GD", "l2"), "sign": ("sign descent (Adam)", "l_inf"), "muon": ("Muon", "operator")}
+    for k_, c_ in cmp_.items():
+        Ls = f"{c_['L_lower']:.4e}" if k_ == "gd" else f"[{c_['L_lower']:.4e}, {c_['L_upper']:.4e}]"
+        Lr = "1" if k_ == "gd" else f"{c_['L_lower'] / lmax:.1f} - {c_['L_upper'] / lmax:.1f}"
+        gg = "1" if k_ == "gd" else f"{c_['guaranteed_over_gd'][0]:.3g} - {c_['guaranteed_over_gd'][1]:.3g}"
+        print(f"{names[k_][0]:<22} {names[k_][1]:<10} {Ls:>24} {Lr:>17} {c_['dual_sq'] / dual['gd']:17.4g} "
+              f"{gg:>17} {c_['best_over_gd']:15.3g}")
+    print(f"Muon / sign descent: guaranteed decrease {ratio_g[0]:.3g} - {ratio_g[1]:.3g}, best step {ratio_b:.3g}")
+    print(f"-> {verdict}")
+    print(f"(upper ends of L hold with probability >= {1 - args.kw_delta:g}; rigorous: L_op <= {upper0:.4e}, "
+          f"L_inf <= {lin_rig:.4e})")
 
 log("ALL CHECKS PASSED" if not failures else f"{len(failures)} FAILED: " + "; ".join(failures))
 sys.exit(1 if failures else 0)
