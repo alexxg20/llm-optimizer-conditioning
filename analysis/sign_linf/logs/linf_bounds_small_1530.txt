@@ -1,0 +1,27 @@
+checkpoint step: 1530
+loaded /home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/weights/model_step001530.safetensors with 625.8M parameters
+[    48 s] lm_head: n = 38,633,472; 128 windows x 4096 tokens cached
+[   241 s] 1. structural bound L_inf <= sum d = 2.947909e+04 (rigorous); tr G = 3.881509e+02; |h|_1/|h|_2 per token: median 7.92, mean square 68.5 (Gaussian vector: 22.1)
+  restart 1/10: value 1.993947e+01, steps 1
+  restart 2/10: value 2.728477e+01, steps 1
+  restart 3/10: value 1.993947e+01, steps 1
+  restart 4/10: value 2.728477e+01, steps 1
+  restart 5/10: value 2.728477e+01, steps 1
+  restart 6/10: value 1.993947e+01, steps 1
+  restart 7/10: value 1.993947e+01, steps 1
+  restart 8/10: value 1.993947e+01, steps 1
+  restart 9/10: value 2.728477e+01, steps 1
+  restart 10/10: value 1.993947e+01, steps 1
+[   248 s] small: rows [11, 13], dims [412, 319, 652, 670, 47, 207, 49, 401, 235, 256]; exact max 2.728477e+01, sign power 2.728477e+01
+[   248 s]    Lanczos  10: theta = 9.458839e-02
+[   248 s]    Lanczos  20: theta = 9.458839e-02
+[   248 s]    structural: bound 2.847882e+01 (sum d 3.0108e+02, lambda 0.0946); Lanczos vs eigh 4.4e-16; rounding + ascent 2.728477e+01
+[   248 s]    Lanczos  10: theta = 6.537824e+00
+[   248 s]    Lanczos  20: theta = 6.537824e+00
+[   248 s]    diagonal  : bound 9.903057e+01 (sum d 1.5147e+01, lambda 6.5378); Lanczos vs eigh 0.0e+00; rounding + ascent 2.728477e+01
+[   248 s]    Lanczos  10: theta = 1.000000e+00
+[   248 s]    Lanczos  20: theta = 1.000000e+00
+[   248 s]    xstar     : bound 2.728477e+01 (sum d 2.7285e+01, lambda 1.0000); Lanczos vs eigh 0.0e+00; rounding + ascent 2.728477e+01
+[   248 s] small: PSD 1.0e-04, diag(d) - G min eig 2.1e-01, diag vs full pass 3.1e-10; all checks passed
+[   248 s] saved results/linf_bounds/step001530/linf_bounds_small.json
+[W1214 11:12:16.990932601 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

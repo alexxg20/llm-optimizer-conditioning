@@ -1,0 +1,18 @@
+checkpoint step: 1530
+loaded /home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/weights/model_step001530.safetensors with 625.8M parameters
+[     5 s] lm_head (50304, 768), n = 38,633,472; attn_blocksize = 1792
+[     5 s] check on 2 windows x 1024 tokens
+[     7 s] product 1/3: cached, v
+[     7 s] product 2/3: cached, u   (for symmetry)
+[     7 s] product 3/3: full model, v
+[     8 s] 
+[     8 s] cached_vs_full     = 0.000e+00   (threshold 1e-05)
+[     8 s] symmetry           = 1.027e-06   (threshold 1e-05)
+[     8 s]   v'Gv cached      = 1.028747729e-05
+[     8 s]   v'Gv full model  = 1.028747729e-05
+[     8 s]   largest |diff|   = 0.000e+00  on ||Gv|| = 3.640e-03
+[     8 s] 
+[     8 s] PASS: the cached lm_head path computes the same operator as the full model,
+[     8 s]       and the operator it computes is symmetric.
+[     8 s] saved results/checks/lmhead_step001530_set0.json
+[W1214 11:12:29.794307187 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

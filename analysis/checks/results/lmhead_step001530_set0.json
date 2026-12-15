@@ -1,0 +1,30 @@
+{
+  "config": {
+    "ckpt": "/home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/weights/model_step001530.safetensors",
+    "step": 1530,
+    "shard": "/home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/fineweb10B/fineweb_val_000000.bin",
+    "S": 4096,
+    "W": 128,
+    "set": 0,
+    "check_windows": 2,
+    "check_S": 1024,
+    "tol": 1e-05,
+    "seed": 0,
+    "out": "results/checks",
+    "attn_blocksize": 1792,
+    "n": 38633472,
+    "timestamp": "20261214-111228",
+    "git_commit": "7fbabdc",
+    "torch": "2.9.1+cu128",
+    "host": "alex-Nitro"
+  },
+  "checks": {
+    "cached_vs_full": 0.0,
+    "symmetry": 1.0265314923555429e-06,
+    "rayleigh_cached": 1.0287477294805169e-05,
+    "rayleigh_full": 1.0287477294805169e-05,
+    "norm_Gv_full": 0.0036401600989287974,
+    "max_abs_diff": 0.0,
+    "passed": true
+  }
+}

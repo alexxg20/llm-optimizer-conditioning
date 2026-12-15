@@ -8,7 +8,11 @@ as λ_max is for gradient descent.
 ## ℓ∞ geometry of lm_head at step 1530 (`sign_linf/results/linf_bounds/step001530`)
 
 The same procedure as at step 918 (next section), on the same 128 windows × 4,096 validation tokens; λ_max = 10.16.
-The step-1530 result files and logs are on the GPU machine and not yet in the repository.
+Results: `sign_linf/results/linf/full_lm_head_20261211-175028.json` (sign ascent) and
+`sign_linf/results/linf_bounds/step001530/` (`linf_bounds.json`, `linf_bounds_small.json`, `muinf_rows.json`);
+logs: `sign_linf/logs/linf_full_1530.txt`, `linf_bounds_1530.txt`, `linf_bounds_small_1530.txt`,
+`muinf_rows_1530.txt`. The cached-product check is `checks/results/lmhead_step001530_set0.json`
+(log `checks/logs/check_lmhead_1530.txt`).
 
 - **L∞ ∈ [6,328, 29,480]**, a bracket of a factor 4.7 (4.25 with the probabilistic upper bound 26,892), so
   L∞/λ_max is between 623 and 2,903, against n = 3.9 × 10⁷ (n·λ_max = 3.93 × 10⁸).
@@ -28,7 +32,7 @@ The step-1530 result files and logs are on the GPU machine and not yet in the re
   sharpest direction occupies at most about 2,900 of the 3.9 × 10⁷ coordinates in this sense. Restricted to the 44
   rows of tokens that are a target at least 1,000 times (0.09% of the rows), x* still gives 1,941, 31% of the full
   value.
-- **μ∞ and κ∞** (`muinf_rows.py`): the flattest row block is again row 36130, μ∞ ≤ 8.389 × 10⁻¹⁴, so
+- **μ∞ and κ∞** (`muinf_rows.py`): the flattest row block is again row 36130, μ∞ ≤ 8.390 × 10⁻¹⁴, so
   κ∞ ≥ 7.54 × 10¹⁶, against κ₂ ≥ 3.92 × 10¹⁴.
 - **Against step 918**: the upper bounds are within 2% of each other and the lower bound is 27% higher at step
   1530, with every restart above every restart at step 918; the brackets overlap almost entirely, so these runs do
@@ -95,5 +99,5 @@ The step-1530 result files and logs are on the GPU machine and not yet in the re
 | `sign_linf/linf_smooth.py` | L∞ smoothness of one block: max of xᵀGx over sign vectors, by sign power iteration (`--mode small` checks it against brute force) |
 | `sign_linf/linf_bounds.py` | two-sided bounds on L∞ of lm_head: structural bound, diagonal certificates with Lanczos, sign ascent from their Ritz vectors (`--mode small` checks them against brute force on a 20-coordinate block) |
 | `sign_linf/muinf_rows.py` | upper bounds on μ∞ (min of xᵀGx over ‖x‖∞ = 1) of lm_head from the closed form 1/max_i (G_jj⁻¹)_ii on row blocks, for all rows and for frequent tokens (`--mode small` checks the closed form against enumeration of active sets) |
-| `sign_linf/results/` | `linf`: one `.json` per run of `linf_smooth.py`; `linf_bounds/step000918`: L∞ and μ∞ of lm_head |
+| `sign_linf/results/` | `linf`: one `.json` per run of `linf_smooth.py`; `linf_bounds/step000918`, `linf_bounds/step001530`: L∞ and μ∞ of lm_head |
 | `sign_linf/logs/` | raw logs of the runs |

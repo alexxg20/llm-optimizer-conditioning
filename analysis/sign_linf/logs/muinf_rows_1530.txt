@@ -1,0 +1,15 @@
+checkpoint step: 1530
+loaded /home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/weights/model_step001530.safetensors with 625.8M parameters
+[   179 s] row blocks of 86 rows
+[   186 s] mu_inf of 86 row blocks; largest |minimizer|_inf 1.000000000000
+[   220 s] G entry (36130, 264): product 1.859998e-13, closed form 1.860000e-13, relative difference 8.6e-07
+[   254 s] G entry (247, 396): product 1.630756e-06, closed form 1.630767e-06, relative difference 6.9e-06
+
+tokens seen >= m    rows   mu_inf <=    (row, count)    mu_2 row   L_inf >=  kappa_inf >=  kappa_2 >=
+               0   50304   8.389e-14      (36130, 0)   2.585e-14  6.328e+03     7.543e+16   3.928e+14
+               1   32416   7.530e-13      (34386, 1)   2.130e-13  6.129e+03     8.140e+15   4.681e+13
+              10    6207   1.479e-10     (37412, 13)   3.917e-11  5.035e+03     3.403e+13   2.546e+11
+             100     516   6.480e-09     (1378, 121)   1.839e-09  3.292e+03     5.080e+11   5.424e+09
+            1000      44   3.843e-08     (247, 3076)   1.086e-08  1.941e+03     5.051e+10   9.184e+08
+[   393 s] saved results/linf_bounds/step001530/muinf_rows.json
+[W1212 03:35:37.942759583 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

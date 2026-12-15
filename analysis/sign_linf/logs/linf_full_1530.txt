@@ -1,0 +1,20 @@
+checkpoint step: 1530
+loaded /home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/weights/model_step001530.safetensors with 625.8M parameters
+block lm_head: 1 tensor(s), n = 38,633,472 parameters
+
+[full] sign power iteration on all 38,633,472 coordinates
+  restart 1/10: value 6.099610e+03, steps 51
+  restart 2/10: value 6.275405e+03, steps 62
+  restart 3/10: value 6.180166e+03, steps 51
+  restart 4/10: value 6.172832e+03, steps 65
+  restart 5/10: value 6.120069e+03, steps 56
+  restart 6/10: value 6.252018e+03, steps 50
+  restart 7/10: value 5.842694e+03, steps 49
+  restart 8/10: value 6.328082e+03, steps 53
+  restart 9/10: value 6.195494e+03, steps 46
+  restart 10/10: value 6.303244e+03, steps 51
+[full] best value (lower bound on the sup): 6.328082e+03  (19474 s)
+[full] upper bound n * lam_max = 3.923712e+08;  best / bound = 0.0000
+
+saved results/linf_1530/full_lm_head_20261211-175028.json
+[W1211 23:15:03.386814534 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

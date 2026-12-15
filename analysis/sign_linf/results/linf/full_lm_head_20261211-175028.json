@@ -1,0 +1,34 @@
+{
+  "config": {
+    "ckpt": "/home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/weights/model_step001530.safetensors",
+    "step": 1530,
+    "shard": "/home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/fineweb10B/fineweb_val_000000.bin",
+    "block": "lm_head",
+    "layer": 0,
+    "mode": "full",
+    "n_small": 20,
+    "restarts": 10,
+    "iters": 100,
+    "lam_max": 10.156249,
+    "S": 4096,
+    "W": 128,
+    "seed": 0,
+    "out": "results",
+    "exp": "linf_1530",
+    "n": 38633472
+  },
+  "best_value": 6328.081624679029,
+  "restart_values": [
+    6099.609708572016,
+    6275.404797479888,
+    6180.16564819344,
+    6172.832324161935,
+    6120.069101534862,
+    6252.018288999937,
+    5842.6943050463915,
+    6328.081624679029,
+    6195.494006440086,
+    6303.24361455243
+  ],
+  "upper_bound_n_lam_max": 392371161.36652803
+}

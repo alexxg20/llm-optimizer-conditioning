@@ -36,8 +36,9 @@ def test_lambda_max_sweep_covers_all_eleven_checkpoints():
     assert steps == list(range(0, 1531, 153))
 
 
-def test_linf_bounds_step918_are_consistent():
-    d = json.loads((ANALYSIS / "sign_linf/results/linf_bounds/step000918/linf_bounds.json").read_text())
+@pytest.mark.parametrize("step, quoted", [(918, (4963, 28974, 26932)), (1530, (6328, 29480, 26892))])
+def test_linf_bounds_are_consistent(step, quoted):
+    d = json.loads((ANALYSIS / f"sign_linf/results/linf_bounds/step{step:06d}/linf_bounds.json").read_text())
     lower, upper, structural = d["lower_bound"]["value"], d["upper_bound"], d["structural_bound"]
     assert d["trace_G"] <= lower <= upper <= structural     # tr G = mean over random signs <= best sign vector
     eps = kw_eps(LM_HEAD, d["lanczos"]["steps"], d["lanczos"]["delta"])
@@ -49,8 +50,8 @@ def test_linf_bounds_step918_are_consistent():
     # the floor of 1e-3 of the mean raises sum(c) only slightly above the rigorous structural bound
     s = next(c for c in d["certificates"] if c["name"] == "structural")
     assert 0 <= s["sum_d"] / structural - 1 < 1e-3
-    # quoted, rounded outward: L_inf in [4,963, 28,974], 26,932 with probability 0.999
-    assert int(lower) == 4963 and -int(-structural // 1) == 28974 and -int(-upper // 1) == 26932
+    # quoted, rounded outward: L_inf in [lower, structural], upper with probability 0.999
+    assert (int(lower), -int(-structural // 1), -int(-upper // 1)) == quoted
 
 
 @pytest.mark.parametrize("path", sorted((ANALYSIS / "one_step/results/direction_curvature").glob("*.json")),

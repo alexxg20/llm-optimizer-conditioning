@@ -1,0 +1,70 @@
+{
+  "config": {
+    "ckpt": "/home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/weights/model_step001530.safetensors",
+    "step": 1530,
+    "shard": "/home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/fineweb10B/fineweb_val_000000.bin",
+    "mode": "small",
+    "signs": null,
+    "certs": "structural,diagonal,xstar",
+    "lanczos": 80,
+    "delta": 0.001,
+    "iters": 60,
+    "updates": 0,
+    "S": 4096,
+    "W": 128,
+    "chunk": 1024,
+    "seed": 0,
+    "out": "results/linf_bounds",
+    "n": 38633472,
+    "N": 524288
+  },
+  "structural_bound": 29479.094785086385,
+  "trace_G": 388.1509114623798,
+  "hidden_l1_over_l2": {
+    "median": 7.921450614929199,
+    "mean_square": 68.46186484735871,
+    "gaussian": 22.111625566165472
+  },
+  "small": {
+    "exact": 27.28476536521449,
+    "sign_power": 27.28476536521449,
+    "psd_min_eig": 0.00010295223707953358,
+    "diag_matches_full_pass": 3.09064454045106e-10,
+    "structural_dominance_min_eig": 0.2142816566475495,
+    "structural": {
+      "sum_d": 301.0815153763086,
+      "bound": 28.478816763193258,
+      "lanczos_vs_eigh": 4.4015298296885373e-16,
+      "rounding": 27.28476536521449
+    },
+    "diagonal": {
+      "sum_d": 15.147328901858401,
+      "bound": 99.03057363502437,
+      "lanczos_vs_eigh": 0.0,
+      "rounding": 27.28476536521449
+    },
+    "xstar": {
+      "sum_d": 27.28476536521449,
+      "bound": 27.284765365214497,
+      "lanczos_vs_eigh": 0.0,
+      "rounding": 27.28476536521449
+    },
+    "rows": [
+      11,
+      13
+    ],
+    "dims": [
+      412,
+      319,
+      652,
+      670,
+      47,
+      207,
+      49,
+      401,
+      235,
+      256
+    ],
+    "passed": true
+  }
+}

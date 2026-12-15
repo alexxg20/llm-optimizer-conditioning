@@ -21,7 +21,7 @@ The tests need neither a GPU, nor PyTorch, nor the checkpoints. From `analysis/`
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt                    # torch is not needed for these steps
-python -m pytest                                   # 83 tests, about 15 s on a laptop CPU
+python -m pytest                                   # 84 tests, about 15 s on a laptop CPU
 python -m figures.make_figures --out /tmp/figures  # the six figures, from the results in the repository
 ruff check .                                       # correctness lint (pyflakes rules)
 ```
@@ -105,7 +105,8 @@ logs are in the repository unless marked. "Test" names the test in `tests/` that
 | no eigensolver resolves μ (6.4 × 10⁻⁷; ~10⁶ products) | `gd_l2.mu.superseded.mu_float64`; `gd_l2.mu.lanczos_feasibility` | `gd_l2/mu/results/mu_structure/step001530/lanczos_feasibility.json` | `gd_l2/mu/superseded/logs/mu_float64_1530.txt`, `gd_l2/mu/logs/lanczos_feasibility_1530.txt` | |
 | L∞ at step 918: [4,963, 28,974] | `sign_linf.linf_smooth --mode full`, then `sign_linf.linf_bounds --mode full` | `sign_linf/results/linf/`, `sign_linf/results/linf_bounds/step000918/linf_bounds.json` | `sign_linf/logs/linf_full_918.txt`, `linf_bounds_918.txt` | `test_results` |
 | κ∞ ≥ 7.0 × 10¹⁶ at step 918 | `sign_linf.muinf_rows --mode full` | `sign_linf/results/linf_bounds/step000918/muinf_rows.json` | `sign_linf/logs/muinf_rows_918.txt` | |
-| L∞ and κ∞ at step 1530 | the same three runs at step 1530 | not yet in the repository | not yet in the repository | |
+| L∞ at step 1530: [6,328, 29,480] | `sign_linf.linf_smooth --mode full`, then `sign_linf.linf_bounds --mode full` | `sign_linf/results/linf/full_lm_head_20261211-175028.json`, `sign_linf/results/linf_bounds/step001530/linf_bounds.json` | `sign_linf/logs/linf_full_1530.txt`, `linf_bounds_1530.txt` | `test_results` |
+| κ∞ ≥ 7.54 × 10¹⁶ at step 1530 | `sign_linf.muinf_rows --mode full` | `sign_linf/results/linf_bounds/step001530/muinf_rows.json` | `sign_linf/logs/muinf_rows_1530.txt` | |
 | Muon's L_op, layers 11 and 5 | `muon_op/run_opnorm.sh` (`MODE=full`, `kfac`, `nkp`, `cert`, `cert2`; `LAYER=5`) | `muon_op/results/opnorm/` (not yet in the repository) | `muon_op/logs/opnorm_*.txt` | |
 | Adam's geometry (κ̃, sharpness) | `adam.adam_conditioning` | `adam/results/adam_conditioning/stepNNNNNN/` | `adam/logs/adam_conditioning_*.txt` | |
 | one step on the quadratic (74–331×) | `one_step.direction_curvature` | `one_step/results/direction_curvature/` | `one_step/logs/direction_curvature_*.txt` | `test_results` |
@@ -139,7 +140,12 @@ lower bound on λ_max of the full G. For `lm_head`, hidden states are cached onc
 Eigenvectors (`*_eigvec.npy`, 154 MB each), `cv_structure.py`'s Ritz vector (`ritz_vector.npy`; without it
 `cv_float64_check.py` skips that direction), the best sign vectors (`signs_*.npy`, `best_signs.npy`, 39 MB each;
 `linf_bounds.py` and `muinf_rows.py` read them), `adam_conditioning.py`'s Ritz vector (`ritz_vector.npy`), data
-shards and model weights are not in the repository.
+shards and model weights are not in the repository. The sign vectors of the L∞ runs at steps 918 and 1530 are
+on Hugging Face, at their paths under `analysis/`; from the clone's root:
+
+```bash
+hf download epfl-optimizer-conditioning/modded-nanogpt-1gpu --include "analysis/sign_linf/*" --local-dir .
+```
 
 ## External code
 

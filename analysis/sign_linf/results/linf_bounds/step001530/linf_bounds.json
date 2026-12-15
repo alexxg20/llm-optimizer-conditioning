@@ -1,0 +1,181 @@
+{
+  "config": {
+    "ckpt": "/home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/weights/model_step001530.safetensors",
+    "step": 1530,
+    "shard": "/home/alex/Projects/uni/EPFL/ML/llm-optimizer-conditioning/analysis/fineweb10B/fineweb_val_000000.bin",
+    "mode": "full",
+    "signs": "results/linf_1530/signs_lm_head_20261211-175028.npy",
+    "certs": "structural,diagonal,xstar",
+    "lanczos": 80,
+    "delta": 0.001,
+    "iters": 60,
+    "updates": 0,
+    "S": 4096,
+    "W": 128,
+    "chunk": 1024,
+    "seed": 0,
+    "out": "results/linf_bounds",
+    "n": 38633472,
+    "N": 524288
+  },
+  "structural_bound": 29479.094785086385,
+  "trace_G": 388.1509114623798,
+  "hidden_l1_over_l2": {
+    "median": 7.921450614929199,
+    "mean_square": 68.46186484735871,
+    "gaussian": 22.111625566165472
+  },
+  "xstar_value": 6328.081624679029,
+  "lanczos": {
+    "steps": 80,
+    "delta": 0.001,
+    "eps": 0.010306888261137164
+  },
+  "certificates": [
+    {
+      "name": "structural",
+      "sum_d": 29479.518072173298,
+      "theta": 0.902813809174558,
+      "bound": 26891.685602022673,
+      "track": [
+        {
+          "k": 10,
+          "theta": 0.8452794482739461
+        },
+        {
+          "k": 20,
+          "theta": 0.9007976258842946
+        },
+        {
+          "k": 30,
+          "theta": 0.9028128483516359
+        },
+        {
+          "k": 40,
+          "theta": 0.9028137839767013
+        },
+        {
+          "k": 50,
+          "theta": 0.9028137840949054
+        },
+        {
+          "k": 60,
+          "theta": 0.9028137842611261
+        },
+        {
+          "k": 70,
+          "theta": 0.9028138086934686
+        },
+        {
+          "k": 80,
+          "theta": 0.902813809174558
+        }
+      ],
+      "minutes": 48.10479909181595,
+      "rounding": {
+        "value": 5579.6870859429055,
+        "steps": 59,
+        "converged": true
+      }
+    },
+    {
+      "name": "diagonal",
+      "sum_d": 388.1647036726407,
+      "theta": 760.6750016508621,
+      "bound": 298342.1659752853,
+      "track": [
+        {
+          "k": 10,
+          "theta": 747.3507757611891
+        },
+        {
+          "k": 20,
+          "theta": 760.6714365625409
+        },
+        {
+          "k": 30,
+          "theta": 760.6748551616355
+        },
+        {
+          "k": 40,
+          "theta": 760.6748552903488
+        },
+        {
+          "k": 50,
+          "theta": 760.6748953609666
+        },
+        {
+          "k": 60,
+          "theta": 760.6748960206297
+        },
+        {
+          "k": 70,
+          "theta": 760.6750016020678
+        },
+        {
+          "k": 80,
+          "theta": 760.6750016508621
+        }
+      ],
+      "minutes": 48.19416435956955,
+      "rounding": {
+        "value": 6015.02017319557,
+        "steps": 54,
+        "converged": true
+      }
+    },
+    {
+      "name": "xstar",
+      "sum_d": 6328.214639874538,
+      "theta": 164.9432528202991,
+      "bound": 1054666.6384411056,
+      "track": [
+        {
+          "k": 10,
+          "theta": 164.9426485944176
+        },
+        {
+          "k": 20,
+          "theta": 164.9432385057115
+        },
+        {
+          "k": 30,
+          "theta": 164.9432386854934
+        },
+        {
+          "k": 40,
+          "theta": 164.94323872128555
+        },
+        {
+          "k": 50,
+          "theta": 164.943238734467
+        },
+        {
+          "k": 60,
+          "theta": 164.94325025809977
+        },
+        {
+          "k": 70,
+          "theta": 164.94325056776776
+        },
+        {
+          "k": 80,
+          "theta": 164.9432528202991
+        }
+      ],
+      "minutes": 48.15002839167913,
+      "rounding": {
+        "value": 5481.91737714432,
+        "steps": 60,
+        "converged": false
+      }
+    }
+  ],
+  "lower_bound": {
+    "value": 6328.081624679029,
+    "source": "x* (linf_smooth.py)"
+  },
+  "upper_bound": 26891.685602022673,
+  "products": 417,
+  "minutes": 253.9263345003128
+}
