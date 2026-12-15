@@ -34,7 +34,7 @@ mise trust && mise install               # with mise: Python 3.12 from mise.toml
 bash setup.sh                            # without mise: PYTHON=python3.12 bash setup.sh
 .venv/bin/python scripts/check_gpu.py    # ~1-2 min: bf16, FlexAttention, rms_norm, fused Adam
 .venv/bin/python upstream/data/cached_fineweb10B.py 9    # validation + 9 training shards (~2 GB)
-CUDA_VISIBLE_DEVICES= .venv/bin/python -m unittest discover -s tests   # CPU-only tests
+CUDA_VISIBLE_DEVICES= .venv/bin/python -m unittest discover -s tests   # CPU-only tests, ~10 s
 ```
 
 With mise, `mise run setup`, `mise run data`, `mise run test` and `mise run preflight` do the same.
@@ -130,7 +130,7 @@ For our run these are published on Hugging Face:
 | `train_feasibility.py` | the training script |
 | `setup.sh`, `requirements.txt`, `mise.toml` | environment |
 | `scripts/` | `check_gpu.py`, `eval_checkpoint.py`, `run_detached.sh`, `stop_run.sh` |
-| `tests/` | CPU-only tests |
+| `tests/` | CPU-only tests; `test_preflight_only_subprocess` reads the GPU's memory through the NVIDIA driver and is skipped without one (its `_fake_gpu` twin runs everywhere) |
 
 Git-ignored outputs: `training_feasibility_report.{md,json}` (latest report), `reports/<run_id>/`
 (per-run reports and `train.log`), `checkpoints/<run_id>/`, `logs/`, `run.pid`.

@@ -762,8 +762,13 @@ class GateTests(unittest.TestCase):
         return code, out.getvalue(), files
 
     def test_disk_preflight_refuses_when_checkpoints_do_not_fit(self):
-        code, out, _ = self.run_main("--micro-batch-tokens", "4096", "--no-ddp", "--accept-deviations",
-                                     "--checkpoint-every-fraction", "0.1", free_bytes=10 * tf.GIB)
+        # main() checks the data before the disk: stand in for the downloaded shards so that the disk check is
+        # reached on a machine without them
+        shards = {"train_shards": 9, "val_shards": 1, "train_tokens": 900_000_000, "steps_covered": 1530,
+                  "wraps_at_step": None, "error": None, "warning": None}
+        with mock.patch.object(tf, "check_data", return_value=shards):
+            code, out, _ = self.run_main("--micro-batch-tokens", "4096", "--no-ddp", "--accept-deviations",
+                                         "--checkpoint-every-fraction", "0.1", free_bytes=10 * tf.GIB)
         self.assertEqual(code, tf.EXIT_REFUSED)
         self.assertIn("REFUSED: the checkpoints of a full run need", out)
         self.assertIn("quota may be lower than the free space shown", out)
@@ -794,13 +799,27 @@ class GateTests(unittest.TestCase):
         self.assertFalse(torch.cuda.is_initialized())
 
 
+GPU_READABLE = tf.GpuTelemetry(tf.nvml_index()).memory() is not None
+# train_feasibility.py's main() in a new process, with a 12 GB GPU standing in for the NVIDIA driver's answer
+FAKE_GPU_MAIN = ("import sys; sys.path.insert(0, sys.argv[1]); import train_feasibility as tf; "
+                 f"tf.GpuTelemetry.memory = lambda self: {VRAM_12GB!r}; sys.exit(tf.main(sys.argv[2:]))")
+
+
 class CliTests(unittest.TestCase):
+    @unittest.skipUnless(GPU_READABLE, "reads the GPU's memory through the NVIDIA driver; "
+                                       "test_preflight_only_subprocess_fake_gpu runs the same command without one")
     def test_preflight_only_subprocess(self):
+        self.check_preflight_only([sys.executable, str(ROOT / "train_feasibility.py")])
+
+    def test_preflight_only_subprocess_fake_gpu(self):
+        self.check_preflight_only([sys.executable, "-c", FAKE_GPU_MAIN, str(ROOT)])
+
+    def check_preflight_only(self, command):
         with tempfile.TemporaryDirectory() as d:
             env = {**os.environ, "CUDA_VISIBLE_DEVICES": ""}
-            res = subprocess.run([sys.executable, str(ROOT / "train_feasibility.py"), "--preflight-only", "--output-dir", d],
+            res = subprocess.run([*command, "--preflight-only", "--output-dir", d],
                                  capture_output=True, text=True, env=env, timeout=300)
-            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
             self.assertIn("Memory preflight", res.stdout)
             report = json.loads((Path(d) / "training_feasibility_report.json").read_text())
             self.assertEqual(report["status"], "preflight-only")
