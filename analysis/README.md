@@ -35,6 +35,10 @@ ruff check .                                       # correctness lint (pyflakes 
 - `tests/test_results.py`: the committed results are complete and consistent: every λ_max run listed exists and
   converged, lower bounds are below upper bounds, and derived numbers follow from the stored inputs.
 
+GitHub Actions runs these commands, and the pretraining tests, on every push
+([`.github/workflows/tests.yml`](../.github/workflows/tests.yml)). From the repository's root, `python -m pytest`
+runs both test suites (the pretraining ones only where PyTorch is installed).
+
 The GPU computations themselves need the checkpoints and hours: see [Running](#running).
 
 ## Layout

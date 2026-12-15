@@ -275,8 +275,8 @@ def checkpoint_description(cfg):
 
 def non_training_differences(cfg):
     out = [
-        f"Runs on 1 GPU (world_size=1) instead of the designed 8; the pinned code itself handles this via "
-        f"gradient accumulation (batch_size // world_size). All Muon Newton-Schulz work happens on one GPU.",
+        "Runs on 1 GPU (world_size=1) instead of the designed 8; the pinned code itself handles this via "
+        "gradient accumulation (batch_size // world_size). All Muon Newton-Schulz work happens on one GPU.",
         "Started as a plain Python process (RANK/WORLD_SIZE/MASTER_ADDR/MASTER_PORT set in-process) instead of "
         "torchrun; same NCCL process group.",
         f"PyTorch {torch.__version__} (CUDA {torch.version.cuda}) instead of {REFERENCE_8XH100['torch']}: the "

@@ -1,0 +1,6 @@
+# Correctness lint, the same rules as analysis/pyproject.toml. From pretraining/: ruff check .
+line-length = 120
+extend-exclude = ["upstream"]  # unmodified files of the pinned commit, verified against upstream/SHA256SUMS
+
+[lint]
+select = ["F", "E9"]  # pyflakes, and syntax errors

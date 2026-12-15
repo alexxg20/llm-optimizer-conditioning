@@ -1,0 +1,54 @@
+# CPU checks on every push and pull request: the commands of analysis/README.md ("Checking the code without a
+# GPU") and of pretraining/README.md (Setup), each in the environment its requirements.txt pins.
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analysis:
+    name: analysis (tests, figures, lint)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: analysis
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: analysis/requirements.txt
+      - run: pip install -r requirements.txt
+      - name: tests
+        run: python -m pytest
+      - name: figures from the committed results
+        run: python -m figures.make_figures --out "$RUNNER_TEMP/figures"
+      - name: lint (analysis and pretraining, each with its own config)
+        run: ruff check . ../pretraining
+
+  pretraining:
+    name: pretraining (tests, PyTorch on CPU)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pretraining
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pretraining/requirements.txt
+      # setup.sh installs the same PyTorch version, from the index matching the machine's GPU
+      - run: pip install "torch==2.14.1" --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt
+      - name: tests
+        env:
+          CUDA_VISIBLE_DEVICES: ""
+        run: python -m unittest discover -s tests -v
