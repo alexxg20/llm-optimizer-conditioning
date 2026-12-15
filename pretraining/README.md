@@ -126,7 +126,7 @@ For our run these are published on Hugging Face:
 
 | path | contents |
 |---|---|
-| `upstream/` | unmodified files from the pinned commit, with `SHA256SUMS`; shards download to `upstream/data/fineweb10B/` |
+| `upstream/` | unmodified files from the pinned commit, with `SHA256SUMS`, and modded-nanogpt's MIT `LICENSE`; shards download to `upstream/data/fineweb10B/` |
 | `train_feasibility.py` | the training script |
 | `setup.sh`, `requirements.txt`, `mise.toml` | environment |
 | `scripts/` | `check_gpu.py`, `eval_checkpoint.py`, `run_detached.sh`, `stop_run.sh` |

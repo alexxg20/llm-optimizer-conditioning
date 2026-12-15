@@ -150,9 +150,10 @@ hf download epfl-optimizer-conditioning/modded-nanogpt-1gpu --include "analysis/
 ## External code
 
 `common/gpt_model.py` is the model part of modded-nanogpt's `train_gpt2.py`
-([KellerJordan/modded-nanogpt](https://github.com/KellerJordan/modded-nanogpt), MIT license, record #14, the commit
-pinned in `../pretraining/upstream/SOURCE.txt`), with explicit attention instead of `flex_attention` so that
-forward-mode differentiation works through it; its header lists every change. `data/cached_fineweb100B.py` is
+([KellerJordan/modded-nanogpt](https://github.com/KellerJordan/modded-nanogpt), MIT license, its text in
+[`../pretraining/upstream/LICENSE`](../pretraining/upstream/LICENSE), record #14, the commit pinned in
+`../pretraining/upstream/SOURCE.txt`), with explicit attention instead of `flex_attention` so that forward-mode
+differentiation works through it; its header lists every change. `data/cached_fineweb100B.py` is
 adapted from the same repository's FineWeb downloader. Everything else in `analysis/` is ours. Libraries: PyTorch,
 NumPy, SciPy, pandas, matplotlib, safetensors and huggingface-hub (`requirements.txt`).
 
