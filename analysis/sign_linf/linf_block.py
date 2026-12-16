@@ -1,5 +1,5 @@
 """Two-sided bounds on L_inf of one matrix of the last block: L_inf = max of x^T G x over x in [-1, 1]^n, G the
-Gauss-Newton matrix of the mean loss in that matrix (the G of gd_l2/L/run_power.py and muon_op/opnorm_bounds.py:
+Gauss-Newton matrix of the mean loss in that matrix (the G of gd_l2/L/run_power.py and muon_op/context.py:
 same windows, cached inputs of the last block, products through it, the final norm and lm_head, float32).
 
 Lower bounds: sign ascent from random sign vectors (as linf_smooth.py) and from each certificate's rounded Ritz vector.
@@ -143,7 +143,7 @@ for i in range(len(windows)):
         B += io["delta"].T @ io["delta"]
         if i == 0 and s == 0:                            # the hooks see the same gradient as autograd
             grad_vs_hooks = float((io["delta"].T @ io["x"] - g).norm() / g.norm())
-# the gradient of the mean loss G belongs to (as muon_op.opnorm_bounds), for the one-step guarantees ||g||_1^2 / 2 L_inf
+# the gradient of the mean loss G belongs to (as muon_op.losses), for the one-step guarantees ||g||_1^2 / 2 L_inf
 targets = [torch.from_numpy(tokens[s + 1 : s + args.S + 1].astype(np.int64)).cuda() for s in starts]
 loss = 0.0
 for i in range(len(windows)):

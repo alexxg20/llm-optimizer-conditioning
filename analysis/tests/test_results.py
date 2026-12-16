@@ -149,9 +149,11 @@ def test_linf_of_layer11_summary_holds():
 
 
 def muon_over_gd(tag):
-    """Muon's guaranteed decrease over GD's, (||g||_*^2 / ||g||_F^2) lambda_max / L_op, over muon_op's L_op bracket."""
+    """Muon's guaranteed decrease over GD's, (||g||_*^2 / ||g||_F^2) lambda_max / L_op, over the tightest L_op bracket
+    of muon_op: the report's results and the experimental certificates (muon_op/experimental/, e.g. cert2.json)."""
     run = ANALYSIS / f"muon_op/results/opnorm/step001530_L11_{tag}"
-    runs = [json.loads(f.read_text()) for f in run.glob("*.json")]
+    exp = ANALYSIS / f"muon_op/experimental/results/opnorm/step001530_L11_{tag}"
+    runs = [json.loads(f.read_text()) for f in [*run.glob("*.json"), *exp.glob("*.json")]]
     lower = max(r["lower"] for r in runs if isinstance(r.get("lower"), float))
     upper = min(r["upper"] for r in runs if isinstance(r.get("upper"), float))
     full = json.loads((run / "full.json").read_text())

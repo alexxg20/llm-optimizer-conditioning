@@ -18,7 +18,7 @@ for step in 1530 765; do
   [ -f "$W8/model_step$(printf %06d $step).safetensors" ] || { echo "missing weights for step $step"; exit 1; }
 done
 
-while pgrep -f "gd_l2.L.run_power|gd_l2.mu.cv_structure|muon_op.opnorm_bounds" > /dev/null; do sleep 60; done
+while pgrep -f "gd_l2.L.run_power|gd_l2.mu.cv_structure|muon_op\." > /dev/null; do sleep 60; done
 
 for step in 1530 765; do
   s6=$(printf "%06d" $step)

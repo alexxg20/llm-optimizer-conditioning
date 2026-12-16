@@ -220,20 +220,6 @@ def kron_maximiser(B, A):
     return UB[:, ::-1][:, :r] @ VA[:, ::-1][:, :r].T
 
 
-def nearest_kronecker(Gm, m, n):
-    """B (m x m), A (n x n) minimising ||Gm - kron(B, A)||_F (Van Loan & Pitsianis 1993): the top singular pair of
-    the rearrangement R[(i,k), (j,l)] = Gm[(i,j), (k,l)]. Signs are fixed so that tr B, tr A > 0.
-    Returns B, A and the relative error ||Gm - kron(B, A)||_F / ||Gm||_F."""
-    R = Gm.reshape(m, n, m, n).transpose(0, 2, 1, 3).reshape(m * m, n * n)
-    U, s, Vt = np.linalg.svd(R, full_matrices=False)
-    B = U[:, 0].reshape(m, m) * np.sqrt(s[0])
-    A = Vt[0].reshape(n, n) * np.sqrt(s[0])
-    if np.trace(B) < 0:
-        B, A = -B, -A
-    B, A = (B + B.T) / 2, (A + A.T) / 2
-    return B, A, float(np.linalg.norm(Gm - np.kron(B, A)) / np.linalg.norm(Gm))
-
-
 def inv_sqrt_psd(M, damp):
     """(M + damp * lambda_max(M) I)^-1/2 and the eigenvalues of M + damp * lambda_max(M) I (negatives clipped)."""
     lam, V = np.linalg.eigh((M + M.T) / 2)
@@ -259,41 +245,6 @@ def kron_whitened_op(Gop, Bm, Am, shape):
         D = Bm @ np.asarray(x, dtype=np.float64).reshape(shape) @ Am
         Y = np.asarray(Gop(D.reshape(-1)), dtype=np.float64).reshape(shape)
         return (Bm @ Y @ Am).reshape(-1)
-    return op
-
-
-def diag_basis_opnorm_max(W):
-    """max of sum_ij W_ij (U^T D V)_ij^2 over ||D||_op <= 1, for W >= 0 (m x n) and any orthogonal U (m x m),
-    V (n x n): the maximum weight matching of W, exactly.
-    Upper bound: P = (U^T D V)^2 entrywise has row and column sums <= ||D||_op^2 <= 1 (row i of U^T D V is a
-    rotated row of U^T D), and a linear function over that polytope (bipartite matchings, integral) peaks at a
-    matching. Attained: D = U P V^T, P the matching's partial permutation, has ||D||_op = 1. For
-    W = lam_B lam_A^T it equals kron_opnorm_max. Returns the value and the matching (rows, cols)."""
-    from scipy.optimize import linear_sum_assignment
-    W = np.clip(np.asarray(W, dtype=np.float64), 0, None)
-    ri, ci = linear_sum_assignment(W, maximize=True)
-    return float(W[ri, ci].sum()), (ri, ci)
-
-
-def diag_basis_maximiser(U, V, rows_cols, shape):
-    """D = U P V^T with P the partial permutation of a matching: the maximiser in diag_basis_opnorm_max."""
-    P = np.zeros(shape)
-    P[rows_cols] = 1.0
-    return U @ P @ V.T
-
-
-def diag_basis_whitened_op(Gop, U, V, W, shape):
-    """x -> M^-1/2 G M^-1/2 x for M = sum_ij W_ij vec(u_i v_j^T) vec(u_i v_j^T)^T (W > 0), without forming M:
-    M^-1/2 D = U ((U^T D V) / sqrt(W)) V^T. With W = lam_B lam_A^T it is kron_whitened_op."""
-    h = 1 / np.sqrt(np.asarray(W, dtype=np.float64))
-
-    def wh(D):
-        return U @ ((U.T @ D @ V) * h) @ V.T
-
-    def op(x):
-        D = wh(np.asarray(x, dtype=np.float64).reshape(shape))
-        Y = np.asarray(Gop(D.reshape(-1)), dtype=np.float64).reshape(shape)
-        return wh(Y).reshape(-1)
     return op
 
 

@@ -21,7 +21,7 @@ The tests need neither a GPU, nor PyTorch, nor the checkpoints. From `analysis/`
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt                    # torch is not needed for these steps
-python -m pytest                                   # 105 tests, about 15 s on a laptop CPU
+python -m pytest                                   # 104 tests, about 15 s on a laptop CPU
 python -m figures.make_figures --out /tmp/figures  # the six figures, from the results in the repository
 ruff check .                                       # correctness lint (pyflakes rules)
 ```
@@ -30,8 +30,8 @@ ruff check .                                       # correctness lint (pyflakes 
   power method and Lanczos find λ_max, and θ/(1 − ε) bounds it (ε = 0.0103 for the lm_head runs). Sign ascent
   never decreases and stops at a fixed point. Every diagonal certificate, and the structural one of the
   unembedding, bounds the exact maximum over all sign vectors. The Kronecker certificate bounds the exact L_op.
-- `tests/test_self_checks.py`: the scripts' own self-tests (`sign_linf.muinf_rows --mode small`,
-  `muon_op.opnorm_bounds --mode synthetic`) and the figures, run as a user would run them.
+- `tests/test_self_checks.py`: the self-test of `sign_linf.muinf_rows --mode small` and the figures, run as a user
+  would run them.
 - `tests/test_results.py`: the committed results are complete and consistent: every λ_max run listed exists and
   converged, lower bounds are below upper bounds, and derived numbers follow from the stored inputs.
 
@@ -50,7 +50,7 @@ Every script runs from `analysis/` as a module: `python -m <folder>.<script>` (e
 |---|---|
 | [`gd_l2/`](gd_l2/README.md) | gradient descent (ℓ2): [`L/`](gd_l2/L/README.md) λ_max of G (lm_head over training, data dependence, layer-11 matrices); [`mu/`](gd_l2/mu/README.md) μ and κ₂ (lm_head, attention c_v) |
 | [`sign_linf/`](sign_linf/README.md) | sign descent (ℓ∞): L∞ and μ∞ of lm_head, L∞ of the six layer-11 matrices |
-| [`muon_op/`](muon_op/README.md) | Muon (operator norm): L_op of the six layer-11 matrices |
+| [`muon_op/`](muon_op/README.md) | Muon (operator norm): L_op of the matrices of layers 11 and 5 and of the unembedding; `muon_op/experimental/`: attempts not used in the report |
 | [`adam/`](adam/README.md) | Adam's geometry P^-½ G P^-½ (side analysis), at step 918 and over training |
 | [`one_step/`](one_step/README.md) | one step of GD, sign descent and Adam on the quadratic model |
 | [`common/`](common/README.md) | model, checkpoint loading, G·v products, eigensolvers |
@@ -119,7 +119,7 @@ logs are in the repository unless marked. "Test" names the test in `tests/` that
 | L∞ at step 1530: [6,328, 29,480] | `sign_linf.linf_smooth --mode full`, then `sign_linf.linf_bounds --mode full` | `sign_linf/results/linf/full_lm_head_20261211-175028.json`, `sign_linf/results/linf_bounds/step001530/linf_bounds.json` | `sign_linf/logs/linf_full_1530.txt`, `linf_bounds_1530.txt` | `test_results` |
 | κ∞ ≥ 7.54 × 10¹⁶ at step 1530 | `sign_linf.muinf_rows --mode full` | `sign_linf/results/linf_bounds/step001530/muinf_rows.json` | `sign_linf/logs/muinf_rows_1530.txt` | |
 | L∞ of the six layer-11 matrices at step 1530 (c_q: [245.9, 3,188]) and sign descent's guarantee against GD's | `PARAM=<matrix> sbatch --qos=academic sign_linf/run_linf_block.sbatch` (`PARAM` the full name, e.g. `attn.c_k.weight`) (`sign_linf.linf_block --mode small`, then `--mode full`); c_q's gradient from a short `--mode full` run | `sign_linf/results/linf_block/step001530_L11_*/`; `step001530_L11_attn-c-q/gradient_check.json` | `sign_linf/logs/linf_block_5337483.txt`, `linf_block_5342458.txt` to `linf_block_5342462.txt`, `linf_gradcheck_5342487.txt` | `test_results` |
-| Muon's L_op, layers 11 and 5 | `muon_op/run_opnorm.sh` (`MODE=full`, `kfac`, `nkp`, `cert`, `cert2`; `LAYER=5`) | `muon_op/results/opnorm/step001530_L<layer>_<matrix>/` | `muon_op/logs/opnorm_*_1530.txt` | |
+| Muon's L_op, layers 11 and 5 | `muon_op/run_opnorm.sh` (`MODE=full`, `kfac`, `cert`; `LAYER=5`) | `muon_op/results/opnorm/step001530_L<layer>_<matrix>/` | `muon_op/logs/opnorm_*_1530.txt` | |
 | Muon's L_op of the unembedding: [13.04, 65.26] at step 1530, [14.74, 72.77] at 918 | `muon_op/run_lmhead.sh` | `muon_op/results/opnorm/step00{0918,1530}_lm-head/lmhead.json` | `muon_op/logs/opnorm_lmhead.txt` | |
 | Adam's geometry (κ̃, sharpness) | `adam.adam_conditioning` | `adam/results/adam_conditioning/stepNNNNNN/` | `adam/logs/adam_conditioning_*.txt` | |
 | one step on the quadratic (74–331×) | `one_step.direction_curvature` | `one_step/results/direction_curvature/` | `one_step/logs/direction_curvature_*.txt` | `test_results` |
@@ -200,7 +200,7 @@ INIT_DIR=gd_l2/L/results/checkpoints STEPS=1530 setsid nohup bash gd_l2/L/run_da
     > gd_l2/L/logs/run_data_1530.txt 2>&1 < /dev/null &                                 # data dependence, ~85 min
 setsid nohup bash gd_l2/L/run_groups.sh > gd_l2/L/logs/run_groups.txt 2>&1 < /dev/null & # layer-11 matrices, ~75 min
 MODE=full setsid nohup bash muon_op/run_opnorm.sh > muon_op/logs/opnorm_full_1530.txt 2>&1 < /dev/null &
-                                    # Muon's L_op; then MODE=kfac, nkp, cert, cert2 in this order, each after the last
+                                    # Muon's L_op; then MODE=kfac, cert (launch lines in the script's header)
 ```
 
 `run_groups.sh` waits until no other experiment runs, so it can be queued behind `run_data.sh`; `INIT_DIR`
@@ -229,8 +229,9 @@ What each result needs, how long it ran and where:
 | L∞ and μ∞ at step 1530 | `linf_smooth.py --mode full`, `linf_bounds.py --mode full` (417 products), then `muinf_rows.py --mode full` | ≈ 5.4 h + 4.2 h, then 7 min | RTX 5070 Ti, 2.9.1 |
 | L∞ of the six layer-11 matrices at step 1530 | `sign_linf/run_linf_block.sbatch` per matrix, in parallel (`linf_block.py --mode small`, then `--mode full`: 501–1,039 products) | ≈ 1 min, then 2.9–5.2 h per matrix | L40S (SCITAS Kuma), 2.9.1 |
 | Adam's geometry | `direction_curvature.py`, `mu_structure.py`, `mu_by_frequency.py` at step 918, then `adam_conditioning.py` (89 products) | ≈ 63 min | RTX 5070 Ti, 2.9.1 |
-| Muon's L_op | `muon_op/run_opnorm.sh` with `MODE=full`, `kfac`, `nkp`, `cert`, `cert2` | ≈ 4.8 h, 42 min, 22 min, 9.0 h, 6.6 h | V100, 2.9.1 |
-| Muon's L_op, K-FAC only | `MODE=cert EXTRA="--cert_factors kfac"` (4 matrices of layer 11); `LAYER=5` with `MODE=full`, `kfac`, `cert` | ≈ 4.0 h; 27 h, 4.5 h, 31 h | V100, 2.9.1 |
+| Muon's L_op, layer 11 | `muon_op/run_opnorm.sh` with `MODE=full`, `kfac`, `cert` (c_q, c_k, c_fc, mlp.c_proj; then c_v and attention c_proj) | ≈ 4.8 h, 42 min, 4.0 h + 2.7 h | V100, 2.9.1 |
+| Muon's L_op, layer 5 | `LAYER=5` with `MODE=full`, `kfac`, `cert` | ≈ 27 h, 4.5 h, 31 h | V100, 2.9.1 |
+| Muon's L_op, experimental (not in the report) | `MODE=nkp`, `cert_auto`, `cert2` | ≈ 22 min, 9.0 h, 6.6 h | V100, 2.9.1 |
 | layer-11 c_k and c_proj, then the four lm_head analyses above at steps 459, 1224, 153, 765, 1530 (μ at 1530 reused) | `scripts/run_geometry_sweep.sh` (download the checkpoints first: see its header) | 440 min: 24 + 32 min, then 79 min per checkpoint (70 at step 1530) | RTX 5070 Ti, 2.9.1 |
 | figures | `make_figures.py` | ≈ 10 s | none |
 
@@ -249,9 +250,10 @@ Hugging Face (see [Not in the repository](#not-in-the-repository)).
 - λ_max over checkpoints for the lm_head block only (lower bound on the full L); single matrices of
   layer 11 (all six) at step 1530 only. Next: joint blocks (whole MLP, whole attention), other layers, embedding
   blocks.
-- Muon's L_op for layer 11 at step 1530 only, without momentum. Five brackets are within 1.7–4.3×; attention c_k's
-  is 11.7×, and a model diagonal in the Kronecker eigenbasis does not help it: a per-head model would be the next
-  step. Layer 5 has K-FAC-only brackets (`muon_op/README.md`); other layers and checkpoints are not covered.
+- Muon's L_op for layers 11 and 5 at step 1530 only, without momentum. With K-FAC, five layer-11 brackets are within
+  2.3–5.8×; attention c_k's is 12.3×. The experimental certificates of `muon_op/experimental/` (not in the report)
+  bring the five to 1.7–4.3× but not c_k: a per-head model would be the next step. Other layers and checkpoints are
+  not covered.
 - Adam's geometry (side analysis) at 6 of the 10 checkpoints with an Adam state (step 0 has none); steps 306,
   612, 1071 and 1377 would take one more night with `scripts/run_geometry_sweep.sh`. The sharpness is a lower
   bound, for lm_head alone with P frozen; like μ, λ_min(G̃) has only upper bounds.

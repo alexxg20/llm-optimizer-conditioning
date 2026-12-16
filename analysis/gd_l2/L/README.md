@@ -96,7 +96,7 @@ Layer 11 uses `gd_l2/mu/cv_structure.py --set j --K 4 --skip_lanczos`; its set 0
 
 c_k and attention c_proj were measured twice, with the same windows and tolerance (22 and 42 products):
 `cv_structure.py --skip_lanczos` (`scripts/run_geometry_sweep.sh`, the values above) and the power method of
-`opnorm_bounds.py --mode full` (`muon_op/README.md`; 0.02174 and 0.01251).
+`muon_op/polar_ascent.py` (`muon_op/README.md`; 0.02174 and 0.01251).
 
 - Each value is a lower bound on L of the full model; lm_head's is 20× above every matrix of layer 11, so
   of these blocks it caps the step size of plain GD (η < 2/L ≤ 0.197). With that one step size the other blocks sit 20× to

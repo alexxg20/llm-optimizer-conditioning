@@ -21,13 +21,6 @@ def test_muinf_closed_form_against_enumeration():
     assert "minimizer inside the cube: passed" in r.stdout
 
 
-def test_opnorm_synthetic_checks(tmp_path):
-    """muon_op.opnorm_bounds --mode synthetic: closed forms, matchings and whitened operators of the L_op bounds."""
-    r = run("muon_op.opnorm_bounds", "--mode", "synthetic", "--out", str(tmp_path))
-    assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
-    assert "ALL CHECKS PASSED" in r.stdout
-
-
 def test_figures_from_committed_results(tmp_path):
     """figures.make_figures redraws the six figures from the results in the repository."""
     r = run("figures.make_figures", "--out", str(tmp_path))

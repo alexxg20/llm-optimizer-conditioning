@@ -1,8 +1,25 @@
-===== cert, step 1530  Wed Dec  2 00:08:54 CET 2026 =====
+===== cert, layer 11, step 1530, allocator expandable_segments:True  Sat Dec 12 16:19:51 CET 2026 =====
 [     0 s] a. flattening convention
 [     0 s]    PASS  tr(B D A D^T) = x^T kron(B, A) x: 3.380629844121e-01 vs 3.380629844121e-01
 [     0 s] b. pure Kronecker: closed form
-[     2 s] b. kron 7x5: lambda_max 1.000000e+00; L_op in [1.171951e+00, 1.171951e+00] (ratio 1.0000); nearest Kronecker error 0.000; best start 'U_B V_A^T'; 101/102 starts reach it; 2 distinct local maxima
+[     1 s] b. kron 7x5: lambda_max 1.000000e+00; L_op in [1.171951e+00, 1.171951e+00] (ratio 1.0000); nearest Kronecker error 0.000; best start 'U_B V_A^T'; 101/102 starts reach it; 2 distinct local maxima
+[     1 s]    certificate identity (trivial r lambda_max)   : c 1.0000e+00 x 5.0000e+00 = 5.000000e+00
+[     1 s]    certificate nearest Kronecker, damp 0         : c 1.0000e+00 x 1.1720e+00 = 1.171951e+00
+[     1 s]    certificate nearest Kronecker, damp 0.0001    : c 9.9980e-01 x 1.1723e+00 = 1.172045e+00
+[     1 s]    certificate nearest Kronecker, damp 0.001     : c 9.9800e-01 x 1.1752e+00 = 1.172893e+00
+[     1 s]    certificate nearest Kronecker, damp 0.01      : c 9.8030e-01 x 1.2053e+00 = 1.181540e+00
+[     1 s]    certificate nearest Kronecker, damp 0.1       : c 8.2645e-01 x 1.5503e+00 = 1.281271e+00
+[     1 s]    certificate nearest Kronecker, damp 1         : c 2.5000e-01 x 9.4558e+00 = 2.363955e+00
+[     1 s]    certificate nearest Kronecker, damp 10        : c 8.2645e-03 x 5.3401e+02 = 4.413311e+00
+[     1 s]    PASS  b. kron 7x5: polar ascent never decreases: largest relative drop 0.0e+00
+[     1 s]    PASS  b. kron 7x5: all runs at a fixed point: largest gap 9.8e-11
+[     1 s]    PASS  b. kron 7x5: lambda_max <= lower (eigenvector start): 1.000000e+00 vs 1.000000e+00
+[     1 s]    PASS  b. kron 7x5: lower <= every certificate: lower 1.171951e+00, smallest certificate 1.171951e+00
+[     1 s]    PASS  b. 7x5: value at U_B V_A^T = closed form: 1.1719507102e+00 vs 1.1719507102e+00
+[     1 s]    PASS  b. 7x5: 20000 random semi-orthogonal <= closed form: best 1.056316e+00 (0.9013 of it)
+[     1 s]    PASS  b. 7x5: polar ascent reaches, never exceeds, the closed form: 1.1719507102e+00
+[     1 s]    PASS  b. 7x5: nearest Kronecker certificate is exact (c = 1): 1.1719507102e+00
+[     2 s] b. kron 5x7: lambda_max 1.000000e+00; L_op in [1.171951e+00, 1.171951e+00] (ratio 1.0000); nearest Kronecker error 0.000; best start 'U_B V_A^T'; 101/102 starts reach it; 2 distinct local maxima
 [     2 s]    certificate identity (trivial r lambda_max)   : c 1.0000e+00 x 5.0000e+00 = 5.000000e+00
 [     2 s]    certificate nearest Kronecker, damp 0         : c 1.0000e+00 x 1.1720e+00 = 1.171951e+00
 [     2 s]    certificate nearest Kronecker, damp 0.0001    : c 9.9980e-01 x 1.1723e+00 = 1.172045e+00
@@ -11,180 +28,136 @@
 [     2 s]    certificate nearest Kronecker, damp 0.1       : c 8.2645e-01 x 1.5503e+00 = 1.281271e+00
 [     2 s]    certificate nearest Kronecker, damp 1         : c 2.5000e-01 x 9.4558e+00 = 2.363955e+00
 [     2 s]    certificate nearest Kronecker, damp 10        : c 8.2645e-03 x 5.3401e+02 = 4.413311e+00
-[     2 s]    PASS  b. kron 7x5: polar ascent never decreases: largest relative drop 0.0e+00
-[     2 s]    PASS  b. kron 7x5: all runs at a fixed point: largest gap 9.8e-11
-[     2 s]    PASS  b. kron 7x5: lambda_max <= lower (eigenvector start): 1.000000e+00 vs 1.000000e+00
-[     2 s]    PASS  b. kron 7x5: lower <= every certificate: lower 1.171951e+00, smallest certificate 1.171951e+00
-[     2 s]    PASS  b. 7x5: value at U_B V_A^T = closed form: 1.1719507102e+00 vs 1.1719507102e+00
-[     2 s]    PASS  b. 7x5: 20000 random semi-orthogonal <= closed form: best 1.056316e+00 (0.9013 of it)
-[     2 s]    PASS  b. 7x5: polar ascent reaches, never exceeds, the closed form: 1.1719507102e+00
-[     2 s]    PASS  b. 7x5: nearest Kronecker certificate is exact (c = 1): 1.1719507102e+00
-[     4 s] b. kron 5x7: lambda_max 1.000000e+00; L_op in [1.171951e+00, 1.171951e+00] (ratio 1.0000); nearest Kronecker error 0.000; best start 'U_B V_A^T'; 101/102 starts reach it; 2 distinct local maxima
-[     4 s]    certificate identity (trivial r lambda_max)   : c 1.0000e+00 x 5.0000e+00 = 5.000000e+00
-[     4 s]    certificate nearest Kronecker, damp 0         : c 1.0000e+00 x 1.1720e+00 = 1.171951e+00
-[     4 s]    certificate nearest Kronecker, damp 0.0001    : c 9.9980e-01 x 1.1723e+00 = 1.172045e+00
-[     4 s]    certificate nearest Kronecker, damp 0.001     : c 9.9800e-01 x 1.1752e+00 = 1.172893e+00
-[     4 s]    certificate nearest Kronecker, damp 0.01      : c 9.8030e-01 x 1.2053e+00 = 1.181540e+00
-[     4 s]    certificate nearest Kronecker, damp 0.1       : c 8.2645e-01 x 1.5503e+00 = 1.281271e+00
-[     4 s]    certificate nearest Kronecker, damp 1         : c 2.5000e-01 x 9.4558e+00 = 2.363955e+00
-[     4 s]    certificate nearest Kronecker, damp 10        : c 8.2645e-03 x 5.3401e+02 = 4.413311e+00
-[     4 s]    PASS  b. kron 5x7: polar ascent never decreases: largest relative drop 0.0e+00
-[     4 s]    PASS  b. kron 5x7: all runs at a fixed point: largest gap 9.9e-11
-[     4 s]    PASS  b. kron 5x7: lambda_max <= lower (eigenvector start): 1.000000e+00 vs 1.000000e+00
-[     4 s]    PASS  b. kron 5x7: lower <= every certificate: lower 1.171951e+00, smallest certificate 1.171951e+00
-[     4 s]    PASS  b. 5x7: value at U_B V_A^T = closed form: 1.1719507102e+00 vs 1.1719507102e+00
-[     4 s]    PASS  b. 5x7: 20000 random semi-orthogonal <= closed form: best 1.085754e+00 (0.9264 of it)
-[     4 s]    PASS  b. 5x7: polar ascent reaches, never exceeds, the closed form: 1.1719507102e+00
-[     4 s]    PASS  b. 5x7: nearest Kronecker certificate is exact (c = 1): 1.1719507102e+00
-[     4 s] c. Kronecker + low rank + noise
-[     5 s] c. general 6x4: lambda_max 1.083802e+00; L_op in [2.007084e+00, 2.351262e+00] (ratio 1.1715); nearest Kronecker error 0.321; best start 'random 67'; 139/202 starts reach it; 2 distinct local maxima
-[     5 s]    certificate identity (trivial r lambda_max)   : c 1.0838e+00 x 4.0000e+00 = 4.335207e+00
-[     5 s]    certificate nearest Kronecker, damp 0         : c 2.1083e+01 x 1.2114e+00 = 2.553980e+01
-[     5 s]    certificate nearest Kronecker, damp 0.0001    : c 2.1015e+01 x 1.2117e+00 = 2.546539e+01
-[     5 s]    certificate nearest Kronecker, damp 0.001     : c 2.0427e+01 x 1.2148e+00 = 2.481416e+01
-[     5 s]    certificate nearest Kronecker, damp 0.01      : c 1.5842e+01 x 1.2455e+00 = 1.973041e+01
-[     5 s]    certificate nearest Kronecker, damp 0.1       : c 4.0554e+00 x 1.5904e+00 = 6.449857e+00
-[     5 s]    certificate nearest Kronecker, damp 1         : c 2.6598e-01 x 8.8398e+00 = 2.351262e+00
-[     5 s]    certificate nearest Kronecker, damp 10        : c 8.4216e-03 x 4.6130e+02 = 3.884877e+00
-[     5 s]    PASS  c. general 6x4: polar ascent never decreases: largest relative drop 0.0e+00
-[     5 s]    PASS  c. general 6x4: all runs at a fixed point: largest gap 1.0e-10
-[     5 s]    PASS  c. general 6x4: lambda_max <= lower (eigenvector start): 2.007084e+00 vs 1.083802e+00
-[     5 s]    PASS  c. general 6x4: lower <= every certificate: lower 2.007084e+00, smallest certificate 2.351262e+00
-[     5 s]    PASS  c. general 6x4: 2 x 2 polar ascent reaches the exact L_op: exact 5.08883564e-01, polar ascent 5.08883564e-01
-[     5 s]    PASS  c. general 6x4: 1 x n polar ascent = lambda_max: lambda_max 2.59639676e-01, polar ascent 2.59639676e-01
-[     5 s]    PASS  c. whitened operator = explicit kron form: relative difference 8.4e-16
-[     5 s] d. 2 x 2: exact formula against a scan of O(2) and polar ascent (20 random operators)
-[     6 s]    PASS  d. scan of O(2) matches the exact formula (scan never above): worst relative difference 2.2e-08
-[     6 s]    PASS  d. polar ascent (30 starts) reaches the exact 2 x 2 value: worst relative difference 3.2e-13
-[     6 s] e. m x 1: Euclidean ball, L_op = lambda_max
-[     6 s]    PASS  e. 6 x 1: polar ascent = lambda_max: 1.0000000000e+00 vs 1.0000000000e+00
-[     6 s] synthetic: 0 failures; saved results/opnorm/synthetic.json
+[     2 s]    PASS  b. kron 5x7: polar ascent never decreases: largest relative drop 0.0e+00
+[     2 s]    PASS  b. kron 5x7: all runs at a fixed point: largest gap 9.9e-11
+[     2 s]    PASS  b. kron 5x7: lambda_max <= lower (eigenvector start): 1.000000e+00 vs 1.000000e+00
+[     2 s]    PASS  b. kron 5x7: lower <= every certificate: lower 1.171951e+00, smallest certificate 1.171951e+00
+[     2 s]    PASS  b. 5x7: value at U_B V_A^T = closed form: 1.1719507102e+00 vs 1.1719507102e+00
+[     2 s]    PASS  b. 5x7: 20000 random semi-orthogonal <= closed form: best 1.085754e+00 (0.9264 of it)
+[     2 s]    PASS  b. 5x7: polar ascent reaches, never exceeds, the closed form: 1.1719507102e+00
+[     2 s]    PASS  b. 5x7: nearest Kronecker certificate is exact (c = 1): 1.1719507102e+00
+[     2 s] c. Kronecker + low rank + noise
+[     2 s] c. general 6x4: lambda_max 1.083802e+00; L_op in [2.007084e+00, 2.351262e+00] (ratio 1.1715); nearest Kronecker error 0.321; best start 'random 67'; 139/202 starts reach it; 2 distinct local maxima
+[     2 s]    certificate identity (trivial r lambda_max)   : c 1.0838e+00 x 4.0000e+00 = 4.335207e+00
+[     2 s]    certificate nearest Kronecker, damp 0         : c 2.1083e+01 x 1.2114e+00 = 2.553980e+01
+[     2 s]    certificate nearest Kronecker, damp 0.0001    : c 2.1015e+01 x 1.2117e+00 = 2.546539e+01
+[     2 s]    certificate nearest Kronecker, damp 0.001     : c 2.0427e+01 x 1.2148e+00 = 2.481416e+01
+[     2 s]    certificate nearest Kronecker, damp 0.01      : c 1.5842e+01 x 1.2455e+00 = 1.973041e+01
+[     2 s]    certificate nearest Kronecker, damp 0.1       : c 4.0554e+00 x 1.5904e+00 = 6.449857e+00
+[     2 s]    certificate nearest Kronecker, damp 1         : c 2.6598e-01 x 8.8398e+00 = 2.351262e+00
+[     2 s]    certificate nearest Kronecker, damp 10        : c 8.4216e-03 x 4.6130e+02 = 3.884877e+00
+[     2 s]    PASS  c. general 6x4: polar ascent never decreases: largest relative drop 0.0e+00
+[     2 s]    PASS  c. general 6x4: all runs at a fixed point: largest gap 1.0e-10
+[     2 s]    PASS  c. general 6x4: lambda_max <= lower (eigenvector start): 2.007084e+00 vs 1.083802e+00
+[     2 s]    PASS  c. general 6x4: lower <= every certificate: lower 2.007084e+00, smallest certificate 2.351262e+00
+[     2 s]    PASS  c. general 6x4: 2 x 2 polar ascent reaches the exact L_op: exact 5.08883564e-01, polar ascent 5.08883564e-01
+[     2 s]    PASS  c. general 6x4: 1 x n polar ascent = lambda_max: lambda_max 2.59639676e-01, polar ascent 2.59639676e-01
+[     2 s]    PASS  c. whitened operator = explicit kron form: relative difference 8.4e-16
+[     2 s] d. 2 x 2: exact formula against a scan of O(2) and polar ascent (20 random operators)
+[     2 s]    PASS  d. scan of O(2) matches the exact formula (scan never above): worst relative difference 2.2e-08
+[     2 s]    PASS  d. polar ascent (30 starts) reaches the exact 2 x 2 value: worst relative difference 3.2e-13
+[     2 s] e. m x 1: Euclidean ball, L_op = lambda_max
+[     2 s]    PASS  e. 6 x 1: polar ascent = lambda_max: 1.0000000000e+00 vs 1.0000000000e+00
+[     2 s] f. model diagonal in a Kronecker eigenbasis (Phase 3b): L_op = maximum weight matching
+[     3 s]    PASS  f. 2 x 2: matching = exact L_op (20 random models): worst relative difference 5.9e-16
+[     3 s]    PASS  f. 5x3: value at U P V^T = matching, ||U P V^T||_op = 1: 2.2217335543e+00 vs 2.2217335543e+00
+[     3 s]    PASS  f. 5x3: 20000 random semi-orthogonal and 50 polar-ascent runs <= matching: best random 0.8974, polar ascent 1.0000000000 of it
+[     3 s]    PASS  f. 5x3: W = lam_B lam_A^T gives the Kronecker closed form: 8.5003482765e-01
+[     3 s]    PASS  f. 5x3: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 2.6e-13
+[     4 s]    PASS  f. 3x5: value at U P V^T = matching, ||U P V^T||_op = 1: 9.0507092882e-01 vs 9.0507092882e-01
+[     4 s]    PASS  f. 3x5: 20000 random semi-orthogonal and 50 polar-ascent runs <= matching: best random 0.9362, polar ascent 1.0000000000 of it
+[     4 s]    PASS  f. 3x5: W = lam_B lam_A^T gives the Kronecker closed form: 7.6032822572e-01
+[     4 s]    PASS  f. 3x5: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 3.9e-15
+[     5 s]    PASS  f. 4x4: value at U P V^T = matching, ||U P V^T||_op = 1: 2.1792727387e+00 vs 2.1792727387e+00
+[     5 s]    PASS  f. 4x4: 20000 random semi-orthogonal and 50 polar-ascent runs <= matching: best random 0.9436, polar ascent 1.0000000000 of it
+[     5 s]    PASS  f. 4x4: W = lam_B lam_A^T gives the Kronecker closed form: 5.7399371484e-01
+[     5 s]    PASS  f. 4x4: whitened operator = explicit M^-1/2 G M^-1/2: relative difference 5.3e-14
+[     5 s] synthetic: 0 failures; saved results/opnorm/synthetic.json
 checkpoint step: 1530
 loaded /home/ML_project/nano_gpt/weights/model_step001530.safetensors with 625.8M parameters
-[    68 s] cert: layer 11, 128 windows x 4096 tokens cached
-[    75 s] attn.c_q.weight (768 x 768): certificate floors (x lower bound), smallest over dampings: kfac 1.022, refit 1.019; using refit
-[    75 s]    damping scout on 0.0001, 0.001, 0.01 (floors 1.02, 1.02, 1.02 x lower)
-[   559 s]    scout damp 0.0001: c ~ 4.1615e+01 (after 10 steps), model L_op 8.3527e-02, certificate ~ 3.4760e+00 = 33.475 x lower
-[  1048 s]    scout damp 0.001: c ~ 1.3171e+01 (after 10 steps), model L_op 8.4789e-02, certificate ~ 1.1168e+00 = 10.755 x lower
-[  1534 s]    scout damp 0.01: c ~ 2.8248e+00 (after 10 steps), model L_op 1.0306e-01, certificate ~ 2.9113e-01 = 2.804 x lower
-[  2020 s]    scout damp 0.003: c ~ 6.5183e+00 (after 10 steps), model L_op 8.7963e-02, certificate ~ 5.7337e-01 = 5.522 x lower
-[  2505 s]    scout damp 0.03: c ~ 1.3488e+00 (after 10 steps), model L_op 1.8044e-01, certificate ~ 2.4338e-01 = 2.344 x lower
-[  2990 s]    scout damp 0.09: c ~ 8.5906e-01 (after 10 steps), model L_op 7.1688e-01, certificate ~ 6.1584e-01 = 5.931 x lower
-[  3038 s]    damp 0.03: 60 Lanczos steps on the whitened operator, random start
-[  3524 s]    Lanczos  10: theta = 1.348290e+00
-[  4008 s]    Lanczos  20: theta = 1.348811e+00
-[  4493 s]    Lanczos  30: theta = 1.348811e+00
-[  4978 s]    Lanczos  40: theta = 1.348811e+00
-[  5462 s]    Lanczos  50: theta = 1.348811e+00
-[  5947 s]    Lanczos  60: theta = 1.348811e+00
-[  5947 s]    PASS  attn-c-q: whitened operator at the best Q = exact / model there: 5.81664568e-01 vs 5.81664569e-01
-[  5947 s]    PASS  attn-c-q: c upper bound >= c at every known direction: 1.367882e+00 vs 9.495924e-01
-[  5947 s]    PASS  attn-c-q: upper bound >= lower bound: 2.468229e-01 vs 1.038376e-01
-[  5947 s] attn.c_q.weight: 1.0384e-01 <= L_op <= 2.4682e-01 (upper / lower 2.377; refit factors, damp 0.03, c <= 1.3679e+00 = theta 1.3488e+00 / (1 - 0.014), probability >= 0.999); Muon / GD guaranteed decrease in [7.3, 17.3]
-[  5954 s] attn.c_k.weight (768 x 768): certificate floors (x lower bound), smallest over dampings: kfac 2.178, refit 1.143; using refit
-[  5954 s]    damping scout on 0.0001, 0.001, 0.01 (floors 1.19, 1.19, 1.14 x lower)
-[  6439 s]    scout damp 0.0001: c ~ 2.4665e+04 (after 10 steps), model L_op 2.6009e-02, certificate ~ 6.4151e+02 = 14875.390 x lower
-[  6924 s]    scout damp 0.001: c ~ 1.0444e+03 (after 10 steps), model L_op 2.6534e-02, certificate ~ 2.7712e+01 = 642.594 x lower
-[  7409 s]    scout damp 0.01: c ~ 4.7788e+01 (after 10 steps), model L_op 3.3516e-02, certificate ~ 1.6017e+00 = 37.139 x lower
-[  7895 s]    scout damp 0.003: c ~ 2.5687e+02 (after 10 steps), model L_op 2.7813e-02, certificate ~ 7.1443e+00 = 165.661 x lower
-[  8379 s]    scout damp 0.03: c ~ 1.0316e+01 (after 10 steps), model L_op 6.0326e-02, certificate ~ 6.2234e-01 = 14.431 x lower
-[  8866 s]    scout damp 0.09: c ~ 2.1186e+00 (after 10 steps), model L_op 2.3423e-01, certificate ~ 4.9623e-01 = 11.507 x lower
-[  9352 s]    scout damp 0.3: c ~ 6.8116e-01 (after 10 steps), model L_op 1.9471e+00, certificate ~ 1.3263e+00 = 30.754 x lower
-[  9400 s]    damp 0.09: 60 Lanczos steps on the whitened operator, random start
-[  9886 s]    Lanczos  10: theta = 2.116097e+00
-[ 10371 s]    Lanczos  20: theta = 2.118659e+00
-[ 10857 s]    Lanczos  30: theta = 2.118659e+00
-[ 11341 s]    Lanczos  40: theta = 2.118659e+00
-[ 11826 s]    Lanczos  50: theta = 2.118659e+00
-[ 12311 s]    Lanczos  60: theta = 2.118659e+00
-[ 12311 s]    PASS  attn-c-k: whitened operator at the best Q = exact / model there: 1.87473977e-01 vs 1.87473977e-01
-[ 12311 s]    PASS  attn-c-k: c upper bound >= c at every known direction: 2.148615e+00 vs 7.706372e-01
-[ 12311 s]    PASS  attn-c-k: upper bound >= lower bound: 5.032729e-01 vs 4.312577e-02
-[ 12311 s] attn.c_k.weight: 4.3126e-02 <= L_op <= 5.0327e-01 (upper / lower 11.670; refit factors, damp 0.09, c <= 2.1486e+00 = theta 2.1187e+00 / (1 - 0.014), probability >= 0.999); Muon / GD guaranteed decrease in [2.2, 25.6]
-[ 12318 s] attn.c_v.weight (768 x 768): certificate floors (x lower bound), smallest over dampings: kfac 1.482, refit 1.485; using kfac
-[ 12318 s]    damping scout on 0.0001, 0.001, 0.01 (floors 1.51, 1.50, 3.94 x lower)
-[ 12749 s]    scout damp 0.0001: c ~ 2.2817e+02 (after 10 steps), model L_op 1.1389e-04, certificate ~ 2.5986e-02 = 11.373 x lower
-[ 13180 s]    scout damp 0.001: c ~ 1.0341e+02 (after 10 steps), model L_op 1.3607e-04, certificate ~ 1.4070e-02 = 6.158 x lower
-[ 13612 s]    scout damp 0.01: c ~ 4.4814e+01 (after 10 steps), model L_op 3.6506e-04, certificate ~ 1.6360e-02 = 7.160 x lower
-[ 14043 s]    scout damp 0.0003: c ~ 1.6695e+02 (after 10 steps), model L_op 1.1881e-04, certificate ~ 1.9835e-02 = 8.681 x lower
-[ 14475 s]    scout damp 0.003: c ~ 6.4300e+01 (after 10 steps), model L_op 1.8581e-04, certificate ~ 1.1948e-02 = 5.229 x lower
-[ 14519 s]    damp 0.003: 60 Lanczos steps on the whitened operator, random start
-[ 14951 s]    Lanczos  10: theta = 6.415138e+01
-[ 15382 s]    Lanczos  20: theta = 6.496832e+01
-[ 15814 s]    Lanczos  30: theta = 6.497205e+01
-[ 16246 s]    Lanczos  40: theta = 6.497205e+01
-[ 16678 s]    Lanczos  50: theta = 6.497205e+01
-[ 17111 s]    Lanczos  60: theta = 6.497205e+01
-[ 17111 s]    PASS  attn-c-v: whitened operator at the best Q = exact / model there: 1.55270258e+01 vs 1.55270258e+01
-[ 17111 s]    PASS  attn-c-v: c upper bound >= c at every known direction: 6.589071e+01 vs 2.510100e+01
-[ 17111 s]    PASS  attn-c-v: upper bound >= lower bound: 1.224344e-02 vs 2.284925e-03
-[ 17111 s] attn.c_v.weight: 2.2849e-03 <= L_op <= 1.2243e-02 (upper / lower 5.358; kfac factors, damp 0.003, c <= 6.5891e+01 = theta 6.4972e+01 / (1 - 0.014), probability >= 0.999); Muon / GD guaranteed decrease in [1.3, 7.2]
-[ 17118 s] attn.c_proj.weight (768 x 768): certificate floors (x lower bound), smallest over dampings: kfac 1.028, refit 1.031; using kfac
-[ 17118 s]    damping scout on 0.0001, 0.001, 0.01 (floors 1.03, 1.03, 1.13 x lower)
-[ 17533 s]    scout damp 0.0001: c ~ 3.2205e+01 (after 10 steps), model L_op 1.4027e-02, certificate ~ 4.5174e-01 = 23.109 x lower
-[ 17948 s]    scout damp 0.001: c ~ 2.0533e+01 (after 10 steps), model L_op 1.4789e-02, certificate ~ 3.0365e-01 = 15.534 x lower
-[ 18364 s]    scout damp 0.01: c ~ 4.6813e+00 (after 10 steps), model L_op 2.3294e-02, certificate ~ 1.0905e-01 = 5.578 x lower
-[ 18779 s]    scout damp 0.003: c ~ 1.1896e+01 (after 10 steps), model L_op 1.6539e-02, certificate ~ 1.9674e-01 = 10.064 x lower
-[ 19193 s]    scout damp 0.03: c ~ 1.5418e+00 (after 10 steps), model L_op 4.7986e-02, certificate ~ 7.3985e-02 = 3.785 x lower
-[ 19607 s]    scout damp 0.09: c ~ 8.9620e-01 (after 10 steps), model L_op 1.6999e-01, certificate ~ 1.5234e-01 = 7.793 x lower
-[ 19649 s]    damp 0.03: 60 Lanczos steps on the whitened operator, random start
-[ 20064 s]    Lanczos  10: theta = 1.541977e+00
-[ 20478 s]    Lanczos  20: theta = 1.542049e+00
-[ 20890 s]    Lanczos  30: theta = 1.542049e+00
-[ 21305 s]    Lanczos  40: theta = 1.542049e+00
-[ 21719 s]    Lanczos  50: theta = 1.542049e+00
-[ 22134 s]    Lanczos  60: theta = 1.542049e+00
-[ 22134 s]    PASS  attn-c-proj: whitened operator at the best Q = exact / model there: 4.11191465e-01 vs 4.11191465e-01
-[ 22134 s]    PASS  attn-c-proj: c upper bound >= c at every known direction: 1.563852e+00 vs 9.130391e-01
-[ 22134 s]    PASS  attn-c-proj: upper bound >= lower bound: 7.504260e-02 vs 1.954825e-02
-[ 22134 s] attn.c_proj.weight: 1.9548e-02 <= L_op <= 7.5043e-02 (upper / lower 3.839; kfac factors, damp 0.03, c <= 1.5639e+00 = theta 1.5420e+00 / (1 - 0.014), probability >= 0.999); Muon / GD guaranteed decrease in [14.4, 55.1]
-[ 22245 s] mlp.c_fc.weight (3072 x 768): certificate floors (x lower bound), smallest over dampings: kfac 1.023, refit 1.022; using refit
-[ 22245 s]    damping scout on 0.0001, 0.001, 0.01 (floors 1.02, 1.03, 1.06 x lower)
-[ 22663 s]    scout damp 0.0001: c ~ 8.0915e+01 (after 10 steps), model L_op 5.0219e-01, certificate ~ 4.0634e+01 = 52.824 x lower
-[ 23085 s]    scout damp 0.001: c ~ 2.0536e+01 (after 10 steps), model L_op 5.1426e-01, certificate ~ 1.0561e+01 = 13.729 x lower
-[ 23503 s]    scout damp 0.01: c ~ 3.5039e+00 (after 10 steps), model L_op 6.6888e-01, certificate ~ 2.3437e+00 = 3.047 x lower
-[ 23922 s]    scout damp 0.003: c ~ 8.7786e+00 (after 10 steps), model L_op 5.4330e-01, certificate ~ 4.7694e+00 = 6.200 x lower
-[ 24340 s]    scout damp 0.03: c ~ 1.4374e+00 (after 10 steps), model L_op 1.2331e+00, certificate ~ 1.7725e+00 = 2.304 x lower
-[ 24759 s]    scout damp 0.09: c ~ 9.0429e-01 (after 10 steps), model L_op 4.7518e+00, certificate ~ 4.2970e+00 = 5.586 x lower
-[ 24803 s]    damp 0.03: 60 Lanczos steps on the whitened operator, random start
-[ 25220 s]    Lanczos  10: theta = 1.428446e+00
-[ 25637 s]    Lanczos  20: theta = 1.438080e+00
-[ 26054 s]    Lanczos  30: theta = 1.438080e+00
-[ 26471 s]    Lanczos  40: theta = 1.438081e+00
-[ 26888 s]    Lanczos  50: theta = 1.438081e+00
-[ 27305 s]    Lanczos  60: theta = 1.438081e+00
-[ 27309 s]    PASS  mlp-c-fc: whitened operator at the best Q = exact / model there: 6.69751921e-01 vs 6.69751926e-01
-[ 27309 s]    PASS  mlp-c-fc: c upper bound >= c at every known direction: 1.460501e+00 vs 9.449068e-01
-[ 27309 s]    PASS  mlp-c-fc: upper bound >= lower bound: 1.800980e+00 vs 7.692358e-01
-[ 27309 s] mlp.c_fc.weight: 7.6924e-01 <= L_op <= 1.8010e+00 (upper / lower 2.341; refit factors, damp 0.03, c <= 1.4605e+00 = theta 1.4381e+00 / (1 - 0.015), probability >= 0.999); Muon / GD guaranteed decrease in [8.3, 19.4]
-[ 27415 s] mlp.c_proj.weight (768 x 3072): certificate floors (x lower bound), smallest over dampings: kfac 1.143, refit 1.072; using refit
-[ 27415 s]    damping scout on 0.0001, 0.001, 0.01 (floors 1.10, 1.10, 1.07 x lower)
-[ 27823 s]    scout damp 0.0001: c ~ 1.2110e+02 (after 10 steps), model L_op 3.2153e-01, certificate ~ 3.8938e+01 = 51.759 x lower
-[ 28237 s]    scout damp 0.001: c ~ 4.7014e+01 (after 10 steps), model L_op 3.3155e-01, certificate ~ 1.5587e+01 = 20.720 x lower
-[ 28647 s]    scout damp 0.01: c ~ 1.2330e+01 (after 10 steps), model L_op 4.5061e-01, certificate ~ 5.5559e+00 = 7.385 x lower
-[ 29055 s]    scout damp 0.003: c ~ 2.7104e+01 (after 10 steps), model L_op 3.5504e-01, certificate ~ 9.6231e+00 = 12.792 x lower
-[ 29463 s]    scout damp 0.03: c ~ 4.9863e+00 (after 10 steps), model L_op 8.3830e-01, certificate ~ 4.1801e+00 = 5.556 x lower
-[ 29871 s]    scout damp 0.09: c ~ 2.3302e+00 (after 10 steps), model L_op 3.0201e+00, certificate ~ 7.0374e+00 = 9.355 x lower
-[ 29913 s]    damp 0.03: 60 Lanczos steps on the whitened operator, random start
-[ 30320 s]    Lanczos  10: theta = 5.518431e+00
-[ 30729 s]    Lanczos  20: theta = 5.518457e+00
-[ 31136 s]    Lanczos  30: theta = 5.518458e+00
-[ 31543 s]    Lanczos  40: theta = 5.518458e+00
-[ 31950 s]    Lanczos  50: theta = 5.518458e+00
-[ 32356 s]    Lanczos  60: theta = 5.518458e+00
-[ 32360 s]    PASS  mlp-c-proj: whitened operator at the best Q = exact / model there: 9.30800461e-01 vs 9.30800460e-01
-[ 32360 s]    PASS  mlp-c-proj: c upper bound >= c at every known direction: 5.604495e+00 vs 9.663274e-01
-[ 32360 s]    PASS  mlp-c-proj: upper bound >= lower bound: 4.698246e+00 vs 7.522831e-01
-[ 32360 s] mlp.c_proj.weight: 7.5228e-01 <= L_op <= 4.6982e+00 (upper / lower 6.245; refit factors, damp 0.03, c <= 5.6045e+00 = theta 5.5185e+00 / (1 - 0.015), probability >= 0.999); Muon / GD guaranteed decrease in [9.0, 56.2]
+[    43 s] cert: layer 11, 128 windows x 4096 tokens cached
+[    50 s] attn.c_q.weight (768 x 768): certificate floors (x lower bound), smallest over dampings: kfac 1.022, refit 1.019; using kfac
+[    50 s]    damping scout on 0.0001, 0.001, 0.01 (floors 1.03, 1.03, 1.02 x lower)
+[   370 s]    scout damp 0.0001: c ~ 4.4388e+01 (after 10 steps), model L_op 8.2735e-02, certificate ~ 3.6725e+00 = 35.368 x lower
+[   690 s]    scout damp 0.001: c ~ 1.3894e+01 (after 10 steps), model L_op 8.3988e-02, certificate ~ 1.1669e+00 = 11.238 x lower
+[  1009 s]    scout damp 0.01: c ~ 2.8512e+00 (after 10 steps), model L_op 1.0211e-01, certificate ~ 2.9113e-01 = 2.804 x lower
+[  1329 s]    scout damp 0.003: c ~ 6.7592e+00 (after 10 steps), model L_op 8.7136e-02, certificate ~ 5.8897e-01 = 5.672 x lower
+[  1649 s]    scout damp 0.03: c ~ 1.3421e+00 (after 10 steps), model L_op 1.7878e-01, certificate ~ 2.3995e-01 = 2.311 x lower
+[  1969 s]    scout damp 0.09: c ~ 8.8265e-01 (after 10 steps), model L_op 7.1011e-01, certificate ~ 6.2678e-01 = 6.036 x lower
+[  2001 s]    damp 0.03: 60 Lanczos steps on the whitened operator, random start
+[  2321 s]    Lanczos  10: theta = 1.340888e+00
+[  2641 s]    Lanczos  20: theta = 1.342221e+00
+[  2961 s]    Lanczos  30: theta = 1.342221e+00
+[  3280 s]    Lanczos  40: theta = 1.342221e+00
+[  3600 s]    Lanczos  50: theta = 1.342221e+00
+[  3920 s]    Lanczos  60: theta = 1.342221e+00
+[  3920 s]    PASS  attn-c-q: whitened operator at the best Q = exact / model there: 5.88074851e-01 vs 5.88074852e-01
+[  3920 s]    PASS  attn-c-q: c upper bound >= c at every known direction: 1.361199e+00 vs 9.603351e-01
+[  3920 s]    PASS  attn-c-q: upper bound >= lower bound: 2.433586e-01 vs 1.038376e-01
+[  3920 s] attn.c_q.weight: 1.0384e-01 <= L_op <= 2.4336e-01 (upper / lower 2.344; kfac factors, damp 0.03, c <= 1.3612e+00 = theta 1.3422e+00 / (1 - 0.014), probability >= 0.999); Muon / GD guaranteed decrease in [7.4, 17.3]
+[  3927 s] attn.c_k.weight (768 x 768): certificate floors (x lower bound), smallest over dampings: kfac 2.178, refit 1.143; using kfac
+[  3927 s]    damping scout on 0.0001, 0.001, 0.01 (floors 2.97, 2.89, 2.18 x lower)
+[  4248 s]    scout damp 0.0001: c ~ 1.4719e+02 (after 10 steps), model L_op 8.9661e-02, certificate ~ 1.3197e+01 = 306.018 x lower
+[  4568 s]    scout damp 0.001: c ~ 4.2423e+01 (after 10 steps), model L_op 9.0960e-02, certificate ~ 3.8589e+00 = 89.479 x lower
+[  4888 s]    scout damp 0.01: c ~ 5.7238e+00 (after 10 steps), model L_op 1.1000e-01, certificate ~ 6.2963e-01 = 14.600 x lower
+[  5209 s]    scout damp 0.003: c ~ 1.7217e+01 (after 10 steps), model L_op 9.4242e-02, certificate ~ 1.6226e+00 = 37.624 x lower
+[  5529 s]    scout damp 0.03: c ~ 2.7335e+00 (after 10 steps), model L_op 1.9170e-01, certificate ~ 5.2400e-01 = 12.151 x lower
+[  5849 s]    scout damp 0.09: c ~ 1.2275e+00 (after 10 steps), model L_op 7.6268e-01, certificate ~ 9.3622e-01 = 21.709 x lower
+[  5881 s]    damp 0.03: 60 Lanczos steps on the whitened operator, random start
+[  6201 s]    Lanczos  10: theta = 2.733483e+00
+[  6521 s]    Lanczos  20: theta = 2.733483e+00
+[  6841 s]    Lanczos  30: theta = 2.733484e+00
+[  7162 s]    Lanczos  40: theta = 2.733484e+00
+[  7482 s]    Lanczos  50: theta = 2.733484e+00
+[  7802 s]    Lanczos  60: theta = 2.733484e+00
+[  7802 s]    PASS  attn-c-k: whitened operator at the best Q = exact / model there: 3.26215035e-01 vs 3.26215036e-01
+[  7802 s]    PASS  attn-c-k: c upper bound >= c at every known direction: 2.772133e+00 vs 6.282044e-01
+[  7802 s]    PASS  attn-c-k: upper bound >= lower bound: 5.314137e-01 vs 4.312577e-02
+[  7802 s] attn.c_k.weight: 4.3126e-02 <= L_op <= 5.3141e-01 (upper / lower 12.322; kfac factors, damp 0.03, c <= 2.7721e+00 = theta 2.7335e+00 / (1 - 0.014), probability >= 0.999); Muon / GD guaranteed decrease in [2.1, 25.6]
+[  7904 s] mlp.c_fc.weight (3072 x 768): certificate floors (x lower bound), smallest over dampings: kfac 1.023, refit 1.022; using kfac
+[  7904 s]    damping scout on 0.0001, 0.001, 0.01 (floors 1.02, 1.03, 1.06 x lower)
+[  8187 s]    scout damp 0.0001: c ~ 7.4510e+01 (after 10 steps), model L_op 4.9994e-01, certificate ~ 3.7250e+01 = 48.425 x lower
+[  8469 s]    scout damp 0.001: c ~ 1.9019e+01 (after 10 steps), model L_op 5.1196e-01, certificate ~ 9.7372e+00 = 12.658 x lower
+[  8751 s]    scout damp 0.01: c ~ 3.6459e+00 (after 10 steps), model L_op 6.6598e-01, certificate ~ 2.4281e+00 = 3.157 x lower
+[  9032 s]    scout damp 0.003: c ~ 8.8097e+00 (after 10 steps), model L_op 5.4089e-01, certificate ~ 4.7651e+00 = 6.195 x lower
+[  9314 s]    scout damp 0.03: c ~ 1.4845e+00 (after 10 steps), model L_op 1.2278e+00, certificate ~ 1.8227e+00 = 2.370 x lower
+[  9595 s]    scout damp 0.09: c ~ 8.3780e-01 (after 10 steps), model L_op 4.7306e+00, certificate ~ 3.9633e+00 = 5.152 x lower
+[  9625 s]    damp 0.03: 60 Lanczos steps on the whitened operator, random start
+[  9905 s]    Lanczos  10: theta = 1.403279e+00
+[ 10186 s]    Lanczos  20: theta = 1.486538e+00
+[ 10466 s]    Lanczos  30: theta = 1.486538e+00
+[ 10746 s]    Lanczos  40: theta = 1.486538e+00
+[ 11026 s]    Lanczos  50: theta = 1.486538e+00
+[ 11307 s]    Lanczos  60: theta = 1.486539e+00
+[ 11310 s]    PASS  mlp-c-fc: whitened operator at the best Q = exact / model there: 6.73064644e-01 vs 6.73064649e-01
+[ 11310 s]    PASS  mlp-c-fc: c upper bound >= c at every known direction: 1.509715e+00 vs 9.500607e-01
+[ 11310 s]    PASS  mlp-c-fc: upper bound >= lower bound: 1.853639e+00 vs 7.692358e-01
+[ 11310 s] mlp.c_fc.weight: 7.6924e-01 <= L_op <= 1.8536e+00 (upper / lower 2.410; kfac factors, damp 0.03, c <= 1.5097e+00 = theta 1.4865e+00 / (1 - 0.015), probability >= 0.999); Muon / GD guaranteed decrease in [8.1, 19.4]
+[ 11410 s] mlp.c_proj.weight (768 x 3072): certificate floors (x lower bound), smallest over dampings: kfac 1.143, refit 1.072; using kfac
+[ 11410 s]    damping scout on 0.0001, 0.001, 0.01 (floors 1.21, 1.20, 1.14 x lower)
+[ 11685 s]    scout damp 0.0001: c ~ 1.3264e+02 (after 10 steps), model L_op 3.8616e-01, certificate ~ 5.1220e+01 = 68.085 x lower
+[ 11959 s]    scout damp 0.001: c ~ 3.4267e+01 (after 10 steps), model L_op 3.9705e-01, certificate ~ 1.3606e+01 = 18.086 x lower
+[ 12232 s]    scout damp 0.01: c ~ 7.8785e+00 (after 10 steps), model L_op 5.2636e-01, certificate ~ 4.1469e+00 = 5.512 x lower
+[ 12506 s]    scout damp 0.003: c ~ 1.5013e+01 (after 10 steps), model L_op 4.2258e-01, certificate ~ 6.3443e+00 = 8.433 x lower
+[ 12779 s]    scout damp 0.03: c ~ 4.3839e+00 (after 10 steps), model L_op 9.4630e-01, certificate ~ 4.1484e+00 = 5.514 x lower
+[ 12808 s]    damp 0.01: 60 Lanczos steps on the whitened operator, random start
+[ 13081 s]    Lanczos  10: theta = 7.884937e+00
+[ 13353 s]    Lanczos  20: theta = 8.090260e+00
+[ 13625 s]    Lanczos  30: theta = 8.090260e+00
+[ 13897 s]    Lanczos  40: theta = 8.090260e+00
+[ 14169 s]    Lanczos  50: theta = 8.090261e+00
+[ 14442 s]    Lanczos  60: theta = 8.090261e+00
+[ 14445 s]    PASS  mlp-c-proj: whitened operator at the best Q = exact / model there: 1.63372386e+00 vs 1.63372385e+00
+[ 14445 s]    PASS  mlp-c-proj: c upper bound >= c at every known direction: 8.216395e+00 vs 1.633724e+00
+[ 14445 s]    PASS  mlp-c-proj: upper bound >= lower bound: 4.324744e+00 vs 7.522831e-01
+[ 14445 s] mlp.c_proj.weight: 7.5228e-01 <= L_op <= 4.3247e+00 (upper / lower 5.749; kfac factors, damp 0.01, c <= 8.2164e+00 = theta 8.0903e+00 / (1 - 0.015), probability >= 0.999); Muon / GD guaranteed decrease in [9.8, 56.2]
 
 matrix               factors   damp  lambda_max     L_op >=     L_op <=  up/low  up/lam  Muon/GD guaranteed products
-attn.c_q.weight        refit   0.03  8.3105e-02  1.0384e-01  2.4682e-01   2.377   2.970      7.3 -   17.3      121
-attn.c_k.weight        refit   0.09  2.1735e-02  4.3126e-02  5.0327e-01  11.670  23.155      2.2 -   25.6      131
-attn.c_v.weight         kfac  0.003  1.7883e-03  2.2849e-03  1.2243e-02   5.358   6.846      1.3 -    7.2      111
-attn.c_proj.weight      kfac   0.03  1.2508e-02  1.9548e-02  7.5043e-02   3.839   5.999     14.4 -   55.1      121
-mlp.c_fc.weight        refit   0.03  4.9553e-01  7.6924e-01  1.8010e+00   2.341   3.634      8.3 -   19.4      121
-mlp.c_proj.weight      refit   0.03  2.7993e-01  7.5228e-01  4.6982e+00   6.245  16.784      9.0 -   56.2      121
+attn.c_q.weight         kfac   0.03  8.3105e-02  1.0384e-01  2.4336e-01   2.344   2.928      7.4 -   17.3      121
+attn.c_k.weight         kfac   0.03  2.1735e-02  4.3126e-02  5.3141e-01  12.322  24.450      2.1 -   25.6      121
+mlp.c_fc.weight         kfac   0.03  4.9553e-01  7.6924e-01  1.8536e+00   2.410   3.741      8.1 -   19.4      121
+mlp.c_proj.weight       kfac   0.01  2.7993e-01  7.5228e-01  4.3247e+00   5.749  15.450      9.8 -   56.2      111
 (upper bounds hold with probability >= 0.999 each, Kuczynski-Wozniakowski)
-[ 32360 s] ALL CHECKS PASSED
-[W1202 09:08:16.848706504 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
-===== done (exit 0) Wed Dec  2 09:08:16 CET 2026 =====
+[ 14445 s] ALL CHECKS PASSED
+[W1212 20:20:38.863065610 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+===== done (exit 0) Sat Dec 12 20:20:38 CET 2026 =====
