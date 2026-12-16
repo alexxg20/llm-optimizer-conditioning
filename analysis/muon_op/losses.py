@@ -99,7 +99,8 @@ def sample_pass(block, need, samples, consume, label, seed):
             for nm in need:
                 p_all[nm].grad = None
                 consume(nm, xin[nm].reshape(S, -1).double(), dout[nm].reshape(S, -1).double(), s)
-            del xin, dout
+            xin.clear()  # free the tensors; `del` would unbind a name the nested function reads
+            dout.clear()
         ntok += S
         if i == 0:
             log(f"   {label}: first window done ({time.time() - ts:.0f} s)")

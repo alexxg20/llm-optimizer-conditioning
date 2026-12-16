@@ -60,7 +60,8 @@ def fit_factors(block, args, need, ph1, recs):
             est, se, t = float(vals.mean()), float(vals.std(ddof=1) / np.sqrt(len(vals))), truth[k][1]
             recs[nm]["mc_check"][k] = {"truth": t, "mc": est, "se": se, "ratio": est / t, "z": (est - t) / se}
         write_json(d / "kfac.json", recs[nm])
-    del A_, B_
+    A_.clear()  # free the tensors; `del` would unbind a name the nested function reads
+    B_.clear()
     torch.cuda.empty_cache()
     log(f"kfac: factors saved ({(time.time() - ts) / 60:.1f} min)")
 

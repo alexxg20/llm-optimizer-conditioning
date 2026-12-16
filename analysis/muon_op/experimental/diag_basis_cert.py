@@ -73,7 +73,8 @@ def curvature_pass(block, args, need, cert1, recs):
         recs[nm] |= {"estimator": estimator_of(block, args, nm), "samples": samples, "basis": cert1[nm]["factors"],
                      "diag_pass_minutes": (time.time() - ts) / 60}
         write_json(block.exp_dir(nm) / "cert2.json", recs[nm])
-    del E_, bases
+    E_.clear()  # free the tensors; `del` would unbind a name the nested function reads
+    bases.clear()
     torch.cuda.empty_cache()
     log(f"cert2: diagonals saved ({(time.time() - ts) / 60:.1f} min)")
 
