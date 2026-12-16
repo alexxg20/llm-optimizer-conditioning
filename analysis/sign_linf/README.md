@@ -16,22 +16,23 @@ c_proj 5342460, mlp.c_fc 5342461, mlp.c_proj 5342462). λ_max, L_op and Muon/GD 
 
 | matrix | n | λ_max | L_op (Muon) | L∞ ≥ | L∞ ≤ | upper / lower | φ | sign/GD guaranteed | Muon/GD guaranteed |
 |---|---|---|---|---|---|---|---|---|---|
-| `attn.c_q` | 589,824 | 0.08310 | [0.1038, 0.1801] | 245.9 | 3,188 | 12.96 | 0.0408 | 0.62–8.14 | 10.0–17.3 |
-| `attn.c_k` | 589,824 | 0.02174 | [0.04313, 0.5033] | 162.8 | 1,391 | 8.54 | 0.0993 | 0.91–7.82 | 2.2–25.6 |
-| `attn.c_v` | 589,824 | 1.788 × 10⁻³ | [2.285, 9.922] × 10⁻³ | 13.44 | 281.7 | 20.95 | 0.0272 | 0.10–2.14 | 1.7–7.2 |
-| `attn.c_proj` | 589,824 | 0.01251 | [0.01955, 0.05669] | 3,485 | 5,397 | 1.55 | 0.505 | 0.69–1.07 | 19.0–55.1 |
-| `mlp.c_fc` | 2,359,296 | 0.4955 | [0.7692, 1.306] | 2,929 | 34,130 | 11.65 | 0.0336 | 1.14–13.40 | 11.4–19.4 |
-| `mlp.c_proj` | 2,359,296 | 0.2799 | [0.7523, 3.215] | 36,380 | 108,100 | 2.97 | 0.208 | 1.27–3.79 | 13.1–56.2 |
+| `attn.c_q` | 589,824 | 0.08310 | [0.1038, 0.2434] | 245.9 | 3,188 | 12.96 | 0.0408 | 0.62–8.14 | 7.4–17.3 |
+| `attn.c_k` | 589,824 | 0.02173 | [0.04313, 0.5314] | 162.8 | 1,391 | 8.54 | 0.0993 | 0.91–7.82 | 2.1–25.6 |
+| `attn.c_v` | 589,824 | 1.788 × 10⁻³ | [2.285, 12.24] × 10⁻³ | 13.44 | 281.7 | 20.95 | 0.0272 | 0.10–2.14 | 1.3–7.2 |
+| `attn.c_proj` | 589,824 | 0.01251 | [0.01955, 0.07504] | 3,485 | 5,397 | 1.55 | 0.505 | 0.69–1.07 | 14.4–55.1 |
+| `mlp.c_fc` | 2,359,296 | 0.4955 | [0.7692, 1.854] | 2,929 | 34,130 | 11.65 | 0.0336 | 1.14–13.40 | 8.1–19.4 |
+| `mlp.c_proj` | 2,359,296 | 0.2799 | [0.7523, 4.325] | 36,380 | 108,100 | 2.97 | 0.208 | 1.27–3.79 | 9.8–56.2 |
 
 The L∞ bounds and sign/GD are rounded outward; λ_max, L_op and Muon/GD are as `muon_op/README.md` gives them
-(rounded to nearest). The upper bounds on L∞ hold with probability ≥ 99.8% each, as do those on L_op.
+(rounded to nearest), from the report's K-FAC certificate. The upper bounds on L∞ hold with probability ≥ 99.8%
+each, those on L_op with probability ≥ 99.9%.
 
 - **What it guarantees**: with the best step size, one step lowers the quadratic by at least ‖g‖₁²/(2 L∞) for sign
   descent and ‖g‖₂²/(2 λ_max) for GD; their ratio is φ·n·λ_max/L∞ with φ = ‖g‖₁²/(n ‖g‖₂²) ≤ 1 (1 for a
   gradient whose entries have equal magnitudes), and its range comes from the bracket on L∞. Given the upper
   bounds, sign descent's guarantee is larger than GD's only for the two MLP matrices (≥ 1.14× and ≥ 1.27×); for the
   four attention matrices the range includes values below 1 (attention c_proj: 0.69–1.07×). Muon's guarantee is
-  larger than sign descent's for c_q, attention c_proj and mlp.c_proj (the ranges do not overlap); for c_k, c_v and
+  larger than sign descent's for attention c_proj and mlp.c_proj (the ranges do not overlap); for c_q, c_k, c_v and
   mlp.c_fc the ranges overlap. For lm_head at the same step, sign descent's guarantee is at least 208× GD's (with
   its rigorous L∞ ≤ 29,480 and the gradient of `muon_op/results/opnorm/step001530_lm-head/lmhead.json`): the large
   ℓ∞ gain is specific to the unembedding.
@@ -64,7 +65,7 @@ The L∞ bounds and sign/GD are rounded outward; λ_max, L_op and Muon/GD are as
 ## ℓ∞ geometry of layer-11 attention c_q at step 1530 (`sign_linf/results/linf_block/step001530_L11_attn-c-q`)
 
 One of the six layer-11 matrices of the Muon section (`muon_op/README.md`), so that one matrix has the smoothness
-constant of all three geometries: λ_max = 0.08310 (GD), L_op ∈ [0.1038, 0.1801] (Muon), and L∞ below. Same G as
+constant of all three geometries: λ_max = 0.08310 (GD), L_op ∈ [0.1038, 0.2434] (Muon), and L∞ below. Same G as
 there: 128 windows × 4,096 validation tokens, cached inputs of the last block, float32. n = 768 × 768 = 589,824.
 `sign_linf/linf_block.py` (`run_linf_block.sbatch`, one L40S of SCITAS Kuma); results `linf_block.json`,
 `linf_block_small.json`; log `sign_linf/logs/linf_block_5337483.txt` (both modes).

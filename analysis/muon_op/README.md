@@ -94,7 +94,7 @@ scouted (`directions.py`); its outputs go to `experimental/results/`. The experi
   from a 10-step Lanczos scout, since it trades ρ_M against L_op(M).
 - **Layer 5** (`LAYER=5`) runs Phases 1–3 on the same windows. There no matrix is local (every output still passes
   through six attention layers), and K-FAC loses the fit for all but c_q: |cos| between the top eigenvectors
-  0.015–0.065 for attention c_proj, c_fc and mlp.c_proj (≥ 0.93 in layer 11).
+  0.015–0.065 for attention c_proj, c_fc and mlp.c_proj (≥ 0.92 in layer 11).
 
 | matrix | L11: L_op ≥ | L11: L_op ≤ | L11: up/low (d, ρ_M) | L5: L_op ≥ | L5: L_op ≤ | L5: up/low (d, ρ_M) | Muon/GD guaranteed L11 / L5 | Muon/GD best step L11 |
 |---|---|---|---|---|---|---|---|---|

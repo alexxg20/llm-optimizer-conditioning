@@ -89,12 +89,14 @@ tokens of FineWeb-10B validation text (the data dependence also uses training sh
   upper bounds with probability ≥ 99.8% each, and even the lower bounds are 0.25–47% of the trivial n·λ_max, against
   at most 0.0069% for lm_head (its probabilistic bound 26,892). With the step-1530 gradient, sign descent's
   guaranteed one-step decrease is 0.10–13.4× that of GD; given the upper bounds (probability ≥ 99.8% each), it is
-  larger only for mlp.c_fc and mlp.c_proj, and smaller than Muon's for c_q, attention c_proj and mlp.c_proj. The
+  larger only for mlp.c_fc and mlp.c_proj, and smaller than Muon's for attention c_proj and mlp.c_proj. The
   large ℓ∞ gain is specific to lm_head (at least 208× GD's at step 1530).
 - **Muon's smoothness** (step 1530, the six Muon matrices of layer 11): L_op = max ⟨D, GD⟩ over ‖D‖_op ≤ 1 is
-  bracketed within 1.7× (c_q, c_fc) to 4.3× (c_v, mlp.c_proj), 11.7× for attention c_k, and is 1.25–2.7× λ_max,
-  far below the trivial 768 λ_max. For the step-1530 gradient, Muon's guaranteed one-step decrease is at least
-  1.7× (c_v) to 19× (attention c_proj) that of GD.
+  bracketed within 2.34× (c_q) to 5.75× (mlp.c_proj), 12.3× for attention c_k (upper bounds from a damped K-FAC
+  certificate, probability ≥ 99.9% each), and is at least 1.25–2.7× λ_max, far below the trivial 768 λ_max. For
+  the step-1530 gradient, Muon's guaranteed one-step decrease is at least 1.3× (c_v) to 14× (attention c_proj) that
+  of GD. An experimental refit of the certificate (`muon_op/experimental/`, not in the report) narrows the brackets
+  to 1.70–4.34×, 11.7× for c_k.
 - **Adam's geometry** (lm_head, 6 checkpoints; Adam is not one of the three norms, it rescales GD's): in Adam's
   coordinates κ̃ ≥ 3.6 × 10⁸ to 4.0 × 10¹⁰, against κ₂ ≥ 9.1 × 10¹¹ to 6.9 × 10¹⁴ at the same checkpoints; both
   are lower bounds, so κ̃ < κ₂ is not proven. While lr = 0.008 (steps 153–918) the sharpness in Adam's
@@ -237,6 +239,7 @@ What each result needs, how long it ran and where:
 | Adam's geometry | `direction_curvature.py`, `mu_structure.py`, `experimental/mu_by_frequency.py` at step 918, then `adam/experimental/adam_conditioning.py` (89 products) | ≈ 63 min | RTX 5070 Ti, 2.9.1 |
 | Muon's L_op, layer 11 | `muon_op/run_opnorm.sh` with `MODE=full`, `kfac`, `cert` (c_q, c_k, c_fc, mlp.c_proj; then c_v and attention c_proj) | ≈ 4.8 h, 42 min, 4.0 h + 2.7 h | V100, 2.9.1 |
 | Muon's L_op, layer 5 | `LAYER=5` with `MODE=full`, `kfac`, `cert` | ≈ 27 h, 4.5 h, 31 h | V100, 2.9.1 |
+| Muon's L_op of the unembedding | `muon_op/run_lmhead.sh` (steps 918 and 1530) | ≈ 3.6 h + 1.9 h | V100, 2.9.1 |
 | Muon's L_op, experimental (not in the report) | `MODE=nkp`, `cert_auto`, `cert2` | ≈ 22 min, 9.0 h, 6.6 h | V100, 2.9.1 |
 | layer-11 c_k and c_proj, then the four lm_head analyses above at steps 459, 1224, 153, 765, 1530 (μ at 1530 reused) | `scripts/run_geometry_sweep.sh` (download the checkpoints first: see its header) | 440 min: 24 + 32 min, then 79 min per checkpoint (70 at step 1530) | RTX 5070 Ti, 2.9.1 |
 | figures | `make_figures.py` | ≈ 10 s | none |
