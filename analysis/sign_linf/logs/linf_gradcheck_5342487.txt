@@ -1,0 +1,19 @@
+checkpoint step: 1530
+loaded /scratch/algarcia/linf/llm-optimizer-conditioning/analysis/weights/model_step001530.safetensors with 625.8M parameters
+[    21 s] layer 11 attn.c_q.weight (768 x 768), n = 589,824; 128 windows x 4096 tokens cached; NVIDIA L40S
+[    42 s] 1. sampled pass (1 per window, 21 s): tr G ~ 1.339898e+00; kron sum d = 2.031179e+03; gradient vs hooks 3.1e-07; diag(d) - factor min eig A -1.1e-15, B -3.8e-15
+[    42 s]    gradient: loss 3.330686; |g|_1 3.318868e-01, |g|_2 2.138594e-03, |g|_inf 4.178879e-04; phi = |g|_1^2 / (n |g|_2^2) = 4.0832e-02
+[    42 s] 2. sign ascent: 1 random starts, at most 1 steps each
+[    63 s]    first product: 21.2 s; peak GPU memory 6.9 GiB
+[    85 s]    restart 1/1: value 1.546034e+02, steps 1
+[   106 s]    best x*^T G x* = 1.546034e+02; x*_i (G x*)_i >= 0 on 82.1101% of coordinates
+[   106 s] 3. Lanczos upper bounds: 30 steps, lambda_max <= theta / (1 - 0.0567) with probability >= 0.999
+[   106 s]    certificate diagonal: sum d = 1.339898e+00
+[   318 s]    Lanczos  10: theta = 2.431937e+03
+[   530 s]    Lanczos  20: theta = 2.431944e+03
+[   742 s]    Lanczos  30: theta = 2.431944e+03
+[   742 s]    diagonal: theta = 2.431944e+03, L_inf <= 3.454486e+03
+[   784 s]    rounding of the diagonal Ritz vector + sign ascent: 2.252788e+02 after 1 steps
+[   784 s] L_inf in [2.252788e+02, 3.454486e+03] (ratio 15.33; upper bound with probability >= 0.9990); 35 products
+[   784 s] saved /scratch/algarcia/linf/gradcheck/step001530_L11_attn-c-q/linf_block.json
+[W1215 20:15:16.517103820 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

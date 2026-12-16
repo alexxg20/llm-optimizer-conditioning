@@ -1,0 +1,211 @@
+{
+  "config": {
+    "ckpt": "/scratch/algarcia/linf/llm-optimizer-conditioning/analysis/weights/model_step001530.safetensors",
+    "step": 1530,
+    "shard": "/scratch/algarcia/linf/llm-optimizer-conditioning/analysis/fineweb10B/fineweb_val_000000.bin",
+    "param": "attn.c_proj.weight",
+    "mode": "full",
+    "restarts": 10,
+    "iters": 100,
+    "round_iters": 60,
+    "certs": "diagonal,kron",
+    "lanczos": 80,
+    "delta": 0.001,
+    "samples": 16,
+    "S": 4096,
+    "W": 128,
+    "seed": 0,
+    "out": "sign_linf/results/linf_block",
+    "n": 589824,
+    "shape": [
+      768,
+      768
+    ],
+    "layer": 11
+  },
+  "env": {
+    "gpu": "NVIDIA L40S",
+    "torch": "2.9.1+cu128",
+    "cuda": "12.8",
+    "host": "kl013"
+  },
+  "gradient": {
+    "loss": 3.330686440691352,
+    "l1": 1.0150842038326178,
+    "l2": 0.0018603985254803202,
+    "linf": 2.129220411006827e-05
+  },
+  "sampled": {
+    "samples_per_window": 16,
+    "trace_G_estimate": 1.0496162980311472,
+    "grad_vs_hooks": 3.1473381119640663e-07,
+    "kron_sum_d": 5582.431009249951,
+    "factor_dominance_min_eig": {
+      "A": -1.9524094784098118e-13,
+      "B": -1.1262059484668642e-14
+    },
+    "seconds": 164.47019577026367,
+    "peak_gpu_gib": 5.40224027633667
+  },
+  "restarts": [
+    {
+      "value": 3482.9527860814724,
+      "steps": 72,
+      "converged": true
+    },
+    {
+      "value": 3482.321493803033,
+      "steps": 24,
+      "converged": true
+    },
+    {
+      "value": 3222.8591012729007,
+      "steps": 52,
+      "converged": true
+    },
+    {
+      "value": 3483.3275630507596,
+      "steps": 40,
+      "converged": true
+    },
+    {
+      "value": 3482.9527860814724,
+      "steps": 75,
+      "converged": true
+    },
+    {
+      "value": 3485.4728162850574,
+      "steps": 51,
+      "converged": true
+    },
+    {
+      "value": 3222.8591120548303,
+      "steps": 32,
+      "converged": true
+    },
+    {
+      "value": 3482.9527860814724,
+      "steps": 83,
+      "converged": true
+    },
+    {
+      "value": 3479.940231291165,
+      "steps": 34,
+      "converged": true
+    },
+    {
+      "value": 3483.061193233423,
+      "steps": 29,
+      "converged": true
+    }
+  ],
+  "xstar_value": 3485.4728162850574,
+  "lower_bound": {
+    "value": 3485.4728162850574,
+    "source": "sign ascent from a random start"
+  },
+  "phase": "complete",
+  "products": 735,
+  "minutes": 218.09569100936253,
+  "lanczos": {
+    "steps": 80,
+    "delta": 0.001,
+    "eps": 0.007809565301691846
+  },
+  "certificates": [
+    {
+      "name": "diagonal",
+      "sum_d": 1.0496162980311472,
+      "theta": 5140.589861470417,
+      "bound": 5438.116223861463,
+      "track": [
+        {
+          "k": 10,
+          "theta": 5140.58471191819
+        },
+        {
+          "k": 20,
+          "theta": 5140.585326428872
+        },
+        {
+          "k": 30,
+          "theta": 5140.58585931315
+        },
+        {
+          "k": 40,
+          "theta": 5140.5870582028865
+        },
+        {
+          "k": 50,
+          "theta": 5140.588476356134
+        },
+        {
+          "k": 60,
+          "theta": 5140.589275844561
+        },
+        {
+          "k": 70,
+          "theta": 5140.5897561556785
+        },
+        {
+          "k": 80,
+          "theta": 5140.589861470417
+        }
+      ],
+      "minutes": 23.375123647848763,
+      "rounding": {
+        "value": 3483.6527415836144,
+        "steps": 35,
+        "converged": true
+      }
+    },
+    {
+      "name": "kron",
+      "sum_d": 5582.431009249951,
+      "theta": 0.9590919950322111,
+      "bound": 5396.206924146781,
+      "track": [
+        {
+          "k": 10,
+          "theta": 0.9590916265174444
+        },
+        {
+          "k": 20,
+          "theta": 0.9590918384148359
+        },
+        {
+          "k": 30,
+          "theta": 0.9590919512194159
+        },
+        {
+          "k": 40,
+          "theta": 0.9590919743473268
+        },
+        {
+          "k": 50,
+          "theta": 0.959091983509992
+        },
+        {
+          "k": 60,
+          "theta": 0.959091988350259
+        },
+        {
+          "k": 70,
+          "theta": 0.9590919921480684
+        },
+        {
+          "k": 80,
+          "theta": 0.9590919950322111
+        }
+      ],
+      "minutes": 23.358360767364502,
+      "rounding": {
+        "value": 3483.652739972834,
+        "steps": 35,
+        "converged": true
+      }
+    }
+  ],
+  "upper_bound": 5396.206924146781,
+  "upper_bound_probability": 0.998
+}

@@ -5,6 +5,62 @@ Paths are relative to `analysis/`, where every command runs (`source env.sh` goe
 L∞ = max of xᵀGx over x ∈ [−1, 1]ⁿ is the smoothness constant of sign descent (steepest descent in ℓ∞),
 as λ_max is for gradient descent.
 
+## ℓ∞ geometry of the six layer-11 matrices at step 1530 (`sign_linf/results/linf_block/step001530_L11_*`)
+
+The six matrices of the Muon section (`muon_op/README.md`), with the same G (128 windows × 4,096 validation tokens,
+cached inputs of the last block, float32) and the same gradient, so each matrix has the smoothness constant of all
+three geometries. `sign_linf/linf_block.py` with its defaults (10 restarts, diagonal and Kronecker certificates, 80
+Lanczos steps), one L40S of SCITAS Kuma per matrix (`run_linf_block.sbatch`). Per matrix: `linf_block.json`,
+`linf_block_small.json`; logs `sign_linf/logs/linf_block_<job>.txt` (c_q 5337483, c_k 5342458, c_v 5342459,
+c_proj 5342460, mlp.c_fc 5342461, mlp.c_proj 5342462). λ_max, L_op and Muon/GD are from `muon_op/README.md`.
+
+| matrix | n | λ_max | L_op (Muon) | L∞ ≥ | L∞ ≤ | upper / lower | φ | sign/GD guaranteed | Muon/GD guaranteed |
+|---|---|---|---|---|---|---|---|---|---|
+| `attn.c_q` | 589,824 | 0.08310 | [0.1038, 0.1801] | 245.9 | 3,188 | 12.96 | 0.0408 | 0.62–8.14 | 10.0–17.3 |
+| `attn.c_k` | 589,824 | 0.02174 | [0.04313, 0.5033] | 162.8 | 1,391 | 8.54 | 0.0993 | 0.91–7.82 | 2.2–25.6 |
+| `attn.c_v` | 589,824 | 1.788 × 10⁻³ | [2.285, 9.922] × 10⁻³ | 13.44 | 281.7 | 20.95 | 0.0272 | 0.10–2.14 | 1.7–7.2 |
+| `attn.c_proj` | 589,824 | 0.01251 | [0.01955, 0.05669] | 3,485 | 5,397 | 1.55 | 0.505 | 0.69–1.07 | 19.0–55.1 |
+| `mlp.c_fc` | 2,359,296 | 0.4955 | [0.7692, 1.306] | 2,929 | 34,130 | 11.65 | 0.0336 | 1.14–13.40 | 11.4–19.4 |
+| `mlp.c_proj` | 2,359,296 | 0.2799 | [0.7523, 3.215] | 36,380 | 108,100 | 2.97 | 0.208 | 1.27–3.79 | 13.1–56.2 |
+
+The L∞ bounds and sign/GD are rounded outward; λ_max, L_op and Muon/GD are as `muon_op/README.md` gives them
+(rounded to nearest). The upper bounds on L∞ hold with probability ≥ 99.8% each, as do those on L_op.
+
+- **What it guarantees**: with the best step size, one step lowers the quadratic by at least ‖g‖₁²/(2 L∞) for sign
+  descent and ‖g‖₂²/(2 λ_max) for GD; their ratio is φ·n·λ_max/L∞ with φ = ‖g‖₁²/(n ‖g‖₂²) ≤ 1 (1 for a
+  gradient whose entries have equal magnitudes), and its range comes from the bracket on L∞. Given the upper
+  bounds, sign descent's guarantee is larger than GD's only for the two MLP matrices (≥ 1.14× and ≥ 1.27×); for the
+  four attention matrices the range includes values below 1 (attention c_proj: 0.69–1.07×). Muon's guarantee is
+  larger than sign descent's for c_q, attention c_proj and mlp.c_proj (the ranges do not overlap); for c_k, c_v and
+  mlp.c_fc the ranges overlap. For lm_head at the same step, sign descent's guarantee is at least 208× GD's (with
+  its rigorous L∞ ≤ 29,480 and the gradient of `muon_op/results/opnorm/step001530_lm-head/lmhead.json`): the large
+  ℓ∞ gain is specific to the unembedding.
+- **Why**: L∞/(n λ_max) is at least 0.25% (mlp.c_fc) to 47% (attention c_proj), against at most 0.0069% for
+  lm_head at the same step. For attention c_proj, x*ᵀGx*/‖x*‖₂² = 0.47 λ_max: a sign vector, whose entries all
+  have the same magnitude, reaches 47% of the top curvature, so n·λ_max/L∞, the most by which the ℓ∞ geometry can
+  raise the guarantee, is at most 2.12 (at least 14,590 for lm_head). Its gradient is also the flattest
+  (φ = 0.505); for the others φ = 0.027–0.21.
+- **Lower bounds**: the best of the 10 restarts (cap 100 steps) and of the roundings of the two certificates (cap
+  60). The restarts reached fixed points, except 4 of attention c_v's, which stopped at the cap (in float32 the
+  value can fall by rounding within a step: mlp.c_fc's log warns of it 5 times in 4 restarts, c_q's 3 times).
+  c_v's best value is the rounding of the Kronecker certificate (13.44, restarts 10.53–12.63) and mlp.c_fc's that
+  of the diagonal one (2,929.04, restarts 2,905.4–2,929.0). All 10 restarts of mlp.c_proj end at 36,380.97–36,380.98; 8 of attention
+  c_proj's at 3,479.9–3,485.5 and 2 at 3,222.9.
+- **Upper bounds**: the diagonal certificate is the better one for c_q, c_k, mlp.c_fc and mlp.c_proj, the
+  Kronecker one for c_v and attention c_proj; they differ by less than 3%, except for c_k (Kronecker 2.82×
+  higher) and c_v (diagonal 1.22× higher).
+- **Gradient**: `linf_block.py` computes the gradient of the same mean loss (inside the sampled pass, whose time
+  includes it); it matches `muon_op`'s (loss within 10⁻⁸ relative, ‖g‖₂ within 10⁻⁴ relative of its ‖g‖_F). c_q's
+  run predates this: its gradient is from a short run whose bracket is not a result
+  (`step001530_L11_attn-c-q/gradient_check.json`, log `linf_gradcheck_5342487.txt`; the json it wrote, renamed):
+  `python -m sign_linf.linf_block --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10 --mode full
+  --samples 1 --restarts 1 --iters 1 --round_iters 1 --lanczos 30 --certs diagonal --out <dir>`.
+- **Checks** (`--mode small` before each run, as for c_q below): every certificate at or above the brute-force
+  maximum on its 20-coordinate block, the hooks' gradient within 5 × 10⁻⁷ of autograd's, the sampled diagonal over
+  the block 0.97–1.22 times the exact one.
+- **Cost**: 501 (c_q) to 1,039 (c_v) products, 2.9 h (mlp.c_proj) to 5.2 h (c_v) per matrix, 17.5–21.7 s per
+  product (run time over products) on an NVIDIA L40S (PyTorch 2.9.1, CUDA 12.8).
+
 ## ℓ∞ geometry of layer-11 attention c_q at step 1530 (`sign_linf/results/linf_block/step001530_L11_attn-c-q`)
 
 One of the six layer-11 matrices of the Muon section (`muon_op/README.md`), so that one matrix has the smoothness
@@ -133,7 +189,7 @@ logs: `sign_linf/logs/linf_full_1530.txt`, `linf_bounds_1530.txt`, `linf_bounds_
 | `sign_linf/linf_smooth.py` | L∞ smoothness of one block: max of xᵀGx over sign vectors, by sign power iteration (`--mode small` checks it against brute force) |
 | `sign_linf/linf_bounds.py` | two-sided bounds on L∞ of lm_head: structural bound, diagonal certificates with Lanczos, sign ascent from their Ritz vectors (`--mode small` checks them against brute force on a 20-coordinate block) |
 | `sign_linf/muinf_rows.py` | upper bounds on μ∞ (min of xᵀGx over ‖x‖∞ = 1) of lm_head from the closed form 1/max_i (G_jj⁻¹)_ii on row blocks, for all rows and for frequent tokens (`--mode small` checks the closed form against enumeration of active sets) |
-| `sign_linf/linf_block.py` | two-sided bounds on L∞ of one matrix of the last block (default attention c_q): sign ascent, diagonal certificates from a sampled pass with Lanczos (`--mode small` checks them against brute force on a 20-coordinate block) |
+| `sign_linf/linf_block.py` | two-sided bounds on L∞ of one matrix of the last block (default attention c_q): sign ascent, diagonal certificates from a sampled pass with Lanczos, and the gradient's norms (`--mode small` checks them against brute force on a 20-coordinate block) |
 | `sign_linf/run_linf_block.sbatch` | Slurm job for `linf_block.py` on SCITAS Kuma: `--mode small`, then `--mode full` |
-| `sign_linf/results/` | `linf`: one `.json` per run of `linf_smooth.py`; `linf_bounds/step000918`, `linf_bounds/step001530`: L∞ and μ∞ of lm_head; `linf_block/step001530_L11_attn-c-q`: L∞ of layer-11 attention c_q |
+| `sign_linf/results/` | `linf`: one `.json` per run of `linf_smooth.py`; `linf_bounds/step000918`, `linf_bounds/step001530`: L∞ and μ∞ of lm_head; `linf_block/step001530_L11_*`: L∞ of the six layer-11 matrices |
 | `sign_linf/logs/` | raw logs of the runs |

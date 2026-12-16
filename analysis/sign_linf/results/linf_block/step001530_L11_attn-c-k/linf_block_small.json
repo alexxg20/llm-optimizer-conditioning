@@ -1,0 +1,92 @@
+{
+  "config": {
+    "ckpt": "/scratch/algarcia/linf/llm-optimizer-conditioning/analysis/weights/model_step001530.safetensors",
+    "step": 1530,
+    "shard": "/scratch/algarcia/linf/llm-optimizer-conditioning/analysis/fineweb10B/fineweb_val_000000.bin",
+    "param": "attn.c_k.weight",
+    "mode": "small",
+    "restarts": 10,
+    "iters": 100,
+    "round_iters": 60,
+    "certs": "diagonal,kron",
+    "lanczos": 80,
+    "delta": 0.001,
+    "samples": 64,
+    "S": 1024,
+    "W": 4,
+    "seed": 0,
+    "out": "sign_linf/results/linf_block",
+    "n": 589824,
+    "shape": [
+      768,
+      768
+    ],
+    "layer": 11
+  },
+  "env": {
+    "gpu": "NVIDIA L40S",
+    "torch": "2.9.1+cu128",
+    "cuda": "12.8",
+    "host": "kl013"
+  },
+  "gradient": {
+    "loss": 3.584505617618561,
+    "l1": 3.514254381628332,
+    "l2": 0.01491104739442981,
+    "linf": 0.0022203829139471054
+  },
+  "sampled": {
+    "samples_per_window": 64,
+    "trace_G_estimate": 0.6593089369942048,
+    "grad_vs_hooks": 4.5782941687105715e-07,
+    "kron_sum_d": 4141.208322626478,
+    "factor_dominance_min_eig": {
+      "A": -9.378429408815044e-17,
+      "B": 1.3755902188876776e-14
+    },
+    "seconds": 4.913255929946899,
+    "peak_gpu_gib": 3.1229119300842285
+  },
+  "small": {
+    "exact": 0.018531107178675135,
+    "sign_power": 0.018531107178675135,
+    "asymmetry": 1.3177076543159377e-16,
+    "diag_ratio": 0.9765725369762963,
+    "psd_min_eig": 4.050349300021957e-05,
+    "diagonal": {
+      "sum_d": 0.005560679550609253,
+      "bound": 0.057926633985023145,
+      "lanczos_vs_eigh": 1.7052175263613172e-16,
+      "rounding": 0.018531107178675135
+    },
+    "kron": {
+      "sum_d": 24.42662503045129,
+      "bound": 0.069046253824517,
+      "lanczos_vs_eigh": 1.5342410895636654e-16,
+      "rounding": 0.018531107178675135
+    },
+    "xstar": {
+      "sum_d": 0.01853110717867514,
+      "bound": 0.018531107178675135,
+      "lanczos_vs_eigh": 4.440892098500627e-16,
+      "rounding": 0.018531107178675135
+    },
+    "rows": [
+      119,
+      116
+    ],
+    "columns": [
+      141,
+      412,
+      620,
+      670,
+      401,
+      83,
+      49,
+      207,
+      235,
+      256
+    ],
+    "passed": true
+  }
+}

@@ -21,7 +21,7 @@ The tests need neither a GPU, nor PyTorch, nor the checkpoints. From `analysis/`
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt                    # torch is not needed for these steps
-python -m pytest                                   # 97 tests, about 15 s on a laptop CPU
+python -m pytest                                   # 105 tests, about 15 s on a laptop CPU
 python -m figures.make_figures --out /tmp/figures  # the six figures, from the results in the repository
 ruff check .                                       # correctness lint (pyflakes rules)
 ```
@@ -49,7 +49,7 @@ Every script runs from `analysis/` as a module: `python -m <folder>.<script>` (e
 | folder | contents |
 |---|---|
 | [`gd_l2/`](gd_l2/README.md) | gradient descent (ℓ2): [`L/`](gd_l2/L/README.md) λ_max of G (lm_head over training, data dependence, layer-11 matrices); [`mu/`](gd_l2/mu/README.md) μ and κ₂ (lm_head, attention c_v) |
-| [`sign_linf/`](sign_linf/README.md) | sign descent (ℓ∞): L∞ and μ∞ of lm_head, L∞ of layer-11 attention c_q |
+| [`sign_linf/`](sign_linf/README.md) | sign descent (ℓ∞): L∞ and μ∞ of lm_head, L∞ of the six layer-11 matrices |
 | [`muon_op/`](muon_op/README.md) | Muon (operator norm): L_op of the six layer-11 matrices |
 | [`adam/`](adam/README.md) | Adam's geometry P^-½ G P^-½ (side analysis), at step 918 and over training |
 | [`one_step/`](one_step/README.md) | one step of GD, sign descent and Adam on the quadratic model |
@@ -79,10 +79,12 @@ tokens of FineWeb-10B validation text (the data dependence also uses training sh
 - **Sign descent (ℓ∞ geometry)** (step 918): 4,963 ≤ L∞ ≤ 2.898 × 10⁴, so its guaranteed decrease for one step
   is at least 22× that of GD. κ∞ ≥ 7.0 × 10¹⁶: whether the ℓ∞ geometry also helps the conditioning is not
   settled. At step 1530, 6,328 ≤ L∞ ≤ 29,480 (within 4.7×, L∞/λ_max between 623 and 2,903) and κ∞ ≥ 7.54 × 10¹⁶.
-  For layer-11 attention c_q at step 1530, 245.9 ≤ L∞ ≤ 3,188 (within 13×, the upper bound with probability
-  ≥ 99.8%), L∞/λ_max between 2,959 and 38,361: even the lower bound is 0.50% of the trivial n·λ_max, against at
-  most 0.0069% for lm_head (its probabilistic bound 26,892). The most by which sign descent's one-step guarantee can
-  exceed GD's, n·λ_max/L∞, is at most 200× on c_q and at least 14,590× on lm_head.
+  For the six layer-11 matrices at step 1530, L∞ is bracketed within 1.55× (attention c_proj) to 21× (c_v), the
+  upper bounds with probability ≥ 99.8% each, and even the lower bounds are 0.25–47% of the trivial n·λ_max, against
+  at most 0.0069% for lm_head (its probabilistic bound 26,892). With the step-1530 gradient, sign descent's
+  guaranteed one-step decrease is 0.10–13.4× that of GD; given the upper bounds (probability ≥ 99.8% each), it is
+  larger only for mlp.c_fc and mlp.c_proj, and smaller than Muon's for c_q, attention c_proj and mlp.c_proj. The
+  large ℓ∞ gain is specific to lm_head (at least 208× GD's at step 1530).
 - **Muon's smoothness** (step 1530, the six Muon matrices of layer 11): L_op = max ⟨D, GD⟩ over ‖D‖_op ≤ 1 is
   bracketed within 1.7× (c_q, c_fc) to 4.3× (c_v, mlp.c_proj), 11.7× for attention c_k, and is 1.25–2.7× λ_max,
   far below the trivial 768 λ_max. For the step-1530 gradient, Muon's guaranteed one-step decrease is at least
@@ -116,7 +118,7 @@ logs are in the repository unless marked. "Test" names the test in `tests/` that
 | κ∞ ≥ 7.0 × 10¹⁶ at step 918 | `sign_linf.muinf_rows --mode full` | `sign_linf/results/linf_bounds/step000918/muinf_rows.json` | `sign_linf/logs/muinf_rows_918.txt` | |
 | L∞ at step 1530: [6,328, 29,480] | `sign_linf.linf_smooth --mode full`, then `sign_linf.linf_bounds --mode full` | `sign_linf/results/linf/full_lm_head_20261211-175028.json`, `sign_linf/results/linf_bounds/step001530/linf_bounds.json` | `sign_linf/logs/linf_full_1530.txt`, `linf_bounds_1530.txt` | `test_results` |
 | κ∞ ≥ 7.54 × 10¹⁶ at step 1530 | `sign_linf.muinf_rows --mode full` | `sign_linf/results/linf_bounds/step001530/muinf_rows.json` | `sign_linf/logs/muinf_rows_1530.txt` | |
-| L∞ of layer-11 attention c_q at step 1530: [245.9, 3,188] | `sbatch --qos=academic sign_linf/run_linf_block.sbatch` (`sign_linf.linf_block --mode small`, then `--mode full`) | `sign_linf/results/linf_block/step001530_L11_attn-c-q/` | `sign_linf/logs/linf_block_5337483.txt` | `test_results` |
+| L∞ of the six layer-11 matrices at step 1530 (c_q: [245.9, 3,188]) and sign descent's guarantee against GD's | `PARAM=<matrix> sbatch --qos=academic sign_linf/run_linf_block.sbatch` (`PARAM` the full name, e.g. `attn.c_k.weight`) (`sign_linf.linf_block --mode small`, then `--mode full`); c_q's gradient from a short `--mode full` run | `sign_linf/results/linf_block/step001530_L11_*/`; `step001530_L11_attn-c-q/gradient_check.json` | `sign_linf/logs/linf_block_5337483.txt`, `linf_block_5342458.txt` to `linf_block_5342462.txt`, `linf_gradcheck_5342487.txt` | `test_results` |
 | Muon's L_op, layers 11 and 5 | `muon_op/run_opnorm.sh` (`MODE=full`, `kfac`, `nkp`, `cert`, `cert2`; `LAYER=5`) | `muon_op/results/opnorm/step001530_L<layer>_<matrix>/` | `muon_op/logs/opnorm_*_1530.txt` | |
 | Muon's L_op of the unembedding: [13.04, 65.26] at step 1530, [14.74, 72.77] at 918 | `muon_op/run_lmhead.sh` | `muon_op/results/opnorm/step00{0918,1530}_lm-head/lmhead.json` | `muon_op/logs/opnorm_lmhead.txt` | |
 | Adam's geometry (κ̃, sharpness) | `adam.adam_conditioning` | `adam/results/adam_conditioning/stepNNNNNN/` | `adam/logs/adam_conditioning_*.txt` | |
@@ -152,7 +154,7 @@ Eigenvectors (`*_eigvec.npy`, 154 MB each), `cv_structure.py`'s Ritz vector (`ri
 `cv_float64_check.py` skips that direction), the best sign vectors (`signs_*.npy`, `best_signs.npy`, 39 MB each;
 `linf_bounds.py` and `muinf_rows.py` read them), `adam_conditioning.py`'s Ritz vector (`ritz_vector.npy`), data
 shards and model weights are not in the repository. The sign vectors of the L∞ runs at steps 918 and 1530 are
-on Hugging Face, at their paths under `analysis/` (the c_q run's `best_signs.npy`, 0.6 MB, is not); from the clone's root:
+on Hugging Face, at their paths under `analysis/` (the layer-11 runs' `best_signs.npy`, 0.6 and 2.4 MB, are not); from the clone's root:
 
 ```bash
 hf download epfl-optimizer-conditioning/modded-nanogpt-1gpu --include "analysis/sign_linf/*" --local-dir .
@@ -225,7 +227,7 @@ What each result needs, how long it ran and where:
 | one step on the quadratic | `direction_curvature.py` (needs `full/`; `--split` for the split) | ≈ 4 min (10 min) | RTX 5070 Ti, 2.9.1 |
 | L∞ and μ∞ | `linf_smooth.py --mode full`, `linf_bounds.py --mode full` (424 products), then `mu_structure.py`, `mu_by_frequency.py`, `muinf_rows.py --mode full` at step 918 | ≈ 5.1 h + 4.3 h, then 6 + 3 + 7 min | RTX 5070 Ti, 2.9.1 |
 | L∞ and μ∞ at step 1530 | `linf_smooth.py --mode full`, `linf_bounds.py --mode full` (417 products), then `muinf_rows.py --mode full` | ≈ 5.4 h + 4.2 h, then 7 min | RTX 5070 Ti, 2.9.1 |
-| L∞ of layer-11 attention c_q at step 1530 | `sign_linf/run_linf_block.sbatch` (`linf_block.py --mode small`, then `--mode full`: 501 products) | ≈ 1 min, then 3.0 h | L40S (SCITAS Kuma), 2.9.1 |
+| L∞ of the six layer-11 matrices at step 1530 | `sign_linf/run_linf_block.sbatch` per matrix, in parallel (`linf_block.py --mode small`, then `--mode full`: 501–1,039 products) | ≈ 1 min, then 2.9–5.2 h per matrix | L40S (SCITAS Kuma), 2.9.1 |
 | Adam's geometry | `direction_curvature.py`, `mu_structure.py`, `mu_by_frequency.py` at step 918, then `adam_conditioning.py` (89 products) | ≈ 63 min | RTX 5070 Ti, 2.9.1 |
 | Muon's L_op | `muon_op/run_opnorm.sh` with `MODE=full`, `kfac`, `nkp`, `cert`, `cert2` | ≈ 4.8 h, 42 min, 22 min, 9.0 h, 6.6 h | V100, 2.9.1 |
 | Muon's L_op, K-FAC only | `MODE=cert EXTRA="--cert_factors kfac"` (4 matrices of layer 11); `LAYER=5` with `MODE=full`, `kfac`, `cert` | ≈ 4.0 h; 27 h, 4.5 h, 31 h | V100, 2.9.1 |
@@ -254,8 +256,9 @@ Hugging Face (see [Not in the repository](#not-in-the-repository)).
   612, 1071 and 1377 would take one more night with `scripts/run_geometry_sweep.sh`. The sharpness is a lower
   bound, for lm_head alone with P frozen; like μ, λ_min(G̃) has only upper bounds.
 - L∞ of lm_head is bracketed within 5.5× at step 918 and 4.7× at step 1530; the best diagonal certificate (the SDP dual, within π/2 of L∞) could
-  close most of it. L∞ of layer-11 attention c_q is bracketed within 13×; the other layer-11 matrices are not covered,
-  and comparing sign descent's one-step guarantee with GD's and Muon's there needs ‖g‖₁ of the step-1530 gradient. μ∞, like μ, has only upper bounds.
+  close most of it. L∞ of the layer-11 matrices is bracketed within 1.55–21× at step 1530 only; for the four attention
+  matrices the bracket leaves open whether sign descent's guarantee beats GD's, and for c_k, c_v and mlp.c_fc
+  whether it beats Muon's. μ∞, like μ, has only upper bounds.
 - μ of lm_head and of c_v has only an upper bound. A lower bound needs a preconditioned eigensolver
   (lm_head: diagonal row blocks plus a correction for the shift directions; c_v: per-head second moments of z).
 - The quadratic model is a weak predictor of the dynamics before ≈ 50–60% of training (paper, Table 1).

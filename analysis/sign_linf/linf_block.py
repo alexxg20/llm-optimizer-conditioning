@@ -143,6 +143,16 @@ for i in range(len(windows)):
         B += io["delta"].T @ io["delta"]
         if i == 0 and s == 0:                            # the hooks see the same gradient as autograd
             grad_vs_hooks = float((io["delta"].T @ io["x"] - g).norm() / g.norm())
+# the gradient of the mean loss G belongs to (as muon_op.opnorm_bounds), for the one-step guarantees ||g||_1^2 / 2 L_inf
+targets = [torch.from_numpy(tokens[s + 1 : s + args.S + 1].astype(np.int64)).cuda() for s in starts]
+loss = 0.0
+for i in range(len(windows)):
+    with torch.enable_grad():
+        li = F.cross_entropy(logits_of(pw, i).float(), targets[i]) / len(windows)
+        li.backward()
+    loss += li.item()
+g = pw[args.param].grad.double()
+res["gradient"] = {"loss": loss, "l1": float(g.abs().sum()), "l2": float(g.norm()), "linf": float(g.abs().max())}
 k_samp = len(windows) * args.samples
 d_diag = (gsq / (k_samp * args.S)).cpu().numpy().ravel()
 A, B = (A / (len(windows) * args.S)).cpu().numpy(), (B / (k_samp * args.S)).cpu().numpy()
@@ -150,7 +160,7 @@ dA, dB = jacobi_dominating(A), jacobi_dominating(B)
 d_kron = np.outer(dB, dA).ravel()
 dom = {"A": float(np.linalg.eigvalsh(np.diag(dA) - A)[0] / np.abs(A).max()),
        "B": float(np.linalg.eigvalsh(np.diag(dB) - B)[0] / np.abs(B).max())}
-del gsq, pw
+del gsq, pw, g
 torch.cuda.empty_cache()
 peak_sampled = torch.cuda.max_memory_allocated() / 2**30
 torch.cuda.reset_peak_memory_stats()
@@ -160,6 +170,9 @@ res["sampled"] = {"samples_per_window": args.samples, "trace_G_estimate": float(
 log(f"1. sampled pass ({args.samples} per window, {time.time() - ts:.0f} s): tr G ~ {d_diag.sum():.6e}; "
     f"kron sum d = {d_kron.sum():.6e}; gradient vs hooks {grad_vs_hooks:.1e}; "
     f"diag(d) - factor min eig A {dom['A']:.1e}, B {dom['B']:.1e}")
+gr = res["gradient"]
+log(f"   gradient: loss {gr['loss']:.6f}; |g|_1 {gr['l1']:.6e}, |g|_2 {gr['l2']:.6e}, |g|_inf {gr['linf']:.6e}; "
+    f"phi = |g|_1^2 / (n |g|_2^2) = {gr['l1'] ** 2 / (n * gr['l2'] ** 2):.4e}")
 
 # ------------------------------------------------ small mode: 2 rows x 10 columns, exact block, brute force
 if args.mode == "small":

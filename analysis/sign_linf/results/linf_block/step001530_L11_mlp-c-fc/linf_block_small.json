@@ -1,0 +1,92 @@
+{
+  "config": {
+    "ckpt": "/scratch/algarcia/linf/llm-optimizer-conditioning/analysis/weights/model_step001530.safetensors",
+    "step": 1530,
+    "shard": "/scratch/algarcia/linf/llm-optimizer-conditioning/analysis/fineweb10B/fineweb_val_000000.bin",
+    "param": "mlp.c_fc.weight",
+    "mode": "small",
+    "restarts": 10,
+    "iters": 100,
+    "round_iters": 60,
+    "certs": "diagonal,kron",
+    "lanczos": 80,
+    "delta": 0.001,
+    "samples": 64,
+    "S": 1024,
+    "W": 4,
+    "seed": 0,
+    "out": "sign_linf/results/linf_block",
+    "n": 2359296,
+    "shape": [
+      3072,
+      768
+    ],
+    "layer": 11
+  },
+  "env": {
+    "gpu": "NVIDIA L40S",
+    "torch": "2.9.1+cu128",
+    "cuda": "12.8",
+    "host": "kl015"
+  },
+  "gradient": {
+    "loss": 3.584505617618561,
+    "l1": 27.507385956639396,
+    "l2": 0.07980092662637557,
+    "linf": 0.013066515326499939
+  },
+  "sampled": {
+    "samples_per_window": 64,
+    "trace_G_estimate": 24.733566819812083,
+    "grad_vs_hooks": 3.2355223386716524e-07,
+    "kron_sum_d": 36932.883830483755,
+    "factor_dominance_min_eig": {
+      "A": -1.5993641951770528e-16,
+      "B": 2.0930348220503453e-15
+    },
+    "seconds": 9.6170175075531,
+    "peak_gpu_gib": 3.1229119300842285
+  },
+  "small": {
+    "exact": 0.6810499134342569,
+    "sign_power": 0.6810499134342569,
+    "asymmetry": 1.899764535678407e-17,
+    "diag_ratio": 0.9734865179167403,
+    "psd_min_eig": 6.180660089778885e-05,
+    "diagonal": {
+      "sum_d": 0.4019490327046428,
+      "bound": 2.8798292034914668,
+      "lanczos_vs_eigh": 1.2396653809704356e-16,
+      "rounding": 0.6806724059681609
+    },
+    "kron": {
+      "sum_d": 606.8167782187729,
+      "bound": 2.5581042636890525,
+      "lanczos_vs_eigh": 4.114997679080808e-16,
+      "rounding": 0.6806724059681609
+    },
+    "xstar": {
+      "sum_d": 0.6810499134342569,
+      "bound": 0.6810499134342568,
+      "lanczos_vs_eigh": 5.551115123125784e-16,
+      "rounding": 0.6810499134342569
+    },
+    "rows": [
+      2218,
+      551
+    ],
+    "columns": [
+      670,
+      620,
+      21,
+      401,
+      141,
+      83,
+      207,
+      49,
+      235,
+      256
+    ],
+    "passed": true
+  }
+}

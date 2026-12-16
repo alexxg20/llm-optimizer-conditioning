@@ -1,0 +1,76 @@
+job 5342459 on kl012: NVIDIA L40S, 560.35.03
+torch 2.9.1+cu128 cuda 12.8
+[W1215 19:57:04.126924256 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+checkpoint step: 1530
+loaded /scratch/algarcia/linf/llm-optimizer-conditioning/analysis/weights/model_step001530.safetensors with 625.8M parameters
+[     3 s] layer 11 attn.c_v.weight (768 x 768), n = 589,824; 4 windows x 1024 tokens cached; NVIDIA L40S
+[     8 s] 1. sampled pass (64 per window, 5 s): tr G ~ 3.310272e-01; kron sum d = 1.737754e+01; gradient vs hooks 3.9e-07; diag(d) - factor min eig A -9.4e-17, B -4.4e-16
+[     8 s]    gradient: loss 3.584506; |g|_1 1.249538e+00, |g|_2 9.344611e-03, |g|_inf 1.123777e-03; phi = |g|_1^2 / (n |g|_2^2) = 3.0315e-02
+[    42 s] small: rows [761, 671], columns [621, 670, 21, 141, 620, 83, 49, 207, 235, 256]; block from 20 float64 products (35 s)
+  restart 1/10: value 2.487641e-03, steps 1
+  restart 2/10: value 2.437987e-03, steps 1
+  restart 3/10: value 2.487641e-03, steps 2
+  restart 4/10: value 2.437987e-03, steps 1
+  restart 5/10: value 2.437987e-03, steps 1
+  restart 6/10: value 2.487641e-03, steps 2
+  restart 7/10: value 2.487641e-03, steps 2
+  restart 8/10: value 2.487641e-03, steps 1
+  restart 9/10: value 2.437987e-03, steps 1
+  restart 10/10: value 2.487641e-03, steps 2
+[    42 s] small: exact max 2.487641e-03, sign power 2.487641e-03; sampled / exact diagonal (sum over the block) 1.181, largest entry ratio 1.230
+[    42 s]    Lanczos  10: theta = 6.787553e+00
+[    42 s]    Lanczos  20: theta = 6.787553e+00
+[    42 s]    diagonal : bound 1.023773e-02 (sum d 1.5083e-03, lambda 6.7876); Lanczos vs eigh 1.3e-16; rounding + ascent 2.487641e-03
+[    42 s]    Lanczos  10: theta = 2.447908e-01
+[    42 s]    Lanczos  20: theta = 2.447908e-01
+[    42 s]    kron     : bound 1.268180e-02 (sum d 5.1807e-02, lambda 0.2448); Lanczos vs eigh 0.0e+00; rounding + ascent 2.487641e-03
+[    42 s]    Lanczos  10: theta = 1.000000e+00
+[    42 s]    Lanczos  20: theta = 1.000000e+00
+[    42 s]    xstar    : bound 2.487641e-03 (sum d 2.4876e-03, lambda 1.0000); Lanczos vs eigh 0.0e+00; rounding + ascent 2.487641e-03
+[    42 s] small: PSD 6.0e-06, asymmetry 6.3e-17, gradient vs hooks 3.9e-07, sampled diagonal ratio 1.181; all checks passed
+[    42 s] saved sign_linf/results/linf_block/step001530_L11_attn-c-v/linf_block_small.json
+[W1215 19:57:51.594518976 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+checkpoint step: 1530
+loaded /scratch/algarcia/linf/llm-optimizer-conditioning/analysis/weights/model_step001530.safetensors with 625.8M parameters
+[    20 s] layer 11 attn.c_v.weight (768 x 768), n = 589,824; 128 windows x 4096 tokens cached; NVIDIA L40S
+[   186 s] 1. sampled pass (16 per window, 166 s): tr G ~ 2.948344e-01; kron sum d = 9.338584e+00; gradient vs hooks 2.6e-07; diag(d) - factor min eig A -1.1e-15, B 3.3e-17
+[   186 s]    gradient: loss 3.330686; |g|_1 1.176321e-01, |g|_2 9.289380e-04, |g|_inf 1.244902e-04; phi = |g|_1^2 / (n |g|_2^2) = 2.7187e-02
+[   186 s] 2. sign ascent: 10 random starts, at most 100 steps each
+[   204 s]    first product: 17.9 s; peak GPU memory 6.9 GiB
+[  1188 s]    restart 1/10: value 1.088790e+01, steps 55
+[  2994 s]    restart 2/10: value 1.262958e+01, steps 100
+[  4798 s]    restart 3/10: value 1.114878e+01, steps 100
+[  6422 s]    restart 4/10: value 1.245423e+01, steps 90
+[  7454 s]    restart 5/10: value 1.053120e+01, steps 57
+[  9255 s]    restart 6/10: value 1.196709e+01, steps 100
+[ 10986 s]    restart 7/10: value 1.159388e+01, steps 96
+[ 12787 s]    restart 8/10: value 1.230499e+01, steps 100
+[ 13840 s]    restart 9/10: value 1.134511e+01, steps 58
+[ 14837 s]    restart 10/10: value 1.111863e+01, steps 55
+[ 14855 s]    best x*^T G x* = 1.262958e+01; x*_i (G x*)_i >= 0 on 99.8547% of coordinates
+[ 14855 s] 3. Lanczos upper bounds: 80 steps, lambda_max <= theta / (1 - 0.0078) with probability >= 0.999
+[ 14855 s]    certificate diagonal: sum d = 2.948344e-01
+[ 15033 s]    Lanczos  10: theta = 1.157472e+03
+[ 15212 s]    Lanczos  20: theta = 1.157505e+03
+[ 15390 s]    Lanczos  30: theta = 1.157505e+03
+[ 15568 s]    Lanczos  40: theta = 1.157505e+03
+[ 15746 s]    Lanczos  50: theta = 1.157505e+03
+[ 15924 s]    Lanczos  60: theta = 1.157505e+03
+[ 16101 s]    Lanczos  70: theta = 1.157505e+03
+[ 16279 s]    Lanczos  80: theta = 1.157505e+03
+[ 16279 s]    diagonal: theta = 1.157505e+03, L_inf <= 3.439583e+02
+[ 16670 s]    rounding of the diagonal Ritz vector + sign ascent: 1.340423e+01 after 21 steps
+[ 16670 s]    certificate kron: sum d = 9.338584e+00
+[ 16847 s]    Lanczos  10: theta = 2.992583e+01
+[ 17025 s]    Lanczos  20: theta = 2.992724e+01
+[ 17202 s]    Lanczos  30: theta = 2.992726e+01
+[ 17380 s]    Lanczos  40: theta = 2.992726e+01
+[ 17558 s]    Lanczos  50: theta = 2.992726e+01
+[ 17737 s]    Lanczos  60: theta = 2.992726e+01
+[ 17915 s]    Lanczos  70: theta = 2.992726e+01
+[ 18093 s]    Lanczos  80: theta = 2.992726e+01
+[ 18093 s]    kron: theta = 2.992726e+01, L_inf <= 2.816781e+02
+[ 18716 s]    rounding of the kron Ritz vector + sign ascent: 1.344359e+01 after 34 steps
+[ 18716 s] L_inf in [1.344359e+01, 2.816781e+02] (ratio 20.95; upper bound with probability >= 0.9980); 1039 products
+[ 18716 s] saved sign_linf/results/linf_block/step001530_L11_attn-c-v/linf_block.json
+[W1216 01:09:51.130821076 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

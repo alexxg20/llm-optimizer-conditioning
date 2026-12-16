@@ -1,0 +1,92 @@
+{
+  "config": {
+    "ckpt": "/scratch/algarcia/linf/llm-optimizer-conditioning/analysis/weights/model_step001530.safetensors",
+    "step": 1530,
+    "shard": "/scratch/algarcia/linf/llm-optimizer-conditioning/analysis/fineweb10B/fineweb_val_000000.bin",
+    "param": "mlp.c_proj.weight",
+    "mode": "small",
+    "restarts": 10,
+    "iters": 100,
+    "round_iters": 60,
+    "certs": "diagonal,kron",
+    "lanczos": 80,
+    "delta": 0.001,
+    "samples": 64,
+    "S": 1024,
+    "W": 4,
+    "seed": 0,
+    "out": "sign_linf/results/linf_block",
+    "n": 2359296,
+    "shape": [
+      768,
+      3072
+    ],
+    "layer": 11
+  },
+  "env": {
+    "gpu": "NVIDIA L40S",
+    "torch": "2.9.1+cu128",
+    "cuda": "12.8",
+    "host": "kl013"
+  },
+  "gradient": {
+    "loss": 3.584505617618561,
+    "l1": 52.078139252145256,
+    "l2": 0.06988137710207629,
+    "linf": 0.0033531757071614265
+  },
+  "sampled": {
+    "samples_per_window": 64,
+    "trace_G_estimate": 18.965864983725517,
+    "grad_vs_hooks": 4.6258788087159696e-07,
+    "kron_sum_d": 132965.83031499648,
+    "factor_dominance_min_eig": {
+      "A": -1.5840851711673977e-15,
+      "B": 9.674069368696558e-15
+    },
+    "seconds": 5.584063768386841,
+    "peak_gpu_gib": 3.1229119300842285
+  },
+  "small": {
+    "exact": 0.3121595530360758,
+    "sign_power": 0.31215955303607584,
+    "asymmetry": 1.9281574155552183e-16,
+    "diag_ratio": 1.0673319815543383,
+    "psd_min_eig": 0.0023605101278401704,
+    "diagonal": {
+      "sum_d": 0.037046383044031364,
+      "bound": 0.34241754821256665,
+      "lanczos_vs_eigh": 1.9218523185749352e-16,
+      "rounding": 0.31215955303607584
+    },
+    "kron": {
+      "sum_d": 193.63794567740095,
+      "bound": 0.33916230777449863,
+      "lanczos_vs_eigh": 3.7140214563934567e-16,
+      "rounding": 0.31215955303607584
+    },
+    "xstar": {
+      "sum_d": 0.3121595530360758,
+      "bound": 0.31215955303607573,
+      "lanczos_vs_eigh": 6.661338147750941e-16,
+      "rounding": 0.31215955303607584
+    },
+    "rows": [
+      609,
+      630
+    ],
+    "columns": [
+      250,
+      1648,
+      1277,
+      1765,
+      606,
+      492,
+      1790,
+      723,
+      1601,
+      551
+    ],
+    "passed": true
+  }
+}
