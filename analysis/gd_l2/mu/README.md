@@ -80,11 +80,12 @@ tokens. Each product runs only the last block, the final norm and lm_head from c
 | file | role |
 |---|---|
 | `gd_l2/mu/mu_structure.py` | μ of lm_head from the structure of G: full-rank certificate, row-block and identical-row bounds, Rayleigh–Ritz, shift directions |
-| `gd_l2/mu/mu_by_frequency.py` | upper bounds on μ of lm_head restricted to the rows of frequent tokens |
-| `gd_l2/mu/lanczos_feasibility.py` | Lanczos and ARPACK on a matrix with the spectrum shape of lm_head's G and a known minimum |
+| `gd_l2/mu/experimental/mu_by_frequency.py` | experimental: upper bounds on μ of lm_head restricted to the rows of frequent tokens (`by_frequency.json` in `results/mu_structure/stepNNNNNN`) |
+| `gd_l2/mu/experimental/lanczos_feasibility.py` | experimental: Lanczos and ARPACK on a matrix with the spectrum shape of lm_head's G and a known minimum (`lanczos_feasibility.json` in `results/mu_structure/step001530`) |
 | `gd_l2/mu/cv_structure.py` | L and μ of one matrix of the last block (default attention `c_v`, layer 11): operator checks, power method, per-head structure of `c_v`, Lanczos with full reorthogonalization |
-| `gd_l2/mu/cv_float64_check.py` | float32 against float64 Rayleigh quotients of G along `cv_structure.py`'s flattest directions |
+| `gd_l2/mu/experimental/cv_float64_check.py` | experimental: float32 against float64 Rayleigh quotients of G along `cv_structure.py`'s flattest directions |
 | `gd_l2/mu/jacobian_nullspace.py` | exact rank of the lm_head Jacobian (before the softmax) from the eigenvalues of its 768 × 768 row blocks, and its null vectors (none at step 1530) |
+| `gd_l2/mu/experimental/` | the work above that the report does not use; its results and logs stay in `gd_l2/mu/results/` and `gd_l2/mu/logs/` |
 | `gd_l2/mu/superseded/` | iterative eigensolvers for μ, superseded by `mu_structure.py` ([README](superseded/README.md)) |
 | `gd_l2/mu/results/` | `mu_structure/stepNNNNNN` (steps 153, 459, 765, 918, 1224, 1530): μ of lm_head; `last_block/step001530_L11_attn-c-v`: L and μ of attention c_v, layer 11; `jacobian_nullspace/step001530`: rank of the lm_head Jacobian |
 | `gd_l2/mu/logs/` | raw logs of the runs |
