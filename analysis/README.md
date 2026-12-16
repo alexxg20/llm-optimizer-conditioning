@@ -10,6 +10,12 @@ a checkpoint) from
 
 Gradient descent on the local quadratic is stable iff η < 2/λ_max.
 
+**The report and the `experimental/` folders.** The code in this folder supports the report. Work that the
+report does not use is kept apart, in `experimental/` subfolders: so far `gd_l2/L/experimental/`,
+`gd_l2/mu/experimental/`, `adam/experimental/` and `muon_op/experimental/`. It runs as the rest does, and its
+results and logs stay in the `results/` and `logs/` folders next to it (in `muon_op/experimental/`, in its own
+`results/` and `logs/`), but the report does not rest on it.
+
 The model and checkpoints come from our single-GPU reproduction of modded-nanogpt record #14,
 published on Hugging Face: `epfl-optimizer-conditioning/modded-nanogpt-1gpu` (625.8M parameters,
 1,530 steps × 524,288 tokens, checkpoints every 153 steps).
@@ -51,7 +57,7 @@ Every script runs from `analysis/` as a module: `python -m <folder>.<script>` (e
 | [`gd_l2/`](gd_l2/README.md) | gradient descent (ℓ2): [`L/`](gd_l2/L/README.md) λ_max of G (lm_head over training, data dependence, layer-11 matrices); [`mu/`](gd_l2/mu/README.md) μ and κ₂ (lm_head, attention c_v) |
 | [`sign_linf/`](sign_linf/README.md) | sign descent (ℓ∞): L∞ and μ∞ of lm_head, L∞ of the six layer-11 matrices |
 | [`muon_op/`](muon_op/README.md) | Muon (operator norm): L_op of the matrices of layers 11 and 5 and of the unembedding; `muon_op/experimental/`: attempts not used in the report |
-| [`adam/`](adam/README.md) | Adam's geometry P^-½ G P^-½ (side analysis), at step 918 and over training |
+| [`adam/`](adam/README.md) | Adam's geometry P^-½ G P^-½ (side analysis, all in `adam/experimental/`), at step 918 and over training |
 | [`one_step/`](one_step/README.md) | one step of GD, sign descent and Adam on the quadratic model |
 | [`common/`](common/README.md) | model, checkpoint loading, G·v products, eigensolvers |
 | [`checks/`](checks/README.md) | correctness checks of the products and checkpoints |
@@ -105,15 +111,15 @@ logs are in the repository unless marked. "Test" names the test in `tests/` that
 | finding | run | results | log | test |
 |---|---|---|---|---|
 | λ_max over training (13.07 at step 765, 10.16 at 1530) | `gd_l2/L/run_all.sh` | `gd_l2/L/results/checkpoints/summary.csv` | `gd_l2/L/logs/logs_checkpoints.txt`, `logs_checkpoints_4.txt` | `test_results` |
-| number of windows (±1.5% from W = 16 on) | `gd_l2/L/run_wstudy.sh` | `gd_l2/L/results/W_study_918/` | `gd_l2/L/logs/logs_wstudy.txt` | `test_results` |
+| number of windows (±1.5% from W = 16 on) | `gd_l2/L/experimental/run_wstudy.sh` | `gd_l2/L/results/W_study_918/` | `gd_l2/L/logs/logs_wstudy.txt` | `test_results` |
 | random starts (same value) | `gd_l2/L/run_check_now.sh` (steps 765, 1530); one `gd_l2.L.run_power --seed 1` run at step 918 | `gd_l2/L/results/warm_check/` | `gd_l2/L/logs/logs_w128_random.txt`, `logs_warm_check.txt` | `test_results` |
 | evaluation data (10.01–10.50 at step 1530) | `gd_l2/L/run_data.sh` | `gd_l2/L/results/data_*/` | `gd_l2/L/logs/run_data_1530.txt` | `test_results` |
 | sampling error of λ_max (±1.8% for lm_head, 1–4% for layer 11; 4 disjoint window sets) | `gd_l2/L/run_sampling.sh` | `gd_l2/L/results/sampling_val/`, `gd_l2/L/results/sampling_L11/` | `gd_l2/L/logs/run_sampling.txt` | |
 | lm_head caps GD's step (the six layer-11 matrices) | `gd_l2/L/run_groups.sh`; c_k and c_proj by `scripts/run_geometry_sweep.sh` | `gd_l2/L/results/groups/` | `gd_l2/L/logs/run_groups.txt`, `cv_structure_1530_attn-c-{k,proj}.txt` | |
-| μ and κ₂ of lm_head over training | `gd_l2.mu.mu_structure`, `gd_l2.mu.mu_by_frequency` | `gd_l2/mu/results/mu_structure/stepNNNNNN/` | `gd_l2/mu/logs/mu_structure_*.txt`, `mu_by_frequency_*.txt` | |
+| μ and κ₂ of lm_head over training | `gd_l2.mu.mu_structure`, `gd_l2.mu.experimental.mu_by_frequency` | `gd_l2/mu/results/mu_structure/stepNNNNNN/` | `gd_l2/mu/logs/mu_structure_*.txt`, `mu_by_frequency_*.txt` | |
 | G of lm_head is full rank | `gd_l2.mu.jacobian_nullspace` | `gd_l2/mu/results/jacobian_nullspace/step001530/` | `gd_l2/mu/logs/jacobian_nullspace_1530.txt` | |
-| κ ≥ 7.1 × 10⁶ for attention c_v | `gd_l2.mu.cv_structure`, `gd_l2.mu.cv_float64_check` | `gd_l2/mu/results/last_block/step001530_L11_attn-c-v/` | `gd_l2/mu/logs/cv_structure_1530.txt`, `cv_float64_check_1530.txt` | |
-| no eigensolver resolves μ (6.4 × 10⁻⁷; ~10⁶ products) | `gd_l2.mu.superseded.mu_float64`; `gd_l2.mu.lanczos_feasibility` | `gd_l2/mu/results/mu_structure/step001530/lanczos_feasibility.json` | `gd_l2/mu/superseded/logs/mu_float64_1530.txt`, `gd_l2/mu/logs/lanczos_feasibility_1530.txt` | |
+| κ ≥ 7.1 × 10⁶ for attention c_v | `gd_l2.mu.cv_structure`, `gd_l2.mu.experimental.cv_float64_check` | `gd_l2/mu/results/last_block/step001530_L11_attn-c-v/` | `gd_l2/mu/logs/cv_structure_1530.txt`, `cv_float64_check_1530.txt` | |
+| no eigensolver resolves μ (6.4 × 10⁻⁷; ~10⁶ products) | `gd_l2.mu.superseded.mu_float64`; `gd_l2.mu.experimental.lanczos_feasibility` | `gd_l2/mu/results/mu_structure/step001530/lanczos_feasibility.json` | `gd_l2/mu/superseded/logs/mu_float64_1530.txt`, `gd_l2/mu/logs/lanczos_feasibility_1530.txt` | |
 | L∞ at step 918: [4,963, 28,974] | `sign_linf.linf_smooth --mode full`, then `sign_linf.linf_bounds --mode full` | `sign_linf/results/linf/`, `sign_linf/results/linf_bounds/step000918/linf_bounds.json` | `sign_linf/logs/linf_full_918.txt`, `linf_bounds_918.txt` | `test_results` |
 | κ∞ ≥ 7.0 × 10¹⁶ at step 918 | `sign_linf.muinf_rows --mode full` | `sign_linf/results/linf_bounds/step000918/muinf_rows.json` | `sign_linf/logs/muinf_rows_918.txt` | |
 | L∞ at step 1530: [6,328, 29,480] | `sign_linf.linf_smooth --mode full`, then `sign_linf.linf_bounds --mode full` | `sign_linf/results/linf/full_lm_head_20261211-175028.json`, `sign_linf/results/linf_bounds/step001530/linf_bounds.json` | `sign_linf/logs/linf_full_1530.txt`, `linf_bounds_1530.txt` | `test_results` |
@@ -121,7 +127,7 @@ logs are in the repository unless marked. "Test" names the test in `tests/` that
 | L∞ of the six layer-11 matrices at step 1530 (c_q: [245.9, 3,188]) and sign descent's guarantee against GD's | `PARAM=<matrix> sbatch --qos=academic sign_linf/run_linf_block.sbatch` (`PARAM` the full name, e.g. `attn.c_k.weight`) (`sign_linf.linf_block --mode small`, then `--mode full`); c_q's gradient from a short `--mode full` run | `sign_linf/results/linf_block/step001530_L11_*/`; `step001530_L11_attn-c-q/gradient_check.json` | `sign_linf/logs/linf_block_5337483.txt`, `linf_block_5342458.txt` to `linf_block_5342462.txt`, `linf_gradcheck_5342487.txt` | `test_results` |
 | Muon's L_op, layers 11 and 5 | `muon_op/run_opnorm.sh` (`MODE=full`, `kfac`, `cert`; `LAYER=5`) | `muon_op/results/opnorm/step001530_L<layer>_<matrix>/` | `muon_op/logs/opnorm_*_1530.txt` | |
 | Muon's L_op of the unembedding: [13.04, 65.26] at step 1530, [14.74, 72.77] at 918 | `muon_op/run_lmhead.sh` | `muon_op/results/opnorm/step00{0918,1530}_lm-head/lmhead.json` | `muon_op/logs/opnorm_lmhead.txt` | |
-| Adam's geometry (κ̃, sharpness) | `adam.adam_conditioning` | `adam/results/adam_conditioning/stepNNNNNN/` | `adam/logs/adam_conditioning_*.txt` | |
+| Adam's geometry (κ̃, sharpness) | `adam.experimental.adam_conditioning` | `adam/results/adam_conditioning/stepNNNNNN/` | `adam/logs/adam_conditioning_*.txt` | |
 | one step on the quadratic (74–331×) | `one_step.direction_curvature` | `one_step/results/direction_curvature/` | `one_step/logs/direction_curvature_*.txt` | `test_results` |
 | the six figures | `figures.make_figures` | `figures/*.png` | | `test_self_checks` |
 
@@ -217,18 +223,18 @@ What each result needs, how long it ran and where:
 
 | result | run, in order | time | GPU, PyTorch |
 |---|---|---|---|
-| λ_max over checkpoints, windows, random starts | `gd_l2/L/run_all.sh`, `run_wstudy.sh`, `run_check_now.sh`; the step-918 random start is one `run_power.py --seed 1` run (`gd_l2/L/logs/logs_w128_random.txt`) | ≈ 4 h (sweep) | V100, 2.5.1 |
+| λ_max over checkpoints, windows, random starts | `gd_l2/L/run_all.sh`, `experimental/run_wstudy.sh`, `run_check_now.sh`; the step-918 random start is one `run_power.py --seed 1` run (`gd_l2/L/logs/logs_w128_random.txt`) | ≈ 4 h (sweep) | V100, 2.5.1 |
 | data dependence | `gd_l2/L/run_data.sh` | ≈ 85 min | V100, 2.9.1 |
 | layer-11 matrices | `gd_l2/L/run_groups.sh` | ≈ 75 min | V100, 2.9.1 |
-| μ of lm_head | `mu_structure.py` (writes `spectrum.npz`), then `mu_by_frequency.py`, `lanczos_feasibility.py` | ≈ 7 + 3 + 28 min | RTX 5070 Ti, 2.9.1 |
+| μ of lm_head | `mu_structure.py` (writes `spectrum.npz`), then `experimental/mu_by_frequency.py`, `experimental/lanczos_feasibility.py` | ≈ 7 + 3 + 28 min | RTX 5070 Ti, 2.9.1 |
 | μ by iterative eigensolvers (superseded) | `mu_block.py` (971 products); `mu_float64.py` (stopped after 230) | ≈ 7 h (`mu_block.py`) | V100, not recorded |
 | Jacobian rank | `jacobian_nullspace.py` | ≈ 76 min | RTX 5070 Ti, 2.9.1 |
-| attention c_v | `cv_structure.py` (`--skip_lanczos` stops after the structure step), then `cv_float64_check.py` | ≈ 8 h (30 min), 2 min | RTX 5070 Ti, 2.9.1 |
+| attention c_v | `cv_structure.py` (`--skip_lanczos` stops after the structure step), then `experimental/cv_float64_check.py` | ≈ 8 h (30 min), 2 min | RTX 5070 Ti, 2.9.1 |
 | one step on the quadratic | `direction_curvature.py` (needs `full/`; `--split` for the split) | ≈ 4 min (10 min) | RTX 5070 Ti, 2.9.1 |
-| L∞ and μ∞ | `linf_smooth.py --mode full`, `linf_bounds.py --mode full` (424 products), then `mu_structure.py`, `mu_by_frequency.py`, `muinf_rows.py --mode full` at step 918 | ≈ 5.1 h + 4.3 h, then 6 + 3 + 7 min | RTX 5070 Ti, 2.9.1 |
+| L∞ and μ∞ | `linf_smooth.py --mode full`, `linf_bounds.py --mode full` (424 products), then `mu_structure.py`, `experimental/mu_by_frequency.py`, `muinf_rows.py --mode full` at step 918 | ≈ 5.1 h + 4.3 h, then 6 + 3 + 7 min | RTX 5070 Ti, 2.9.1 |
 | L∞ and μ∞ at step 1530 | `linf_smooth.py --mode full`, `linf_bounds.py --mode full` (417 products), then `muinf_rows.py --mode full` | ≈ 5.4 h + 4.2 h, then 7 min | RTX 5070 Ti, 2.9.1 |
 | L∞ of the six layer-11 matrices at step 1530 | `sign_linf/run_linf_block.sbatch` per matrix, in parallel (`linf_block.py --mode small`, then `--mode full`: 501–1,039 products) | ≈ 1 min, then 2.9–5.2 h per matrix | L40S (SCITAS Kuma), 2.9.1 |
-| Adam's geometry | `direction_curvature.py`, `mu_structure.py`, `mu_by_frequency.py` at step 918, then `adam_conditioning.py` (89 products) | ≈ 63 min | RTX 5070 Ti, 2.9.1 |
+| Adam's geometry | `direction_curvature.py`, `mu_structure.py`, `experimental/mu_by_frequency.py` at step 918, then `adam/experimental/adam_conditioning.py` (89 products) | ≈ 63 min | RTX 5070 Ti, 2.9.1 |
 | Muon's L_op, layer 11 | `muon_op/run_opnorm.sh` with `MODE=full`, `kfac`, `cert` (c_q, c_k, c_fc, mlp.c_proj; then c_v and attention c_proj) | ≈ 4.8 h, 42 min, 4.0 h + 2.7 h | V100, 2.9.1 |
 | Muon's L_op, layer 5 | `LAYER=5` with `MODE=full`, `kfac`, `cert` | ≈ 27 h, 4.5 h, 31 h | V100, 2.9.1 |
 | Muon's L_op, experimental (not in the report) | `MODE=nkp`, `cert_auto`, `cert2` | ≈ 22 min, 9.0 h, 6.6 h | V100, 2.9.1 |

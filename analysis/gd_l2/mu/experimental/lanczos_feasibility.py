@@ -10,7 +10,7 @@ A. unrestarted Lanczos without reorthogonalization on the full model spectrum, G
 B. ARPACK eigsh on c*I - diag (as mu_block.py and mu_float64.py call it), with their settings, on a
    2M-eigenvalue random sample plus the extremes, CPU; products are capped at --cap
 
-  python -m gd_l2.mu.lanczos_feasibility --step 1530
+  python -m gd_l2.mu.experimental.lanczos_feasibility --step 1530
 """
 import argparse, json, time
 from pathlib import Path

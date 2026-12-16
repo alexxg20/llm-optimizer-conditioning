@@ -93,7 +93,7 @@ for step in $STEPS; do
   stage $LOG_MU "mu_structure_$step" "$OUT_MU/step$S6/summary.json" \
     python -m gd_l2.mu.mu_structure $CK --lam_max ${LAM[$step]} --out $OUT_MU || continue
   stage $LOG_MU "mu_by_frequency_$step" "$OUT_MU/step$S6/by_frequency.json" \
-    python -m gd_l2.mu.mu_by_frequency $CK --lam_max ${LAM[$step]} --out $OUT_MU || continue
+    python -m gd_l2.mu.experimental.mu_by_frequency $CK --lam_max ${LAM[$step]} --out $OUT_MU || continue
   # the newest result with the frequency split (file names end in their start time)
   split_json() { grep -l '^  "split": \[' $OUT_DC/step${S6}_*.json 2> /dev/null | sort | tail -1; }
   dc=$(split_json)
@@ -102,7 +102,7 @@ for step in $STEPS; do
       --out $OUT_DC || continue
   dc=$(split_json)
   stage $LOG_ADAM "adam_conditioning_$step" "$OUT_ADAM/step$S6/adam_conditioning.json" \
-    python -m adam.adam_conditioning $CK --full full/ckpt_step$S6.pt --dc_json $dc --mu_dir $OUT_MU \
+    python -m adam.experimental.adam_conditioning $CK --full full/ckpt_step$S6.pt --dc_json $dc --mu_dir $OUT_MU \
       --out $OUT_ADAM || continue
 done
 

@@ -7,7 +7,7 @@ random vector.
 Only the first --tokens tokens of each window are used: the model is causal, so their per-token terms are the same
 as in the full window, and a float64 product on 4,096 tokens does not fit in 11.5 GiB.
 
-  python -m gd_l2.mu.cv_float64_check --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10
+  python -m gd_l2.mu.experimental.cv_float64_check --ckpt $W8/model_step001530.safetensors --step 1530 --shard $VAL10
 """
 import argparse, json, time
 from pathlib import Path

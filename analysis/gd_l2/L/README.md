@@ -120,7 +120,7 @@ c_k and attention c_proj were measured twice, with the same windows and toleranc
 | `gd_l2/L/compare.py` | tables and plots of one experiment from the index |
 | `gd_l2/L/run_all.sh` | the sweep over all 11 checkpoints |
 | `gd_l2/L/run_resume.sh` | resume the sweep |
-| `gd_l2/L/run_wstudy.sh` | window study |
+| `gd_l2/L/experimental/run_wstudy.sh` | window study (experimental: not used in the report; results in `gd_l2/L/results/W_study_918/`, log `gd_l2/L/logs/logs_wstudy.txt`) |
 | `gd_l2/L/run_check_now.sh` | random-start checks |
 | `gd_l2/L/run_data.sh` | seen vs unseen data |
 | `gd_l2/L/run_groups.sh` | single matrices of layer 11 |

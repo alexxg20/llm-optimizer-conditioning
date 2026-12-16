@@ -2,6 +2,8 @@
 
 Paths are relative to `analysis/`, where every command runs (`source env.sh` goes there).
 
+The report does not use this analysis, so its code is in [`experimental/`](experimental/); its results and logs stay in `adam/results/` and `adam/logs/`.
+
 ## Adam's geometry of lm_head at step 918 (`adam/results/adam_conditioning/step000918`)
 
 With a fixed denominator P = diag(√v̂′ + ε), Adam without momentum is gradient descent in y = P^½x, where the
@@ -122,6 +124,6 @@ momentum is (2 + 2β₁)/((1 − β₁)·lr), 2,250 at lr 0.008.
 
 | file | role |
 |---|---|
-| `adam/adam_conditioning.py` | λ_max, μ and κ of lm_head in Adam's geometry, P^-½ G P^-½ with P Adam's denominator: Lanczos, row blocks, identical rows, per target count, ε = 0 |
+| `adam/experimental/adam_conditioning.py` | λ_max, μ and κ of lm_head in Adam's geometry, P^-½ G P^-½ with P Adam's denominator: Lanczos, row blocks, identical rows, per target count, ε = 0 |
 | `adam/results/adam_conditioning/stepNNNNNN` | (steps 153, 459, 765, 918, 1224, 1530): lm_head in Adam's geometry |
 | `adam/logs/` | raw logs of the runs |
