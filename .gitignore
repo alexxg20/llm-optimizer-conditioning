@@ -1,5 +1,6 @@
-# Report drafts: kept out of the repository until the final version
-report/
+# Report: drafts stay out of the repository, only the submitted PDF is tracked
+report/*
+!report/measuring_smoothness_gd_adam_muon.pdf
 
 # Python
 __pycache__/

@@ -7,7 +7,8 @@ norm-dependent condition numbers.
 
 EPFL CS-433 Machine Learning, Project 2 (ML4Science), Fall 2026, hosted by EPFL's Theory of Machine
 Learning lab and mentored by Addison Kristanto Julistiono. Authors: Marc Sempere Ayala, Alex Garcia Silva
-and Berta Solé Claur. The report is submitted on mlcourse.epfl.ch.
+and Berta Solé Claur. The report, submitted on mlcourse.epfl.ch, is
+[`report/measuring_smoothness_gd_adam_muon.pdf`](report/measuring_smoothness_gd_adam_muon.pdf).
 
 At checkpoints along one training run, the loss is approximated by a convex local quadratic model
 (following A. Meterez et al., ["A Defense of the Quadratic Model"](https://arxiv.org/abs/2607.21716),
